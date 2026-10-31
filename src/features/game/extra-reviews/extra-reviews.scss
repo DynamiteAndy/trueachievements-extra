@@ -1,0 +1,165 @@
+@use 'variables';
+@use '../shared/guide-sites/site-post-column';
+@use '../shared/guide-sites/SitePagination/site-pagination';
+
+body {
+  &.trueachievement-extras {
+    // A review copied into the main column, laid out as one of the site's own (li.review)
+    .ta-x-copied-review {
+      > .ta-x-copied-review-site {
+        @include site-post-column.site-post-column;
+
+        // Beside the logo on a small screen, as a TrueAchievements post hides its gamer's dates there: the line saying
+        // where it was imported from stays, as an imported guide's does
+        > .info > .ta-x-copied-review-date {
+          @media (max-width: variables.$ta-x-tablet-breakpoint-max) {
+            display: none;
+          }
+        }
+      }
+
+      // Our icons where the site's own reviews have its Font Awesome glyphs, sized and coloured as its glyphs are: grey
+      // with a gap before the text in the gamer column, its green on the rating's star, and the button's text colour on
+      // the vote buttons
+      .ta-x-review-icon {
+        @include variables.icon-at-text-size;
+      }
+
+      > .ta-x-copied-review-site > .info .ta-x-review-icon {
+        margin-right: 0.5rem;
+        color: rgb(128, 128, 128);
+      }
+
+      .icon-rating .ta-x-review-icon {
+        color: rgb(16, 124, 16);
+      }
+
+      // The post's top bar: a player's votes and comments, then the site's pagination when it has several reviews, on
+      // the right
+      > article > .info {
+        @include site-pagination.top-bar;
+      }
+
+      // The review's article takes the column's width, whatever its screenshots' size, which shrink to fit it
+      > article {
+        min-width: 0;
+
+        // The copied text's paragraphs, a blank line apart, as the site's own reviews break theirs (with two line
+        // breaks: its CSS gives a post's paragraphs no margin)
+        .body p {
+          margin: 0 0 1lh;
+        }
+      }
+    }
+
+    // The Comments button of the official review a game's Reviews tab shows in full (no user reviews), a round icon as
+    // on the review's own page: the CSS that hides its label there isn't loaded on the Reviews tab. Hidden from sight
+    // only, as the label is the link's name (its icon has none)
+    .game-review-holder > article.newsitem > div.share > .vc > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    // A site's tab: its verdict, then its linked pages, stacked across the tab's width
+    .ta-x-extra-reviews-panel {
+      flex-basis: 100%;
+      min-width: 0;
+    }
+
+    // A site's verdict, above its linked pages in the Extra Reviews section
+    .ta-x-extra-reviews-verdict {
+      margin-bottom: 0.9rem;
+
+      p {
+        margin: 0 0 0.6rem;
+      }
+
+      // The ring, centred like the site's own Official Site Review
+      .ta-x-review-scores {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin: 0.6rem 0;
+      }
+
+      // A ring with its name (Staff, Community) and anything about it under it
+      .ta-x-review-score {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    // A staff review's sub-scores, or the players' ratings breakdown: the name, a bar in the ring's colours, then the
+    // number
+    .ta-x-score-bars {
+      display: grid;
+      // The name and the number as wide as the longest of the list's (Achievements, 100%), the bar taking the rest:
+      // each row lays out on the list's columns, so the bars line up
+      grid-template-columns: max-content minmax(0, 1fr) max-content;
+      column-gap: 0.6rem;
+      margin: 0 0 0.6rem;
+      padding: 0;
+      list-style: none;
+
+      > li {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        align-items: center;
+        margin: 0;
+        padding: 2px 0;
+        border: 0;
+
+        > span:nth-child(2) {
+          height: 5px;
+          overflow: hidden;
+          border-radius: 3px;
+          background: #eee;
+
+          > span {
+            display: block;
+            height: 100%;
+            background: #c1f800;
+          }
+        }
+
+        > span:nth-child(3) {
+          text-align: right;
+        }
+
+        // A name that opens what the review says about it: the text's colour, with the accordion's turning chevron
+        > .ta-x-score-bar-name {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          cursor: pointer;
+
+          svg {
+            @include variables.icon-at-text-size;
+          }
+        }
+
+        // What the review says about it, under the bar across the row
+        > .ta-x-score-bar-text {
+          grid-column: 1 / -1;
+          margin: 0;
+          font-size: 0.9em;
+
+          &:not([inert]) {
+            padding-top: 2px;
+          }
+        }
+      }
+    }
+
+    [data-theme='dark'] .ta-x-copied-review > article > .info {
+      @include site-pagination.top-bar-dark;
+    }
+  }
+}

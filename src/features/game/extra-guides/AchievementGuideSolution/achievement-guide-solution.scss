@@ -1,0 +1,21 @@
+@use '../../shared/guide-sites/site-post-column';
+@use '../../shared/guide-sites/SitePagination/site-pagination';
+
+body {
+  &.trueachievement-extras {
+    .ta-x-achievement-guide {
+      &.gamer {
+        @include site-post-column.site-post-column;
+      }
+
+      // Its top bar: its comments or votes, then the pagination through a site's several guides, on the right
+      + article > .info {
+        @include site-pagination.top-bar;
+      }
+    }
+
+    [data-theme='dark'] .ta-x-achievement-guide + article > .info {
+      @include site-pagination.top-bar-dark;
+    }
+  }
+}
