@@ -1,137 +1,271 @@
 # Feature Documentation
 
-## Sticky Header
+Most settings apply straight away: turn one on and it takes effect, turn it off and the page goes back to how it was. The few that need a reload say so when you close the menu. Default filters apply the next time you open the page, as a reload keeps the filter you're on.
 
-This feature will make the header stick to the top of the page, it will auto hide on scroll down and reappear on scroll up providing quick access, this feature has a sister setting titled "Remain Stuck" this will keep the header stuck to the top of the page and no longer show/hide on scroll.
+An **Override** setting gives its page its own copy of the settings it lists, shown under it; while it's off, the page follows the shared ones. Each copy keeps what you chose.
 
-## Emojis
+# General
 
-This feature remains a work in progress as I'm still finding all the locations we can input comments/replies/etc - but does what it says on the tin! Extends the emojis TA has to offer with unicode emojis.
+### Sticky Header
 
-# Forum Improvements
+Keeps the header at the top of the page, hiding it as you scroll down and showing it again as you scroll up. **Remain Stuck** keeps it showing all the time. While one of the header's menus (Gaming, Community, My Links) is open, the header stays where it is. **Fit Menus To Window** adds columns to those menus when they're too tall for the window: just enough to show the whole menu, up to three, each heading kept with its links. Each column is only as wide as its links need, with short links sharing a line, and the menu scrolls when even three columns are too tall. A menu that fits stays as the site has it.
 
-This enables extended features to be enabled.
+### More Emojis
 
-## Enable Thread Filter
+Adds unicode emojis to the site's own, in forum replies and quick replies, direct messages, news quick replies, a solution's add-comment page and an achievement's comment box.
 
-This feature will hide thread titles if they match specified keywords
+### Auto Opt In To Giveaways
 
-## My Threads - Override Forum Settings
+Enters you into the site's daily Xbox game giveaway, at most once an hour while you browse (once across several tabs), and tells you when you've been entered. You need to be signed in.
 
-This feature will override any feature shared between forums, current features shared:
-- Enable Thread Filter
+# Forums
 
-## Walkthroughs - Show Owner/Progress
+### Hide Threads By Keyword
 
-This feature appends information to the right sidebar which shows either:
-- The progress and the author if the walkthrough is in progress,
-- The gamers involved with the walkthrough and the total likes if published,
-- A request for a url if the addon is unable to find a link to the walkthrough.
+Hides threads whose titles match your keywords, on message boards, My Threads and game forums.
 
-# Gamer Improvements
+## My Threads
 
-This enables extended features to be enabled.
+### Override Forum Settings
 
-## Add Group By Game Button
+Gives My Threads its own Hide Threads By Keyword.
 
-This feature adds a button to the "My unlocked achievements" page, to group the achievements unlocked on a page by game, this feature is currently unstyled and looks a bit odd on the page, if you have any ideas for how it should look - let me know!
+## Walkthrough Threads
 
-# Games Improvements
+### Show Walkthrough Information
 
-This enables extended features to be enabled.
+Shows a walkthrough thread's walkthrough in the side column: the gamers involved and its thanks once published. If the walkthrough can't be found, or isn't published yet, it asks for its link (its full address or one starting `/game/…`).
 
-## Add Highlight Games Not In Collection Button
+A "Linked walkthrough" line shows which walkthrough it's linked to, with a pencil to change it. Visiting a walkthrough's own page also links its thread.
 
-This feature adds a button to the "Full Xbox Games List" page, to highlight games on a page that are not in your game collection, this feature is currently unstyled and looks a bit odd on the page, if you have any ideas for how it should look - let me know!
+# Gamer
 
-## Achievements - Show Progress as XX/XX
+## Achievements
 
-This feature calculates the progress made for each game + dlc and shows it as xx/xx instead of just the maximum values possible, this feature does not currently support games without any dlc - should it? Let me know!
+### Add Group By Game Button
 
-## Achievements - Default Status for Game Achievements
+Adds a button to "My unlocked achievements" that groups the page's achievements by game, alphabetically; turning the setting off puts the site's order back. It's unstyled for now, so if you have ideas for how it should look - let me know!
 
-This feature will auto select the selected filter should it not be selected/all achievements not unlocked.
+## Game Collection
 
-## Achievements - Include Guides From XboxAchievements.com
+### Remove Multiple Games
 
-This feature will include guides from [XboxAchievements.com](https://www.xboxachievements.com/) when viewing a achievement solution, it can be buggy/look broken but is helpful for achievements which may not have a guide available.
+In your game collection's Multi game view (View and Filter), adds Remove from collection to Edit values, removing every selected game you haven't started (no achievements won and no Started date, as the site's Started filter has it), in one go, without asking first. Started games are left in, as are games selected on another page of the list, in image view, or with the Achievements or Started column hidden, since their progress can't be seen; it says how many were left in and why. Games are removed one at a time, a few seconds apart, about as fast as removing them by hand.
 
-## Challenges - Override Achievement Settings
+# Games
 
-This feature will override any feature shared between achievements and challenges, current features shared:
-- Show Progress as XX/XX
+### Add Not In Collection Button
 
-## Clips - Default Status for Game Clips
+Adds a button to the "Full Xbox Games List" that highlights the games on the page that aren't in your collection; turning the setting off takes it away. It's unstyled for now, so if you have ideas for how it should look - let me know!
 
-This feature will auto select the selected values should they not be selected.
+## Achievements
 
-## DLC - Override Achievement Settings
+### Show Progress As XX/XX
 
-This feature will override any feature shared between achievements and dlc, current features shared:
-- Show Progress as XX/XX
-- Default Status for Game Achievements
+Shows the progress for a game and each DLC as xx/xx rather than only the totals. Games without DLC aren't covered yet - should they be? Let me know!
 
-## Forums - Override Forum Settings
+### Collapsible Groups
 
-This feature will override any feature shared between forums, current features shared:
-- Enable Thread Filter
+Adds a collapse button to the game's and each DLC's header, so a long list can be folded away group by group.
 
-## Forums - Default Thread Type for Game Forums
+### Default Status
 
-This feature will auto select the selected thread type should it not be selected/all.
+Picks your chosen status filter when you arrive at a game's achievements page.
 
-# News Improvements
+### Leaderboard Links (no setting)
 
-This enables extended features to be enabled.
+On a game's achievements, challenges and DLC pages, each progress bar links to its leaderboard.
 
-## Sales - Sort Sales By
+## Challenges
 
-This feature will auto set the sales page to be ordered the way specified if not already ordered.
+### Override Achievement Settings
 
-# Staff Walkthrough Improvements
+Gives challenges their own Show Progress As XX/XX.
 
-This enables tweaks to some styles on the staff walkthrough pages to make it feel more responsive, some tweaks to the tinymce editor to add some new features and styles, but also allow extended features to be enabled.
+### Default Status
 
-## Edit Walkthrough - Improved Image Selector
+Picks your chosen status filter when you arrive at a game's challenges page.
 
-This feature gives the image selector a bit of a visual overhaul, fixing the add image link to the top, making images more presentable and overall giving it a much cleaner feel.
+## Forums
 
-## Edit Walkthrough - Auto Save Notifications
+### Override Forum Settings
 
-This feature will display a notification when autosave is executed.
+Gives game forums their own Hide Threads By Keyword.
 
-## Manage Walkthrough - Clickable Table Links
+### Default Thread Type
 
-This feature will make achievements, games, gamers clickable for quick and easy access to its page.
+Picks your chosen thread type when you open a game's forum without one; a link to a particular tab keeps it.
 
-## Manage Walkthrough - Add Missing Buttons
+## Clips
 
-This feature will prevent buttons like add page, edit page etc from going missing when adding/editing pages.
+### Default Filters
 
-## Manage Walkthrough - Auto Select First Walkthrough
+Picks your chosen filters when you arrive at a game's clips page.
 
-This feature will auto select the first walkthrough in the list if no walkthrough is selected.
+## Walkthrough
 
-## Manage Walkthrough - Default Status for Manage Walkthrough
+### Highlight Progress On Hover
 
-This feature will auto switch to the selected status for walkthroughs should it not be selected or no walkthrough currently open.
+Hover over a paragraph in a game's walkthrough to highlight your progress in it.
 
-## Walkthrough Page - Stick Page History To Left
+## DLC
 
-This feature will stick the left sidebar to the page, providing quick access to buttons and links for editing the page.
+### Override Achievement Settings
 
-## Walkthrough Page - Move Buttons To The Left
+Gives DLC their own Show Progress As XX/XX, Collapsible Groups and Default Status.
 
-This feature will move the buttons on the right side of the page, to be contained within the left sidebar, handy if "Stick Page History To Left" is enabled as provides quick access to them.
+## Extra Guides
 
-## Walkthrough Page - Add Walkthrough Team Button
+### Show XboxAchievements.com / PlaystationTrophies.org / GamertagNation.com / PSNProfiles.com Guides
 
-This feature will add a button to the left sidebar providing quick access to the manage walkthrough page (This is currently missing for editors, but visible for authors).
+Adds guides from [XboxAchievements.com](https://www.xboxachievements.com/), [PlaystationTrophies.org](https://www.playstationtrophies.org/), [GamertagNation.com](https://www.gamertagnation.com/) and [PSNProfiles.com](https://psnprofiles.com/) to an achievement's solutions. Each site has its own setting and its own tab in the side column of a game's achievements, DLC and achievement pages.
 
-## Walkthrough Page - Highlight Page Locked
+1. In the site's tab, paste the game's guide page from that site, or any of its pages for the game (e.g. `https://www.xboxachievements.com/game/mass-effect/guide/`), and click **Save**. The link is shared with Extra Reviews: changing or removing it in either changes it in both. On PSNProfiles, paste one of the game's trophy guides (e.g. `https://psnprofiles.com/guide/24224-tunic-trophy-guide`): a game can have several, each by its own author, and a DLC pack's guide is a guide of its own.
+2. The guide page opens in a background tab, its guides are read, and the tab closes itself (a loader and "Importing…" show meanwhile, with where to look if it takes a while).
+3. Each of the game's achievement pages then shows the site's guide at the top of its solutions, matched by the achievement's name. It shows who wrote it (the guide page's author on XboxAchievements and PlaystationTrophies, or the member who posted it on Gamertag Nation, or the guide's author on PSNProfiles, linking to their profile), and its comment count (XboxAchievements, PlaystationTrophies) or its helpful and not helpful votes (Gamertag Nation) as the site's own solutions show theirs, each opening the guide on its site. Pictures that text wraps around sit in the middle of the text beside them. Where a site has several linked guides covering the achievement (PSNProfiles' authors), they show one at a time, with the site's pagination in the solution's top bar, in the order they're linked.
 
-This feature will highlight the page locked message making it more visible.
+In the tab, **+** adds another page (PlaystationTrophies, for a game split in two there, and PSNProfiles, for another guide), the pencil changes the page, **×** removes it with its guides, and **Import** shows for a page whose guides haven't been read yet.
 
-## Walkthrough Preview - Populate Side Column Content
+- Each achievement's guide count ("1 guide", "2 guides", on the achievements and DLC pages and the achievement page) includes the guides copied in: "Add a guide" becomes "1 guide", and on a game you haven't played, an achievement the site has no guide for gets a count of its own.
+- Where a guide page has several achievements under one title (a game's and its DLC's, such as Age of Empires II's Persian Victory), each guide goes to the achievement whose description matches. Guides linking the same achievement on the site (Gamertag Nation members' guides to one achievement) stay that achievement's, which shows the first. Where nothing tells them apart (Gamertag Nation gives no descriptions, and guides imported by an earlier version need their guide page visited again), the achievement's tab for that site asks which is its, showing each guide's description and the start of its text: **This one** picks it, the others go to the achievements sharing the title, and **Choose again** takes the pick back. Until then those guides aren't counted, and a warning shows after the achievement's guide count (on a list, it links to the achievement's page).
+- Visiting a guide page yourself also reads its guides again.
+- If the background tab doesn't close, switch to it: the site may want you to confirm you're not a bot. After two minutes the import stops, closes the tab and says nothing was read: **Import** tries again. A site imports one page at a time: the others say "Waiting…" until it finishes.
+- Gamertag Nation links in the old `games.php` form won't import: use its `/game/<name>/guides` page.
+- A PSNProfiles guide's PlayStation buttons show as the Xbox buttons in their place (Cross as A, L1 as LB, Options as Menu). A trophy the guide covers only in its roadmap has no guide of its own, so none shows. Its roadmap, tips, tags (Missable…) and summary (difficulty, playthroughs, hours) aren't copied.
 
-This feature will generate sidebar content to give a more accurate representation of how the walkthrough will look when previewed.
+## Extra Reviews
+
+### Show XboxAchievements.com / PlaystationTrophies.org / GamertagNation.com Reviews
+
+Adds the review from [XboxAchievements.com](https://www.xboxachievements.com/) or [PlaystationTrophies.org](https://www.playstationtrophies.org/), or the players' reviews from [GamertagNation.com](https://www.gamertagnation.com/), to a game's Reviews tab. Each site has its own setting and its own tab in the side column of the Reviews tab.
+
+1. In the site's tab, paste a link to the game on that site: its guide, its review or any of its pages (e.g. `https://www.xboxachievements.com/game/grand-theft-auto-6/`), and click **Save**. A link already saved for Extra Guides is used straight away.
+2. The review page opens in a background tab, the review is read, and the tab closes itself (a loader and "Importing…" show meanwhile, with where to look if it takes a while).
+3. The tab shows the site's verdict and score, and the review is copied to the top of the Reviews tab's reviews. Choosing another site's tab shows that site's review there instead.
+
+Scores show in the same ring as TrueAchievements' own reviews, with each site's own number: a percentage on XboxAchievements and PlaystationTrophies, a rating out of 5 on Gamertag Nation. XboxAchievements and PlaystationTrophies also show their members' community rating (stars out of 10) in a second ring beside the staff score. Under the ring, a staff review's sub-scores (Audio, Visuals…) show as bars (click a name to read what the review says about it), and Gamertag Nation's breakdown of its players' ratings (the share at each star) the same way.
+
+- A site with several reviews for a game (PlaystationTrophies, for a game split into several there, or Gamertag Nation's players) shows one at a time, with the site's pagination above it to step through them. A copied review's left column is laid out as a TrueAchievements review's: the site's logo, the reviewer (a staff writer, or the player) linking to their page on the site, the date written as TrueAchievements writes its own (hidden on a small screen, as the site hides its own), and the site it was imported from; a player's rating shows at the end, as TrueAchievements' own reviews do.
+- One link per site serves both a game's guides and its review: changing or removing it in either section changes it for both.
+- A Gamertag Nation game nobody has rated yet says so, with no score (the site's 0.00 isn't one).
+- A picture the site centres on its own line (a score picture, say) stays centred in the copy, and pictures that text wraps around sit in the middle of the text beside them.
+- Gamertag Nation's list shortens each review: **Read more** opens the whole review there. Its title isn't shown, and an older review whose punctuation the site serves garbled (itâ€™s) shows as it was written (it’s).
+- A Gamertag Nation review shows its up votes, down votes and comments above it, as TrueAchievements' own reviews show theirs; each opens the review on Gamertag Nation, where it can be voted on and commented.
+- The Reviews tab's count, on each of the game's pages, includes the reviews copied in (keeping its **\*** for an official review).
+- A game with an official review and no user reviews shows the official review in full on its Reviews tab. While a review is copied in, the side column shows the Official Site Review section instead, as on a game with user reviews (its summary, its score where it has one, and **Read full review**), and the copied review takes the full review's place.
+- "Not found" means the site has no review at that address: if the game has another address there, change the link.
+- Visiting a review page yourself also reads its review again. Removing a link forgets its review (unless another game links the same page), so adding it back reads it afresh, as Extra Guides does with guides.
+
+# News
+
+## Sales
+
+### Default Sort
+
+Sorts the sales page the way you choose.
+
+### Hide Owned Items
+
+Hides what you already own. Your games are checked at least once a day.
+
+### Hide Unobtainable Items
+
+Hides items with unobtainable achievements.
+
+### Highlight Wishlist Items
+
+Tags the games and DLC on your wishlist with "Wishlist" in sale tables. What's on sale from your wishlist is checked at least once an hour.
+
+### Include Bundles With Wishlist Items
+
+Also tags the editions, bundles and passes that include something on your wishlist, with "Contains wishlist".
+
+### Collapsible Groups
+
+Lets sale tables be collapsed and expanded.
+
+### Ad Rows (TA Pro, no setting)
+
+Hides the empty rows TA Pro leaves where adverts were, which otherwise gather at the top of a sorted table.
+
+# Staff
+
+## Edit Walkthrough
+
+### Improved Image Selector
+
+Gives the image selector a cleaner look, with the add image link fixed at the top.
+
+### Show Autosave Notifications
+
+Shows a notification when the walkthrough autosaves.
+
+### Editor Tweaks (no setting)
+
+- The editor's toolbar stays under the header as you scroll.
+- A light and dark theme toggle for the editor, following the site's theme until you pick one.
+- An icon for the toolbar's Select all button, which the site's editor leaves blank.
+- Text color and Background color pick from the site's colours, or any colour from the picker.
+- A Controller Buttons menu, an Insert Xbox captures button and a Source Code button.
+- A colour picker for Table properties' Border and Background colours.
+
+## Manage Walkthrough
+
+### Clickable Table Links
+
+Makes the achievements, games and gamers in its tables link to their pages. For a walkthrough of a game stack (a game and its GFWL version, say), each achievement is named with its version, then links to its other versions' pages, as in Longevity (X360), (GFWL). An achievement only one version has is named with that version alone, as in Longevity (GFWL). Achievements the walkthrough's games have that its table doesn't list are added to it, each in its own row, even two a game names alike.
+
+### Add Missing Buttons
+
+Stops buttons like add page and edit page going missing while you add or edit pages.
+
+### Auto Select First Walkthrough
+
+Selects the first walkthrough in the list when none is selected.
+
+### Default Status
+
+Picks your chosen walkthrough status when none is selected or no walkthrough is open.
+
+### Page Layout (no setting)
+
+- An achievement listed on several pages shows as one row, with all its pages and the total corrected.
+- The side panels sit in a column of their own, and the Action menu's items show as buttons.
+- The achievements' names get the room of the table's empty last column, so most fit on one line.
+- A black page background, as on the walkthrough page and preview.
+
+## Walkthrough Page
+
+### Stick Page History To The Left
+
+Keeps the left sidebar in view, with its editing buttons and links.
+
+### Move Buttons To The Left
+
+Moves the page's right-hand buttons into the left sidebar, handy with Stick Page History To The Left.
+
+### Add Walkthrough Team Button
+
+Adds a button to the left sidebar for the manage walkthrough page (editors don't get one otherwise).
+
+### Highlight Page Locked Message
+
+Makes the page locked message stand out.
+
+### Page Layout (no setting)
+
+- The page history and the preview sit side by side.
+- A black page background.
+
+## Walkthrough Preview
+
+### Fill In Side Column
+
+Fills in the preview's side column, so it looks as the walkthrough will. Works for walkthroughs "In progress", "Ready for review", "Ready for publish" or "Published".
+
+If it doesn't know a page preview's walkthrough yet, it asks for the walkthrough id once. Its details are kept for 4 hours, so a published walkthrough's thanks count can be up to 4 hours old; saving or deleting something on the walkthrough's manage page (or reloading it, or its walkthrough page) refreshes them, while just looking keeps them.
+
+### Page Layout (no setting)
+
+- The previous and next page links are stacked.
+- A black page background.

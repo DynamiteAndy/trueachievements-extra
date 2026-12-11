@@ -1,0 +1,40 @@
+@use 'variables';
+
+// A post's gamer column (the site's div.gamer) holding a guide site's logo and name instead of a gamer's, on an
+// imported guide and a copied review alike: the logo at an avatar's size, beside the name on small screens
+@mixin site-post-column {
+  .ta-x-xboxachievements-icon,
+  .ta-x-playstationtrophies-icon,
+  .ta-x-gamertagnation-icon,
+  .ta-x-psnprofiles-icon {
+    width: 36px;
+    height: 36px;
+
+    @media (min-width: variables.$ta-x-desktop-breakpoint-min) {
+      width: 70px;
+      height: 70px;
+    }
+  }
+
+  a {
+    flex: none;
+  }
+
+  // The logo, not the icons in its lines
+  > svg {
+    @media (min-width: variables.$ta-x-desktop-breakpoint-min) {
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: variables.$ta-x-tablet-breakpoint-max) {
+      margin-right: 1rem;
+    }
+  }
+
+  > .info {
+    @media (max-width: variables.$ta-x-tablet-breakpoint-max) {
+      display: block;
+      margin-left: 1rem;
+    }
+  }
+}

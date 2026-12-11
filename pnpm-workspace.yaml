@@ -1,0 +1,12 @@
+allowBuilds:
+  '@parcel/watcher': false
+  # Storybook's: its binary comes in its platform package (@esbuild/win32-x64 and so on), the script only checks it
+  esbuild: false
+
+# Install fails on a Node outside package.json's engines range (pnpm reads this here, not from .npmrc). Dependencies'
+# own engines ranges become strict too
+engineStrict: true
+
+minimumReleaseAgeExclude:
+  - storybook-builder-rsbuild@4.0.1
+  - storybook-preact-rsbuild@4.0.1

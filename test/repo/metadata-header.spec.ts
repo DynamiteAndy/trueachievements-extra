@@ -1,0 +1,95 @@
+import { createMetadata, header } from '../../build/metadata';
+import {
+  guideSiteDetails,
+  guidePageFor,
+  reviewPageFor,
+  type GuideSiteId
+} from '../../src/features/game/shared/guide-sites/site-pages';
+
+import type { UserscriptMetadata } from '../../build/metadata';
+
+describe('build/metadata header', () => {
+  const metadata = (overrides: Partial<UserscriptMetadata> = {}): UserscriptMetadata => ({
+    ...createMetadata('prod'),
+    match: ['https://a.example/*', 'https://b.example/*'],
+    grant: ['GM_getValue'],
+    require: [],
+    ...overrides
+  });
+  const entryLines = (text: string): string[] => text.split('\n').slice(1, -1);
+
+  test('should wrap the lines in the userscript markers', () => {
+    const lines = header(metadata()).split('\n');
+
+    expect(lines[0]).toBe('// ==UserScript==');
+    expect(lines.at(-1)).toBe('// ==/UserScript==');
+  });
+
+  test('should start every value three spaces after the longest key', () => {
+    const entries = entryLines(header(metadata())).map((line) => /^\/\/ @(\S+)( +)(\S.*)$/.exec(line));
+    const width = Math.max(...entries.map((entry) => entry?.[1].length ?? 0)) + 3;
+
+    expect(entries.every((entry) => entry !== null && entry[1].length + entry[2].length === width)).toBe(true);
+  });
+
+  test('should give one line for each value of a list', () => {
+    const matches = entryLines(header(metadata())).filter((line) => line.startsWith('// @match '));
+
+    expect(matches.map((line) => line.split(/\s+/).at(-1))).toEqual(['https://a.example/*', 'https://b.example/*']);
+  });
+
+  // Installs update from the latest GitHub Release; dist/ on main keeps only the release that moved them there
+  test.each([
+    ['prod', 'trueachievements-extras.user.js'],
+    ['prod-min', 'trueachievements-extras.min.user.js']
+  ] as const)('should point the %s script at its file in the latest GitHub Release', (variant, file) => {
+    const { updateURL, downloadURL } = createMetadata(variant);
+    const expected = `https://github.com/dynamiteandy/trueachievements-extra/releases/latest/download/${file}`;
+
+    expect(updateURL).toBe(expected);
+    expect(downloadURL).toBe(expected);
+  });
+
+  test('should give the dev script no update URLs', () => {
+    const { updateURL, downloadURL } = createMetadata('dev');
+
+    expect(updateURL).toBeUndefined();
+    expect(downloadURL).toBeUndefined();
+  });
+
+  test('should leave out undefined entries and empty lists', () => {
+    const text = header(metadata({ updateURL: undefined, downloadURL: undefined, description: 'x' }));
+
+    expect(text).not.toContain('@updateURL');
+    expect(text).not.toContain('@downloadURL');
+    expect(text).not.toContain('@require');
+    expect(text).toContain('\n// @description   x\n');
+  });
+
+  // Each guide site's pages block background requests, so the script reads them where the user's browser opens them:
+  // a site missing from @match is never read, and its imports wait for good with every spec passing
+  const sites = Object.values(guideSiteDetails);
+  // A @match pattern as Tampermonkey reads it: * stands for any text
+  const matched = (url: string): boolean =>
+    createMetadata('prod').match.some((pattern) =>
+      new RegExp(`^${pattern.replaceAll(/[.+?^${}()|[\]\\]/g, '\\$&').replaceAll('*', '.*')}$`).test(url)
+    );
+  // An address of the site's that gives its pages for a game: a game page, or for PSNProfiles a guide of its own
+  const sample = (id: GuideSiteId, host: string): string =>
+    id === 'psnprofiles' ? 'https://psnprofiles.com/guide/24224' : `https://www.${host}/game/any/`;
+  // The page the script reads, as the site gives it and without its trailing slash
+  const expectMatched = (page: string | null): void => {
+    expect(page).not.toBeNull();
+    const pages = page === null ? [] : [page, page.replace(/\/$/, '')];
+    expect(pages.filter((url) => !matched(url))).toEqual([]);
+  };
+
+  test.each(sites)("should match $name's guide pages", ({ id, host }) => {
+    expectMatched(guidePageFor(id, sample(id, host)));
+  });
+
+  // The sites with reviews (PSNProfiles has none)
+  test.each(sites.filter(({ id }) => id !== 'psnprofiles'))("should match $name's review pages", ({ id, host }) => {
+    expectMatched(reviewPageFor(id, sample(id, host)));
+  });
+});

@@ -1,0 +1,124 @@
+import { waitForElement, whenParsed } from '@ta-x-page';
+import { AchievementsRegex, GamesRegex } from '@ta-x-site';
+
+import { getGuideLinks, setGuideLinks, type GuideLink } from '../shared';
+
+import { hasContent, matchGuide, type GuideAchievement, type GuideMatch } from './guide-matching';
+import { getImportedGuides } from './imported-guides';
+import { picksFor, type PickedGuides } from './picked-guides';
+
+import type { GuideSite } from './guide-sites';
+import type { ImportedGuide } from './imported-guide';
+
+// The guide for the achievement, and the linked guide page it came from
+export type ShownGuide = { url: string; guide: ImportedGuide };
+
+// The game's link in the page's header (an achievement, the achievements or a DLC page)
+export const gameLink = '.game h2 a';
+
+// The game's name in its link's address, e.g. Metal-Gear-Solid-HD-Collection; '' for a link outside /game/, or no link
+const getGameName = (): string => {
+  const link = document.querySelector<HTMLAnchorElement>(gameLink);
+  return link ? GamesRegex.Extract.gameName(link.href) : '';
+};
+
+// A linked guide page and its imported guides (null: not imported, or unread)
+export type LinkedPage = { url: string; guides: ImportedGuide[] | null };
+
+// The game's guide pages linked on a site, each with its imported guides read once (none without a game name). Unread
+// (an IndexedDB error) reads as not imported, so the section still shows
+const readLinkedGuides = async (site: GuideSite): Promise<LinkedPage[]> => {
+  const game = getGameName();
+
+  if (game === '') {
+    return [];
+  }
+
+  return Promise.all(
+    getGuideLinks(site.setting, game).map(async (url) => ({
+      url,
+      guides: await getImportedGuides(url).catch(() => null)
+    }))
+  );
+};
+
+const toGuideLinks = (read: LinkedPage[]): GuideLink[] =>
+  read.map(({ url, guides }) => ({ url, guides: guides?.length ?? null, importing: false }));
+
+// Saves the game's guide pages linked on a site (nothing without a game name, or they'd be kept under '')
+export const saveGuideLinks = (site: GuideSite, links: GuideLink[]): void => {
+  const game = getGameName();
+
+  if (game === '') {
+    return;
+  }
+
+  setGuideLinks(
+    site.setting,
+    game,
+    links.map(({ url }) => url)
+  );
+};
+
+// An element's text as one line, as written (the site hides a secret achievement's title, which innerText would miss)
+const oneLine = (element: Element | null): string => element?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+
+// On an achievement page, the achievement (what imported guides are matched to); null on other pages. Read also when
+// the site hides the achievement from the viewer (`data-secret`, its title under a "SECRET" overlay), so its guide still
+// shows
+export const getAchievement = async (): Promise<GuideAchievement | null> => {
+  if (!AchievementsRegex.Test.achievementUrl()) {
+    return null;
+  }
+
+  // Read once the page is parsed: the script starts before it is, and finds the title's element before its text. Its
+  // text as written, not as shown (innerText): the site hides the title while the page loads, when innerText is empty
+  // (oneLine)
+  const title = await waitForElement<HTMLSpanElement>('.ach-panel .title');
+  await whenParsed();
+
+  const panel = title?.closest('.ach-panel');
+  return (panel && rowAchievement(panel)) ?? null;
+};
+
+// An achievement's row on the achievements and DLC pages, or the achievement page's panel, as guides are matched to it:
+// its id from its title's link (a row) or its own (the panel, ap34853), and its description after its title
+export const rowAchievement = (row: Element): GuideAchievement | undefined => {
+  const title = row.querySelector(':scope > .title');
+  const id =
+    title instanceof HTMLAnchorElement ? /^\/a(\d+)\//.exec(title.pathname)?.[1] : /^ap(\d+)$/.exec(row.id)?.[1];
+  const text = oneLine(title);
+
+  return id && text ? { id, title: text, description: oneLine(row.querySelector(':scope > p')) } : undefined;
+};
+
+// What a linked page has for the achievement
+export type PageMatch = { url: string; match: GuideMatch };
+
+// What each linked page has for the achievement, with the user's picks
+export const matchPages = (pages: LinkedPage[], achievement: GuideAchievement, picks: PickedGuides): PageMatch[] =>
+  pages.map(({ url, guides }) => ({
+    url,
+    match: matchGuide(guides, achievement, picksFor(picks, url, achievement.title))
+  }));
+
+// The guides to show for the achievement, in the links' order: a site can link several guides to it (PSNProfiles, one
+// per author), which show one at a time
+export const shownGuides = (matches: PageMatch[]): ShownGuide[] =>
+  matches.flatMap(({ url, match }) =>
+    match.kind === 'found' && hasContent(match.guide) ? [{ url, guide: match.guide }] : []
+  );
+
+// A site's linked pages, each with its imported guides, read again when its links or their imports change. A page that
+// can't be read (an IndexedDB error) has none
+export const readPages = (links: GuideLink[]): Promise<LinkedPage[]> =>
+  Promise.all(links.map(async ({ url }) => ({ url, guides: await getImportedGuides(url).catch(() => null) })));
+
+// A site's linked guide pages, with their guides, loaded before its tab shows (at page load, or when it's turned on), so
+// the tab, the achievement's solutions and the guide counts show complete
+export type LoadedGuideSite = { links: GuideLink[]; pages: LinkedPage[] };
+
+export const loadGuideSite = async (site: GuideSite): Promise<LoadedGuideSite> => {
+  const pages = await readLinkedGuides(site);
+  return { links: toGuideLinks(pages), pages };
+};

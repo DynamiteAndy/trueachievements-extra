@@ -1,0 +1,22 @@
+import { readFixtureDocument } from '@ta-x-test';
+
+import { readGamePlatforms } from './game-platforms';
+
+describe('staff/walkthrough/manage-walkthrough/game-platforms', () => {
+  test.each([
+    ['viva-pinata.html', ['Xbox 360']],
+    ['viva-pinata-gfwl.html', ['Games For Windows Live']]
+  ])("should read the game's platform from %s's Game Information", (page, platforms) => {
+    expect(readGamePlatforms(readFixtureDocument(`@ta-x-test-views/game-achievements/${page}`))).toEqual(platforms);
+  });
+
+  test('should read each of several platforms, without the note after them', () => {
+    expect(
+      readGamePlatforms(readFixtureDocument('@ta-x-test-views/game-achievements/halo-master-chief-collection.html'))
+    ).toEqual(['Xbox One', 'Xbox Series X|S', 'Windows']);
+  });
+
+  test('should give no platforms when the page has no Game Information', () => {
+    expect(readGamePlatforms(readFixtureDocument('@ta-x-test-views/game-achievements/asdivine-dios.html'))).toEqual([]);
+  });
+});

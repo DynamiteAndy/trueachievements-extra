@@ -1,0 +1,48 @@
+@use 'variables';
+
+body {
+  &.trueachievement-extras {
+    // Under a guide site's linked pages, in its tab: its guides sharing the achievement's title, each to choose, in rows
+    // like the linked pages' (guide-links.scss)
+    .ta-x-guide-choices {
+      margin-top: 0.9rem;
+
+      svg {
+        @include variables.icon-at-text-size;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        margin: 0;
+        padding: 5px 0;
+        line-height: 18px;
+        border-bottom: 1px solid #eee;
+
+        p {
+          margin-bottom: 0.3rem;
+          overflow-wrap: anywhere;
+        }
+      }
+    }
+
+    // GuideCounts' warning, after an achievement's guide count where a site's guides are left to choose
+    .ta-x-guide-counts-choose {
+      margin-left: 0.4rem;
+
+      svg {
+        @include variables.icon-at-text-size;
+      }
+    }
+
+    [data-theme='dark'] {
+      .ta-x-guide-choices li {
+        border-bottom-color: #222;
+      }
+    }
+  }
+}

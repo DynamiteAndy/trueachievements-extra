@@ -1,0 +1,78 @@
+// A copied post's top bar (article > .info) with SitePagination on its right, after any vote and comment buttons, as a
+// copied review and an imported guide show it
+@mixin top-bar {
+  display: flex;
+  align-items: center;
+
+  // The site's pagination, coloured as its forums draw it (measured there in both themes), and sized as the vote
+  // buttons in its own posts' top bars (2px borders, 13px text, 29px tall): the Reviews tab doesn't load the site's
+  // stylesheet for it
+  > ul.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+    // The site gives a list in a post's top bar 200px at least, which left a gap after a short pagination
+    min-width: 0;
+    margin: 0 0 2.5px auto;
+    font-size: 13px;
+
+    > li {
+      display: inline-block;
+      margin: 0 0 0 -2px;
+      background: rgb(247, 247, 247);
+      border: 2px solid rgb(217, 226, 236);
+
+      &:first-child {
+        border-top-left-radius: 3px;
+        border-bottom-left-radius: 3px;
+      }
+
+      &:last-child {
+        border-top-right-radius: 3px;
+        border-bottom-right-radius: 3px;
+      }
+
+      > a {
+        display: block;
+        box-sizing: border-box;
+        height: 100%;
+        padding: 2.5px 7px;
+        font-size: 13px;
+        line-height: 19.5px;
+        white-space: nowrap;
+      }
+
+      // From the keyboard, the hover look as well, so the white text shows on the fill
+      &:hover,
+      &.current,
+      &:has(> a:focus-visible) {
+        background: rgb(14, 88, 20);
+        border-color: rgb(14, 88, 20);
+
+        > a {
+          color: rgb(255, 255, 255);
+        }
+      }
+
+      // And a white ring inside it; important, as the site's a { outline: 0 } is
+      > a:focus-visible {
+        outline: 2px solid rgb(255, 255, 255) !important;
+        outline-offset: -2px;
+      }
+    }
+  }
+}
+
+// The same pagination on the dark theme
+@mixin top-bar-dark {
+  > ul.pagination > li {
+    background: rgb(34, 34, 34);
+    border-color: rgb(85, 85, 85);
+
+    &:hover,
+    &.current,
+    &:has(> a:focus-visible) {
+      background: rgb(68, 68, 68);
+    }
+  }
+}
