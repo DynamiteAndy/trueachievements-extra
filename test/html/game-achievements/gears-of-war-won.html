@@ -1,0 +1,834 @@
+<!--
+  https://www.trueachievements.com/game/Gears-of-War/achievements, captured 2026-12-14.
+  Gears of War's achievements, the Won status chosen, for the game page stories (individual progress, leaderboard links, collapse button, reviews tab count): a game the gamer has won, with two DLC groups. Kept: main, with all 57 rows, so each group's won count matches live.
+  For a story: CSS kept for our components too, by the 82 site selectors they use, read in a tab with the script running.
+  Site CSS: the 535 of its 4524 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 37 selectors kept for our components. 2 selectors that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their score set to 0 and their picture left out.
+  Other gamers given stand-ins throughout (Gamer 1 to Gamer 12).
+  Gamers' pictures replaced with the site's placeholder.
+  Game and achievement pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+.img-stack { margin: 0px 1rem 0px 14px; flex-shrink: 0; }
+.img-stack > img { border: 2px solid rgb(230, 230, 230); border-radius: 50%; margin-left: -14px; }
+[class^="sms"] { background-repeat: no-repeat; width: 64px; height: 64px; display: block; background-size: 48px auto; background-position-x: 0px; background-position-y: calc(var(--t)*-48px); }
+@media (min-width: 576px) {
+  [class^="sms"] { background-size: 64px auto; background-position-y: calc(var(--t)*-64px); }
+}
+.ach-panels .info { flex-wrap: wrap; }
+[class^="flg"] { flex-grow: 1; flex-shrink: 0; height: 20px; background-position-x: 100%; background-position-y: calc(var(--y)*-22px); width: calc(var(--w)*22px); background-repeat: no-repeat; margin-right: -4px; display: block !important; }
+.flagfilter label i { display: inline-block; height: 20px; width: 20px; margin-left: -3px; background-repeat: no-repeat; background-position-x: 0px; background-position-y: calc(var(--y)*-18px); vertical-align: bottom; }
+ul[id$="_Options"].checked-list { padding: 0px; }
+ul[id$="_Options"].checked-list li { padding: 0px; }
+ul[id$="_Options"].checked-list a { display: block; text-align: center; font-size: 1.3rem; }
+ul[id$="_Options"].checked-list a:hover { text-decoration: underline; }
+ul[id$="_Options"].checked-list p { color: rgb(39, 36, 29); padding: 1rem; text-align: center; }
+.page[data-theme="dark"] ul[id$="_Options"].checked-list p { color: rgb(221, 221, 221); }
+ul[id$="_Options"].checked-list #make-list { padding: 1rem; }
+ul[id$="_Options"].checked-list #make-list a { background: rgb(10, 85, 140); border-radius: 5px; padding: 4px 8px; margin: 0px; color: rgb(255, 255, 255) !important; }
+ul.menuitems li.fp span.lnk-flags { flex-basis: 40%; }
+ul.menuitems .fp .wide-chk label { font-size: 13px; min-width: 200px !important; }
+@media only screen and (min-width: 576px) {
+  ul.menuitems[id$="Filter_Options"] { top: 0px !important; }
+  ul.menuitems .fp .wide-chk label { font-size: 13px; min-width: 240px !important; }
+}
+.faq { font-size: 1.8rem; }
+.faq .block { font-size: 1.8rem; }
+.faq .q { font-weight: 600; }
+.faq .a { font-size: 1.6rem; }
+.faq li { margin: 10px 0px; border-bottom: 1px solid rgb(230, 233, 236); padding-bottom: 15px; border-top-color: rgb(230, 233, 236); border-right-color: rgb(230, 233, 236); border-left-color: rgb(230, 233, 236); }
+.page[data-theme="dark"] .faq li { border-color: rgb(34, 34, 34); }
+.ta-gs, [data-bf]::before { background-image: url("/images-svg/ta-gamerscore.svg"); }
+.tgn-icon { background-repeat: no-repeat; background-position: center center; background-size: 100% auto; }
+.tgn-icon.ta-emb { background-image: url("/images-svg/ta-emblem.svg"); }
+.tgn-icon.invt { filter: invert(100%); }
+select, input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  select { max-width: 350px; }
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input, .page[data-theme="dark"] select { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] { background: rgb(255, 255, 255); z-index: 9000; padding: 1rem; box-sizing: border-box; overflow-y: auto; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 0px 10rem; margin: 2rem; text-align: left; }
+.page[data-theme="dark"] ul[id$="_Options"] { background: rgb(40, 40, 40); }
+ul[id$="_Options"].filterbutton { width: auto; z-index: 9100; }
+ul[id$="_Options"] > li { display: flex; align-items: center; padding: 0.5rem; }
+ul[id$="_Options"] > li, ul[id$="_Options"] > li a, ul[id$="_Options"] > li .title > span { display: block; font-size: 1.4rem; font-weight: normal; }
+ul[id$="_Options"] > li .title > span { flex-basis: 0px !important; cursor: pointer; }
+ul[id$="_Options"] > li a { color: rgb(10, 85, 140); }
+.page[data-theme="dark"] ul[id$="_Options"] > li a { color: rgb(76, 173, 219); }
+ul[id$="_Options"] > li > a { display: flex; align-items: flex-start; }
+ul[id$="_Options"] > li a.button { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+ul[id$="_Options"] > li.buttons.w-info { display: flex; flex-direction: column-reverse; margin-bottom: 0px; }
+ul[id$="_Options"] > li.buttons.w-info .button { margin: 0px; }
+ul[id$="_Options"] > li.buttons.w-info > div { margin-top: 1rem; }
+ul[id$="_Options"] > li a > img, ul[id$="_Options"] > li div > div:not(.frm-sel):not(.selectize-control):not(.selectize-input):not(.selectize-dropdown):not(.selectize-dropdown-content), ul[id$="_Options"] > li a > .fa { margin-right: 1rem; }
+ul[id$="_Options"] > li a > .fa { margin-top: 0.5rem; color: inherit; }
+ul[id$="_Options"] > li a > img { margin-top: 2px; }
+ul[id$="_Options"] > li a > span, ul[id$="_Options"] > li div > span { display: inline-block; text-align: left; }
+ul[id$="_Options"] > li > div { display: flex; align-items: center; }
+ul[id$="_Options"] li .frm-sel, ul[id$="_Options"] li select { width: 100%; }
+ul[id$="_Options"] li.fp { position: relative; border: 1px dashed rgb(224, 217, 203); }
+.page[data-theme="dark"] ul[id$="_Options"] li.fp { border-color: rgb(34, 34, 34); }
+ul[id$="_Options"] li.fp { border-radius: 3px; padding: 1.5rem 1rem 1rem; margin: 3rem 0.5rem 1.5rem; }
+ul[id$="_Options"] li.fp > .title { position: absolute; background: rgb(255, 255, 255); }
+.page[data-theme="dark"] ul[id$="_Options"] li.fp > .title { background: rgb(40, 40, 40); }
+ul[id$="_Options"] li.fp > .title { padding: 0px 5px; display: flex; flex-direction: row; top: -15px; width: auto; font-weight: bold; }
+ul[id$="_Options"] li.fp > .title > span, ul[id$="_Options"] li.fp > .title > a { margin-left: 10px; }
+ul[id$="_Options"] li.fp > div { font-size: 16px; margin-bottom: 10px; display: flex; flex-flow: column wrap; align-items: flex-start; }
+ul[id$="_Options"] li.fp > div .frm-grp { flex-shrink: 1; }
+ul[id$="_Options"] li.fp > div .frm-grp label { min-width: 0px; }
+ul[id$="_Options"] li.fp > div > span { display: inline-block; }
+ul[id$="_Options"] li.fp .flagfilter ul { display: flex; flex-flow: column wrap; flex: 1 1 0%; }
+ul[id$="_Options"] li.fp .flagfilter ul li { display: flex; align-items: center; flex: 1 1 0%; margin: 0px 0px 0.75rem; }
+ul[id$="_Options"] li.fp .flagfilter ul li > div { margin: 0px; }
+ul[id$="_Options"] li.fp .flagfilter ul li label { padding-top: 3px; padding-left: 25px !important; margin: 1px 0px !important; }
+@media (max-width: 576px) {
+  ul[id$="_Options"] { position: fixed !important; inset: 0px !important; }
+}
+@media (min-width: 576px) {
+  ul[id$="_Options"].rightaligned { left: auto !important; right: 0px; }
+  a.button.menubutton + ul[id$="_Options"] li.fp .flagfilter ul { justify-content: space-between; flex-direction: row; }
+  a.button.menubutton + ul[id$="_Options"] li.fp .flagfilter ul li { flex-basis: 49.5%; font-size: 1.3rem; }
+  ul[id$="_Options"] { overflow-y: hidden; padding: 1rem; box-shadow: none; margin: 0px; border: 1px solid rgb(204, 204, 204); position: absolute !important; }
+  .page[data-theme="dark"] ul[id$="_Options"] { border-color: rgb(85, 85, 85); }
+  ul[id$="_Options"] { border-radius: 5px; min-width: 175px; }
+  ul[id$="_Options"].filterbutton { width: 420px; overflow: visible; }
+  ul[id$="_Options"] > li { display: block; }
+  ul[id$="_Options"] > li .frm-sel { min-width: 170px; max-width: 170px; }
+  ul[id$="_Options"] li.fp { display: flex; flex-wrap: wrap; }
+  ul[id$="_Options"] li.fp:first-child { margin-top: 1rem; }
+  ul[id$="_Options"] li.buttons { display: flex; justify-content: flex-end; }
+  ul[id$="_Options"] li.buttons .button { width: auto; }
+  ul[id$="_Options"] > li.buttons.w-info { flex-direction: row; align-items: center; margin-top: -1rem; }
+  ul[id$="_Options"] > li.buttons.w-info .button { margin: 0px; }
+  ul[id$="_Options"] > li.buttons.w-info > div { margin: 0px; flex-grow: 1; }
+  ul[id$="_Options"] li.fp > div { font-size: 14px; flex-flow: row; width: 100%; align-items: center; margin-bottom: 0px; }
+  ul[id$="_Options"] li.fp > div select { margin: 0.5rem 0px; }
+  ul[id$="_Options"] li.fp > div > div { display: flex; }
+  ul[id$="_Options"] li.fp > div > div > .frm-grp { margin: 0.5rem 0px 0.5rem 3rem; }
+  ul[id$="_Options"] li.fp > div > div > .frm-grp:first-child { margin-left: 0px; }
+  ul[id$="_Options"] li.fp > div.title { top: -10px; }
+  ul[id$="_Options"] li.fp > div > span { flex-basis: 30%; flex-shrink: 0; }
+  ul[id$="_Options"] li.fp > div .frm-sel { flex-grow: 1; }
+  ul[id$="_Options"] li.fp > div .frm-sel { max-width: none; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+.button.menubutton[class*="dd-"] { display: inline-flex; align-items: center; justify-content: center; line-height: 1.5; }
+.button.menubutton[class*="dd-"] .fa { margin-right: 0px; }
+.button.menubutton[class*="dd-"] { border-radius: 50%; }
+.button.menubutton[class*="dd-"] .droparrow::before { content: ""; }
+.button.menubutton.dd-list .droparrow::before { content: ""; }
+@media (min-width: 576px) {
+  .fp input[type="radio"], .fp input[type="checkbox"] { height: auto; width: auto; }
+}
+aside > section:not(.ns) { background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] aside > section:not(.ns) { color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ul { list-style-type: none; }
+aside > section:not(.ns) ul li { border-bottom: 1px solid rgb(238, 238, 238); }
+.page[data-theme="dark"] aside > section:not(.ns) ul li { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ul li::before { color: rgb(136, 136, 136); float: left; width: 1.5em; text-align: right; padding-right: 1rem; }
+aside > section:not(.ns) ul li:last-child { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+aside > section:not(.ns) a { font-weight: 600; }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button > .fa { margin-right: 0.5rem; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+li.buttons { padding-top: 5px; margin-bottom: 10px; display: block; text-align: right; }
+li.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+img.smallicon { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+img.smallicon { width: 32px; height: 32px; }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .progress-ring text { fill: rgb(221, 221, 221); }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+label.nolabel { display: inline; float: none; margin-bottom: 0px; }
+main > div.tabs > ul > li.full.tab_red { background: rgb(234, 5, 0); }
+main > div.tabs > ul > li.full.tab_red > a { color: rgb(255, 255, 255); }
+main > div.tabs > ul > li.full.tab_red:hover { background: rgb(234, 5, 0); }
+main > div.tabs > ul > li.full.tab_red:hover > a { border-color: rgb(255, 255, 255); }
+main > div.tabs > ul > li:hover.tab_pink > a { border-color: rgb(196, 45, 120); }
+main > div.tabs > ul > li:hover.tab_red > a { border-color: rgb(207, 24, 18); }
+main > div.tabs > ul > li:hover.tab_navy > a { border-color: rgb(41, 74, 125); }
+main > div.tabs > ul > li:hover.tab_blue > a { border-color: rgb(40, 113, 164); }
+main > div.tabs > ul > li:hover.tab_orange > a { border-color: rgb(245, 121, 33); }
+main > div.tabs > ul > li:hover.tab_green > span, main > div.tabs > ul > li.selected.tab_green > span { border-color: rgb(88, 187, 18); }
+main > div.tabs > ul > li:hover.tab_purple > a { border-color: rgb(155, 48, 255); }
+main > div.tabs > ul > li.tab_pink span.alert u { color: rgb(120, 18, 68); }
+main > div.tabs > ul > li.tab_red span.alert u { color: rgb(138, 4, 26); }
+main > div.tabs > ul > li.tab_blue span.alert u { color: rgb(3, 83, 136); }
+main > div.tabs > ul > li.tab_orange span.alert u { color: rgb(141, 43, 11); }
+main > div.tabs > ul > li.tab_purple span.alert u { color: rgb(88, 10, 148); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_pink span.alert u { color: rgb(255, 224, 240); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_red span.alert u { color: rgb(255, 227, 227); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_blue span.alert u { color: rgb(227, 248, 255); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_orange span.alert u { color: rgb(255, 243, 196); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_purple span.alert u { color: rgb(234, 226, 248); }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1, .page[data-theme="dark"] h2 { color: rgb(211, 211, 211); }
+.fa-fw { width: 1.28571em; text-align: center; }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-fw { width: 1.28571em; text-align: center; }
+.fa-star::before { content: ""; }
+.fa-user::before { content: ""; }
+.fa-check::before { content: ""; }
+.fa-clock-o::before { content: ""; }
+.fa-download::before { content: ""; }
+.fa-refresh::before { content: ""; }
+.fa-trophy::before { content: ""; }
+.fa-users::before { content: ""; }
+.fa-gamepad::before { content: ""; }
+.fa-unlock-alt::before { content: ""; }
+.fa-play-circle::before { content: ""; }
+.fa-share-alt::before { content: ""; }
+.fa-sticky-note::before { content: ""; }
+.sms1 { background-image: url("/images/placeholder/thumb-ta.png"); }
+.sms2 { background-image: url("/images/placeholder/thumb-ta.png"); }
+[class^="flg"] { background-image: url("/smaps/9132_G1201_7.png"); }
+.flagfilter label i { background-image: url("/sprites/flags/9.0-flags.sprite.png"); }
+body { padding-top: 0px !important; }
+.dyn-lb { display: none !important; }
+.fa-difficulty-3 { color: rgb(240, 138, 0); }
+.page[data-theme="dark"] .fa-difficulty-3 { color: rgb(255, 163, 26); }
+.fa-difficulty-4 { color: rgb(224, 58, 47); }
+.page[data-theme="dark"] .fa-difficulty-4 { color: rgb(255, 90, 77); }
+.frm-sel select.gd-hdr-select optgroup { background: rgb(255, 255, 255); color: rgb(0, 0, 0); }
+.page[data-theme="dark"] .ach-panels span:first-child, .page[data-theme="dark"] .ach-panels a[data-af]::after { color: rgb(211, 211, 211); }
+.page[data-theme="dark"] .ach-panels span.lock { color: rgb(221, 221, 221); }
+.page[data-theme="dark"] .ach-panels p[data-bf]:not(.t)::before { color: rgb(0, 0, 0); filter: invert(100%); }
+.page ul.ach-panels li .title { margin: 0px -3px 0px 62px; padding: 0px 3px; }
+.page[data-ach="accentuate"] ul.ach-panels li.w > .title { border-radius: 5px; background: rgb(238, 255, 209); }
+.page[data-ach="accentuate"][data-theme="dark"] ul.ach-panels li.w::after, .page[data-ach="accentuate"][data-theme="dark"] ul.ach-panels li.w > .title { background: rgb(69, 152, 69); color: rgb(3, 35, 12); }
+ul.ach-panels { margin-top: 2rem; }
+ul.ach-panels li { display: flex; position: relative; flex-direction: column; min-height: 58px; margin: 1rem 0px 2rem; padding: 0px 0px 1rem; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", sans-serif; border-bottom: 1px solid rgb(230, 230, 230); line-height: 1.4; }
+.page[data-theme="dark"] ul.ach-panels li { border-color: rgb(34, 34, 34); }
+ul.ach-panels li > span, ul.ach-panels li > a, ul.ach-panels li > p, ul.ach-panels li > div { margin-left: 65px; margin-right: 5px; }
+ul.ach-panels li > p { height: auto; word-break: break-word; }
+ul.ach-panels li > span, ul.ach-panels li > a { font-size: 1.8rem; font-weight: 600; display: flex; justify-content: space-between; position: relative; }
+ul.ach-panels li .tile { position: absolute; width: 48px; height: 48px; border: 3px solid rgb(255, 255, 255); border-radius: 5px; box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; background-color: rgb(0, 0, 0); color: rgb(255, 255, 255); font-size: 3rem; display: flex; align-items: center; justify-content: center; }
+.page[data-theme="dark"] ul.ach-panels li .tile { border-color: rgb(68, 68, 68); box-shadow: none; }
+ul.ach-panels li .tile { top: 0.25rem; left: 0rem; margin-left: 0px; overflow: hidden; }
+ul.ach-panels li p { color: rgb(88, 88, 88); }
+.page[data-theme="dark"] ul.ach-panels li p { color: rgb(211, 211, 211); }
+ul.ach-panels li p { flex-grow: 1; }
+ul.ach-panels li [data-af]::after { content: attr(data-af); }
+ul.ach-panels li [data-bf]::before { content: attr(data-bf); }
+ul.ach-panels li a[data-af]::after { margin-left: 2rem; color: rgb(88, 88, 88); font-weight: 700; }
+ul.ach-panels li p[data-bf]:not(.t)::before { background-size: 13px auto; background-repeat: no-repeat; background-position-y: 65%; padding-left: 16px; }
+ul.ach-panels li .progress-bar { display: flex; color: rgb(88, 88, 88); position: relative; font-size: 1.3rem; border-bottom: 5px solid rgb(230, 233, 236); }
+.page[data-theme="dark"] ul.ach-panels li .progress-bar { border-color: rgb(34, 34, 34); }
+ul.ach-panels li .progress-bar { justify-self: flex-end; justify-content: start; margin-top: 0.2rem; padding-bottom: 0.5rem; margin-bottom: 0.4rem; align-items: center; }
+ul.ach-panels li .progress-bar::after { display: none; }
+ul.ach-panels li .progress-bar.r::before { display: none; }
+ul.ach-panels li .progress-bar > span { position: absolute; bottom: -5px; left: 0px; background: rgb(85, 162, 195); height: 5px; }
+ul.ach-panels li div.info { color: rgb(88, 88, 88); min-height: 22px; }
+.page[data-theme="dark"] ul.ach-panels li div.info { color: rgb(204, 204, 204); }
+ul.ach-panels li div.info { display: flex; font-size: 1.3rem; font-weight: 500; padding-top: 0.7rem; padding-right: 0.5rem; align-items: center; }
+ul.ach-panels li div.info .fa { padding: 5px 3px 4px; text-align: center; color: rgb(255, 255, 255); border-radius: 3px; background: rgb(213, 101, 101); margin-right: 0.3rem; }
+.page[data-theme="dark"] ul.ach-panels li div.info .fa { background: rgb(191, 72, 72); }
+ul.ach-panels li div.info .u .fa { background: rgb(64, 169, 64); }
+.page[data-theme="dark"] ul.ach-panels li div.info .u .fa { background: rgb(69, 152, 69); }
+ul.ach-panels li div.info span { margin-right: auto; }
+@media (min-width: 576px) {
+  ul.ach-panels li > div.info .lock { flex-direction: row; margin-left: 0px; }
+  .page[data-theme="dark"] ul.ach-panels li > div.info a { color: rgb(255, 255, 255); }
+}
+@media (min-width: 576px) {
+  .page ul.ach-panels li .title { margin: 0px -3px 0px 77px; }
+  ul.ach-panels li { min-height: 80px; }
+  ul.ach-panels li .tile { position: absolute; width: 64px; height: 64px; box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 4px; }
+  ul.ach-panels li > :not(.tile), ul.ach-panels li > a, ul.ach-panels li > p, ul.ach-panels li > div { margin-left: 80px; }
+  ul.ach-panels li .progress-bar::after { display: block; }
+  .page[data-theme="dark"] ul.ach-panels li .progress-bar::after { color: rgb(187, 187, 187); }
+  ul.ach-panels li a.progress-bar::after { margin-left: 0px; font-weight: normal; color: rgb(45, 94, 118); }
+  .page[data-theme="dark"] ul.ach-panels li a.progress-bar::after { color: rgb(76, 173, 219); }
+  ul.ach-panels li .progress-bar.r::before { display: block; content: ""; font-family: FontAwesome; color: rgb(80, 171, 241); font-weight: bold; font-size: 1.1rem; margin-right: 0.5rem; width: 13px; }
+}
+.gamer-social-comparison { display: flex; padding: 0px 0px 0.5rem; margin: 1rem 0px 0px; align-items: center; min-height: 4.4rem; border-bottom: 1px solid rgb(232, 232, 232); }
+.page[data-theme="dark"] .gamer-social-comparison { border-color: rgb(17, 17, 17); }
+.gamer-social-comparison > div { flex-grow: 1; display: flex; align-items: center; flex-direction: column; }
+.gamer-social-comparison > div > span { font-size: 1.5rem; display: flex; min-height: 3.4rem; align-items: center; }
+.gamer-social-comparison > div > span > span { margin-right: 0.5rem; display: inline; }
+.gamer-social-comparison > div > span > span > span { display: none; }
+.gamer-social-comparison > a { display: none; }
+.gamer-social-comparison .ddl-btn.button { display: inline-block; margin: 0.8rem 0px; width: 100%; box-sizing: border-box; }
+.gamer-social-comparison .ddl-btn:not(.button) { border-bottom: 1px dotted rgb(76, 155, 194); display: none; }
+.gamer-social-comparison .ddl-btn:not(.button):hover { border-color: rgb(45, 94, 118); }
+@media (min-width: 576px) {
+  .gamer-social-comparison .ddl-btn.button { display: none; }
+  .gamer-social-comparison .ddl-btn:not(.button) { display: inline; }
+  .gamer-social-comparison > div { flex-direction: row; }
+  .gamer-social-comparison > div > span > span > span { display: inline; }
+  .gamer-social-comparison > a { display: block; }
+}
+@media (min-width: 900px) {
+  .gamer-social-comparison .img-stack { display: block; }
+  .img-stack { display: none; }
+}
+.pnl-hd .purchase { display: flex; flex-direction: column; margin-right: 0.5rem; }
+.pnl-hd .purchase a.h { opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.pnl-hd .purchase a.h.s { opacity: 1; pointer-events: all; }
+.pnl-hd .purchase a { display: flex; align-items: center; border: 2px solid rgba(0, 0, 0, 0); opacity: 1; transition: opacity 1s; color: rgb(255, 255, 255) !important; }
+.pnl-hd .purchase a:hover { border-color: rgb(49, 130, 206); box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 4px; transition: border-color 0.1s, box-shadow 0.1s; }
+.pnl-hd .purchase > a:first-child { font-size: 1.8rem; font-weight: 600; background: rgb(43, 108, 176); border-radius: 3px 3px 0px 0px; padding: 0.25rem 0.75rem; min-width: 82px; justify-content: center; }
+.pnl-hd .purchase > a:first-child:only-child { border-radius: 3px; padding: 0.5rem 0.75rem; }
+.pnl-hd .frm-sel { max-width: none !important; }
+.button.menubutton[class*="dd-"] { margin: 0px; line-height: 1.5; }
+.button.menubutton[class*="dd-"]:not(.dropped) { padding: 0px; height: 28px; width: 28px; border-radius: 50%; }
+.pnl-hd ~ .pnl-hd ~ .pnl-hd { z-index: 7; }
+.pnl-hd ~ .pnl-hd { z-index: 8; }
+.pnl-hd { display: flex; position: relative; min-height: 116px; align-items: flex-end; margin: 1.5rem 0px 2rem; background: rgb(39, 39, 42); z-index: 9; }
+.pnl-hd .fa-play-circle, .pnl-hd .fa-star { margin-top: 1px !important; }
+.pnl-hd .l1 .fa, .pnl-hd .l2 .fa { display: inline-block; }
+.pnl-hd .l1 .fa { width: 16px; height: 16px; }
+.pnl-hd .l2 .fa { width: 14px; height: 15px; vertical-align: middle; margin-top: -1px; }
+.page[data-theme="dark"] .pnl-hd { background: rgb(24, 24, 27); }
+.pnl-hd .options { display: flex; position: absolute; top: 0px; right: 0px; z-index: 10; margin: 10px 1rem 0px 0px; padding: 0px; }
+.pnl-hd .options .button { background: rgb(242, 245, 250); box-shadow: rgb(0, 0, 0) 0px 0px 4px; opacity: 1; color: rgb(129, 142, 148) !important; }
+.pnl-hd .options .button::after { color: rgb(255, 255, 255); }
+.pnl-hd .bg { position: absolute; display: flex; justify-content: center; align-items: flex-start; background: none; inset: 0px; overflow: hidden; padding: 0px; z-index: 1; }
+.pnl-hd .bg img { filter: blur(2px); max-width: 840px; height: auto; width: 100%; display: block !important; }
+.pnl-hd .info { display: grid; grid-template-columns: min-content 1fr min-content; grid-template-rows: min-content min-content min-content min-content; width: 100%; position: relative; background: rgba(0, 0, 0, 0.6); z-index: 10; padding: 10px 10px 0px; margin-top: 60px; }
+.pnl-hd .info h2 { grid-column: 2 / 3; font-weight: 500; font-size: 1.8rem; line-height: 1.2; margin-bottom: 4px; align-self: center; display: flex; flex-direction: column; text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 6px, rgb(0, 0, 0) 0px 0px 3px; }
+.pnl-hd .info h2, .pnl-hd .info a { color: rgb(255, 255, 255) !important; }
+.pnl-hd .info .img { display: flex; flex-direction: column; justify-content: center; grid-area: 1 / 1 / 3; width: 48px; height: 48px; margin: 0px 9px 3px 0px; border-radius: 5px; border: 1px solid rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 4px; overflow: hidden; background: rgb(39, 39, 42); }
+.pnl-hd .info .img span { color: rgb(255, 255, 255); font-size: 12px; text-align: center; }
+.page[data-theme="dark"] .pnl-hd .info .img { background: rgb(24, 24, 27); }
+.pnl-hd .info .img img { width: 100%; height: 100%; }
+.pnl-hd .info .img i { color: rgb(255, 255, 255); font-size: 2.2rem; align-self: center; margin: 0px auto; }
+.pnl-hd .info .pp { grid-area: 2 / 2; display: flex; align-items: center; justify-content: space-between; }
+.pnl-hd .info .pills { display: flex; justify-content: flex-end; flex-wrap: wrap; margin-top: 5px; margin-left: -2px; }
+.pnl-hd .info .pills > a { background: rgb(15, 121, 57); color: rgb(255, 255, 255); padding: 2px 6px; border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.15); display: inline-block; margin: 1px 2.5px; font-size: 1.2rem; }
+.pnl-hd .info .purchase { grid-area: 2 / 2; }
+.pnl-hd .info .l { grid-column: 1 / 4; display: flex; flex-wrap: wrap; margin: 0px -10px; padding: 5px 12px; color: rgb(255, 255, 255); align-items: center; }
+.pnl-hd .info .l div { margin: 0px 12px 0px 0px; }
+.pnl-hd .info .l i { margin-right: 7px; }
+.pnl-hd .info .l1 { grid-row: 3; display: flex; flex-wrap: wrap; background: rgba(0, 0, 0, 0.6); margin-top: 5px; }
+.pnl-hd .info .l1 div + div { margin: 0px 7px 0px 0px; }
+.pnl-hd .info .l2 { grid-row: 4; background: rgba(0, 0, 0, 0.75); font-size: 1.2rem; }
+.pnl-hd .info .l2 div + div::before { content: ""; font-family: FontAwesome; font-size: 4px; margin-right: 1rem; opacity: 0.25; vertical-align: middle; }
+.pnl-hd .info .l2 > div span { display: flex; align-items: center; }
+.pnl-hd .info .l2 .frm-sel { display: none; min-width: unset; width: 45px; }
+.pnl-hd .info .l2 .frm-sel select { background: rgba(255, 255, 255, 0.25); color: rgb(255, 255, 255); border-color: rgba(255, 255, 255, 0.25); padding: 1px 20px 1px 3px; line-height: 1.3; }
+.pnl-hd .info .l2 .frm-sel option { background: rgb(255, 255, 255); color: rgb(0, 0, 0); }
+.pnl-hd.game { margin: 0.5rem 0px 0.25rem; }
+.pnl-hd.game .info { margin-top: 48px; display: block; }
+.pnl-hd.game .info .img { margin: -48px auto 1rem; width: 48px; height: 48px; }
+.pnl-hd.game .info h2 { text-align: center; margin-bottom: 0px; }
+.pnl-hd.game .info > h2 a { padding: 2px 0px; }
+.pnl-hd.game .info .l1 { justify-content: center; }
+.pnl-hd.game .info .l1 > div { display: flex; align-items: center; margin: 0.25rem 0.75rem; }
+.pnl-hd.game .info .l2 { justify-content: center; }
+.pnl-hd.game .info .l2 > div { margin: 0.4rem 0.75rem; font-size: 1.4rem; }
+.pnl-hd.game .info .l2 > div::before { display: none; }
+.pnl-hd.game .info .purchase { position: absolute; left: 0px; top: 0px; margin: -38px 10px 0px; }
+.pnl-hd.game .info .purchase a { min-width: 60px; }
+.pnl-hd.game .info .pp .purchase > a { max-width: none; line-height: 24px; padding: 0px 5px; }
+.pnl-hd.game .info .pp .pills { margin: 6px auto 0px; justify-content: center; }
+.pnl-hd.game .options .button.menubutton.dd-ellipses:not(.dropped) { display: inline-flex; }
+.pnl-hd.game .ta-gs { width: 18px; height: 18px; }
+.pnl-hd.game .ta-emb { border: 1px solid rgb(255, 255, 255); border-radius: 50%; box-shadow: rgb(255, 255, 255) 0px 0px 3px, rgb(255, 255, 255) 0px 0px 3px; }
+.pnl-hd.no-pills.no-pr .info h2 { grid-row: 1 / 3; }
+.pnl-hd.gamer { justify-content: space-around; margin-top: 0px; z-index: 1; }
+.pnl-hd.gamer .info .img { border-radius: 50%; position: relative; right: 20px; }
+.pnl-hd.gamer .progress { position: absolute; top: -3px; width: auto; height: 76px; margin: 0px 0px 0px 72px; color: rgb(255, 255, 255); background: rgba(0, 0, 0, 0.75); border-radius: 50%; padding: 0px; transform: scale(0.65); z-index: 10; }
+.pnl-hd.gamer .progress text { fill: rgb(255, 255, 255); }
+.pnl-hd.gamer { overflow: hidden; }
+.pnl-hd.gamer .bg { margin-top: -223px; }
+.page[data-theme="dark"] .pnl-hd.game .info .img { border-color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pnl-hd.game .info .ta-emb { box-shadow: rgb(255, 255, 255) 0px 0px 3px; }
+.pnl-hd .purchase { margin: 0px; }
+.pnl-hd .purchase > a:first-child:only-child { padding: 0px 0.5rem; font-size: 1.6rem; min-height: 24px; }
+.pnl-hd.game + .pnl-hd.game { margin-bottom: 2rem; margin-top: 0.25rem !important; }
+@keyframes circle-chart-fill { 100% { stroke-dasharray: 0, 100; } }
+@media (min-width: 576px) {
+  .pnl-hd .info .img { grid-row: 1 / 3; }
+  .pnl-hd .info > h2 { margin-bottom: 4px; }
+  .pnl-hd .info .pp { grid-column: 2; flex-direction: row; align-items: center; }
+  .pnl-hd .info .pills { margin-left: 0px; margin-top: 0px; }
+}
+@media (min-width: 576px) {
+  .pnl-hd-menu, .pnl-hd .options .menuitems { width: 235px; }
+  .pnl-hd .info .img span { font-size: 1.2rem; line-height: 1; }
+  .pnl-hd.no-pills.no-pr .info h2 { grid-row: 1 / 3; }
+  .pnl-hd.game { margin-top: 1.5rem; }
+  .pnl-hd.game .info { display: grid; }
+  .pnl-hd.game .info .purchase { position: inherit; margin: 0px; }
+  .pnl-hd.game .info .pp .purchase > a { max-width: none; line-height: 24px; padding: 0px 5px; }
+  .pnl-hd.game .info .pp .pills { margin-top: 5px; margin-left: -2px; }
+  .pnl-hd.game .info .img { margin: 0px 9px 3px 0px; width: 48px; height: 48px; }
+  .pnl-hd.game .info > h2 { text-align: left; }
+  .pnl-hd.game .info .l1, .pnl-hd.game .info .l2 { justify-content: normal; }
+  .pnl-hd.game .info .l1 div, .pnl-hd.game .info .l2 div { margin-left: 0px; margin-right: 1.5rem; }
+  .pnl-hd.gamer { justify-content: flex-end; }
+  .pnl-hd.gamer .info { margin-top: 0px; }
+  .pnl-hd.gamer .info .img { right: 0px; }
+  .pnl-hd.gamer .progress { right: 0px; top: 0px; margin: 0px; }
+  .pnl-hd.gamer .bg { margin-top: -195px !important; }
+}
+@media (min-width: 768px) and (max-width: 900px), (min-width: 1100px) {
+  .pnl-hd.dlc .info .img span { display: block; }
+  .pnl-hd-menu, .pnl-hd .options .menuitems { width: 260px; }
+  .pnl-hd.no-pills.no-pr .info h2 { grid-row: 1; }
+  .pnl-hd .info { grid-template-rows: min-content min-content min-content min-content; }
+  .pnl-hd .info .img { grid-row: 1 / 4; width: 96px; height: 96px; z-index: 1; margin-bottom: 10px; border-width: 2px; }
+  .pnl-hd .info .img span { font-size: 14px; }
+  .pnl-hd .info .img i { font-size: 3.2rem; }
+  .pnl-hd .info h2 { font-size: 2rem; margin: 0px 10px 0px 0px; align-self: center; }
+  .pnl-hd .info .l { text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 6px, rgb(0, 0, 0) 0px 0px 3px; }
+  .pnl-hd .info .l1 { grid-area: 3 / 2; background: rgba(0, 0, 0, 0); }
+  .pnl-hd .info .l2 { grid-row: 4; }
+  .pnl-hd .info .pp { grid-area: 2 / 2; justify-content: flex-end; }
+  .pnl-hd .info .pp .purchase { margin-bottom: -8px; }
+  .pnl-hd .info .purchase { align-self: center; margin-right: 0px; }
+  .pnl-hd .info .pills { margin: 2px 8px 2px 0px; }
+  .pnl-hd .info .l1 { margin-top: 0px; }
+  .pnl-hd.no-pills.no-pr .info .l1 { grid-row: 2; }
+  .pnl-hd.no-pills.no-pr .info .l2 { grid-row: 3; padding-left: 122px; }
+  .pnl-hd.game { margin-top: 1rem; padding-top: 0px; min-height: unset; }
+  .pnl-hd.game .info { margin-top: 0px; }
+  .pnl-hd.game .info .img { width: 96px; height: 96px; margin-bottom: 10px; align-self: center; }
+  .pnl-hd.game .options { margin-top: 8px; }
+  .pnl-hd.gamer .info { grid-template-columns: 110px max-content; }
+  .pnl-hd.gamer .info .l1 { grid-row: 2; }
+  .pnl-hd.gamer .info .l2 { grid-area: 3 / 1 / auto / 4; padding-left: 122px !important; }
+  .pnl-hd.gamer .bg { margin-top: -152px !important; }
+}
+div.gh-btn .button.menubutton { display: inline-block; font-size: 1.4rem; line-height: 18px; text-align: center; }
+div.gh-btn .button.menubutton span { width: 12px; margin-right: 0.3rem; display: inline-block !important; }
+h1.pagetitle.gh { font-size: 2.6rem; margin-top: 2rem; }
+div.gh-btn { display: flex; flex-direction: column; position: relative; }
+div.gh-btn + .frm-chk-grp { margin-top: 2rem; }
+div.gh-btn a.menubutton { margin-top: 1rem; }
+div.gh-btn p { margin-bottom: 1rem; }
+@media (min-width: 576px) {
+  div.gh-btn { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+  div.gh-btn a.menubutton { margin-top: 0px; margin-left: 0.5rem; }
+  div.gh-btn ul.menuitems { margin-top: 30px; }
+}
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+b { font-weight: 600; }
+img { border-style: none; }
+input, optgroup, select { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+select { text-transform: none; }
+[type="checkbox"], [type="radio"] { box-sizing: border-box; padding: 0px; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+aside > section { box-sizing: border-box; }
+aside > section { width: 100%; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 576px) {
+  aside > section { width: 49%; }
+}
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  aside > section { width: 100%; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, optgroup, select { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+.clearboth { clear: both; }
+p { margin: 0px; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+a.button.menubutton > span + span { display: none; }
+.button.menubutton[class*="dd-"] { padding: 0px; height: 28px; width: 28px; }
+.button.menubutton[class*="dd-"] .droparrow::before { margin-right: 0px; font-size: 2rem; }
+.button.menubutton.dd-list .droparrow::before { font-size: 1.4rem; margin-top: 0.475rem; height: 24px; }
+.button[class*="dd-"] { margin-left: 4px !important; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+aside > section { margin-top: 1.5rem; }
+aside > section:not(.ns) { font-size: 1.2rem; padding: 0.8rem 1rem; background-color: rgb(255, 255, 255); position: relative; }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) a { font-weight: 600; }
+aside > section:not(.ns) > article { padding-top: 0.8rem; border-top: 1px solid rgb(231, 231, 231); }
+aside > section:not(.ns) p { margin-top: 0px; margin-bottom: 0.9rem; }
+aside > section:not(.ns) ul li { padding: 2px 0px 5px; margin: 5px 0px; }
+aside > section:not(.ns) ul li:first-child { margin-top: 0px; }
+aside ul li { padding: 5px 0px; border-bottom: 1px solid rgb(238, 238, 238); }
+img.smallicon { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+img.smallicon { width: 32px; height: 32px; }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .progress-ring text { fill: rgb(221, 221, 221); }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+label.nolabel { display: inline; float: none; margin-bottom: 0px; }
+div.tabs > ul > li > a, div.tabs > ul > li.selected > span { height: 25px; max-width: 90%; display: flex !important; }
+div.tabs > ul > li > a > em, div.tabs > ul > li.selected > span > em { overflow: hidden; flex-grow: 0; text-overflow: ellipsis; padding-right: 1px; white-space: nowrap; margin-right: 3px; font-style: normal; }
+@media (min-width: 576px) {
+  div.tabs > ul > li > a, div.tabs > ul > li > span { max-width: 100% !important; }
+  div.tabs > ul > li > a em, div.tabs > ul > li > span em { display: none !important; }
+  div.tabs > ul > li > span em.no-collapse { display: inline !important; }
+}
+main > div.tabs { display: block; background: rgb(217, 226, 236); }
+.page[data-theme="dark"] main > div.tabs { background: rgb(34, 34, 34); }
+main > div.tabs > ul { box-sizing: border-box; margin-bottom: 0.7rem; height: 3.6rem; max-height: 3.6rem; overflow: hidden; position: relative; font-weight: 600; }
+main > div.tabs > ul > li { display: block; padding: 0.6rem 0.75rem; height: 3.6rem; box-sizing: border-box; }
+main > div.tabs > ul > li > span, main > div.tabs > ul > li > a { display: block; color: rgb(66, 66, 66); }
+.page[data-theme="dark"] main > div.tabs > ul > li > span, .page[data-theme="dark"] main > div.tabs > ul > li > a { color: rgb(221, 221, 221); }
+main > div.tabs > ul > li span.alert { position: relative; font-size: 70%; left: 0.3rem; }
+main > div.tabs > ul > li span.alert u { text-decoration: none; vertical-align: top; }
+main > div.tabs > ul > li:hover { background: rgb(84, 84, 84); }
+main > div.tabs > ul > li:hover > a { color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main > div.tabs > ul > li:hover > a { color: rgb(221, 221, 221); }
+main > div.tabs > ul > li.selected { position: absolute; top: 0px; left: 0px; right: 0px; background: rgb(219, 219, 219); }
+.page[data-theme="dark"] main > div.tabs > ul > li.selected { background: rgb(34, 34, 34); }
+.page[data-theme="dark"] main > div.tabs > ul > li.selected span { color: rgb(255, 254, 254) !important; }
+main > div.tabs > ul > li.f { margin-top: 3.6rem; }
+@media (min-width: 576px) {
+  main > div.tabs { margin: -0.5rem -0.5rem 0px; padding-top: 0.5rem; }
+  main > div.tabs ul { display: flex; flex-wrap: wrap; background: linear-gradient(rgb(232, 232, 232), rgb(232, 232, 232)) 0px 3.6rem no-repeat; box-sizing: border-box; padding-right: 30px; }
+  .page[data-theme="dark"] main > div.tabs ul { background: linear-gradient(rgb(17, 17, 17), rgb(17, 17, 17)) 0px 3.6rem no-repeat; }
+  main > div.tabs ul li { border-top-right-radius: 3px; border-top-left-radius: 3px; line-height: normal; flex-grow: 0; }
+  main > div.tabs ul li:hover { background: transparent; }
+  main > div.tabs ul li:hover > a { color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li:hover > a { color: rgb(255, 254, 254); }
+  main > div.tabs ul li:hover > span, main > div.tabs ul li:hover > a { border-bottom: 2px solid rgb(0, 0, 0); }
+  main > div.tabs ul li.selected { background: rgb(255, 255, 255); position: relative; color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li.selected { background: rgb(40, 40, 40); color: rgb(255, 254, 254); }
+  main > div.tabs ul li.selected > span { border-bottom: 2px solid; }
+  main > div.tabs ul li.selected > span { color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li.selected > span { color: rgb(255, 254, 254); }
+  main > div.tabs ul li.f { margin: 0px; }
+  .page[data-theme="dark"] main > div.tabs ul li a { color: rgb(185, 185, 185); }
+  .page[data-theme="dark"] main > div.tabs ul li.full a { color: rgb(255, 254, 254); }
+}
+@media (min-width: 768px) {
+  main > div.tabs { margin: -1rem -1rem 0px; }
+}
+@media (min-width: 900px) {
+  main > div.tabs { margin: -1.5rem -1.5rem 0px; }
+}
+h1, h2 { font-weight: bold; margin: 0px; padding: 0px; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; }
+.pagetitle { font-weight: bold; font-size: 1.8rem; margin: 0px 0px 1rem; padding: 0px 0px 2px; border-bottom: 5px solid rgb(225, 225, 225); line-height: 1.2; }
+.pagetitle { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pagetitle { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.block { font-weight: bold; font-size: 16px; margin: 25px 0px 15px; padding: 0px 0px 2px; border-bottom: 3px solid rgb(225, 225, 225); color: rgb(100, 100, 100); line-height: 1.2; }
+.page[data-theme="dark"] .block { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.block, .pagetitle { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+@media (min-width: 768px) {
+  .pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+@media (min-width: 768px) {
+  h1.pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+.tgn-icon { width: 32px; height: 32px; display: inline-block; background-repeat: no-repeat; background-position: center center; vertical-align: top; }
+.tgn-icon.md { width: 24px; height: 24px; }
+input[type="radio"], input[type="checkbox"] { height: 16px; width: 16px; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+:not(.frm-col) .frm-grp + .frm-grp { margin-top: 0.5rem; }
+.frm-row { display: flex; flex-direction: row; margin-bottom: 1rem; flex-basis: 100%; }
+.frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.frm-grp label { min-width: 110px; }
+.frm-grp.frm-rad, .frm-grp.frm-chk { flex-direction: row; align-items: center; }
+.frm-grp.frm-rad input[type="radio"], .frm-grp.frm-chk input[type="checkbox"] { flex-shrink: 0; }
+.frm-chk-grp { border: 2px solid rgb(10, 85, 140); border-radius: 5px; margin-bottom: 1rem; }
+.frm-chk-grp .frm-grp { flex-basis: 100%; font-size: 1.5rem; margin: 0px !important; }
+.frm-chk-grp .frm-grp input[type="radio"] { display: none; }
+.frm-chk-grp .frm-grp input[type="radio"] + label { display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; padding: 0.4rem; border-right: 2px solid rgb(10, 85, 140); box-sizing: border-box; min-width: 0px; text-transform: capitalize; text-align: center; cursor: pointer; }
+.frm-chk-grp .frm-grp:last-child input[type="radio"] + label { border: 0px; }
+.frm-chk-grp .frm-grp input[type="radio"]:checked + label { color: rgb(255, 255, 255); background: rgb(10, 85, 140); font-weight: 600; border: 0px; }
+.frm-chk, .frm-rad { margin-right: 3rem; }
+.frm-chk:last-child, .frm-rad:last-child { margin-right: 0px; }
+.frm-chk input[type="checkbox"], .frm-rad input[type="radio"] { display: none; }
+.frm-chk label, .frm-rad label { position: relative; min-height: 22px; cursor: pointer; margin: 0.25rem 0px; padding-left: 30px !important; padding-right: 0px !important; min-width: 0px !important; }
+.frm-chk.alg-r label { padding-left: 0px !important; padding-right: 30px !important; }
+.frm-chk label::before, .frm-rad label::before { content: ""; position: absolute; display: block; height: 18px; width: 18px; top: 3px; left: 0px; border-radius: 50%; background: rgb(160, 174, 192); }
+.page[data-theme="dark"] .frm-chk label::before, .page[data-theme="dark"] .frm-rad label::before { background: rgb(98, 113, 127); }
+.frm-chk.alg-r label::before { left: auto !important; right: 0px; }
+.frm-chk input:checked + label::before, .frm-rad input:checked + label::before { background: rgb(66, 153, 225); }
+.page[data-theme="dark"] .frm-chk input:checked + label::before, .page[data-theme="dark"] .frm-rad input:checked + label::before { background: rgb(66, 153, 225); }
+.frm-chk input + label::after, .frm-rad input + label::after { content: ""; position: absolute; height: 12px; width: 12px; left: 5px; top: 5px; border-radius: 50%; }
+.frm-chk.alg-r input + label::after { left: auto; right: 5px; }
+.frm-chk input:checked + label::after, .frm-rad input:checked + label::after { background: rgb(255, 255, 255); }
+.frm-rad input:checked + label::after { width: 10px; height: 10px; left: 4px; top: 7px; }
+.frm-chk label::before { border-radius: 5px; }
+.frm-chk input:checked + label::after { content: ""; font-family: FontAwesome; font-size: 1.4rem; color: rgb(255, 255, 255); background: none; left: 2px; top: 2px; }
+.frm-chk.alg-r input:checked + label::after { left: auto; right: 4px; }
+.frm-sel { position: relative; width: 100%; min-width: 100px; }
+.frm-sel select { background: rgb(255, 255, 255); appearance: none; padding-right: 2.5rem; box-sizing: border-box; }
+.frm-sel::after { content: ""; position: absolute; display: flex; top: 0px; bottom: 0px; right: 1rem; align-items: center; font-family: FontAwesome; color: rgb(160, 174, 192); z-index: 2; pointer-events: none; }
+@media (min-width: 576px) {
+  .frm-sel, select { max-width: 350px; }
+  .frm-grp { flex-direction: row; align-items: center; }
+  .frm-grp label { padding-right: 1rem; }
+}
+@media (min-width: 768px) {
+  input[type="radio"], input[type="checkbox"] { height: auto; width: auto; }
+}
+.dyn-lb { display: flex; justify-content: center; align-items: center; margin: 1rem 0px; flex-direction: column; height: 250px; }
+@media only screen and (min-width: 900px) {
+  .dyn-lb { height: 90px; }
+}
+[data-modal-assets] { cursor: pointer; }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes pulse--fp4Jc { 0% { transform: scale3d(1, 1, 1); } 50% { transform: scale3d(1.05, 1.05, 1.05); } 100% { transform: scale3d(1, 1, 1); } }
+@keyframes shake-2--b6TNO { 10% { transform: translateX(6px); } 20% { transform: translateX(-2px); } 30% { transform: translateX(2px); } 40% { transform: translateX(-2px); } 50% { transform: translateX(0px); } 100% { transform: translateX(0px); } }
+@keyframes skeleton-loading--bSbYg { 0% { background-position: 100% 50%; } 100% { background-position: 0px 50%; } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/game/Gears-of-War/achievements" id="frm"><div class="page ta" data-pt="game" data-theme="dark" data-ach="accentuate"><div class="main middle"><main>
+<div class="tabs page-middle" id="divTabs">
+<ul><li class="tab_green selected"><span><em class="no-collapse">Gears of War </em>Achievements</span></li>
+<li class="tab_blue f"><a href="/game/Gears-of-War" data-no-hover=""><em>Gears of War </em>News</a></li>
+<li class="tab_pink"><a href="/game/Gears-of-War/forum" data-no-hover="" title="Gears of War Forum">Forum<span class="alert"><u>442</u></span></a></li>
+<li class="tab_red"><a href="/game/Gears-of-War/videos" data-no-hover="" title="Gears of War Videos" rel="nofollow">Clips<span class="alert"><u>10k</u></span></a></li>
+<li class="tab_purple"><a href="/game/Gears-of-War/walkthrough" data-no-hover="" title="Gears of War Walkthrough">Walkthrough<span class="alert"><u>*</u></span></a></li>
+<li class="tab_blue"><a href="/game/Gears-of-War/reviews" data-no-hover="" rel=" ugc">Reviews<span class="alert"><u>5</u></span></a></li>
+<li class="tab_navy can-hide"><a href="/game/Gears-of-War/scores" data-no-hover="" rel="nofollow">Scores</a></li>
+<li class="tab_orange"><a href="/game/Gears-of-War/dlc" data-no-hover="" rel="nofollow">DLC<span class="alert"><u>2</u></span></a></li>
+<li class="tab_red full"><a href="/game/Gears-of-War/price" data-no-hover="" title="Gears of War price tracker For Xbox 360">Price</a></li>
+</ul></div><div class="pnl-hd  game" data-gid="1201">
+  <div class="info">
+    <div class="img"><picture><img src="/images/placeholder/thumb-ta.png" width="48" height="48" alt="Gears of War"></picture></div>
+    <h2><a href="/game/Gears-of-War/achievements">Gears of War</a></h2>
+    <div class="pp">
+      <div class="pills"><a href="/game-pass-standard/games">Premium</a><a href="/xbox-game-pass/games">Xbox Game Pass</a></div>
+      <div class="purchase"><a class="h f s" target="_blank" rel="nofollow noopener" title="Buy Gears of War" href="/ext" data-prices="{&quot;1&quot;:&quot;$11.99&quot;,&quot;2&quot;:&quot;£8.99&quot;,&quot;4&quot;:&quot;€11.99&quot;,&quot;6&quot;:&quot;$17.95&quot;,&quot;7&quot;:&quot;$14.99&quot;,&quot;11&quot;:&quot;R$47.00&quot;}">£8.99</a></div>
+    </div>
+    <div class="l l1">
+      <div title="Maximum TrueAchievement"><i class="tgn-icon ta-emb md"></i><span>3,671</span></div>
+      <div title="Maximum Gamerscore"><i class="tgn-icon ta-gs invt md"></i><span>1,250</span></div>
+      <div title="Maximum achievements"><i class="fa fa-trophy"></i><span>57</span></div>
+    </div>
+    <div class="l l2"><div><span title="4.14 out of 5 from 23,962 votes
+Rating excluding any DLC"><i class="fa fa-star"></i>4.14*</span></div><div><a href="/game/Gears-of-War/gamers" rel="nofollow" title="Played by 584,112 gamers"><i class="fa fa-user"></i>584,112</a></div><div><a href="/game/Gears-of-War/completionists" rel="nofollow" title="Completed by 8,139 TrueAchievements gamers"><i class="fa fa-check"></i>8,139 (1%)</a></div><div><a href="/game/Gears-of-War/completiontime" rel="nofollow" title="Estimated time to unlock all achievements (Including all DLC)"><i class="fa fa-clock-o"></i>163-216h</a></div><div><a href="/game/Gears-of-War/difficulty" rel="nofollow" title="Difficulty: Hard (3.9) from 219 votes
+Excluding any DLC"><i class="fa fa-gamepad fa-difficulty-4"></i>Hard</a></div></div>
+  </div>
+  <div class="options"><span class="button menubutton dd-share"><i class="fa fa-share-alt"></i></span><a class="button  menubutton dd-list" href="#" id="btnGamerLists" title="Lists"><span class="icon-button-arrow-down droparrow" id="btnGamerLists_DropArrow"></span><span>Lists</span></a><ul id="btnGamerLists_Options" style="display:none" class="menuitems rightaligned checked-list">
+<li><p>Click the button below to start making your own lists.</p></li>
+<li id="make-list"><a href="/gamer/Gamertag/lists"><span>&nbsp;</span><span>Create a list</span></a>
+</li></ul>
+<span data-modal-assets="gamer-notes|load|{^t^:^Game^,^id^:^1201^}" class="button menubutton dd-ellipses" title="Update game notes" data-modal-bound=""><i class="fa fa-sticky-note"></i></span><a class="button  menubutton dd-ellipses" href="#" id="btnGame_Action" title="Game"><span class="icon-button-arrow-down droparrow" id="btnGame_Action_DropArrow"></span><span>Game</span></a><ul id="btnGame_Action_Options" style="display:none" class="menuitems rightaligned pnl-hd-menu">
+<li><a href="/game/Gears-of-War/boost"><i class="fa fa-users"></i><span>1439 want to boost</span></a>
+</li></ul>
+</div>
+  <div class="bg" id="game-bg"><img src="/images/placeholder/thumb-ta.png" alt="Gears of War" title="Gears of War" fetchpriority="high" width="450" height="175"></div>
+</div><div class="pnl-hd no-pills no-pr game gamer">
+  <div class="info">
+    <div class="img"><img src="/images/placeholder/thumb-ta.png" alt="Gamertag" fetchpriority="high" height="48" width="48"></div>
+    <h2><a href="/gamer/Gamertag">Gamertag</a></h2>
+    <div class="l l1">
+      <div title="TrueAchievement Earned"><i class="tgn-icon ta-emb md"></i><span>3,671</span></div>
+      <div title="Gamerscore Earned"><i class="tgn-icon ta-gs invt md"></i><span>1,250</span></div>
+      <div title="Achievements Earned"><i class="fa fa-trophy"></i><span>57</span></div>
+    </div>
+    <div class="l l2"><div><span title="Rate Gears of War"><i class="fa fa-star"></i><a id="aRateGame_1201" data-id="1201"> rate...</a><div class="frm-sel"><select id="ddlGamerGameRating_1201" name="ddlGamerGameRating_1201" class=" dropdown cs-n">
+<option>-</option>
+<option value="5.0">5.0</option>
+<option value="4.5">4.5</option>
+<option value="4.0">4.0</option>
+<option value="3.5">3.5</option>
+<option value="3.0">3.0</option>
+<option value="2.5">2.5</option>
+<option value="2.0">2.0</option>
+<option value="1.5">1.5</option>
+<option value="1.0">1.0</option>
+<option value="0.5">0.5</option>
+</select>
+</div></span></div><div><span title="Rate how difficult Gears of War is to play"><i class="fa fa-gamepad fa-difficulty-4 gd-hdr-icon"></i><a id="aDifficultyGame_1201">Hard</a><div class="frm-sel"><select id="ddlGamerGameDifficulty_1201" name="ddlGamerGameDifficulty_1201" class="gd-hdr-select dropdown cs-n" data-gd-game="1201" data-gd-dlc="0">
+<option>-</option>
+<optgroup label="Difficulties">
+<option value="1">Very Easy</option>
+<option value="2">Easy</option>
+<option value="3">Medium</option>
+<option value="4" selected="selected">Hard</option>
+<option value="5">Brutal</option>
+</optgroup>
+</select>
+</div></span></div><div><span title="Set how long it took you to complete Gears of War"><i class="fa fa-clock-o"></i><a href="/game/Gears-of-War/completiontime/set" rel="nofollow">set times...</a></span></div><div><span title="First played"><i class="fa fa-play-circle"></i>17 May 08</span></div><div><span title="Completed"><i class="fa fa-check"></i>17 Jul 11</span></div><div><span title="Last scanned 17 Jul 11"><i class="fa fa-refresh"></i>17 Jul 11</span></div></div>
+  </div>
+  <div class="options"></div>
+  <div class="progress"><svg class="progress-ring" width="76" height="76"><circle r="32" cx="38" cy="38" stroke-width="8" stroke="#eee" fill="none" ;=""></circle><circle id="svgPC" r="32" cx="38" cy="38" style="transform: rotate(-90deg); transform-origin: 50% 50%; stroke-linecap: round; transition: stroke-dashoffset 3s; stroke-dashoffset: 0;" stroke="#c1f800" fill="none" stroke-width="8" stroke-dashoffset="201.0619" stroke-dasharray="201.0619"></circle><text x="38" y="44" style="font: 18px sans-serif" text-anchor="middle" width="76">100%</text></svg></div>
+  <div class="bg"><img src="/images/placeholder/thumb-ta.png" alt="Gamertag" title="Gamertag" fetchpriority="high" width="450" height="175"></div>
+</div><div class="gamer-social-comparison">
+  <div><span><div class="img-stack"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 1" title="Gamer 1" class="smallicon" width="32" height="32"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 2" title="Gamer 2" class="smallicon" width="32" height="32"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 3" title="Gamer 3" class="smallicon" width="32" height="32"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 4" title="Gamer 4" class="smallicon" width="32" height="32"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 5" title="Gamer 5" class="smallicon" width="32" height="32"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 6" title="Gamer 6" class="smallicon" width="32" height="32"></div><span>42 friends playing<span> - </span></span></span><a class="button ddl-btn">Compare your scores</a><a class="ddl-btn">compare...</a></div><a class="button" href="/game/Gears-of-War/sessions">Gaming sessions</a></div><article><time datetime="2008-03-15" pubdate="pubdate"></time><h1 class="gh pagetitle">Gears of War Achievements</h1>
+<div class="gh-btn gh"><div><p>Full list of all 57 Gears of War achievements worth 1,250 gamerscore. It takes around 150-200 hours to unlock all of the achievements in the base game.</p><p>The base game contains 49 achievements worth 1,000 Gamerscore, and there are 2 DLC packs containing 8 achievements worth 250 Gamerscore.</p></div><a class="button  menubutton" href="#" id="btnFlagFilter" title="Filter"><span class="icon-button-arrow-down droparrow" id="btnFlagFilter_DropArrow"></span>Filter</a><ul id="btnFlagFilter_Options" style="display:none" class="menuitems rightaligned filterbutton">
+<li class="fp">
+<div class="title">Achievement View<a href="#" title="Save as default options"><img src="/images/icons/save.png" alt="Save as default options" width="16" height="16"></a></div><div>
+<span>View</span>
+<div>
+<div class="frm-grp frm-rad"><input type="radio" name="GameView" id="optImageView" value="optImageView" class="radiobutton" checked="checked"><label class="" for="optImageView">Image view</label></div><div class="frm-grp frm-rad"><input type="radio" name="GameView" id="optListView" value="optListView" class="secondoption"><label class="" for="optListView">List view</label></div></div>
+</div>
+<div class="gamesort">
+<span>Sort by</span>
+<div class="frm-sel"><select id="ddlListOrder" name="ddlListOrder" class="order dropdown cs-n">
+<option value="TrueAchievement desc">TrueAchievement desc</option>
+<option value="TrueAchievement asc">TrueAchievement asc</option>
+<option value="Name desc">Achievement name desc</option>
+<option value="Name asc">Achievement name asc</option>
+<option value="Gamerscore desc">GamerScore desc</option>
+<option value="Gamerscore asc">GamerScore asc</option>
+<option value="Ratio desc">TA Ratio desc</option>
+<option value="Ratio asc">TA Ratio asc</option>
+<option value="Gamers desc">Gamers desc</option>
+<option value="Gamers asc">Gamers asc</option>
+<option value="OfficialOrder asc" selected="selected">Xbox.com order</option>
+<option value="WonTimeStamp desc">Date won desc</option>
+<option value="WonTimeStamp asc">Date won asc</option>
+</select>
+</div></div>
+</li>
+<li class="fp">
+<div class="title">DLC<a href="#" title="Save as default options"><img src="/images/icons/save.png" alt="Save as default options" width="16" height="16"></a></div><div>
+<span>Packs</span>
+<div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkGroupDLC" id="chkGroupDLC" value="True" checked=""><label class="checkboxcaption" for="chkGroupDLC">Group DLC packs together in list</label></div></div>
+<div>
+<span>DLC Filter</span>
+<div>
+<div class="frm-grp frm-rad"><input type="radio" name="DLCView" id="optAllDLC" value="optAllDLC" class="radiobutton" checked="checked"><label class="" for="optAllDLC">All</label></div><div class="frm-grp frm-rad"><input type="radio" name="DLCView" id="optDLCIOwn" value="optDLCIOwn" class="radiobutton"><label class="" for="optDLCIOwn">Owned</label></div><div class="frm-grp frm-rad"><input type="radio" name="DLCView" id="optNoDLC" value="optNoDLC" class="radiobutton"><label class="" for="optNoDLC">None</label></div></div>
+</div>
+</li>
+<li class="fp">
+<div class="title">Flag Filter <span title="Select all flags">All</span> <span title="Clear all flags">None</span></div><div class="flagfilter">
+<ul>
+<li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_3" id="chkFlag_3" value="True" checked=""><label class="checkboxcaption" for="chkFlag_3"><i class="1" style="--y:1"></i> <b>18</b> Online Mode</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_5" id="chkFlag_5" value="True" checked=""><label class="checkboxcaption" for="chkFlag_5"><i class="2" style="--y:2"></i> <b>39</b> Online/Offline</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_6" id="chkFlag_6" value="True" checked=""><label class="checkboxcaption" for="chkFlag_6"><i class="3" style="--y:3"></i> <b>28</b> Single Player</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_9" id="chkFlag_9" value="True" checked=""><label class="checkboxcaption" for="chkFlag_9"><i class="8" style="--y:8"></i> <b>15</b> Main Storyline</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_10" id="chkFlag_10" value="True" checked=""><label class="checkboxcaption" for="chkFlag_10"><i class="9" style="--y:9"></i> <b>15</b> Difficulty Specific</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_11" id="chkFlag_11" value="True" checked=""><label class="checkboxcaption" for="chkFlag_11"><i class="10" style="--y:10"></i> <b>18</b> Stackable</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_12" id="chkFlag_12" value="True" checked=""><label class="checkboxcaption" for="chkFlag_12"><i class="11" style="--y:11"></i> <b>3</b> Collectable</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_13" id="chkFlag_13" value="True" checked=""><label class="checkboxcaption" for="chkFlag_13"><i class="13" style="--y:13"></i> <b>23</b> Cumulative +</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_20" id="chkFlag_20" value="True" checked=""><label class="checkboxcaption" for="chkFlag_20"><i class="22" style="--y:22"></i> <b>1</b> Time Consuming</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_22" id="chkFlag_22" value="True" checked=""><label class="checkboxcaption" for="chkFlag_22"><i class="24" style="--y:24"></i> <b>15</b> Buggy -</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_34" id="chkFlag_34" value="True" checked=""><label class="checkboxcaption" for="chkFlag_34"><i class="20" style="--y:20"></i> <b>6</b> Multiple Playthroughs Required</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_39" id="chkFlag_39" value="True" checked=""><label class="checkboxcaption" for="chkFlag_39"><i class="4" style="--y:4"></i> <b>31</b> Cooperative</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_40" id="chkFlag_40" value="True" checked=""><label class="checkboxcaption" for="chkFlag_40"><i class="5" style="--y:5"></i> <b>27</b> Versus</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_41" id="chkFlag_41" value="True" checked=""><label class="checkboxcaption" for="chkFlag_41"><i class="6" style="--y:6"></i> <b>1</b> Host Only</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_42" id="chkFlag_42" value="True" checked=""><label class="checkboxcaption" for="chkFlag_42"><i class="21" style="--y:21"></i> <b>1</b> External Content</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_PR_6" id="chkFlag_PR_6" value="True" checked=""><label class="checkboxcaption" for="chkFlag_PR_6"><i class="35" style="--y:35"></i> <b>18</b> x6 Players Required</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_45" id="chkFlag_45" value="True" checked=""><label class="checkboxcaption" for="chkFlag_45"><i class="29" style="--y:29"></i> <b>1</b> Story Completed</label></div></li></ul>
+<div class="clearboth"> </div>
+</div>
+<div>
+<span class="lnk-flags">Link flags</span><div><div class="frm-grp frm-rad"><input type="radio" name="FlagJoin" id="optFlagOr" value="optFlagOr" class="radiobutton" checked="checked"><label class="" for="optFlagOr">OR join</label></div><div class="frm-grp frm-rad"><input type="radio" name="FlagJoin" id="optFlagAnd" value="optFlagAnd" class="radiobutton"><label class="" for="optFlagAnd">AND join</label></div></div></div>
+<div class="wide-chk"><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkFlagNot" id="chkFlagNot" value="True"><label class="checkboxcaption" for="chkFlagNot">Achievements <b>without these</b> flags</label></div></div></li>
+<li class="buttons w-info"><div><a href="/help/achievementflags">What are achievement flags? Click to find out</a></div><a class="button " href="#" id="btnApply" title="Apply"><span class="icon-tick" title="Apply"></span>Apply</a></li></ul>
+</div><div class="frm-row frm-chk-grp"><div class="frm-grp"><input type="radio" name="AchievementsFilter" id="rdoAllAchievements" value="rdoAllAchievements" class="radiobutton"><label class="nolabel" for="rdoAllAchievements">All</label></div><div class="frm-grp"><input type="radio" name="AchievementsFilter" id="rdoWonAchievements" value="rdoWonAchievements" class="radiobutton" checked="checked"><label class="nolabel" for="rdoWonAchievements">Won</label></div><div class="frm-grp"><input type="radio" name="AchievementsFilter" id="rdoNotWonAchievements" value="rdoNotWonAchievements" class="radiobutton"><label class="nolabel" for="rdoNotWonAchievements">Not won</label></div></div><div class="pnl-hd no-pills no-pr game">
+  <div class="info">
+    <div class="img"><i class="fa fa-gamepad"></i><span>Base</span></div>
+    <h2><a href="/game/Gears-of-War/achievements">Base Game (Excludes DLC)</a></h2>
+    <div class="l l1">
+      <div title="Maximum TrueAchievement"><i class="tgn-icon ta-emb md"></i><span>2,806</span></div>
+      <div title="Maximum Gamerscore"><i class="tgn-icon ta-gs invt md"></i><span>1,000</span></div>
+      <div title="Maximum achievements"><i class="fa fa-trophy"></i><span>49</span></div>
+    </div>
+    <div class="l l2"><div><span title="4.14 out of 5 from 23,962 votes"><i class="fa fa-star"></i>4.14</span></div><div><a href="/game/Gears-of-War/gamers" rel="nofollow" title="Played by 584,112 gamers"><i class="fa fa-user"></i>584,112</a></div><div><a href="/game/Gears-of-War/completionists" rel="nofollow" title="Completed by 9,407 TrueAchievements gamers"><i class="fa fa-check"></i>9,407 (2%)</a></div><div><a href="/game/Gears-of-War/completiontime" rel="nofollow" title="Estimated time to unlock all achievements"><i class="fa fa-clock-o"></i>150-200h</a></div><div><a href="/game/Gears-of-War/difficulty" rel="nofollow" title="Difficulty: Hard (3.9) from 219 votes
+Excluding any DLC"><i class="fa fa-gamepad fa-difficulty-4"></i>Hard</a></div></div>
+  </div>
+  <div class="options"></div>
+  <div class="bg"><img src="/images/placeholder/thumb-ta.png" alt="Base Game (Excludes DLC)" title="Base Game (Excludes DLC)" fetchpriority="high" width="450" height="175"></div>
+</div><ul class="ach-panels"><li style="--t:48;--y:48;--w:0" id="48_48_0" class="w"><a class="title" data-af="365" href="/a15399/seriously--achievement#0">Seriously ...</a><p data-bf="50 - ">Kill 10,000 people in versus ranked match total</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="10,893 tracked gamers (2% - TA Ratio = 7.31)"><span style="width: 2%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 17 Jul 11 at 06:58 - <a href="/a15399/seriously--achievement" title="How to unlock the Seriously ... achievement">15 guides</a></span><i class="flg-80940088"></i></div></li><li style="--t:31;--y:31;--w:0" id="31_31_0" class="w"><a class="title" data-af="70" href="/a10972/i-cant-quit-you-dom-achievement#0">I Can't Quit You Dom</a><p data-bf="30 - ">Complete all acts in co-op as Dominic Santiago on any difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="106,375 tracked gamers (18% - TA Ratio = 2.33)"><span style="width: 18%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 15 Jul 11 at 13:50 - <a href="/a10972/i-cant-quit-you-dom-achievement" title="How to unlock the I Can't Quit You Dom achievement">4 guides</a></span><i class="flg-20040100"></i></div></li></ul><div class="dyn-lb"><div id="in-content_1" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:18;--y:18;--w:0" id="18_18_0" class="w"><a class="title" data-af="67" href="/a10981/commando-achievement#0">Commando</a><p data-bf="30 - ">Complete all acts on Insane Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="114,976 tracked gamers (20% - TA Ratio = 2.24)"><span style="width: 20%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 15 Jul 11 at 13:50 - <a href="/a10981/commando-achievement" title="How to unlock the Commando achievement">6 guides</a></span><i class="flg-36000500"></i></div></li><li style="--t:17;--y:17;--w:0" id="17_17_0" class="w"><a class="title" data-af="66" href="/a10980/completed-act-5-on-insane-achievement#0">Completed Act 5 on Insane</a><p data-bf="30 - ">Complete Act 5 on Insane Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="119,588 tracked gamers (20% - TA Ratio = 2.20)"><span style="width: 20%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 15 Jul 11 at 13:50 - <a href="/a10980/completed-act-5-on-insane-achievement" title="How to unlock the Completed Act 5 on Insane achievement">4 guides</a></span><i class="flg-36000500"></i></div></li><li style="--t:16;--y:16;--w:0" id="16_16_0" class="w"><a class="title" data-af="65" href="/a10982/completed-act-4-on-insane-achievement#0">Completed Act 4 on Insane</a><p data-bf="30 - ">Complete Act 4 on Insane Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="123,462 tracked gamers (21% - TA Ratio = 2.16)"><span style="width: 21%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 15 Jul 11 at 13:18 - <a href="/a10982/completed-act-4-on-insane-achievement" title="How to unlock the Completed Act 4 on Insane achievement">2 guides</a></span><i class="flg-36000500"></i></div></li><li style="--t:15;--y:15;--w:0" id="15_15_0" class="w"><a class="title" data-af="63" href="/a10984/completed-act-3-on-insane-achievement#0">Completed Act 3 on Insane</a><p data-bf="30 - ">Complete Act 3 on Insane Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="130,855 tracked gamers (22% - TA Ratio = 2.10)"><span style="width: 22%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 13 Jul 11 at 14:43 - <a href="/a10984/completed-act-3-on-insane-achievement" title="How to unlock the Completed Act 3 on Insane achievement">3 guides</a></span><i class="flg-36000500"></i></div></li><li style="--t:14;--y:14;--w:0" id="14_14_0" class="w"><a class="title" data-af="60" href="/a10986/completed-act-2-on-insane-achievement#0">Completed Act 2 on Insane</a><p data-bf="30 - ">Complete Act 2 on Insane Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="141,835 tracked gamers (24% - TA Ratio = 2.02)"><span style="width: 24%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 13 Jul 11 at 02:06 - <a href="/a10986/completed-act-2-on-insane-achievement" title="How to unlock the Completed Act 2 on Insane achievement">2 guides</a></span><i class="flg-36000500"></i></div></li><li style="--t:30;--y:30;--w:0" id="30_30_0" class="w"><a class="title" data-af="35" href="/a9944/domination-achievement#0">Domination</a><p data-bf="20 - ">Complete 10 different co-op chapters as Dominic Santiago on any difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="188,714 tracked gamers (32% - TA Ratio = 1.75)"><span style="width: 32%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 13 Jul 11 at 00:06 - <a href="/a9944/domination-achievement" title="How to unlock the Domination achievement">2 guides</a></span><i class="flg-20000100"></i></div></li></ul><div class="dyn-lb"><div id="in-content_2" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:37;--y:37;--w:0" id="37_37_0" class="w"><a class="title" data-af="104" href="/a10964/dont-hurt-em-achievement#0">Don't Hurt 'Em</a><p data-bf="20 - ">Kill 100 enemies in ranked matches with the Hammer of Dawn</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="21,486 tracked gamers (4% - TA Ratio = 5.20)"><span style="width: 4%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 07 Jul 11 at 13:31 - <a href="/a10964/dont-hurt-em-achievement" title="How to unlock the Don't Hurt 'Em achievement">5 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:33;--y:33;--w:0" id="33_33_0" class="w"><a class="title" data-af="93" href="/a10965/fall-down-go-boom-achievement#0">Fall Down Go Boom</a><p data-bf="20 - ">Kill 100 enemies in ranked matches with the Boomshot</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="26,467 tracked gamers (5% - TA Ratio = 4.68)"><span style="width: 5%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 07 Jul 11 at 12:59 - <a href="/a10965/fall-down-go-boom-achievement" title="How to unlock the Fall Down Go Boom achievement">4 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:40;--y:40;--w:0" id="40_40_0" class="w"><a class="title" data-af="78" href="/a10974/capital-punishment-achievement#0">Capital Punishment</a><p data-bf="20 - ">Kill 100 enemies in ranked matches with an execution</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="37,932 tracked gamers (6% - TA Ratio = 3.91)"><span style="width: 6%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 04 Jul 11 at 19:05 - <a href="/a10974/capital-punishment-achievement" title="How to unlock the Capital Punishment achievement">5 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:39;--y:39;--w:0" id="39_39_0" class="w"><a class="title" data-af="81" href="/a10975/curb-appeal-achievement#0">Curb Appeal</a><p data-bf="20 - ">Kill 100 enemies in ranked matches with the curb stomp</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="34,809 tracked gamers (6% - TA Ratio = 4.08)"><span style="width: 6%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 28 Jun 11 at 20:15 - <a href="/a10975/curb-appeal-achievement" title="How to unlock the Curb Appeal achievement">5 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:32;--y:32;--w:0" id="32_32_0" class="w"><a class="title" data-af="44" href="/a10963/dont-you-die-on-me-achievement#0">Don't You Die On Me</a><p data-bf="10 - ">Revive 100 teammates in ranked matches</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="29,634 tracked gamers (5% - TA Ratio = 4.42)"><span style="width: 5%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 28 Jun 11 at 15:49 - <a href="/a10963/dont-you-die-on-me-achievement" title="How to unlock the Don't You Die On Me achievement">5 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:36;--y:36;--w:0" id="36_36_0" class="w"><a class="title" data-af="92" href="/a10971/i-spy-with-my-little-eye-achievement#0">I Spy with My Little Eye</a><p data-bf="20 - ">Kill 100 enemies in ranked matches with the Longshot</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="26,922 tracked gamers (5% - TA Ratio = 4.64)"><span style="width: 5%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 21 Jun 11 at 20:48 - <a href="/a10971/i-spy-with-my-little-eye-achievement" title="How to unlock the I Spy with My Little Eye achievement">6 guides</a></span><i class="flg-80840088"></i></div></li></ul><div class="dyn-lb"><div id="in-content_3" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:34;--y:34;--w:0" id="34_34_0" class="w"><a class="title" data-af="92" href="/a10966/pistolero-achievement#0">Pistolero</a><p data-bf="20 - ">Kill 100 enemies in ranked matches with a pistol</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="27,234 tracked gamers (5% - TA Ratio = 4.62)"><span style="width: 5%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 31 May 11 at 20:29 - <a href="/a10966/pistolero-achievement" title="How to unlock the Pistolero achievement">3 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:42;--y:42;--w:0" id="42_42_0" class="w"><a class="title" data-af="85" href="/a10970/the-money-shot-achievement#0">The Money Shot</a><p data-bf="20 - ">Kill 100 enemies in ranked matches with a headshot</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="31,624 tracked gamers (5% - TA Ratio = 4.28)"><span style="width: 5%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 17 May 11 at 21:19 - <a href="/a10970/the-money-shot-achievement" title="How to unlock the The Money Shot achievement">3 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:28;--y:28;--w:0" id="28_28_0" class="w"><a class="title" data-af="95" href="/a10973/a-series-of-tubes-achievement#0">A Series of Tubes</a><p data-bf="20 - ">Host and complete 50 ranked matches</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="25,545 tracked gamers (4% - TA Ratio = 4.77)"><span style="width: 4%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 05 May 11 at 21:53 - <a href="/a10973/a-series-of-tubes-achievement" title="How to unlock the A Series of Tubes achievement">6 guides</a></span><i class="flg-808400C8"></i></div></li><li style="--t:47;--y:47;--w:0" id="47_47_0" class="w"><a class="title" data-af="73" href="/a10976/cant-touch-me-achievement#0">Can't Touch Me</a><p data-bf="20 - ">Win 10 ranked matches without losing a round</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="42,688 tracked gamers (7% - TA Ratio = 3.68)"><span style="width: 7%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 01 May 11 at 21:05 - <a href="/a10976/cant-touch-me-achievement" title="How to unlock the Can't Touch Me achievement">5 guides</a></span><i class="flg-80800088"></i></div></li><li style="--t:46;--y:46;--w:0" id="46_46_0" class="w"><a class="title" data-af="115" href="/a10979/around-the-world-achievement#0">Around the World</a><p data-bf="30 - ">Win a ranked match on every versus map</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="39,230 tracked gamers (7% - TA Ratio = 3.84)"><span style="width: 7%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 01 May 11 at 21:05 - <a href="/a10979/around-the-world-achievement" title="How to unlock the Around the World achievement">3 guides</a></span><i class="flg-80000088"></i></div></li><li style="--t:45;--y:45;--w:0" id="45_45_0" class="w"><a class="title" data-af="66" href="/a10983/mix-it-up-achievement#0">Mix It Up</a><p data-bf="20 - ">Win a ranked match in every versus game type</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="51,860 tracked gamers (9% - TA Ratio = 3.34)"><span style="width: 9%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 01 May 11 at 20:43 - <a href="/a10983/mix-it-up-achievement" title="How to unlock the Mix It Up achievement">2 guides</a></span><i class="flg-80000088"></i></div></li></ul><div class="dyn-lb"><div id="in-content_4" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:27;--y:27;--w:0" id="27_27_0" class="w"><a class="title" data-af="60" href="/a10968/clusterluck-achievement#0">Clusterluck</a><p data-bf="20 - ">Kill 3 enemies at once 10 different times (on any difficulty)</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="63,863 tracked gamers (11% - TA Ratio = 3.01)"><span style="width: 11%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 29 Mar 11 at 12:41 - <a href="/a10968/clusterluck-achievement" title="How to unlock the Clusterluck achievement">18 guides</a></span><i class="flg-30800180"></i></div></li><li style="--t:35;--y:35;--w:0" id="35_35_0" class="w"><a class="title" data-af="95" href="/a10969/the-nuge-achievement#0">The Nuge</a><p data-bf="20 - ">Kill 100 enemies in ranked matches with the Torque Bow</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="25,321 tracked gamers (4% - TA Ratio = 4.79)"><span style="width: 4%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 08 Mar 11 at 20:01 - <a href="/a10969/the-nuge-achievement" title="How to unlock the The Nuge achievement">3 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:44;--y:44;--w:0" id="44_44_0" class="w"><a class="title" data-af="28" href="/a10985/dont-hate-the-player-achievement#0">Don't Hate the Player</a><p data-bf="10 - ">Finish with the highest points in a ranked match</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="69,583 tracked gamers (12% - TA Ratio = 2.88)"><span style="width: 12%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 08 Mar 11 at 19:23 - <a href="/a10985/dont-hate-the-player-achievement" title="How to unlock the Don't Hate the Player achievement">4 guides</a></span><i class="flg-80000088"></i></div></li><li style="--t:21;--y:21;--w:0" id="21_21_0" class="w"><a class="title" data-af="73" href="/a10978/for-the-fallen-achievement#0">For the Fallen</a><p data-bf="30 - ">Recover all of the COG tags (on any difficulty)</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="97,493 tracked gamers (17% - TA Ratio = 2.44)"><span style="width: 17%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 06 Mar 11 at 13:41 - <a href="/a10978/for-the-fallen-achievement" title="How to unlock the For the Fallen achievement">8 guides</a></span><i class="flg-31000100"></i></div></li><li style="--t:38;--y:38;--w:0" id="38_38_0" class="w"><a class="title" data-af="38" href="/a10977/its-a-massacre-achievement#0">It's a Massacre</a><p data-bf="10 - ">Kill 100 enemies in ranked matches with the Chainsaw</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="39,131 tracked gamers (7% - TA Ratio = 3.85)"><span style="width: 7%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 03 Mar 11 at 14:05 - <a href="/a10977/its-a-massacre-achievement" title="How to unlock the It's a Massacre achievement">3 guides</a></span><i class="flg-80840088"></i></div></li><li style="--t:41;--y:41;--w:0" id="41_41_0" class="w"><a class="title" data-af="126" href="/a10967/is-it-a-spider-achievement#0">Is It a Spider</a><p data-bf="30 - ">Kill 100 enemies in ranked matches with grenade tag</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="32,512 tracked gamers (6% - TA Ratio = 4.22)"><span style="width: 6%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 01 Mar 11 at 16:13 - <a href="/a10967/is-it-a-spider-achievement" title="How to unlock the Is It a Spider achievement">2 guides</a></span><i class="flg-80840088"></i></div></li></ul><div class="dyn-lb"><div id="in-content_5" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:43;--y:43;--w:0" id="43_43_0" class="w"><a class="title" data-af="17" href="/a10409/always-remember-your-first-achievement#0">Always Remember Your First</a><p data-bf="10 - ">Finish playing a versus ranked match</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="186,458 tracked gamers (32% - TA Ratio = 1.76)"><span style="width: 32%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 01 Mar 11 at 15:25 - <a href="/a10409/always-remember-your-first-achievement" title="How to unlock the Always Remember Your First achievement">3 guides</a></span><i class="flg-80000088"></i></div></li><li style="--t:0;--y:0;--w:0" id="0_0_0" class="w"><a class="title" data-af="10" href="/a9714/prison-breakout-achievement#0">Prison Breakout</a><p data-bf="10 - ">Completed tutorial level on any skill level</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="571,498 tracked gamers (98% - TA Ratio = 1.00)"><span style="width: 98%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9714/prison-breakout-achievement#oSolutions" title="How to unlock the Prison Breakout achievement">1 guide</a></span><i class="flg-30000100"></i></div></li><li style="--t:1;--y:1;--w:0" id="1_1_0" class="w"><a class="title" data-af="11" href="/a9721/completed-act-1-on-casual-achievement#0">Completed Act 1 on Casual</a><p data-bf="10 - ">Complete Act 1 on Casual Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="446,049 tracked gamers (76% - TA Ratio = 1.14)"><span style="width: 76%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9721/completed-act-1-on-casual-achievement#oSolutions" title="How to unlock the Completed Act 1 on Casual achievement">1 guide</a></span><i class="flg-3A000100"></i></div></li><li style="--t:2;--y:2;--w:0" id="2_2_0" class="w"><a class="title" data-af="12" href="/a9719/completed-act-2-on-casual-achievement#0">Completed Act 2 on Casual</a><p data-bf="10 - ">Complete Act 2 on Casual Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="397,225 tracked gamers (68% - TA Ratio = 1.20)"><span style="width: 68%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9719/completed-act-2-on-casual-achievement#oSolutions" title="How to unlock the Completed Act 2 on Casual achievement">1 guide</a></span><i class="flg-3A000100"></i></div></li><li style="--t:3;--y:3;--w:0" id="3_3_0" class="w"><a class="title" data-af="12" href="/a9718/completed-act-3-on-casual-achievement#0">Completed Act 3 on Casual</a><p data-bf="10 - ">Complete Act 3 on Casual Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="374,384 tracked gamers (64% - TA Ratio = 1.24)"><span style="width: 64%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9718/completed-act-3-on-casual-achievement#oSolutions" title="How to unlock the Completed Act 3 on Casual achievement">1 guide</a></span><i class="flg-3A000100"></i></div></li><li style="--t:4;--y:4;--w:0" id="4_4_0" class="w"><a class="title" data-af="12" href="/a9717/completed-act-4-on-casual-achievement#0">Completed Act 4 on Casual</a><p data-bf="10 - ">Complete Act 4 on Casual Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="351,104 tracked gamers (60% - TA Ratio = 1.28)"><span style="width: 60%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9717/completed-act-4-on-casual-achievement#oSolutions" title="How to unlock the Completed Act 4 on Casual achievement">1 guide</a></span><i class="flg-3A000100"></i></div></li></ul><div class="dyn-lb"><div id="in-content_6" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:5;--y:5;--w:0" id="5_5_0" class="w"><a class="title" data-af="13" href="/a9716/completed-act-5-on-casual-achievement#0">Completed Act 5 on Casual</a><p data-bf="10 - ">Complete Act 5 on Casual Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="336,285 tracked gamers (58% - TA Ratio = 1.31)"><span style="width: 58%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9716/completed-act-5-on-casual-achievement#oSolutions" title="How to unlock the Completed Act 5 on Casual achievement">1 guide</a></span><i class="flg-3A000100"></i></div></li><li style="--t:6;--y:6;--w:0" id="6_6_0" class="w"><a class="title" data-af="13" href="/a9715/mercenary-achievement#0">Mercenary</a><p data-bf="10 - ">Complete all acts on Casual Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="329,001 tracked gamers (56% - TA Ratio = 1.32)"><span style="width: 56%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9715/mercenary-achievement" title="How to unlock the Mercenary achievement">2 guides</a></span><i class="flg-3A000102"></i></div></li><li style="--t:7;--y:7;--w:0" id="7_7_0" class="w"><a class="title" data-af="28" href="/a10419/completed-act-1-on-hardcore-achievement#0">Completed Act 1 on Hardcore</a><p data-bf="20 - ">Complete Act 1 on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="278,081 tracked gamers (48% - TA Ratio = 1.44)"><span style="width: 48%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a10419/completed-act-1-on-hardcore-achievement#oSolutions" title="How to unlock the Completed Act 1 on Hardcore achievement">1 guide</a></span><i class="flg-3E000100"></i></div></li><li style="--t:8;--y:8;--w:0" id="8_8_0" class="w"><a class="title" data-af="30" href="/a10418/completed-act-2-on-hardcore-achievement#0">Completed Act 2 on Hardcore</a><p data-bf="20 - ">Complete Act 2 on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="245,378 tracked gamers (42% - TA Ratio = 1.53)"><span style="width: 42%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a10418/completed-act-2-on-hardcore-achievement#oSolutions" title="How to unlock the Completed Act 2 on Hardcore achievement">1 guide</a></span><i class="flg-3E000100"></i></div></li><li style="--t:19;--y:19;--w:0" id="19_19_0" class="w"><a class="title" data-af="13" href="/a10417/time-to-remember-achievement#0">Time to Remember</a><p data-bf="10 - ">Recover one-third of the COG tags (on any difficulty)</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="329,042 tracked gamers (56% - TA Ratio = 1.32)"><span style="width: 56%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a10417/time-to-remember-achievement" title="How to unlock the Time to Remember achievement">4 guides</a></span><i class="flg-31000100"></i></div></li><li style="--t:22;--y:22;--w:0" id="22_22_0" class="w"><a class="title" data-af="42" href="/a10420/my-love-for-you-is-like-a-truck-achievement#0">My Love for You Is Like a Truck</a><p data-bf="30 - ">Defeat a Berserker on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="288,334 tracked gamers (49% - TA Ratio = 1.41)"><span style="width: 49%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a10420/my-love-for-you-is-like-a-truck-achievement#oSolutions" title="How to unlock the My Love for You Is Like a Truck achievement">1 guide</a></span><i class="flg-3C000100"></i></div></li></ul><div class="dyn-lb"><div id="in-content_7" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:25;--y:25;--w:0" id="25_25_0" class="w"><a class="title" data-af="11" href="/a9720/zen-and-the-art-of-reloading-achievement#0">Zen and the Art of Reloading</a><p data-bf="10 - ">Perform 25 perfect active reloads (on any difficulty)</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="430,626 tracked gamers (74% - TA Ratio = 1.16)"><span style="width: 74%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9720/zen-and-the-art-of-reloading-achievement" title="How to unlock the Zen and the Art of Reloading achievement">2 guides</a></span><i class="flg-30800100"></i></div></li><li style="--t:26;--y:26;--w:0" id="26_26_0" class="w"><a class="title" data-af="23" href="/a9874/zen-and-the-art-part-2-achievement#0">Zen and the Art Part 2</a><p data-bf="20 - ">Perform 5 perfect active reloads in a row (on any difficulty)</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="420,631 tracked gamers (72% - TA Ratio = 1.17)"><span style="width: 72%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> Unlocked offline - <a href="/a9874/zen-and-the-art-part-2-achievement" title="How to unlock the Zen and the Art Part 2 achievement">4 guides</a></span><i class="flg-30000100"></i></div></li><li style="--t:13;--y:13;--w:0" id="13_13_0" class="w"><a class="title" data-af="57" href="/a10987/completed-act-1-on-insane-achievement#0">Completed Act 1 on Insane</a><p data-bf="30 - ">Complete Act 1 on Insane Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="159,035 tracked gamers (27% - TA Ratio = 1.91)"><span style="width: 27%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 19 May 08 at 18:55 - <a href="/a10987/completed-act-1-on-insane-achievement" title="How to unlock the Completed Act 1 on Insane achievement">2 guides</a></span><i class="flg-36000500"></i></div></li><li style="--t:20;--y:20;--w:0" id="20_20_0" class="w"><a class="title" data-af="33" href="/a10413/honorbound-achievement#0">Honor-Bound</a><p data-bf="20 - ">Recover two-thirds of the COG tags (on any difficulty)</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="204,081 tracked gamers (35% - TA Ratio = 1.68)"><span style="width: 35%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 19 May 08 at 17:35 - <a href="/a10413/honorbound-achievement" title="How to unlock the Honor-Bound achievement">4 guides</a></span><i class="flg-31000100"></i></div></li><li style="--t:12;--y:12;--w:0" id="12_12_0" class="w"><a class="title" data-af="34" href="/a10410/soldier-achievement#0">Soldier</a><p data-bf="20 - ">Complete all acts on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="194,596 tracked gamers (33% - TA Ratio = 1.72)"><span style="width: 33%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 18 May 08 at 15:49 - <a href="/a10410/soldier-achievement#oSolutions" title="How to unlock the Soldier achievement">1 guide</a></span><i class="flg-3E000100"></i></div></li><li style="--t:11;--y:11;--w:0" id="11_11_0" class="w"><a class="title" data-af="33" href="/a10411/completed-act-5-on-hardcore-achievement#0">Completed Act 5 on Hardcore</a><p data-bf="20 - ">Complete Act 5 on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="205,383 tracked gamers (35% - TA Ratio = 1.68)"><span style="width: 35%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 18 May 08 at 15:49 - <a href="/a10411/completed-act-5-on-hardcore-achievement#oSolutions" title="How to unlock the Completed Act 5 on Hardcore achievement">1 guide</a></span><i class="flg-3E000100"></i></div></li></ul><div class="dyn-lb"><div id="in-content_8" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:24;--y:24;--w:0" id="24_24_0" class="w"><a class="title" data-af="48" href="/a10412/a-dish-best-served-cold-achievement#0">A Dish Best Served Cold</a><p data-bf="30 - ">Defeat General RAAM on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="217,963 tracked gamers (37% - TA Ratio = 1.63)"><span style="width: 37%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 18 May 08 at 15:49 - <a href="/a10412/a-dish-best-served-cold-achievement" title="How to unlock the A Dish Best Served Cold achievement">8 guides</a></span><i class="flg-3C000100"></i></div></li><li style="--t:10;--y:10;--w:0" id="10_10_0" class="w"><a class="title" data-af="33" href="/a10414/completed-act-4-on-hardcore-achievement#0">Completed Act 4 on Hardcore</a><p data-bf="20 - ">Complete Act 4 on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="207,786 tracked gamers (36% - TA Ratio = 1.67)"><span style="width: 36%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 18 May 08 at 14:58 - <a href="/a10414/completed-act-4-on-hardcore-achievement#oSolutions" title="How to unlock the Completed Act 4 on Hardcore achievement">1 guide</a></span><i class="flg-3E000100"></i></div></li><li style="--t:29;--y:29;--w:0" id="29_29_0" class="w"><a class="title" data-af="14" href="/a9713/domcurious-achievement#0">Dom-curious</a><p data-bf="10 - ">Complete 1 co-op chapter as Dominic Santiago on any difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="282,420 tracked gamers (48% - TA Ratio = 1.43)"><span style="width: 48%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 18 May 08 at 10:22 - <a href="/a9713/domcurious-achievement" title="How to unlock the Dom-curious achievement">2 guides</a></span><i class="flg-20000100"></i></div></li><li style="--t:9;--y:9;--w:0" id="9_9_0" class="w"><a class="title" data-af="32" href="/a10415/completed-act-3-on-hardcore-achievement#0">Completed Act 3 on Hardcore</a><p data-bf="20 - ">Complete Act 3 on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="224,185 tracked gamers (38% - TA Ratio = 1.61)"><span style="width: 38%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 17 May 08 at 20:17 - <a href="/a10415/completed-act-3-on-hardcore-achievement#oSolutions" title="How to unlock the Completed Act 3 on Hardcore achievement">1 guide</a></span><i class="flg-3E000100"></i></div></li><li style="--t:23;--y:23;--w:0" id="23_23_0" class="w"><a class="title" data-af="46" href="/a10416/broken-fingers-achievement#0">Broken Fingers</a><p data-bf="30 - ">Defeat a Corpser on Hardcore Difficulty</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar" data-af="239,232 tracked gamers (41% - TA Ratio = 1.55)"><span style="width: 41%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 17 May 08 at 20:09 - <a href="/a10416/broken-fingers-achievement" title="How to unlock the Broken Fingers achievement">4 guides</a></span><i class="flg-3C000100"></i></div></li></ul><div class="pnl-hd no-pills no-pr game dlc">
+  <div class="info">
+    <div class="img"><i class="fa fa-download"></i><span>Add-on</span></div>
+    <h2><a href="/game/Gears-of-War/dlc/Hidden-Fronts-Multiplayer-Map-Pack-2">'Hidden Fronts' Multiplayer Map Pack 2</a></h2>
+    <div class="l l1">
+      <div title="Maximum TrueAchievement"><i class="tgn-icon ta-emb md"></i><span>335</span></div>
+      <div title="Maximum Gamerscore"><i class="tgn-icon ta-gs md invt"></i><span>150</span></div>
+      <div title="Maximum Achievements"><i class="fa fa-trophy"></i><span>5</span></div>
+    </div>
+    <div class="l l2"><div><span title="3.37 out of 5 from 205 votes"><i class="fa fa-star"></i><a id="aRateDLC_185" data-dlc-id="185"> rate...</a><div class="frm-sel"><select id="ddlGamerDLCRating_185" name="ddlGamerDLCRating_185" class=" dropdown cs-n">
+<option>-</option>
+<option value="5.0">5.0</option>
+<option value="4.5">4.5</option>
+<option value="4.0">4.0</option>
+<option value="3.5">3.5</option>
+<option value="3.0">3.0</option>
+<option value="2.5">2.5</option>
+<option value="2.0">2.0</option>
+<option value="1.5">1.5</option>
+<option value="1.0">1.0</option>
+<option value="0.5">0.5</option>
+</select>
+</div></span></div><div><span title="Played by 48,109 gamers"><i class="fa fa-user"></i>48,109</span></div><div><span title="Completed by 27,030 TrueAchievements gamers"><i class="fa fa-check"></i>27,030 (56%)</span></div><div><span title="Estimated time to unlock all achievements"><i class="fa fa-clock-o"></i>3-4h</span></div><div><a href="/game/Gears-of-War/dlc/Hidden-Fronts-Multiplayer-Map-Pack-2/difficulty" rel="nofollow" title="Difficulty: Medium (2.9) from 52 votes"><i class="fa fa-gamepad fa-difficulty-3"></i>Medium</a></div></div>
+  </div>
+  <div class="options"><span class="button menubutton dd-share"><i class="fa fa-share-alt"></i></span><a class="button  menubutton dd-ellipses" href="#" id="btnDLC_185" title="DLC"><span class="icon-button-arrow-down droparrow" id="btnDLC_185_DropArrow"></span><span>DLC</span></a><ul id="btnDLC_185_Options" style="display:none" class="menuitems">
+<li><a href="/submitdlcinformation.aspx"><img src="/images/icons/information.png" width="16" height="16" alt="Submit DLC info" title="Submit DLC info"><span>Submit DLC info</span></a>
+</li></ul>
+</div>
+  <div class="bg"><img src="/images/placeholder/thumb-ta.png" alt="'Hidden Fronts' Multiplayer Map Pack 2" title="'Hidden Fronts' Multiplayer Map Pack 2" fetchpriority="high" width="450" height="175"></div>
+</div><ul class="ach-panels"><li style="--t:6;--y:56;--w:0" id="6_56_0" class="w"><a class="title" data-af="69" href="/a10959/all-that-juice-achievement#0">All That Juice</a><p data-bf="30 - ">Win 20 multiplayer matches of 3+ rounds in any game type on the Process multiplayer map</p><span class="sms2 l tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="30,864 tracked gamers (64% - TA Ratio = 2.32)"><span style="width: 64%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 28 Jun 11 at 18:06 - <a href="/a10959/all-that-juice-achievement" title="How to unlock the All That Juice achievement">4 guides</a></span><i class="flg-20800080"></i></div></li></ul><div class="dyn-lb"><div id="in-content_9" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:4;--y:54;--w:0" id="4_54_0" class="w"><a class="title" data-af="69" href="/a10957/mind-the-gap-achievement#0">Mind the Gap</a><p data-bf="30 - ">Win 20 multiplayer matches of 3+ rounds in any game type on the Subway multiplayer map</p><span class="sms2 l tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="31,051 tracked gamers (65% - TA Ratio = 2.31)"><span style="width: 65%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 28 Jun 11 at 13:03 - <a href="/a10957/mind-the-gap-achievement" title="How to unlock the Mind the Gap achievement">5 guides</a></span><i class="flg-20800080"></i></div></li><li style="--t:2;--y:52;--w:0" id="2_52_0" class="w"><a class="title" data-af="57" href="/a10962/you-down-with-epic-achievement#0">You Down With E.P.I.C?</a><p data-bf="30 - ">Win a multiplayer match of 3+ rounds in any game type on 6 different downloadable maps</p><span class="sms2 l tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="46,209 tracked gamers (96% - TA Ratio = 1.90)"><span style="width: 96%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 28 Jun 11 at 12:06 - <a href="/a10962/you-down-with-epic-achievement" title="How to unlock the You Down With E.P.I.C? achievement">2 guides</a></span><i class="flg-200000A0"></i></div></li><li style="--t:5;--y:55;--w:0" id="5_55_0" class="w"><a class="title" data-af="72" href="/a10960/purdy-mouth-achievement#0">Purdy Mouth</a><p data-bf="30 - ">Win 20 multiplayer matches of 3+ rounds in any game type on the Bullet Marsh multiplayer map</p><span class="sms2 l tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="28,588 tracked gamers (59% - TA Ratio = 2.41)"><span style="width: 59%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 28 Jun 11 at 11:53 - <a href="/a10960/purdy-mouth-achievement" title="How to unlock the Purdy Mouth achievement">4 guides</a></span><i class="flg-20800080"></i></div></li><li style="--t:3;--y:53;--w:0" id="3_53_0" class="w"><a class="title" data-af="68" href="/a10958/green-thumb-achievement#0">Green Thumb</a><p data-bf="30 - ">Win 20 multiplayer matches of 3+ rounds in any game type on the Garden multiplayer map</p><span class="sms2 l tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="31,826 tracked gamers (66% - TA Ratio = 2.29)"><span style="width: 66%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 15 Apr 11 at 14:28 - <a href="/a10958/green-thumb-achievement" title="How to unlock the Green Thumb achievement">4 guides</a></span><i class="flg-20800080"></i></div></li></ul><div class="pnl-hd no-pills no-pr game dlc">
+  <div class="info">
+    <div class="img"><i class="fa fa-download"></i><span>Update</span></div>
+    <h2><a href="/game/Gears-of-War/dlc/Title-Update">Title Update</a></h2>
+    <div class="l l1">
+      <div title="Maximum TrueAchievement"><i class="tgn-icon ta-emb md"></i><span>530</span></div>
+      <div title="Maximum Gamerscore"><i class="tgn-icon ta-gs md invt"></i><span>100</span></div>
+      <div title="Maximum Achievements"><i class="fa fa-trophy"></i><span>3</span></div>
+    </div>
+    <div class="l l2"><div><span title="3.24 out of 5 from 188 votes"><i class="fa fa-star"></i><a id="aRateDLC_186" data-dlc-id="186"> rate...</a><div class="frm-sel"><select id="ddlGamerDLCRating_186" name="ddlGamerDLCRating_186" class=" dropdown cs-n">
+<option>-</option>
+<option value="5.0">5.0</option>
+<option value="4.5">4.5</option>
+<option value="4.0">4.0</option>
+<option value="3.5">3.5</option>
+<option value="3.0">3.0</option>
+<option value="2.5">2.5</option>
+<option value="2.0">2.0</option>
+<option value="1.5">1.5</option>
+<option value="1.0">1.0</option>
+<option value="0.5">0.5</option>
+</select>
+</div></span></div><div><span title="Played by 34,326 gamers"><i class="fa fa-user"></i>34,326</span></div><div><span title="Completed by 13,991 TrueAchievements gamers"><i class="fa fa-check"></i>13,991 (41%)</span></div><div><span title="Estimated time to unlock all achievements"><i class="fa fa-clock-o"></i>10-12h</span></div><div><a href="/game/Gears-of-War/dlc/Title-Update/difficulty" rel="nofollow" title="Difficulty: Medium (2.9) from 51 votes"><i class="fa fa-gamepad fa-difficulty-3"></i>Medium</a></div></div>
+  </div>
+  <div class="options"><span class="button menubutton dd-share"><i class="fa fa-share-alt"></i></span><a class="button  menubutton dd-ellipses" href="#" id="btnDLC_186" title="DLC"><span class="icon-button-arrow-down droparrow" id="btnDLC_186_DropArrow"></span><span>DLC</span></a><ul id="btnDLC_186_Options" style="display:none" class="menuitems">
+<li><a href="/submitdlcinformation.aspx"><img src="/images/icons/information.png" width="16" height="16" alt="Submit DLC info" title="Submit DLC info"><span>Submit DLC info</span></a>
+</li></ul>
+</div>
+  <div class="bg"><img src="/images/placeholder/thumb-ta.png" alt="Title Update" title="Title Update" fetchpriority="high" width="450" height="175"></div>
+</div><ul class="ach-panels"><li style="--t:49;--y:49;--w:0" id="49_49_0" class="w"><a class="title" data-af="255" href="/a15398/this-is-annex-achievement#0">THIS! IS! ANNEX!</a><p data-bf="40 - ">Complete 100 multiplayer matches of 3+ rounds in Annex and capture 3 objectives in each match</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="14,292 tracked gamers (2% - TA Ratio = 6.37)"><span style="width: 2%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 17 Jul 11 at 11:50 - <a href="/a15398/this-is-annex-achievement" title="How to unlock the THIS! IS! ANNEX! achievement">4 guides</a></span><i class="flg-20840080"></i></div></li><li style="--t:1;--y:51;--w:0" id="1_51_0" class="w"><a class="title" data-af="124" href="/a10961/nub-pwn3r-achievement#0">Nub Pwn3r</a><p data-bf="30 - ">Win 20 rounds of multiplayer matches in Annex by shutting out the opposing team</p><span class="sms2 l tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="33,598 tracked gamers (6% - TA Ratio = 4.15)"><span style="width: 6%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 13 Jul 11 at 15:25 - <a href="/a10961/nub-pwn3r-achievement" title="How to unlock the Nub Pwn3r achievement">3 guides</a></span><i class="flg-20800080"></i></div></li></ul><div class="dyn-lb"><div id="in-content_10" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:0;--y:50;--w:0" id="0_50_0" class="w"><a class="title" data-af="151" href="/a14426/inconceivable-achievement#0">Inconceivable!</a><p data-bf="30 - ">Win 20 rounds of multiplayer matches in Annex by fewer than 5 points</p><span class="sms2 l tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="22,833 tracked gamers (4% - TA Ratio = 5.04)"><span style="width: 4%;"></span></div><div class="info"><span class="lock u"><i class="fa fa-unlock-alt fa-fw"></i> 12 Jul 11 at 13:57 - <a href="/a14426/inconceivable-achievement" title="How to unlock the Inconceivable! achievement">5 guides</a></span><i class="flg-20800080"></i></div></li></ul></article><section><div class="faq"><div class="block">Gears of War Achievements FAQ</div><ul><li><div class="q">How many achievements are there in Gears of War?</div><div class="a"><span>There are 57 achievements in Gears of War, worth a total of 1,250 Gamerscore. <br> You can view the full list of <a href="https://www.trueachievements.com/game/Gears-of-War/achievements" title="Gears of War achievements">Gears of War achievements here</a>.</span></div></li><li><div class="q">Is Gears of War on Game Pass?</div><div class="a"><span>Yes, Gears of War is currently available on Xbox Game Pass.</span></div></li><li><div class="q">When did Gears of War release on Xbox?</div><div class="a"><span>Gears of War was released on November 17th, 2006.</span></div></li><li><div class="q">How long does it take to complete all the achievements in Gears of War?</div><div class="a"><span>It takes between 150 and 200 hours to complete the base game achievements in Gears of War. You can find a full guide to unlocking all of the achievements in the <a href="https://www.trueachievements.com/game/Gears-of-War/walkthrough">Gears of War walkthrough</a>.</span></div></li></ul></div></section></main></div></div></form>
+  </body>
+</html>

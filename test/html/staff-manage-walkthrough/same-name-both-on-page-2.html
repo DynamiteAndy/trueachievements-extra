@@ -1,0 +1,515 @@
+<!--
+  https://www.trueachievements.com/staff/walkthrough/managewalkthrough.aspx?walkthroughid=4543, captured 2026-12-14, as the server sent it (before the site's scripts).
+  Area 86 (walkthrough 4543, In progress), as the server sends it, with both of the game's "Inside the Converter" on page 2 (309445, 309449) and 309449 on page 3 too; First Steps (309453) is on pages 2 and 3, so the table lists five rows. Condensed to the selected walkthrough row, the walkthrough details (name, status, pages), and the achievements, games and gamers panels; hrefs kept as written for the postbacks carrying the walkthrough and page ids.
+  Site CSS: the 162 of its 2519 rules that match (both themes), each with only its selectors that match; fonts and animations whole.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  Attributes kept as the site wrote them: href.
+  Other gamers given stand-ins: the overseer in the gamers list and the Created by field, both Gamer 1 (very likely the same gamer), the preview's stand-in.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta na" */
+select, input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+input[type="text"].readonly { color: rgb(153, 153, 153); background: rgb(252, 252, 252); border: 1px solid rgb(204, 204, 204); cursor: not-allowed; }
+@media (min-width: 576px) {
+  select { max-width: 350px; }
+  input[type="text"] { max-width: 250px; }
+  input[type="text"].cs-vl { max-width: 400px; }
+}
+.page[data-theme="dark"] input, .page[data-theme="dark"] select { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] { background: rgb(255, 255, 255); z-index: 9000; padding: 1rem; box-sizing: border-box; overflow-y: auto; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 0px 10rem; margin: 2rem; text-align: left; }
+.page[data-theme="dark"] ul[id$="_Options"] { background: rgb(40, 40, 40); }
+ul[id$="_Options"] > li { display: flex; align-items: center; padding: 0.5rem; }
+ul[id$="_Options"] > li, ul[id$="_Options"] > li a { display: block; font-size: 1.4rem; font-weight: normal; }
+ul[id$="_Options"] > li a { color: rgb(10, 85, 140); }
+.page[data-theme="dark"] ul[id$="_Options"] > li a { color: rgb(76, 173, 219); }
+ul[id$="_Options"] > li > a { display: flex; align-items: flex-start; }
+ul[id$="_Options"] > li a > img { margin-right: 1rem; }
+ul[id$="_Options"] > li a > img { margin-top: 2px; }
+ul[id$="_Options"] > li a > span { display: inline-block; text-align: left; }
+@media (max-width: 576px) {
+  ul[id$="_Options"] { position: fixed !important; inset: 0px !important; }
+}
+@media (min-width: 576px) {
+  ul[id$="_Options"] { overflow-y: hidden; padding: 1rem; box-shadow: none; margin: 0px; border: 1px solid rgb(204, 204, 204); position: absolute !important; }
+  .page[data-theme="dark"] ul[id$="_Options"] { border-color: rgb(85, 85, 85); }
+  ul[id$="_Options"] { border-radius: 5px; min-width: 175px; }
+  ul[id$="_Options"] > li { display: block; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+.button img { margin-right: 3px; position: relative; top: -1px; }
+div.buttons { padding-top: 5px; margin-bottom: 10px; display: block; text-align: right; }
+div.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+.readonly { background-color: rgb(255, 247, 229); }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+body { min-width: 1200px !important; padding-top: 0px !important; }
+main.no-aside { box-sizing: border-box; }
+body, main { height: 100%; }
+div.page { height: 100%; }
+main { box-sizing: border-box; min-height: 3000px !important; }
+td { padding: 0px; }
+div.datalist { padding: 0px; background-color: rgb(255, 255, 255); border: 1px solid rgb(96, 158, 204); margin-bottom: 5px; margin-top: 3px; }
+div.datalist table.header td { background-color: rgb(248, 248, 248); height: 17px; color: rgb(34, 34, 34); font-weight: bold; border-bottom: 1px solid rgb(96, 158, 204); }
+div.datalist table.header td a { color: rgb(34, 34, 34); font-weight: bold; text-decoration: none; }
+div.datalist table.dl tr { height: 17px; }
+div.datalist table.dl tr td { border-bottom: 1px solid rgb(221, 221, 221); }
+div.datalist table.dl tr td.dlop { margin: 0px; padding: 0px; }
+div.datalist table.dl tr td.dlop a img { padding: 1px 0px 0px 1px; }
+div.datalist table.header a:hover { text-decoration: underline; }
+div.datalist td.point { width: 15px; background-color: rgb(255, 255, 255); }
+div.datalist .dropdown { margin-bottom: 0px; }
+div.datalist table.dl td { background-color: rgb(255, 255, 255); }
+div.datalist table.dl tr.selected td { background-color: rgb(255, 247, 229); }
+.page[data-theme="dark"] div.datalist table.dl tr.selected td { background-color: rgb(0, 0, 0) !important; }
+div.datalist table.dl tr td.dlop, div.datalist table.dl tr td.reorder, div.datalist table.dl tr.selected .dlop { background-color: rgb(255, 250, 205); }
+div.datalist table.dl tr td.plain { background-color: rgb(255, 255, 255); }
+div.datalist table.dl tr.selected td.plain { background-color: rgb(255, 247, 229); }
+div.datalist table.dl td.dlop a { padding-left: 2px; }
+div.datalist div.scroll { overflow: auto scroll; }
+div.datalist div.scroll table.dl tr.selected td.point { background-image: url("/images/admin/datapoint.gif"); background-repeat: no-repeat; background-position: 4px 5px; }
+.controlholder { background-color: rgb(234, 234, 245); box-sizing: border-box; border-radius: 5px 5px 0px 0px; box-shadow: rgb(0, 0, 0) 0px 8px 6px -6px; margin-bottom: 10px; margin-right: 10px; display: inline-block; min-width: 200px; vertical-align: top; font-size: 11px; }
+.controlholder div.title { line-height: 17px; color: rgb(34, 34, 34); font-size: 8pt; font-weight: bold; background-color: rgb(205, 208, 228); padding: 2px 10px 0px; border-radius: 5px 5px 0px 0px; }
+.controlholder .content { border-top: 1px solid rgb(51, 102, 153); padding: 8px; }
+.controlholder textarea, .controlholder input, .controlholder select, .controlholder label { font-size: 11px; }
+.controlholder label { display: inline-block; width: 120px; padding-top: 5px; vertical-align: top; }
+.controlholder .cs-vl { width: 300px; }
+.controlholder .cs-n { width: 140px; }
+.controlholder .cs-vs { width: 40px; }
+.controlholder select { width: 160px; }
+.controlholder input.checkbox { position: relative; top: 8px; margin-bottom: 15px; }
+.controlholder .buttons { text-align: right; margin-bottom: 0px; }
+.controlholder .readonly { background-color: rgb(255, 234, 232) !important; color: rgb(51, 51, 51); }
+div.formpanel { margin: 5px; padding: 5px; border: 1px solid rgb(221, 221, 221); background-color: rgb(255, 255, 255); }
+#divWalkthroughHolder { position: relative; height: 550px; margin-top: 0px; }
+#chWalkthroughs { position: absolute; top: 10px; left: 0px; width: 255px; }
+#chWalkthroughs #lstWalkthroughID .scroll { height: 420px; }
+#chWalkthroughs #lstWalkthroughID .c1 { width: 185px; }
+#chWalkthroughAchievements { position: absolute; top: 10px; left: 790px; width: 350px; }
+#chWalkthroughAchievements #lstWalkthroughAchievementID .c1 { width: 170px; }
+#chWalkthroughAchievements #lstWalkthroughAchievementID .c2 { width: 50px; }
+#chWalkthroughAchievements #lstWalkthroughAchievementID .c3 { width: 30px; }
+#chWalkthroughAchievements #lstWalkthroughAchievementID .scroll { height: 110px; }
+#chWalkthroughGames { position: absolute; top: 210px; left: 790px; width: 350px; }
+#chWalkthroughGames #lstWalkthroughGames .c1 { width: 200px; }
+#chWalkthroughGames #lstWalkthroughGames .c2 { width: 40px; }
+#chWalkthroughGames #lstWalkthroughGames .scroll { height: 85px; }
+#chWalkthroughGamers { position: absolute; top: 410px; left: 790px; width: 350px; }
+#chWalkthroughGamers #lstWalkthroughGamers .c1 { width: 120px; }
+#chWalkthroughGamers #lstWalkthroughGamers .c2 { width: 150px; }
+#chWalkthroughGamers #lstWalkthroughGamers .c3 { width: 40px; }
+#chWalkthroughGamers #lstWalkthroughGamers .scroll { height: 120px; }
+#chEditWalkthrough { position: absolute; top: 10px; left: 270px; width: 500px; }
+#chEditWalkthrough #lstWalkthroughPages .c1 { width: 50px; }
+#chEditWalkthrough #lstWalkthroughPages .c2 { width: 300px; }
+#chEditWalkthrough #lstWalkthroughPages .c3 { width: 80px; }
+#chEditWalkthrough #lstWalkthroughPages .c4 { width: 16px; }
+#chEditWalkthrough #lstWalkthroughPages .c5 { width: 40px; }
+#chEditWalkthrough #lstWalkthroughPages .scroll { height: 150px; }
+#chEditWalkthrough #lstWalkthroughPages .scroll .reorder > select { width: 50px; height: 25px; margin: 0.5rem 1rem; padding-top: 0px; padding-bottom: 0px; }
+#chEditWalkthrough div.buttons { margin-bottom: 0px; }
+.controlholder .datalist { max-height: none; overflow-y: visible; }
+.admin-page { position: relative; }
+.admin-page select, .admin-page textarea, .admin-page input[type="text"] { height: 30px; padding: 4px 6px; margin-bottom: 10px; font-size: 1.3rem; color: rgb(51, 51, 51); border-radius: 4px; vertical-align: middle; }
+.admin-page select, .admin-page input[type="text"] { line-height: 30px; }
+.admin-page textarea { height: auto; }
+.admin-page a.button { font-size: 1.2rem; }
+.admin-page a.button.menubutton + ul[id$="_Options"] { min-width: 250px; }
+.admin-page a.button.menubutton + ul[id$="_Options"] > li, .admin-page a.button.menubutton + ul[id$="_Options"] > li a { font-size: 1.2rem; }
+.page[data-theme="dark"] .controlholder { background-color: rgb(34, 34, 34); border: 1px solid rgb(153, 153, 153); box-shadow: none; }
+.page[data-theme="dark"] .controlholder div.title, .page[data-theme="dark"] .controlholder div.total { background-color: rgb(17, 17, 17); border-bottom: 1px solid rgb(170, 170, 170); color: rgb(255, 255, 255) !important; }
+.page[data-theme="dark"] .controlholder .readonly { background-color: rgb(48, 0, 0) !important; }
+.page[data-theme="dark"] div.datalist table.dl tr td { background-color: rgb(34, 34, 34); border-bottom-width: medium !important; border-bottom-style: none !important; border-bottom-color: currentcolor !important; }
+.page[data-theme="dark"] div.datalist table.header td { background-color: rgb(51, 51, 51); color: inherit; }
+.page[data-theme="dark"] div.datalist div.scroll { background-color: rgb(34, 34, 34); }
+.page[data-theme="dark"] .formpanel { background-color: rgb(34, 34, 34); }
+.controlholder .button { vertical-align: top; }
+a.button, a.button.menubutton { background-color: rgb(1, 51, 125) !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+a { background-color: transparent; }
+strong { font-weight: 600; }
+img { border-style: none; }
+input, select, textarea { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+select { text-transform: none; }
+textarea { overflow: auto; }
+[type="checkbox"] { box-sizing: border-box; padding: 0px; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page > .main > main.no-aside { overflow-x: auto; max-width: none; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main.no-aside { grid-template-columns: 1fr; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, select, textarea { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+table { margin: 0px; width: 100%; border-collapse: collapse; border-spacing: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+.clearboth { clear: both; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+.readonly { background-color: rgb(255, 247, 229); }
+input[type="checkbox"] { height: 16px; width: 16px; }
+textarea { width: 100%; box-sizing: border-box; border: 1px solid rgb(204, 204, 204); border-radius: 0px 0px 3px 3px; padding: 1rem; min-height: 60px; resize: vertical; }
+.page[data-theme="dark"] textarea { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+@media (min-width: 576px) {
+  select { max-width: 350px; }
+}
+@media (min-width: 768px) {
+  input[type="checkbox"] { height: auto; width: auto; }
+}
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/staff/walkthrough/managewalkthrough.aspx?walkthroughid=4543" id="frm"><div class="page ta" data-pt="walkthroughadmin" data-theme="dark" data-ach="accentuate"><div class="main middle no-aside"><main class="no-aside"><div class="admin-page"><div id="divWalkthroughHolder"><!-- Edit Form --><div id="chWalkthroughs" class="controlholder"><div class="content"><div id="lstWalkthroughID" class="datalist"><div class="scroll" id="scrolllstWalkthroughID"><table class="dl"><tbody><tr class="selected" id="lstWalkthroughIDselectedrow">
+<td class="point"></td>
+<td class="c1">
+<a href="javascript:Postback('lstWalkthroughIDE','4543')">Area 86</a>
+</td>
+<td class="dlop plain"></td>
+</tr></tbody></table></div></div></div></div><!-- Edit Form --><div id="chEditWalkthrough" class="controlholder">
+<div class="title">Walkthrough Details</div>
+<div class="content">
+
+		            
+			        
+		            <div><label>Name</label><input type="text" name="txtWalkthroughName" id="txtWalkthroughName" value="Area 86" class="textbox cs-vl" maxlength="50"></div>
+                    
+		            
+                    
+                    
+                                        
+                    <div id="divPages">
+                        <div><label>Status</label><input type="text" name="txtStatus" id="txtStatus" value="In progress" class="textbox cs-n readonly" readonly="readonly" maxlength="30"></div>
+
+                        <div id="divNeedsImprovement" style="display: flex">
+                            <div>
+                                <label>Needs improvement</label>
+                                <input type="checkbox" class="checkbox" name="chkNeedsImprovement" id="chkNeedsImprovement" value="True">
+                            </div>
+                            <div style="margin-left:10rem;">
+                                <label>Being improved</label>
+                                <input type="checkbox" class="checkbox" name="chkBeingImproved" id="chkBeingImproved" value="True">
+                            </div>
+                        </div>
+                        
+                        <div><label>Created by</label><input type="text" name="txtCreatedByGamerTag" id="txtCreatedByGamerTag" value="Gamer 1" class="textbox cs-n readonly" readonly="readonly"></div>
+		                <div><label>Created on</label><input type="text" name="txtCreatedOn" id="txtCreatedOn" value="10 December 26 at 00:01" class="textbox cs-n readonly" readonly="readonly"></div>
+                        <div><label>Port of</label><select id="sddPortOfWalkthroughID" name="sddPortOfWalkthroughID" class=""><option value="0"></option></select></div>
+                        
+                        
+
+                        <div><label>Difficulty</label><select id="asdDifficultyID" name="asdDifficultyID" class="dropdown cs-n">
+<option></option>
+<option value="1">Very easy</option>
+<option value="2">Moderately easy</option>
+<option value="3">Average difficulty</option>
+<option value="4">Moderately challenging</option>
+<option value="5">Very challenging</option>
+</select>
+</div>
+                        
+                        <div class="formpanel">
+                            <div style="float:right;width:160px;">Please note that these figures are to get all the achievements you have added to the walkthrough</div>
+                        <div><label>Playthroughs required</label><input type="text" name="txtPlaythroughsRequired" id="txtPlaythroughsRequired" value="0" class="textbox cs-vs"></div>
+                        <div><label>Completion time </label><input type="text" name="txtEstimatedShortestTime" id="txtEstimatedShortestTime" value="0" class="textbox cs-vs"> to <input type="text" name="txtEstimatedLongestTime" id="txtEstimatedLongestTime" value="0" class="textbox cs-vs"> hours</div>
+                        <div><label>% complete </label><input type="text" name="txtWalkthroughCompletionPercentage" id="txtWalkthroughCompletionPercentage" value="0" class="textbox cs-vs"></div>
+                        </div>
+
+                        <div class="formpanel" style="position:relative">
+                            <span style="position:absolute;right:10px;top:10px;text-transform:uppercase;background-color:orangered;color:#fff;padding:2px 4px;border-radius:5px;font-size:7pt;font-weight:bold">beta</span>
+                            <div><label>Single pager</label><input type="checkbox" class="checkbox" name="chkSinglePageWalkthrough" id="chkSinglePageWalkthrough" value="True"></div>
+                            <div><label>Embed summary in page 1</label><input type="checkbox" class="checkbox" name="chkEmbedSummaryInPage1" id="chkEmbedSummaryInPage1" value="True" disabled="disabled"></div>
+                            <div><label>Override meta desc</label><textarea id="txtOverrideMetaDescription" name="txtOverrideMetaDescription" rows="2" cols="200" class="textbox cs-vl textarea textarea expandable" maxlength="300"></textarea></div>
+                        </div>
+                        
+                        
+
+		                <label><strong>Pages</strong></label>
+	                    <div class="clearboth"> </div>
+    		            
+	                    <div id="lstWalkthroughPages" class="datalist">
+<table class="header">
+<tbody><tr>
+<td class="point">&nbsp;</td>
+ <td class="c1">Page</td>
+ <td class="c2">Name</td>
+ <td class="c3">Modified</td>
+ <td class="c4"> </td>
+<td class="c5">&nbsp;</td>
+</tr>
+</tbody></table>
+<div class="scroll" id="scrolllstWalkthroughPages">
+<table class="dl">
+<tbody><tr>
+<td class="point"></td>
+<td class="c1">
+<a href="javascript:Postback('lstWalkthroughPagesE','29225')">1</a>
+</td>
+<td class="c2">
+<a href="javascript:Postback('lstWalkthroughPagesE','29225')">Walkthrough overview</a>
+</td>
+<td class="c3">
+<a href="javascript:Postback('lstWalkthroughPagesE','29225')">12/12/2026</a>
+</td>
+<td class="c4">
+<a href="/staff/walkthrough/editwalkthroughpage.aspx?walkthroughpageid=29225" title="Edit page"><img src="/images/icons/editpage.png"></a></td>
+<td class="reorder"><select id="lstWalkthroughPagesOrder_29225" name="lstWalkthroughPagesOrder_29225" class=" dropdown cs-n">
+<option></option>
+<option value="1" selected="selected">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+</select>
+</td>
+<td class="dlop"><a href="javascript:Postback('lstWalkthroughPagesD','29225',true)"><img src="/images/Delete.gif" alt="Delete Item"></a>
+</td>
+</tr>
+<tr>
+<td class="point"></td>
+<td class="c1">
+<a href="javascript:Postback('lstWalkthroughPagesE','29226')">2</a>
+</td>
+<td class="c2">
+<a href="javascript:Postback('lstWalkthroughPagesE','29226')">General hints and tips</a>
+</td>
+<td class="c3">
+<a href="javascript:Postback('lstWalkthroughPagesE','29226')">14/12/2026</a>
+</td>
+<td class="c4">
+<a href="/staff/walkthrough/editwalkthroughpage.aspx?walkthroughpageid=29226" title="Edit page"><img src="/images/icons/editpage.png"></a></td>
+<td class="reorder"><select id="lstWalkthroughPagesOrder_29226" name="lstWalkthroughPagesOrder_29226" class=" dropdown cs-n">
+<option></option>
+<option value="1">1</option>
+<option value="2" selected="selected">2</option>
+<option value="3">3</option>
+</select>
+</td>
+<td class="dlop"><a href="javascript:Postback('lstWalkthroughPagesD','29226',true)"><img src="/images/Delete.gif" alt="Delete Item"></a>
+</td>
+</tr>
+<tr>
+<td class="point"></td>
+<td class="c1">
+<a href="javascript:Postback('lstWalkthroughPagesE','29227')">3</a>
+</td>
+<td class="c2">
+<a href="javascript:Postback('lstWalkthroughPagesE','29227')">Story walkthrough</a>
+</td>
+<td class="c3">
+<a href="javascript:Postback('lstWalkthroughPagesE','29227')">14/12/2026</a>
+</td>
+<td class="c4">
+<a href="/staff/walkthrough/editwalkthroughpage.aspx?walkthroughpageid=29227" title="Edit page"><img src="/images/icons/editpage.png"></a></td>
+<td class="reorder"><select id="lstWalkthroughPagesOrder_29227" name="lstWalkthroughPagesOrder_29227" class=" dropdown cs-n">
+<option></option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3" selected="selected">3</option>
+</select>
+</td>
+<td class="dlop"><a href="javascript:Postback('lstWalkthroughPagesD','29227',true)"><img src="/images/Delete.gif" alt="Delete Item"></a>
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+
+		            </div>		            
+		            
+		            
+		            
+		            <div class="buttons">
+                        <a class="button  menubutton" href="#" id="btnWalkthrough" title="Action"><span class="icon-button-arrow-down droparrow" id="btnWalkthrough_DropArrow"></span>Action</a><ul id="btnWalkthrough_Options" style="display:none" class="menuitems">
+<li><a href="javascript:Postback('btnAddPage')"><img src="/images/icons/addtotrophycasesmall.png" width="16" height="16" alt="Add page" title="Add page"><span>Add page</span></a>
+</li><li><a href="javascript:Postback('btnPreview')"><img src="/images/icons/previewwalkthrough.png" width="16" height="16" alt="Preview" title="Preview"><span>Preview</span></a>
+</li><li><a href="javascript:Postback('btnViewContent')"><img src="/images/icons/previewwalkthrough.png" width="16" height="16" alt="View and edit content" title="View and edit content"><span>View and edit content</span></a>
+</li><li><a href="javascript:Postback('btnClearCache')"><img src="/images/icons/refresh.png" width="16" height="16" alt="Clear Cache" title="Clear Cache"><span>Clear Cache</span></a>
+</li></ul>
+       
+
+		                
+                        
+                        
+                        
+                        
+                        <a class="button " href="#" id="btnReadyForReview" title="Ready for review"><img src="/images/icons/eye.png" alt="Ready for review" title="Ready for review" width="16" height="16">Ready for review</a>
+                        <a class="button " href="#" id="btnCancel" title="Cancel"><img src="/images/icons/cancel.png" alt="Cancel" title="Cancel" width="16" height="16">Cancel</a>
+                        <a class="button " href="#" id="btnSave" title="Save"><img src="/images/icons/save.png" alt="Save" title="Save" width="16" height="16">Save</a>
+					    
+			        </div>
+                    
+			      </div>
+</div><!-- Edit Form --><div id="chWalkthroughAchievements" class="controlholder">
+<div class="title">Achievements</div>
+<div class="content">
+
+			        <div id="lstWalkthroughAchievementID" class="datalist">
+<table class="header">
+<tbody><tr>
+<td class="point">&nbsp;</td>
+ <td class="c1"><a href="javaScript:Postback('lstWalkthroughAchievementIDH','AchievementName');">Achievements</a></td>
+ <td class="c2"><a href="javaScript:Postback('lstWalkthroughAchievementIDH','WalkthroughPageOrder');">Page</a></td>
+<td class="c3">&nbsp;</td>
+</tr>
+</tbody></table>
+<div class="scroll" id="scrolllstWalkthroughAchievementID">
+<table class="dl">
+<tbody><tr>
+<td class="point"></td>
+<td class="c1">
+First Steps</td>
+<td class="c2">
+2</td>
+<td class="dlop plain"></td>
+</tr>
+<tr>
+<td class="point"></td>
+<td class="c1">
+Inside the Converter</td>
+<td class="c2">
+2</td>
+<td class="dlop plain"></td>
+</tr>
+<tr>
+<td class="point"></td>
+<td class="c1">
+Inside the Converter</td>
+<td class="c2">
+2</td>
+<td class="dlop plain"></td>
+</tr>
+<tr>
+<td class="point"></td>
+<td class="c1">
+Inside the Converter</td>
+<td class="c2">
+3</td>
+<td class="dlop plain"></td>
+</tr>
+<tr>
+<td class="point"></td>
+<td class="c1">
+First Steps</td>
+<td class="c2">
+3</td>
+<td class="dlop plain"></td>
+</tr>
+</tbody></table>
+</div>
+<div class="total">Total records: 5</div></div>
+
+			    </div>
+</div><!-- Edit Form --><div id="chWalkthroughGames" class="controlholder">
+<div class="title">Games in this walkthrough</div>
+<div class="content">
+
+			        <div id="lstWalkthroughGames" class="datalist">
+<table class="header">
+<tbody><tr>
+<td class="point">&nbsp;</td>
+ <td class="c1"><a href="javaScript:Postback('lstWalkthroughGamesH','DisplayName');">Game</a></td>
+ <td class="c2"><a href="javaScript:Postback('lstWalkthroughGamesH','MainGame');">Main</a></td>
+ <td class="c3"><a href="javaScript:Postback('lstWalkthroughGamesH','AchievementsInWalkthrough');">Achs</a></td>
+<td class="c4">&nbsp;</td>
+</tr>
+</tbody></table>
+<div class="scroll" id="scrolllstWalkthroughGames">
+<table class="dl">
+<tbody><tr>
+<td class="point"></td>
+<td class="c1">
+Area 86</td>
+<td class="c2">
+<img src="/images/icons/tick.png"></td>
+<td class="c3">
+5</td>
+<td class="dlop plain"></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+
+			        
+			        
+                    
+			    </div>
+</div><!-- Edit Form --><div id="chWalkthroughGamers" class="controlholder">
+<div class="title">Gamers</div>
+<div class="content">
+
+			        <div id="lstWalkthroughGamers" class="datalist">
+<table class="header">
+<tbody><tr>
+<td class="point">&nbsp;</td>
+ <td class="c1"><a href="javaScript:Postback('lstWalkthroughGamersH','GamerTag');">GamerTag</a></td>
+ <td class="c2"><a href="javaScript:Postback('lstWalkthroughGamersH','Position');">Position</a></td>
+<td class="c3">&nbsp;</td>
+</tr>
+</tbody></table>
+<div class="scroll" id="scrolllstWalkthroughGamers">
+<table class="dl">
+<tbody><tr>
+<td class="point"></td>
+<td class="c1">
+Gamer 1</td>
+<td class="c2">
+Overseer</td>
+<td class="dlop plain"></td>
+</tr>
+<tr>
+<td class="point"></td>
+<td class="c1">
+Gamertag</td>
+<td class="c2">
+Owner</td>
+<td class="dlop plain"></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+
+			        
+			        
+			    </div>
+</div><!-- Edit Form --></div></div></main></div></div></form>
+  </body>
+</html>

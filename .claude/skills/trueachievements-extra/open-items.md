@@ -1,0 +1,64 @@
+# Open items
+
+Everything carried over from finished sessions still to check or do, in one place so nothing is lost (the maintainer's rule). None is a known bug: most are checks an agent can't do yet, needing staff access some accounts lack, a site event, a release, or clicks that save (the user's to make). Add new ones here, saying what each needs; who is getting it for this account goes in local.md (git-ignored: the repo is public). Take an item out once done, moving what was found into the right skill file.
+
+**Two lists, split by whether the work is still going on** (the maintainer's ruling):
+- **`refactoring.md`** at the repo root (git-ignored): work in progress, within a session and across the sessions running now (bigger refactors and the like). A review tracks its own work in `dist/refactoring-lanes/<review>/` (repo-review, step 1). Create `refactoring.md` when there's something to note; delete it once its items are done. When an item lands, move it to a "Done" section as one line and put what was learned into this skill. Fold later updates into an open item's text. Never delete an item while the list is in use: correct a wrong claim in place, and move one judged not worth doing to its own section with the reason.
+- **This file** (committed): what's carried over once a session has finished, for every later session. An item still open in `refactoring.md` when the work ends moves here.
+
+**Before starting a session's work, glance at the headings** and mention any item the user might now be able to unblock (local.md says what this account is waiting on).
+
+## Needs the next release
+
+### `main`'s ruleset and the bot's dist commit
+
+- **The check:** on the next version bump, does `main`'s ruleset ask for an extra approval because of the bot's dist commit on the pull request (`require_extra_approval_for_unattributed_changes`)? If so, the merge waits on that approval.
+- **What it needs:** a release.
+- Record the answer in build-and-ci.md → "`main` has a ruleset".
+
+## Needs a package release
+
+### Storybook's Preact renderer fixes
+
+- **A control change remounts the story** ([storybookjs/storybook#38044](https://github.com/storybookjs/storybook/pull/38044), the maintainer's PR): the story's state and what its `play` did are lost, and a story of a feature on the site's markup crashes ("Cycle detected") on its second change, so CollapsibleGroupsHeader keeps separate Expanded and Collapsed stories with the control hidden. **Once released:** bump `@storybook/preact` (through `storybook-preact-rsbuild`), merge those stories into one with an `expanded` control (check CollapseButton's and HideableRow's split stories the same way), and drop storybook.md's warning that a control change undoes `play`.
+- **No teardown from `renderToCanvas`:** Preact's renderer returns nothing for Storybook to unmount a story with (React's and Vue's do). Storybook's UI clears the canvas on each switch, so it only matters for running stories as tests (below). Not in #38044 yet.
+
+### Running every story as a test (shelved)
+
+- **Shelved** (the maintainer's choice). It was built and worked: `pnpm test:storybook` ran all 180 stories and their `play` steps in headless Chromium, once per theme (360 runs, about a minute), through Storybook's Vitest addon (`@storybook/addon-vitest` with `@vitest/browser-playwright`). Taken out because the addon needs Storybook's Vite builder and our framework is Rsbuild's.
+- **Why not `@storybook/test-runner`:** it supports Storybook up to 10.6 only, with no open issue or PR for 11.
+- **What the Vitest route needed:** a Vite plugin supplying the virtual project-annotations module (`preview.tsx` and the addons' previews, from Storybook's presets), and an unmount after each story, for the missing teardown above (without it 5 stories failed). Vite, not Rsbuild, compiled its stories, so a story could pass one and break in the other.
+- **Revisit when:** storybook-rsbuild offers a story-testing route (an Rsbuild plugin over Storybook's portable stories, run in Rstest's browser mode; none exists, and no issue asks for one), or the maintainer wants the Vitest route back. Worth raising with storybook-rsbuild's maintainers once #664 is merged.
+
+## Needs a Mac
+
+### The tab bars and a right-click on macOS
+
+- **The change:** a tab bar's drag-scroll starts on the left button only (`ui/tabs/TabBar/use-tab-bar-scroll.ts`, `useDragScroll`'s `press`). On macOS the context menu opens on the right button's press and takes its release, which left the bar scrolling as the pointer moved.
+- **The check:** on a Mac, with a fresh `pnpm run build:dev`, right-click a tab in an overflowing tab bar (the settings menu's, the emoji picker's or Extra Guides'), close the context menu, and move the pointer over the bar: it shouldn't scroll.
+- **What it needs:** someone with a Mac and the dev script.
+
+## Needs staff access to a particular walkthrough
+
+Which walkthroughs this developer's account manages, their statuses: local.md (the access history: local-history.md). How to reach each page: [staff-pages.md](staff-pages.md).
+
+### A walkthrough whose achievements are on two games' pages
+
+- **The worry:**
+  - The preview's Walkthrough Achievements reads only the first game's achievements page (`walkthrough-preview/aside-content.ts`: `getAchievementsInWalkthrough`, from the `walkthroughMarkup.previewGameLinks` read), so a second game's achievements would be missing.
+  - Both match the manage page's achievements table by name (the preview's `rowsByName` in `getAchievementsInWalkthrough`, the table links' `cellsByName`), one row per name, the first row winning, except a name two achievements of one game share (Area 86's two "Inside the Converter"), whose rows take their ids from their pages' previews (`shared/achievement-ids.ts`). Once the preview reads a second game, two same-named achievements (one per game) would both take that first row and its page: `sharedNames` counts a name per game, as a game stack's versions share every name. Revisit the match then (the maintainer's ask): the ids from the pages' previews could cover that case too.
+- **Waiting on this check:** one shared reader of every game's achievements for the preview and the manage page (each reads them now).
+- **What it needs:** team access to a walkthrough covering two games whose achievements differ (e.g. a game and a separately listed DLC, or a different game), ideally with one name in both. Neither a walkthrough listing several games whose achievements are all the first game's, nor a game stack, can show it.
+- **Game stacks don't show it** (checked live on Viva Piñata, 616): a stack's versions carry the main version's achievements under their own ids with the same names (Viva Piñata (GFWL) has the Xbox 360 game's 50 names), and the manage page's table lists each name once (the server's 50). The preview's Walkthrough Achievements listed all 50, and the table links linked all 50 to the main version with a `(GFWL)` link after each (before the version links change, to the main version only): right for a stack.
+
+## Seen, not fixed (each needs the maintainer's call)
+
+### A script's write to FEATURE-DOCUMENTATION.md refused
+
+- **Seen:** twice, node's `writeFileSync` to FEATURE-DOCUMENTATION.md failed with `UNKNOWN` (errno -4094). Seconds later the file opened exclusively and for writing, wasn't read-only, and no window held it; the Edit tool then wrote it.
+- **What it needs:** next time, note what else was running (the dev build, an editor, a sync or antivirus scan) before retrying; the cause is unknown. A new one follows shell.md's steps and goes in local-history.md's log.
+
+### The sticky header and what's stuck under it
+
+Found by the sticky regression sessions; all predate the review:
+- **A short window:** the stuck page history runs past the window's bottom, so Back to management and Edit page can't be reached until the page's end. Two fixes offered (shrink its version list to fit, or don't stick it when taller than the window); the maintainer set it aside for now.

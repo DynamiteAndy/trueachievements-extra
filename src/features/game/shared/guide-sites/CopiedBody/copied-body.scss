@@ -1,0 +1,58 @@
+body {
+  &.trueachievement-extras {
+    // The empty line above a copied body whose width the centring follows (CopiedBody): nothing to see
+    .ta-x-copied-body-width {
+      height: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    // A guide's or review's text: its pictures floated left or right as the Resero Network sites float them (their own
+    // rules, as measured there), a picture with its caption included; and nothing floated past the end of the post
+    .ta-x-copied-body {
+      &::after {
+        content: '';
+        display: block;
+        clear: both;
+      }
+
+      // No wider than the post: PSNProfiles' screenshots are up to 4K, often side by side in a table's cells, which
+      // then share the post's width
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      table:has(img) {
+        width: 100%;
+      }
+
+      .image-style-align-left,
+      .image-style-align-right {
+        width: 315px;
+        max-width: 50%;
+        padding: 10px;
+        text-align: center;
+        font-size: 10px;
+
+        // Filling the box, also a picture smaller than it (an older review's), which then shows larger than the site
+        // shows it
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+
+      // Each against the text's edge on its side, its gap on the text's side
+      .image-style-align-left {
+        float: left;
+        padding-left: 0;
+      }
+
+      .image-style-align-right {
+        float: right;
+        padding-right: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,606 @@
+<!--
+  https://www.trueachievements.com/game/Thor-God-of-Thunder/achievements, captured 2026-12-13.
+  Thor: God of Thunder's achievements, for the ImportGuides story's achievements list, not played (each count in a plain span), with a row the site gives no count: Savior of Asgard has no site guide, so only an imported guide gives it a count. Not played by the gamer. Kept: main, with three of its 35 rows, Savior of Asgard (no count), Legend of Valhalla (3 guides) and The Mighty Thor (1 guide), the 3-guide link's showguides query kept, as the guide counts read it (a 1-guide link has none: it goes to #oSolutions).
+  For a story: CSS kept for our components too, by the 32 site selectors they use, read in a tab with the script running.
+  Site CSS: the 436 of its 4523 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 35 selectors kept for our components. 2 selectors that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their score set to 0 and their picture left out.
+  Other gamers given stand-ins on the page captured (Gamer 1 to Gamer 4); none is left in the kept rows.
+  Gamers' pictures replaced with the site's placeholder.
+  Game and achievement pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+[class^="sms"] { background-repeat: no-repeat; width: 64px; height: 64px; display: block; background-size: 48px auto; background-position-x: 0px; background-position-y: calc(var(--t)*-48px); }
+@media (min-width: 576px) {
+  [class^="sms"] { background-size: 64px auto; background-position-y: calc(var(--t)*-64px); }
+}
+.ach-panels .info { flex-wrap: wrap; }
+[class^="flg"] { flex-grow: 1; flex-shrink: 0; height: 20px; background-position-x: 100%; background-position-y: calc(var(--y)*-22px); width: calc(var(--w)*22px); background-repeat: no-repeat; margin-right: -4px; display: block !important; }
+.flagfilter label i { display: inline-block; height: 20px; width: 20px; margin-left: -3px; background-repeat: no-repeat; background-position-x: 0px; background-position-y: calc(var(--y)*-18px); vertical-align: bottom; }
+ul[id$="_Options"].checked-list { padding: 0px; }
+ul[id$="_Options"].checked-list li { padding: 0px; }
+ul[id$="_Options"].checked-list a { display: block; text-align: center; font-size: 1.3rem; }
+ul[id$="_Options"].checked-list a:hover { text-decoration: underline; }
+ul[id$="_Options"].checked-list p { color: rgb(39, 36, 29); padding: 1rem; text-align: center; }
+.page[data-theme="dark"] ul[id$="_Options"].checked-list p { color: rgb(221, 221, 221); }
+ul[id$="_Options"].checked-list #make-list { padding: 1rem; }
+ul[id$="_Options"].checked-list #make-list a { background: rgb(10, 85, 140); border-radius: 5px; padding: 4px 8px; margin: 0px; color: rgb(255, 255, 255) !important; }
+ul.menuitems li.fp span.lnk-flags { flex-basis: 40%; }
+ul.menuitems .fp .wide-chk label { font-size: 13px; min-width: 200px !important; }
+@media only screen and (min-width: 576px) {
+  ul.menuitems[id$="Filter_Options"] { top: 0px !important; }
+  ul.menuitems .fp .wide-chk label { font-size: 13px; min-width: 240px !important; }
+}
+.faq { font-size: 1.8rem; }
+.faq .block { font-size: 1.8rem; }
+.faq .q { font-weight: 600; }
+.faq .a { font-size: 1.6rem; }
+.faq li { margin: 10px 0px; border-bottom: 1px solid rgb(230, 233, 236); padding-bottom: 15px; border-top-color: rgb(230, 233, 236); border-right-color: rgb(230, 233, 236); border-left-color: rgb(230, 233, 236); }
+.page[data-theme="dark"] .faq li { border-color: rgb(34, 34, 34); }
+.ta-gs, [data-bf]::before { background-image: url("/images-svg/ta-gamerscore.svg"); }
+.tgn-icon { background-repeat: no-repeat; background-position: center center; background-size: 100% auto; }
+.tgn-icon.ta-emb { background-image: url("/images-svg/ta-emblem.svg"); }
+.tgn-icon.invt { filter: invert(100%); }
+select, input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  select { max-width: 350px; }
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input, .page[data-theme="dark"] select { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] { background: rgb(255, 255, 255); z-index: 9000; padding: 1rem; box-sizing: border-box; overflow-y: auto; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 0px 10rem; margin: 2rem; text-align: left; }
+.page[data-theme="dark"] ul[id$="_Options"] { background: rgb(40, 40, 40); }
+ul[id$="_Options"].filterbutton { width: auto; z-index: 9100; }
+ul[id$="_Options"] > li { display: flex; align-items: center; padding: 0.5rem; }
+ul[id$="_Options"] > li, ul[id$="_Options"] > li a, ul[id$="_Options"] > li .title > span { display: block; font-size: 1.4rem; font-weight: normal; }
+ul[id$="_Options"] > li .title > span { flex-basis: 0px !important; cursor: pointer; }
+ul[id$="_Options"] > li a { color: rgb(10, 85, 140); }
+.page[data-theme="dark"] ul[id$="_Options"] > li a { color: rgb(76, 173, 219); }
+ul[id$="_Options"] > li > a { display: flex; align-items: flex-start; }
+ul[id$="_Options"] > li a.button { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+ul[id$="_Options"] > li.buttons.w-info { display: flex; flex-direction: column-reverse; margin-bottom: 0px; }
+ul[id$="_Options"] > li.buttons.w-info .button { margin: 0px; }
+ul[id$="_Options"] > li.buttons.w-info > div { margin-top: 1rem; }
+ul[id$="_Options"] > li a > img, ul[id$="_Options"] > li div > div:not(.frm-sel):not(.selectize-control):not(.selectize-input):not(.selectize-dropdown):not(.selectize-dropdown-content) { margin-right: 1rem; }
+ul[id$="_Options"] > li div > .fa { margin-right: 1rem; margin-top: 0.4rem; }
+ul[id$="_Options"] > li a > img { margin-top: 2px; }
+ul[id$="_Options"] > li a > span, ul[id$="_Options"] > li div > span { display: inline-block; text-align: left; }
+ul[id$="_Options"] > li > div { display: flex; align-items: center; }
+ul[id$="_Options"] li .frm-sel, ul[id$="_Options"] li select { width: 100%; }
+ul[id$="_Options"] li.fp { position: relative; border: 1px dashed rgb(224, 217, 203); }
+.page[data-theme="dark"] ul[id$="_Options"] li.fp { border-color: rgb(34, 34, 34); }
+ul[id$="_Options"] li.fp { border-radius: 3px; padding: 1.5rem 1rem 1rem; margin: 3rem 0.5rem 1.5rem; }
+ul[id$="_Options"] li.fp > .title { position: absolute; background: rgb(255, 255, 255); }
+.page[data-theme="dark"] ul[id$="_Options"] li.fp > .title { background: rgb(40, 40, 40); }
+ul[id$="_Options"] li.fp > .title { padding: 0px 5px; display: flex; flex-direction: row; top: -15px; width: auto; font-weight: bold; }
+ul[id$="_Options"] li.fp > .title > span, ul[id$="_Options"] li.fp > .title > a { margin-left: 10px; }
+ul[id$="_Options"] li.fp > div { font-size: 16px; margin-bottom: 10px; display: flex; flex-flow: column wrap; align-items: flex-start; }
+ul[id$="_Options"] li.fp > div .frm-grp { flex-shrink: 1; }
+ul[id$="_Options"] li.fp > div .frm-grp label { min-width: 0px; }
+ul[id$="_Options"] li.fp > div > span { display: inline-block; }
+ul[id$="_Options"] li.fp .flagfilter ul { display: flex; flex-flow: column wrap; flex: 1 1 0%; }
+ul[id$="_Options"] li.fp .flagfilter ul li { display: flex; align-items: center; flex: 1 1 0%; margin: 0px 0px 0.75rem; }
+ul[id$="_Options"] li.fp .flagfilter ul li > div { margin: 0px; }
+ul[id$="_Options"] li.fp .flagfilter ul li label { padding-top: 3px; padding-left: 25px !important; margin: 1px 0px !important; }
+@media (max-width: 576px) {
+  ul[id$="_Options"] { position: fixed !important; inset: 0px !important; }
+}
+@media (min-width: 576px) {
+  ul[id$="_Options"].rightaligned { left: auto !important; right: 0px; }
+  a.button.menubutton + ul[id$="_Options"] li.fp .flagfilter ul { justify-content: space-between; flex-direction: row; }
+  a.button.menubutton + ul[id$="_Options"] li.fp .flagfilter ul li { flex-basis: 49.5%; font-size: 1.3rem; }
+  ul[id$="_Options"] { overflow-y: hidden; padding: 1rem; box-shadow: none; margin: 0px; border: 1px solid rgb(204, 204, 204); position: absolute !important; }
+  .page[data-theme="dark"] ul[id$="_Options"] { border-color: rgb(85, 85, 85); }
+  ul[id$="_Options"] { border-radius: 5px; min-width: 175px; }
+  ul[id$="_Options"].filterbutton { width: 420px; overflow: visible; }
+  ul[id$="_Options"] > li { display: block; }
+  ul[id$="_Options"] > li .frm-sel { min-width: 170px; max-width: 170px; }
+  ul[id$="_Options"] li.fp { display: flex; flex-wrap: wrap; }
+  ul[id$="_Options"] li.fp:first-child { margin-top: 1rem; }
+  ul[id$="_Options"] li.buttons { display: flex; justify-content: flex-end; }
+  ul[id$="_Options"] li.buttons .button { width: auto; }
+  ul[id$="_Options"] > li.buttons.w-info { flex-direction: row; align-items: center; margin-top: -1rem; }
+  ul[id$="_Options"] > li.buttons.w-info .button { margin: 0px; }
+  ul[id$="_Options"] > li.buttons.w-info > div { margin: 0px; flex-grow: 1; }
+  ul[id$="_Options"] li.fp > div { font-size: 14px; flex-flow: row; width: 100%; align-items: center; margin-bottom: 0px; }
+  ul[id$="_Options"] li.fp > div select { margin: 0.5rem 0px; }
+  ul[id$="_Options"] li.fp > div > div { display: flex; }
+  ul[id$="_Options"] li.fp > div > div > .frm-grp { margin: 0.5rem 0px 0.5rem 3rem; }
+  ul[id$="_Options"] li.fp > div > div > .frm-grp:first-child { margin-left: 0px; }
+  ul[id$="_Options"] li.fp > div.title { top: -10px; }
+  ul[id$="_Options"] li.fp > div > span { flex-basis: 30%; flex-shrink: 0; }
+  ul[id$="_Options"] li.fp > div .frm-sel { flex-grow: 1; }
+  ul[id$="_Options"] li.fp > div .frm-sel { max-width: none; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+.button.menubutton[class*="dd-"] { display: inline-flex; align-items: center; justify-content: center; line-height: 1.5; }
+.button.menubutton[class*="dd-"] .fa { margin-right: 0px; }
+.button.menubutton[class*="dd-"] { border-radius: 50%; }
+.button.menubutton[class*="dd-"] .droparrow::before { content: ""; }
+.button.menubutton.dd-list .droparrow::before { content: ""; }
+@media (min-width: 576px) {
+  .fp input[type="radio"], .fp input[type="checkbox"] { height: auto; width: auto; }
+}
+aside > section:not(.ns) { background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] aside > section:not(.ns) { color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ul { list-style-type: none; }
+aside > section:not(.ns) ul li { border-bottom: 1px solid rgb(238, 238, 238); }
+.page[data-theme="dark"] aside > section:not(.ns) ul li { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ul li::before { color: rgb(136, 136, 136); float: left; width: 1.5em; text-align: right; padding-right: 1rem; }
+aside > section:not(.ns) ul li:last-child { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+aside > section:not(.ns) a { font-weight: 600; }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button > .fa { margin-right: 0.5rem; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+li.buttons { padding-top: 5px; margin-bottom: 10px; display: block; text-align: right; }
+li.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+main > div.tabs > ul > li.full.tab_red { background: rgb(234, 5, 0); }
+main > div.tabs > ul > li.full.tab_red > a { color: rgb(255, 255, 255); }
+main > div.tabs > ul > li.full.tab_red:hover { background: rgb(234, 5, 0); }
+main > div.tabs > ul > li.full.tab_red:hover > a { border-color: rgb(255, 255, 255); }
+main > div.tabs > ul > li:hover.tab_pink > a { border-color: rgb(196, 45, 120); }
+main > div.tabs > ul > li:hover.tab_red > a { border-color: rgb(207, 24, 18); }
+main > div.tabs > ul > li:hover.tab_navy > a { border-color: rgb(41, 74, 125); }
+main > div.tabs > ul > li:hover.tab_blue > a { border-color: rgb(40, 113, 164); }
+main > div.tabs > ul > li:hover.tab_green > span, main > div.tabs > ul > li.selected.tab_green > span { border-color: rgb(88, 187, 18); }
+main > div.tabs > ul > li.tab_pink span.alert u { color: rgb(120, 18, 68); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_pink span.alert u { color: rgb(255, 224, 240); }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1, .page[data-theme="dark"] h2 { color: rgb(211, 211, 211); }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-star::before { content: ""; }
+.fa-user::before { content: ""; }
+.fa-check::before { content: ""; }
+.fa-clock-o::before { content: ""; }
+.fa-trophy::before { content: ""; }
+.fa-users::before { content: ""; }
+.fa-gamepad::before { content: ""; }
+.fa-share-alt::before { content: ""; }
+.fa-sticky-note::before { content: ""; }
+.sms1 { background-image: url("/images/placeholder/thumb-ta.png"); }
+[class^="flg"] { background-image: url("/smaps/12164_G3678.png"); }
+.flagfilter label i { background-image: url("/sprites/flags/9.0-flags.sprite.png"); }
+body { padding-top: 0px !important; }
+.dyn-lb { display: none !important; }
+.fa-difficulty-4 { color: rgb(224, 58, 47); }
+.page[data-theme="dark"] .fa-difficulty-4 { color: rgb(255, 90, 77); }
+.page[data-theme="dark"] .ach-panels span:first-child, .page[data-theme="dark"] .ach-panels a[data-af]::after { color: rgb(211, 211, 211); }
+.page[data-theme="dark"] .ach-panels p[data-bf]:not(.t)::before { color: rgb(0, 0, 0); filter: invert(100%); }
+.page ul.ach-panels li .title { margin: 0px -3px 0px 62px; padding: 0px 3px; }
+ul.ach-panels { margin-top: 2rem; }
+ul.ach-panels li { display: flex; position: relative; flex-direction: column; min-height: 58px; margin: 1rem 0px 2rem; padding: 0px 0px 1rem; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", sans-serif; border-bottom: 1px solid rgb(230, 230, 230); line-height: 1.4; }
+.page[data-theme="dark"] ul.ach-panels li { border-color: rgb(34, 34, 34); }
+ul.ach-panels li > span, ul.ach-panels li > a, ul.ach-panels li > p, ul.ach-panels li > div { margin-left: 65px; margin-right: 5px; }
+ul.ach-panels li > p { height: auto; word-break: break-word; }
+ul.ach-panels li > span, ul.ach-panels li > a { font-size: 1.8rem; font-weight: 600; display: flex; justify-content: space-between; position: relative; }
+ul.ach-panels li .tile { position: absolute; width: 48px; height: 48px; border: 3px solid rgb(255, 255, 255); border-radius: 5px; box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; background-color: rgb(0, 0, 0); color: rgb(255, 255, 255); font-size: 3rem; display: flex; align-items: center; justify-content: center; }
+.page[data-theme="dark"] ul.ach-panels li .tile { border-color: rgb(68, 68, 68); box-shadow: none; }
+ul.ach-panels li .tile { top: 0.25rem; left: 0rem; margin-left: 0px; overflow: hidden; }
+ul.ach-panels li p { color: rgb(88, 88, 88); }
+.page[data-theme="dark"] ul.ach-panels li p { color: rgb(211, 211, 211); }
+ul.ach-panels li p { flex-grow: 1; }
+ul.ach-panels li [data-af]::after { content: attr(data-af); }
+ul.ach-panels li [data-bf]::before { content: attr(data-bf); }
+ul.ach-panels li a[data-af]::after { margin-left: 2rem; color: rgb(88, 88, 88); font-weight: 700; }
+ul.ach-panels li p[data-bf]:not(.t)::before { background-size: 13px auto; background-repeat: no-repeat; background-position-y: 65%; padding-left: 16px; }
+ul.ach-panels li .progress-bar { display: flex; color: rgb(88, 88, 88); position: relative; font-size: 1.3rem; border-bottom: 5px solid rgb(230, 233, 236); }
+.page[data-theme="dark"] ul.ach-panels li .progress-bar { border-color: rgb(34, 34, 34); }
+ul.ach-panels li .progress-bar { justify-self: flex-end; justify-content: start; margin-top: 0.2rem; padding-bottom: 0.5rem; margin-bottom: 0.4rem; align-items: center; }
+ul.ach-panels li .progress-bar::after { display: none; }
+ul.ach-panels li .progress-bar.r::before { display: none; }
+ul.ach-panels li .progress-bar > span { position: absolute; bottom: -5px; left: 0px; background: rgb(85, 162, 195); height: 5px; }
+ul.ach-panels li div.info { color: rgb(88, 88, 88); min-height: 22px; }
+.page[data-theme="dark"] ul.ach-panels li div.info { color: rgb(204, 204, 204); }
+ul.ach-panels li div.info { display: flex; font-size: 1.3rem; font-weight: 500; padding-top: 0.7rem; padding-right: 0.5rem; align-items: center; }
+ul.ach-panels li div.info span { margin-right: auto; }
+@media (min-width: 576px) {
+  .page[data-theme="dark"] ul.ach-panels li > div.info a { color: rgb(255, 255, 255); }
+}
+@media (min-width: 576px) {
+  .page ul.ach-panels li .title { margin: 0px -3px 0px 77px; }
+  ul.ach-panels li { min-height: 80px; }
+  ul.ach-panels li .tile { position: absolute; width: 64px; height: 64px; box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 4px; }
+  ul.ach-panels li > :not(.tile), ul.ach-panels li > a, ul.ach-panels li > p, ul.ach-panels li > div { margin-left: 80px; }
+  ul.ach-panels li .progress-bar::after { display: block; }
+  .page[data-theme="dark"] ul.ach-panels li .progress-bar::after { color: rgb(187, 187, 187); }
+  ul.ach-panels li .progress-bar.r::before { display: block; content: ""; font-family: FontAwesome; color: rgb(80, 171, 241); font-weight: bold; font-size: 1.1rem; margin-right: 0.5rem; width: 13px; }
+}
+.pnl-hd .purchase { display: flex; flex-direction: column; margin-right: 0.5rem; }
+.pnl-hd .purchase a.h { opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.pnl-hd .purchase a.h.s { opacity: 1; pointer-events: all; }
+.pnl-hd .purchase a { display: flex; align-items: center; border: 2px solid rgba(0, 0, 0, 0); opacity: 1; transition: opacity 1s; color: rgb(255, 255, 255) !important; }
+.pnl-hd .purchase a:hover { border-color: rgb(49, 130, 206); box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 4px; transition: border-color 0.1s, box-shadow 0.1s; }
+.pnl-hd .purchase a small { font-weight: 400; text-decoration: line-through; margin-left: 6px; }
+.pnl-hd .purchase a .unavailable { text-decoration: none; margin-left: 0px; }
+.pnl-hd .purchase > a:first-child { font-size: 1.8rem; font-weight: 600; background: rgb(43, 108, 176); border-radius: 3px 3px 0px 0px; padding: 0.25rem 0.75rem; min-width: 82px; justify-content: center; }
+.pnl-hd .purchase > a:first-child:only-child { border-radius: 3px; padding: 0.5rem 0.75rem; }
+.button.menubutton[class*="dd-"] { margin: 0px; line-height: 1.5; }
+.button.menubutton[class*="dd-"]:not(.dropped) { padding: 0px; height: 28px; width: 28px; border-radius: 50%; }
+.pnl-hd { display: flex; position: relative; min-height: 116px; align-items: flex-end; margin: 1.5rem 0px 2rem; background: rgb(39, 39, 42); z-index: 9; }
+.pnl-hd .fa-star { margin-top: 1px !important; }
+.pnl-hd .l1 .fa, .pnl-hd .l2 .fa { display: inline-block; }
+.pnl-hd .l1 .fa { width: 16px; height: 16px; }
+.pnl-hd .l2 .fa { width: 14px; height: 15px; vertical-align: middle; margin-top: -1px; }
+.page[data-theme="dark"] .pnl-hd { background: rgb(24, 24, 27); }
+.pnl-hd .options { display: flex; position: absolute; top: 0px; right: 0px; z-index: 10; margin: 10px 1rem 0px 0px; padding: 0px; }
+.pnl-hd .options .button { background: rgb(242, 245, 250); box-shadow: rgb(0, 0, 0) 0px 0px 4px; opacity: 1; color: rgb(129, 142, 148) !important; }
+.pnl-hd .options .button::after { color: rgb(255, 255, 255); }
+.pnl-hd .bg { position: absolute; display: flex; justify-content: center; align-items: flex-start; background: none; inset: 0px; overflow: hidden; padding: 0px; z-index: 1; }
+.pnl-hd .bg img { filter: blur(2px); max-width: 840px; height: auto; width: 100%; display: block !important; }
+.pnl-hd .info { display: grid; grid-template-columns: min-content 1fr min-content; grid-template-rows: min-content min-content min-content min-content; width: 100%; position: relative; background: rgba(0, 0, 0, 0.6); z-index: 10; padding: 10px 10px 0px; margin-top: 60px; }
+.pnl-hd .info h2 { grid-column: 2 / 3; font-weight: 500; font-size: 1.8rem; line-height: 1.2; margin-bottom: 4px; align-self: center; display: flex; flex-direction: column; text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 6px, rgb(0, 0, 0) 0px 0px 3px; }
+.pnl-hd .info h2, .pnl-hd .info a { color: rgb(255, 255, 255) !important; }
+.pnl-hd .info .img { display: flex; flex-direction: column; justify-content: center; grid-area: 1 / 1 / 3; width: 48px; height: 48px; margin: 0px 9px 3px 0px; border-radius: 5px; border: 1px solid rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 4px; overflow: hidden; background: rgb(39, 39, 42); }
+.page[data-theme="dark"] .pnl-hd .info .img { background: rgb(24, 24, 27); }
+.pnl-hd .info .img img { width: 100%; height: 100%; }
+.pnl-hd .info .pp { grid-area: 2 / 2; display: flex; align-items: center; justify-content: space-between; }
+.pnl-hd .info .purchase { grid-area: 2 / 2; }
+.pnl-hd .info .l { grid-column: 1 / 4; display: flex; flex-wrap: wrap; margin: 0px -10px; padding: 5px 12px; color: rgb(255, 255, 255); align-items: center; }
+.pnl-hd .info .l div { margin: 0px 12px 0px 0px; }
+.pnl-hd .info .l i { margin-right: 7px; }
+.pnl-hd .info .l1 { grid-row: 3; display: flex; flex-wrap: wrap; background: rgba(0, 0, 0, 0.6); margin-top: 5px; }
+.pnl-hd .info .l1 div + div { margin: 0px 7px 0px 0px; }
+.pnl-hd .info .l2 { grid-row: 4; background: rgba(0, 0, 0, 0.75); font-size: 1.2rem; }
+.pnl-hd .info .l2 div + div::before { content: ""; font-family: FontAwesome; font-size: 4px; margin-right: 1rem; opacity: 0.25; vertical-align: middle; }
+.pnl-hd .info .l2 > div span { display: flex; align-items: center; }
+.pnl-hd.game { margin: 0.5rem 0px 0.25rem; }
+.pnl-hd.game .info { margin-top: 48px; display: block; }
+.pnl-hd.game .info .img { margin: -48px auto 1rem; width: 48px; height: 48px; }
+.pnl-hd.game .info h2 { text-align: center; margin-bottom: 0px; }
+.pnl-hd.game .info > h2 a { padding: 2px 0px; }
+.pnl-hd.game .info .l1 { justify-content: center; }
+.pnl-hd.game .info .l1 > div { display: flex; align-items: center; margin: 0.25rem 0.75rem; }
+.pnl-hd.game .info .l2 { justify-content: center; }
+.pnl-hd.game .info .l2 > div { margin: 0.4rem 0.75rem; font-size: 1.4rem; }
+.pnl-hd.game .info .l2 > div::before { display: none; }
+.pnl-hd.game .info .purchase { position: absolute; left: 0px; top: 0px; margin: -38px 10px 0px; }
+.pnl-hd.game .info .purchase a { min-width: 60px; }
+.pnl-hd.game .info .pp .purchase > a { max-width: none; line-height: 24px; padding: 0px 5px; }
+.pnl-hd.game .info .pp .purchase > a small { margin-left: 4px; }
+.pnl-hd.game .options .button.menubutton.dd-ellipses:not(.dropped) { display: inline-flex; }
+.pnl-hd.game .ta-gs { width: 18px; height: 18px; }
+.pnl-hd.game .ta-emb { border: 1px solid rgb(255, 255, 255); border-radius: 50%; box-shadow: rgb(255, 255, 255) 0px 0px 3px, rgb(255, 255, 255) 0px 0px 3px; }
+.page[data-theme="dark"] .pnl-hd.game .info .img { border-color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pnl-hd.game .info .ta-emb { box-shadow: rgb(255, 255, 255) 0px 0px 3px; }
+.pnl-hd .purchase { margin: 0px; }
+.pnl-hd .purchase > a:first-child:only-child { padding: 0px 0.5rem; font-size: 1.6rem; min-height: 24px; }
+.pnl-hd .purchase a small { margin-left: 4px; font-size: 70%; }
+@keyframes circle-chart-fill { 100% { stroke-dasharray: 0, 100; } }
+@media (min-width: 576px) {
+  .pnl-hd .info .img { grid-row: 1 / 3; }
+  .pnl-hd .info > h2 { margin-bottom: 4px; }
+  .pnl-hd .info .pp { grid-column: 2; flex-direction: row; align-items: center; }
+}
+@media (min-width: 576px) {
+  .pnl-hd-menu, .pnl-hd .options .menuitems { width: 235px; }
+  .pnl-hd.game { margin-top: 1.5rem; }
+  .pnl-hd.game .info { display: grid; }
+  .pnl-hd.game .info .purchase { position: inherit; margin: 0px; }
+  .pnl-hd.game .info .pp .purchase > a { max-width: none; line-height: 24px; padding: 0px 5px; }
+  .pnl-hd.game .info .pp .purchase > a small { margin-left: 4px; }
+  .pnl-hd.game .info .img { margin: 0px 9px 3px 0px; width: 48px; height: 48px; }
+  .pnl-hd.game .info > h2 { text-align: left; }
+  .pnl-hd.game .info .l1, .pnl-hd.game .info .l2 { justify-content: normal; }
+  .pnl-hd.game .info .l1 div, .pnl-hd.game .info .l2 div { margin-left: 0px; margin-right: 1.5rem; }
+}
+@media (min-width: 768px) and (max-width: 900px), (min-width: 1100px) {
+  .pnl-hd-menu, .pnl-hd .options .menuitems { width: 260px; }
+  .pnl-hd .info { grid-template-rows: min-content min-content min-content min-content; }
+  .pnl-hd .info .img { grid-row: 1 / 4; width: 96px; height: 96px; z-index: 1; margin-bottom: 10px; border-width: 2px; }
+  .pnl-hd .info h2 { font-size: 2rem; margin: 0px 10px 0px 0px; align-self: center; }
+  .pnl-hd .info .l { text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 6px, rgb(0, 0, 0) 0px 0px 3px; }
+  .pnl-hd .info .l1 { grid-area: 3 / 2; background: rgba(0, 0, 0, 0); }
+  .pnl-hd .info .l2 { grid-row: 4; }
+  .pnl-hd .info .pp { grid-area: 2 / 2; justify-content: flex-end; }
+  .pnl-hd .info .pp .purchase { margin-bottom: -8px; }
+  .pnl-hd .info .pp.price-only { grid-column: 3; margin-top: 0px; }
+  .pnl-hd .info .pp.price-only ~ .l1 { grid-row: 2; }
+  .pnl-hd .info .pp.price-only .purchase { margin-bottom: 0px; }
+  .pnl-hd .info .pp.price-only ~ .l2 { grid-row: 3; padding-left: 122px; }
+  .pnl-hd .info .purchase { align-self: center; margin-right: 0px; }
+  .pnl-hd .info .l1 { margin-top: 0px; }
+  .pnl-hd.game { margin-top: 1rem; padding-top: 0px; min-height: unset; }
+  .pnl-hd.game .info { margin-top: 0px; }
+  .pnl-hd.game .info .img { width: 96px; height: 96px; margin-bottom: 10px; align-self: center; }
+  .pnl-hd.game .options { margin-top: 8px; }
+}
+div.gh-btn .button.menubutton { display: inline-block; font-size: 1.4rem; line-height: 18px; text-align: center; }
+div.gh-btn .button.menubutton span { width: 12px; margin-right: 0.3rem; display: inline-block !important; }
+h1.pagetitle.gh { font-size: 2.6rem; margin-top: 2rem; }
+div.gh-btn { display: flex; flex-direction: column; position: relative; }
+div.gh-btn a.menubutton { margin-top: 1rem; }
+div.gh-btn p { margin-bottom: 1rem; }
+@media (min-width: 576px) {
+  div.gh-btn { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+  div.gh-btn a.menubutton { margin-top: 0px; margin-left: 0.5rem; }
+  div.gh-btn ul.menuitems { margin-top: 30px; }
+}
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+b { font-weight: 600; }
+small { font-size: 80%; }
+img { border-style: none; }
+input, select { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+select { text-transform: none; }
+[type="checkbox"], [type="radio"] { box-sizing: border-box; padding: 0px; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+aside > section { box-sizing: border-box; }
+aside > section { width: 100%; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 576px) {
+  aside > section { width: 49%; }
+}
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  aside > section { width: 100%; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, select { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+.clearboth { clear: both; }
+p { margin: 0px; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+a.button.menubutton > span + span { display: none; }
+.button.menubutton[class*="dd-"] { padding: 0px; height: 28px; width: 28px; }
+.button.menubutton[class*="dd-"] .droparrow::before { margin-right: 0px; font-size: 2rem; }
+.button.menubutton.dd-list .droparrow::before { font-size: 1.4rem; margin-top: 0.475rem; height: 24px; }
+.button[class*="dd-"] { margin-left: 4px !important; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+aside > section { margin-top: 1.5rem; }
+aside > section:not(.ns) { font-size: 1.2rem; padding: 0.8rem 1rem; background-color: rgb(255, 255, 255); position: relative; }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) a { font-weight: 600; }
+aside > section:not(.ns) > article { padding-top: 0.8rem; border-top: 1px solid rgb(231, 231, 231); }
+aside > section:not(.ns) p { margin-top: 0px; margin-bottom: 0.9rem; }
+aside > section:not(.ns) ul li { padding: 2px 0px 5px; margin: 5px 0px; }
+aside > section:not(.ns) ul li:first-child { margin-top: 0px; }
+aside ul li { padding: 5px 0px; border-bottom: 1px solid rgb(238, 238, 238); }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+div.tabs > ul > li > a, div.tabs > ul > li.selected > span { height: 25px; max-width: 90%; display: flex !important; }
+div.tabs > ul > li > a > em, div.tabs > ul > li.selected > span > em { overflow: hidden; flex-grow: 0; text-overflow: ellipsis; padding-right: 1px; white-space: nowrap; margin-right: 3px; font-style: normal; }
+@media (min-width: 576px) {
+  div.tabs > ul > li > a, div.tabs > ul > li > span { max-width: 100% !important; }
+  div.tabs > ul > li > a em, div.tabs > ul > li > span em { display: none !important; }
+}
+main > div.tabs { display: block; background: rgb(217, 226, 236); }
+.page[data-theme="dark"] main > div.tabs { background: rgb(34, 34, 34); }
+main > div.tabs > ul { box-sizing: border-box; margin-bottom: 0.7rem; height: 3.6rem; max-height: 3.6rem; overflow: hidden; position: relative; font-weight: 600; }
+main > div.tabs > ul > li { display: block; padding: 0.6rem 0.75rem; height: 3.6rem; box-sizing: border-box; }
+main > div.tabs > ul > li > span, main > div.tabs > ul > li > a { display: block; color: rgb(66, 66, 66); }
+.page[data-theme="dark"] main > div.tabs > ul > li > span, .page[data-theme="dark"] main > div.tabs > ul > li > a { color: rgb(221, 221, 221); }
+main > div.tabs > ul > li span.alert { position: relative; font-size: 70%; left: 0.3rem; }
+main > div.tabs > ul > li span.alert u { text-decoration: none; vertical-align: top; }
+main > div.tabs > ul > li:hover { background: rgb(84, 84, 84); }
+main > div.tabs > ul > li:hover > a { color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main > div.tabs > ul > li:hover > a { color: rgb(221, 221, 221); }
+main > div.tabs > ul > li.selected { position: absolute; top: 0px; left: 0px; right: 0px; background: rgb(219, 219, 219); }
+.page[data-theme="dark"] main > div.tabs > ul > li.selected { background: rgb(34, 34, 34); }
+.page[data-theme="dark"] main > div.tabs > ul > li.selected span { color: rgb(255, 254, 254) !important; }
+main > div.tabs > ul > li.f { margin-top: 3.6rem; }
+@media (min-width: 576px) {
+  main > div.tabs { margin: -0.5rem -0.5rem 0px; padding-top: 0.5rem; }
+  main > div.tabs ul { display: flex; flex-wrap: wrap; background: linear-gradient(rgb(232, 232, 232), rgb(232, 232, 232)) 0px 3.6rem no-repeat; box-sizing: border-box; padding-right: 30px; }
+  .page[data-theme="dark"] main > div.tabs ul { background: linear-gradient(rgb(17, 17, 17), rgb(17, 17, 17)) 0px 3.6rem no-repeat; }
+  main > div.tabs ul li { border-top-right-radius: 3px; border-top-left-radius: 3px; line-height: normal; flex-grow: 0; }
+  main > div.tabs ul li:hover { background: transparent; }
+  main > div.tabs ul li:hover > a { color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li:hover > a { color: rgb(255, 254, 254); }
+  main > div.tabs ul li:hover > span, main > div.tabs ul li:hover > a { border-bottom: 2px solid rgb(0, 0, 0); }
+  main > div.tabs ul li.selected { background: rgb(255, 255, 255); position: relative; color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li.selected { background: rgb(40, 40, 40); color: rgb(255, 254, 254); }
+  main > div.tabs ul li.selected > span { border-bottom: 2px solid; }
+  main > div.tabs ul li.selected > span { color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li.selected > span { color: rgb(255, 254, 254); }
+  main > div.tabs ul li.f { margin: 0px; }
+  .page[data-theme="dark"] main > div.tabs ul li a { color: rgb(185, 185, 185); }
+  .page[data-theme="dark"] main > div.tabs ul li.full a { color: rgb(255, 254, 254); }
+}
+@media (min-width: 768px) {
+  main > div.tabs { margin: -1rem -1rem 0px; }
+}
+@media (min-width: 900px) {
+  main > div.tabs { margin: -1.5rem -1.5rem 0px; }
+}
+h1, h2 { font-weight: bold; margin: 0px; padding: 0px; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; }
+.pagetitle { font-weight: bold; font-size: 1.8rem; margin: 0px 0px 1rem; padding: 0px 0px 2px; border-bottom: 5px solid rgb(225, 225, 225); line-height: 1.2; }
+.pagetitle { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pagetitle { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.block { font-weight: bold; font-size: 16px; margin: 25px 0px 15px; padding: 0px 0px 2px; border-bottom: 3px solid rgb(225, 225, 225); color: rgb(100, 100, 100); line-height: 1.2; }
+.page[data-theme="dark"] .block { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.block, .pagetitle { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+@media (min-width: 768px) {
+  .pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+@media (min-width: 768px) {
+  h1.pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+.tgn-icon { width: 32px; height: 32px; display: inline-block; background-repeat: no-repeat; background-position: center center; vertical-align: top; }
+.tgn-icon.md { width: 24px; height: 24px; }
+input[type="radio"], input[type="checkbox"] { height: 16px; width: 16px; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+:not(.frm-col) .frm-grp + .frm-grp { margin-top: 0.5rem; }
+.frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.frm-grp label { min-width: 110px; }
+.frm-grp.frm-rad, .frm-grp.frm-chk { flex-direction: row; align-items: center; }
+.frm-grp.frm-rad input[type="radio"], .frm-grp.frm-chk input[type="checkbox"] { flex-shrink: 0; }
+.frm-chk, .frm-rad { margin-right: 3rem; }
+.frm-chk:last-child, .frm-rad:last-child { margin-right: 0px; }
+.frm-chk input[type="checkbox"], .frm-rad input[type="radio"] { display: none; }
+.frm-chk label, .frm-rad label { position: relative; min-height: 22px; cursor: pointer; margin: 0.25rem 0px; padding-left: 30px !important; padding-right: 0px !important; min-width: 0px !important; }
+.frm-chk.alg-r label { padding-left: 0px !important; padding-right: 30px !important; }
+.frm-chk label::before, .frm-rad label::before { content: ""; position: absolute; display: block; height: 18px; width: 18px; top: 3px; left: 0px; border-radius: 50%; background: rgb(160, 174, 192); }
+.page[data-theme="dark"] .frm-chk label::before, .page[data-theme="dark"] .frm-rad label::before { background: rgb(98, 113, 127); }
+.frm-chk.alg-r label::before { left: auto !important; right: 0px; }
+.frm-chk input:checked + label::before, .frm-rad input:checked + label::before { background: rgb(66, 153, 225); }
+.page[data-theme="dark"] .frm-chk input:checked + label::before, .page[data-theme="dark"] .frm-rad input:checked + label::before { background: rgb(66, 153, 225); }
+.frm-chk input + label::after, .frm-rad input + label::after { content: ""; position: absolute; height: 12px; width: 12px; left: 5px; top: 5px; border-radius: 50%; }
+.frm-chk.alg-r input + label::after { left: auto; right: 5px; }
+.frm-chk input:checked + label::after, .frm-rad input:checked + label::after { background: rgb(255, 255, 255); }
+.frm-rad input:checked + label::after { width: 10px; height: 10px; left: 4px; top: 7px; }
+.frm-chk label::before { border-radius: 5px; }
+.frm-chk input:checked + label::after { content: ""; font-family: FontAwesome; font-size: 1.4rem; color: rgb(255, 255, 255); background: none; left: 2px; top: 2px; }
+.frm-chk.alg-r input:checked + label::after { left: auto; right: 4px; }
+.frm-sel { position: relative; width: 100%; min-width: 100px; }
+.frm-sel select { background: rgb(255, 255, 255); appearance: none; padding-right: 2.5rem; box-sizing: border-box; }
+.frm-sel::after { content: ""; position: absolute; display: flex; top: 0px; bottom: 0px; right: 1rem; align-items: center; font-family: FontAwesome; color: rgb(160, 174, 192); z-index: 2; pointer-events: none; }
+@media (min-width: 576px) {
+  .frm-sel, select { max-width: 350px; }
+  .frm-grp { flex-direction: row; align-items: center; }
+  .frm-grp label { padding-right: 1rem; }
+}
+@media (min-width: 768px) {
+  input[type="radio"], input[type="checkbox"] { height: auto; width: auto; }
+}
+.dyn-lb { display: flex; justify-content: center; align-items: center; margin: 1rem 0px; flex-direction: column; height: 250px; }
+@media only screen and (min-width: 900px) {
+  .dyn-lb { height: 90px; }
+}
+[data-modal-assets] { cursor: pointer; }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes pulse--fp4Jc { 0% { transform: scale3d(1, 1, 1); } 50% { transform: scale3d(1.05, 1.05, 1.05); } 100% { transform: scale3d(1, 1, 1); } }
+@keyframes shake-2--b6TNO { 10% { transform: translateX(6px); } 20% { transform: translateX(-2px); } 30% { transform: translateX(2px); } 40% { transform: translateX(-2px); } 50% { transform: translateX(0px); } 100% { transform: translateX(0px); } }
+@keyframes skeleton-loading--bSbYg { 0% { background-position: 100% 50%; } 100% { background-position: 0px 50%; } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/game/Thor-God-of-Thunder/achievements" id="frm"><div class="page ta" data-pt="game" data-theme="dark" data-ach="accentuate"><div class="main middle"><main>
+<div class="tabs page-middle" id="divTabs">
+<ul><li class="tab_green selected"><span><em>Thor: God of Thunder </em>Achievements</span></li>
+<li class="tab_blue f"><a href="/game/Thor-God-of-Thunder" data-no-hover=""><em>Thor: God of Thunder </em>News</a></li>
+<li class="tab_pink"><a href="/game/Thor-God-of-Thunder/forum" data-no-hover="" title="Thor: God of Thunder Forum">Forum<span class="alert"><u>4</u></span></a></li>
+<li class="tab_walkthrough"><a href="/game/Thor-God-of-Thunder/walkthrough" data-no-hover="" rel="nofollow">Walkthrough</a></li>
+<li class="tab_blue"><a href="/game/Thor-God-of-Thunder/reviews" data-no-hover="" rel="nofollow">Reviews</a></li>
+<li class="tab_navy can-hide"><a href="/game/Thor-God-of-Thunder/scores" data-no-hover="" rel="nofollow">Scores</a></li>
+<li class="tab_red full"><a href="/game/Thor-God-of-Thunder/price" data-no-hover="" title="Thor: God of Thunder price tracker For Xbox 360">Price</a></li>
+</ul></div><div class="pnl-hd no-pills  game" data-gid="3678">
+  <div class="info">
+    <div class="img"><picture><img src="/images/placeholder/thumb-ta.png" width="48" height="48" alt="Thor: God of Thunder"></picture></div>
+    <h2><a href="/game/Thor-God-of-Thunder/achievements">Thor: God of Thunder</a></h2>
+    <div class="pp price-only">
+      <div class="purchase"><a class="h f s" target="_blank" rel="nofollow noopener" title="Buy Thor: God of Thunder" href="/ext" data-prices="{}"><small class="unavailable">Unavailable</small></a></div>
+    </div>
+    <div class="l l1">
+      <div title="Maximum TrueAchievement"><i class="tgn-icon ta-emb md"></i><span>3,450</span></div>
+      <div title="Maximum Gamerscore"><i class="tgn-icon ta-gs invt md"></i><span>1,000</span></div>
+      <div title="Maximum achievements"><i class="fa fa-trophy"></i><span>35</span></div>
+    </div>
+    <div class="l l2"><div><span title="2.27 out of 5 from 558 votes"><i class="fa fa-star"></i>2.27</span></div><div><a href="/game/Thor-God-of-Thunder/gamers" rel="nofollow" title="Played by 10,277 gamers"><i class="fa fa-user"></i>10,277</a></div><div><a href="/game/Thor-God-of-Thunder/completionists" rel="nofollow" title="Completed by 530 TrueAchievements gamers"><i class="fa fa-check"></i>530 (5%)</a></div><div><a href="/game/Thor-God-of-Thunder/completiontime" rel="nofollow" title="Estimated time to unlock all achievements"><i class="fa fa-clock-o"></i>25-30h</a></div><div><a href="/game/Thor-God-of-Thunder/difficulty" rel="nofollow" title="Difficulty: Hard (3.6) from 9 votes"><i class="fa fa-gamepad fa-difficulty-4"></i>Hard</a></div></div>
+  </div>
+  <div class="options"><span class="button menubutton dd-share"><i class="fa fa-share-alt"></i></span><a class="button  menubutton dd-list" href="#" id="btnGamerLists" title="Lists"><span class="icon-button-arrow-down droparrow" id="btnGamerLists_DropArrow"></span><span>Lists</span></a><ul id="btnGamerLists_Options" style="display:none" class="menuitems rightaligned checked-list">
+<li><p>Click the button below to start making your own lists.</p></li>
+<li id="make-list"><a href="/gamer/Gamertag/lists"><span>&nbsp;</span><span>Create a list</span></a>
+</li></ul>
+<span data-modal-assets="gamer-notes|load|{^t^:^Game^,^id^:^3678^}" class="button menubutton dd-ellipses" title="Update game notes" data-modal-bound=""><i class="fa fa-sticky-note"></i></span><a class="button  menubutton dd-ellipses" href="#" id="btnGame_Action" title="Game"><span class="icon-button-arrow-down droparrow" id="btnGame_Action_DropArrow"></span><span>Game</span></a><ul id="btnGame_Action_Options" style="display:none" class="menuitems rightaligned pnl-hd-menu">
+<li><div><i class="fa fa-users"></i><span>Boosting unavailable</span></div>
+</li></ul>
+</div>
+  <div class="bg" id="game-bg"><img src="/images/placeholder/thumb-ta.png" alt="Thor: God of Thunder" title="Thor: God of Thunder" fetchpriority="high" width="450" height="175"></div>
+</div><article><time datetime="2011-04-23" pubdate="pubdate"></time><h1 class="gh pagetitle topmargin2">Thor: God of Thunder Achievements</h1>
+<div class="gh-btn gh"><p>Full list of all 35 Thor: God of Thunder achievements worth 1,000 gamerscore. It takes around 25-30 hours to unlock all of the achievements on Xbox 360.</p><a class="button  menubutton" href="#" id="btnFlagFilter" title="Filter"><span class="icon-button-arrow-down droparrow" id="btnFlagFilter_DropArrow"></span>Filter</a><ul id="btnFlagFilter_Options" style="display:none" class="menuitems rightaligned filterbutton">
+<li class="fp">
+<div class="title">Achievement View<a href="#" title="Save as default options"><img src="/images/icons/save.png" alt="Save as default options" width="16" height="16"></a></div><div>
+<span>View</span>
+<div>
+<div class="frm-grp frm-rad"><input type="radio" name="GameView" id="optImageView" value="optImageView" class="radiobutton" checked="checked"><label class="" for="optImageView">Image view</label></div><div class="frm-grp frm-rad"><input type="radio" name="GameView" id="optListView" value="optListView" class="secondoption"><label class="" for="optListView">List view</label></div></div>
+</div>
+<div class="gamesort">
+<span>Sort by</span>
+<div class="frm-sel"><select id="ddlListOrder" name="ddlListOrder" class="order dropdown cs-n">
+<option value="TrueAchievement desc">TrueAchievement desc</option>
+<option value="TrueAchievement asc">TrueAchievement asc</option>
+<option value="Name desc">Achievement name desc</option>
+<option value="Name asc">Achievement name asc</option>
+<option value="Gamerscore desc">GamerScore desc</option>
+<option value="Gamerscore asc">GamerScore asc</option>
+<option value="Ratio desc">TA Ratio desc</option>
+<option value="Ratio asc">TA Ratio asc</option>
+<option value="Gamers desc">Gamers desc</option>
+<option value="Gamers asc">Gamers asc</option>
+<option value="OfficialOrder asc" selected="selected">Xbox.com order</option>
+<option value="WonTimeStamp desc">Date won desc</option>
+<option value="WonTimeStamp asc">Date won asc</option>
+</select>
+</div></div>
+</li>
+<li class="fp">
+<div class="title">Flag Filter <span title="Select all flags">All</span> <span title="Clear all flags">None</span></div><div class="flagfilter">
+<ul>
+<li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_4" id="chkFlag_4" value="True" checked=""><label class="checkboxcaption" for="chkFlag_4"><i class="0" style="--y:0"></i> <b>35</b> Offline Mode</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_6" id="chkFlag_6" value="True" checked=""><label class="checkboxcaption" for="chkFlag_6"><i class="3" style="--y:3"></i> <b>35</b> Single Player</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_9" id="chkFlag_9" value="True" checked=""><label class="checkboxcaption" for="chkFlag_9"><i class="8" style="--y:8"></i> <b>7</b> Main Storyline</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_10" id="chkFlag_10" value="True" checked=""><label class="checkboxcaption" for="chkFlag_10"><i class="9" style="--y:9"></i> <b>9</b> Difficulty Specific</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_12" id="chkFlag_12" value="True" checked=""><label class="checkboxcaption" for="chkFlag_12"><i class="11" style="--y:11"></i> <b>4</b> Collectable</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_21" id="chkFlag_21" value="True" checked=""><label class="checkboxcaption" for="chkFlag_21"><i class="12" style="--y:12"></i> <b>12</b> Missable</label></div></li><li><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkFlag_43" id="chkFlag_43" value="True" checked=""><label class="checkboxcaption" for="chkFlag_43"><i class="19" style="--y:19"></i> <b>2</b> Time/Date</label></div></li></ul>
+<div class="clearboth"> </div>
+</div>
+<div>
+<span class="lnk-flags">Link flags</span><div><div class="frm-grp frm-rad"><input type="radio" name="FlagJoin" id="optFlagOr" value="optFlagOr" class="radiobutton" checked="checked"><label class="" for="optFlagOr">OR join</label></div><div class="frm-grp frm-rad"><input type="radio" name="FlagJoin" id="optFlagAnd" value="optFlagAnd" class="radiobutton"><label class="" for="optFlagAnd">AND join</label></div></div></div>
+<div class="wide-chk"><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkFlagNot" id="chkFlagNot" value="True"><label class="checkboxcaption" for="chkFlagNot">Achievements <b>without these</b> flags</label></div></div></li>
+<li class="buttons w-info"><div><a href="/help/achievementflags">What are achievement flags? Click to find out</a></div><a class="button " href="#" id="btnApply" title="Apply"><span class="icon-tick" title="Apply"></span>Apply</a></li></ul>
+</div><ul class="ach-panels"><li style="--t:0;--y:0;--w:0" id="0_0_0"><a class="title" data-af="272" href="/a149855/savior-of-asgard-achievement#0">Savior of Asgard</a><p data-bf="100 - ">Complete the game.</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="1,384 tracked gamers (13% - TA Ratio = 2.72)"><span style="width: 13%;"></span></div><div class="info"><i class="flg-58000000"></i></div></li><li style="--t:1;--y:1;--w:0" id="1_1_0"><a class="title" data-af="432" href="/a149856/legend-of-valhalla-achievement#0">Legend of Valhalla</a><p data-bf="100 - ">Complete the game on Valhallan Difficulty (hardest).</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="549 tracked gamers (5% - TA Ratio = 4.32)"><span style="width: 5%;"></span></div><div class="info"><span><a href="/a149856/legend-of-valhalla-achievement?showguides=1" title="How to unlock the Legend of Valhalla achievement">3 guides</a></span><i class="flg-54000000"></i></div></li></ul><div class="dyn-lb"><div id="in-content_1" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"><li style="--t:3;--y:3;--w:0" id="3_3_0"><a class="title" data-af="180" href="/a149858/the-mighty-thor-achievement#0">The Mighty Thor</a><p data-bf="50 - ">Acquire all Valor Upgrades.</p><span class="sms1  tile" style="--t: 0;"> </span><div class="progress-bar r" data-af="790 tracked gamers (8% - TA Ratio = 3.60)"><span style="width: 8%;"></span></div><div class="info"><span><a href="/a149858/the-mighty-thor-achievement#oSolutions" title="How to unlock the The Mighty Thor achievement">1 guide</a></span><i class="flg-50000000"></i></div></li></ul><div class="dyn-lb"><div id="in-content_2" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"></ul><div class="dyn-lb"><div id="in-content_3" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"></ul><div class="dyn-lb"><div id="in-content_4" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"></ul><div class="dyn-lb"><div id="in-content_5" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"></ul><div class="dyn-lb"><div id="in-content_6" style="max-height: 250px !important; overflow: hidden !important;"></div></div><ul class="ach-panels"></ul></article><section><div class="faq"><div class="block">Thor: God of Thunder Achievements FAQ</div><ul><li><div class="q">How many achievements are there in Thor: God of Thunder?</div><div class="a"><span>There are 35 achievements in Thor: God of Thunder, worth a total of 1,000 Gamerscore. <br> You can view the full list of <a href="https://www.trueachievements.com/game/Thor-God-of-Thunder/achievements" title="Thor: God of Thunder achievements">Thor: God of Thunder achievements here</a>.</span></div></li><li><div class="q">Is Thor: God of Thunder on Game Pass?</div><div class="a"><span>No, Thor: God of Thunder is not currently available on either Xbox Game Pass or PC Game Pass.</span></div></li><li><div class="q">When did Thor: God of Thunder release on Xbox?</div><div class="a"><span>Thor: God of Thunder was released on April 29th, 2011.</span></div></li><li><div class="q">How long does it take to complete all the achievements in Thor: God of Thunder?</div><div class="a"><span>It takes between 25 and 30 hours to complete the achievements in Thor: God of Thunder.</span></div></li></ul></div></section></main></div></div></form>
+  </body>
+</html>
