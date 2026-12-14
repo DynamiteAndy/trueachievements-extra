@@ -1,0 +1,18 @@
+body {
+  &.trueachievement-extras {
+    // A tabbed section (tabbed-section.scss) with a tab for each guide site
+    .ta-x-import-guides {
+      p {
+        margin-top: 0;
+        margin-bottom: 0.9rem;
+      }
+    }
+
+    // A guide site's tab: its linked pages, then the guides to choose from under them, not beside them in the ask
+    // loader's row
+    .ta-x-import-guides-panel {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+  }
+}

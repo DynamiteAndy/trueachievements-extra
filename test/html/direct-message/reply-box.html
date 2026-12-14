@@ -1,0 +1,148 @@
+<!--
+  https://www.trueachievements.com/privatemessage.aspx (message and gamer ids left out), captured 2026-12-20.
+  The reply box under a private message in the inbox, signed in, nothing typed: just the box, its toolbar whole.
+  Site CSS: the 67 of its 3469 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 1 selector that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Other gamers given stand-ins throughout (Gamer 1 to Gamer 50).
+  Forum signatures replaced with "Signature".
+  Gamers' pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-bold::before { content: ""; }
+.fa-italic::before { content: ""; }
+.fa-eye-slash::before { content: ""; }
+.fa-strikethrough::before { content: ""; }
+.fa-underline::before { content: ""; }
+.fa-quote-right::before { content: ""; }
+.fa-smile-o::before { content: ""; }
+.fa-gamepad::before { content: ""; }
+.fa-superscript::before { content: ""; }
+body { padding-top: 0px !important; }
+.page[data-theme="dark"] .adv_editbox .toolbar { background-color: rgb(68, 68, 68); }
+.adv_editbox { width: 100%; }
+.adv_editbox .toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; background: rgb(236, 240, 241); border: 1px solid rgb(204, 204, 204); border-radius: 3px 3px 0px 0px; position: relative; box-sizing: border-box; }
+.page[data-theme="dark"] .adv_editbox .toolbar { background: rgb(34, 34, 34); border-color: rgb(85, 85, 85); }
+.adv_editbox .formatbuttons { display: flex; flex-wrap: wrap; }
+.adv_editbox .formatbuttons > span, .adv_editbox .formatbuttons > div > span { display: inline-block; padding: 7px 12px; margin: 1px; color: rgb(0, 0, 0); text-align: center; font-size: 1.35rem; cursor: pointer; }
+.adv_editbox .formatbuttons > span:last-child { border-right: 0px; }
+.page[data-theme="dark"] .adv_editbox .formatbuttons > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > span { color: rgb(204, 204, 204); }
+.adv_editbox > div { width: 100%; }
+.adv_editbox .dropdownbuttonpanel { background: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); padding: 1rem; border-radius: 5px; z-index: 5; left: 0px !important; top: auto !important; }
+.page[data-theme="dark"] .adv_editbox .dropdownbuttonpanel { background: rgb(17, 17, 17); border-color: rgb(34, 34, 34); }
+.adv_editbox .dropdownbuttonpanel > span { padding: 0.5rem; cursor: pointer; }
+.adv_editbox .toolbar + .aeb_wrap { border-top-left-radius: 0px; border-top-right-radius: 0px; }
+.adv_editbox .toolbar + .aeb_wrap textarea { border-top: 0px; box-sizing: border-box; }
+.adv_editbox .aeb_wrap textarea { min-width: 100%; display: block; padding: 0.5rem; }
+.page[data-theme="dark"] .adv_editbox .aeb_wrap textarea { background: rgb(68, 68, 68); color: rgb(187, 187, 187); }
+@media (min-width: 576px) {
+  .adv_editbox .dropdownbuttonpanel { max-width: 290px; left: auto !important; right: 0px !important; }
+}
+.inputform { margin: 15px 0px 10px; background-color: rgb(238, 238, 238); padding: 20px; font-size: 14px; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+img { border-style: none; }
+textarea { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+textarea { overflow: auto; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+textarea { line-height: 1.5; }
+img { vertical-align: middle; border: 0px; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.inputform { background: rgb(237, 239, 242); padding: 1rem; }
+.page[data-theme="dark"] .inputform { background-color: rgb(40, 40, 40); }
+.inputform .frm-grp label { min-width: 125px; }
+textarea { width: 100%; box-sizing: border-box; border: 1px solid rgb(204, 204, 204); border-radius: 0px 0px 3px 3px; padding: 1rem; min-height: 60px; resize: vertical; }
+.page[data-theme="dark"] textarea { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+.inputform .innerform > div, .frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.inputform .innerform > div label, .frm-grp label { min-width: 110px; }
+.inputform .innerform > div { margin: 0px 0px 1rem; }
+.inputform .innerform > div label { min-width: 170px; }
+@media (min-width: 576px) {
+  .inputform { padding: 2rem; }
+  .inputform .innerform > div, .frm-grp { flex-direction: row; align-items: center; }
+  .inputform .innerform > div label, .frm-grp label { padding-right: 1rem; }
+  .inputform .innerform > div.frm-a-top, .frm-grp.frm-a-top { align-items: flex-start; }
+  .inputform .innerform > div label { max-width: 170px; }
+}
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/privatemessage.aspx" id="frm"><div class="page ta" data-pt="privatemessage" data-theme="dark" data-ach="accentuate"><div class="main middle"><main><div id="oPostForm" class="inputform"><div class="innerform"><div class="adv_editbox frm-grp frm-a-top" id="aeb_aebMessage"><label class="small" for="aebMessage">Reply</label><div><div class="toolbar">
+<div class="formatbuttons">
+<span class="format_bold" tabindex="0" title="Insert pair of bold tags (Alt + B)"><i class="fa fa-bold"></i></span><span class="format_underline" tabindex="0" title="Insert pair of underline tags (Alt + U)"><i class="fa fa-underline"></i></span><span class="format_italic" tabindex="0" title="Insert pair of italic tags (Alt + I)"><i class="fa fa-italic"></i></span><span class="format_strikethrough" tabindex="0" title="Insert pair of strikethrough tags (Alt + R)"><i class="fa fa-strikethrough"></i></span><span class="format_superscript" tabindex="0" title="Insert pair of superscript tags"><i class="fa fa-superscript"></i></span><span class="format_quote" tabindex="0" title="Insert pair of quote tags (Alt + Q)"><i class="fa fa-quote-right"></i></span><span class="format_spoiler" tabindex="0" title="Insert pair of spoiler tags (Alt + S)"><i class="fa fa-eye-slash"></i></span></div>
+<div class="formatbuttons"><div><span tabindex="0" title="Insert emoticons"><i class="fa fa-smile-o"></i></span><div style="display:none" class="smileydropdown dropdownbuttonpanel"><span tabindex="0"><img src="/images/smiley/smile.gif" alt="smile" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/laugh.gif" alt="laugh" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/wink.gif" alt="wink" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/redface.gif" alt="redface" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/angry.gif" alt="angry" width="18" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/cry.gif" alt="cry" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/roll.gif" alt="roll" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/shock.gif" alt="shock" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/warning.gif" alt="warning" width="22" height="19"></span>
+<span tabindex="0"><img src="/images/smiley/clap.gif" alt="clap" width="30" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/dance.gif" alt="dance" width="25" height="29"></span>
+<span tabindex="0"><img src="/images/smiley/music.gif" alt="music" width="32" height="25"></span>
+<span tabindex="0"><img src="/images/smiley/wave.gif" alt="wave" width="25" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/sleep.gif" alt="sleep" width="45" height="18"></span>
+<span tabindex="0"><img src="/images/smiley/headspin.gif" alt="headspin" width="37" height="23"></span>
+<span tabindex="0"><img src="/images/smiley/facepalm.gif" alt="facepalm" width="22" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/compute.gif" alt="compute" width="40" height="20"></span>
+<span tabindex="0"><img src="/images/smiley/toast.gif" alt="toast" width="57" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/dive.gif" alt="dive" width="34" height="33"></span>
+<span tabindex="0"><img src="/images/smiley/rock.gif" alt="rock" width="29" height="25"></span>
+</div></div><div><span tabindex="0" title="Insert controller icons"><i class="fa fa-gamepad"></i></span><div style="display:none" class="controllerbuttondropdown dropdownbuttonpanel">
+<span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_A.png" alt="cn_A" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_B.png" alt="cn_B" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_X.png" alt="cn_X" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_Y.png" alt="cn_Y" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LB.png" alt="cn_LB" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RB.png" alt="cn_RB" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LT.png" alt="cn_LT" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RT.png" alt="cn_RT" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_up.png" alt="cn_up" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_down.png" alt="cn_down" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_left.png" alt="cn_left" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_right.png" alt="cn_right" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_upleft.png" alt="cn_upleft" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_upright.png" alt="cn_upright" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_downleft.png" alt="cn_downleft" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_downright.png" alt="cn_downright" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSu.png" alt="cn_LSu" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSd.png" alt="cn_LSd" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSl.png" alt="cn_LSl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSr.png" alt="cn_LSr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSul.png" alt="cn_LSul" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSur.png" alt="cn_LSur" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSdl.png" alt="cn_LSdl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSdr.png" alt="cn_LSdr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSu.png" alt="cn_RSu" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSd.png" alt="cn_RSd" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSl.png" alt="cn_RSl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSr.png" alt="cn_RSr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSul.png" alt="cn_RSul" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSur.png" alt="cn_RSur" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSdl.png" alt="cn_RSdl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSdr.png" alt="cn_RSdr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_dpad.png" alt="cn_dpad" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSc.png" alt="cn_LSc" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSc.png" alt="cn_RSc" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LS.png" alt="cn_LS" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RS.png" alt="cn_RS" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_back.png" alt="cn_back" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_start.png" alt="cn_start" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_guide.png" alt="cn_guide" height="18" width="18"></span></div></div></div>
+</div><div class="aeb_wrap">
+<textarea id="aebMessage" name="aebMessage" rows="30" class=" textarea expandable" style="height: 650px;"></textarea></div></div></div></div></div></main></div></div></form>
+  </body>
+</html>

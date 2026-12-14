@@ -1,0 +1,18 @@
+[
+  {
+    "method": "POST",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "url": "/ajaxfunctions.aspx/GameCollection_UpdateGame",
+    "requestBody": "{\"GameCollection_Data\":{\"HashKey\":\"HashKey\",\"GamerID\":\"0\",\"Field\":\"mdlOwnershipStatusID\",\"GameIDs\":\"6162\",\"Value\":\"3\"}}",
+    "body": "{\"d\":{\"__type\":\"AjaxClasses.GameCollection_Update\",\"CellToUpdate\":\"tdOwnershipStatus_6162¬\",\"UpdateValue\":\"Looking to trade/sell\"}}"
+  },
+  {
+    "method": "POST",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "url": "/ajaxfunctions.aspx/GameCollection_UpdateGame",
+    "requestBody": "{\"GameCollection_Data\":{\"HashKey\":\"HashKey\",\"GamerID\":\"0\",\"Field\":\"mdlOwnershipStatusID\",\"GameIDs\":\"6162\",\"Value\":\"1\"}}",
+    "body": "{\"d\":{\"__type\":\"AjaxClasses.GameCollection_Update\",\"CellToUpdate\":\"tdOwnershipStatus_6162¬\",\"UpdateValue\":\"Owned\"}}"
+  }
+]

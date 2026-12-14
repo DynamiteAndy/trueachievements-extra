@@ -1,0 +1,11 @@
+{
+  "entry": [
+    "src/index.ts",
+    "build/*.ts",
+    "build/loaders/*.ts",
+    "test/tools/**/*.ts",
+    "test/**/*.spec.{ts,tsx}",
+    "src/**/*.{spec,bench,stories}.{ts,tsx}"
+  ],
+  "project": ["src/**/*.{ts,tsx,scss}", "test/**/*.{ts,tsx}", "build/**/*.ts", ".storybook/**/*.{ts,tsx}"]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "method": "POST",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "url": "/ajaxfunctions.aspx/GameCollection_UpdateGame",
+    "requestBody": "{\"GameCollection_Data\":{\"HashKey\":\"HashKey\",\"GamerID\":\"0\",\"Field\":\"RemoveGame\",\"GameID\":\"6263\"}}",
+    "body": "{\"d\":{\"__type\":\"AjaxClasses.GameCollection_Update\",\"CellToUpdate\":null,\"UpdateValue\":null}}"
+  }
+]

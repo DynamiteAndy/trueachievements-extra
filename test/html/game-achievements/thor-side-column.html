@@ -1,0 +1,451 @@
+<!--
+  https://www.trueachievements.com/game/Thor-God-of-Thunder/achievements, captured 2026-12-20.
+  Thor: God of Thunder's achievements list, its side column only (the late ?sbonly=1 part in place), for the Extra Guides story's list page beside thor-not-played.html's main.
+  For a story: CSS kept for our components too, by the 53 site selectors they use, read in a tab with the script running.
+  Site CSS: the 281 of its 4428 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 49 selectors kept for our components. 3 selectors that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Other gamers given stand-ins throughout (Gamer 1 to Gamer 18).
+  Gamers' pictures replaced with the site's placeholder.
+  Game, achievement and article pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+article.boxartdisplay { display: flex; flex-wrap: wrap; }
+article.boxartdisplay > div.wrap > div > a:not(.button)::before { content: ""; position: absolute; inset: 0px; z-index: 2; }
+article.boxartdisplay > div.wrap > div, article.boxartdisplay > div { width: 100%; position: relative; }
+article.boxartdisplay > div.wrap > div > a:not(.button) > img { width: 100%; height: auto; }
+article.boxartdisplay > div.wrap > div > div, article.boxartdisplay > div > div { display: flex; background: rgba(0, 0, 0, 0.8); color: rgb(255, 255, 255); justify-content: space-around; align-items: center; position: absolute; bottom: 0px; left: 0px; right: 0px; width: 100%; }
+article.boxartdisplay > div.wrap > div > div > div, article.boxartdisplay > div > div > div { display: flex; justify-content: center; align-items: center; flex-grow: 1; padding: 0.25rem; box-sizing: border-box; }
+article.boxartdisplay > div.wrap > div > div > div.prg { position: relative; padding: 0px; flex-shrink: 0; flex-grow: 0; height: 5rem; width: 5rem; }
+article.boxartdisplay > div.wrap > div > div > div.prg > p { font-size: 1.2rem; text-align: center; z-index: 1; }
+article.boxartdisplay > div.wrap > div > div > div.prg > div { position: absolute; background: rgb(16, 124, 16); width: 100%; bottom: 0px; left: 0px; }
+article.boxartdisplay > div.wrap > div .tgn-icon, article.boxartdisplay > div.wrap > div .fa, article.boxartdisplay > div .tgn-icon, article.boxartdisplay > div .fa { margin-right: 1rem; }
+article.boxartdisplay > div.wrap > div > div > div > .fa { font-size: 2rem; }
+article.boxartdisplay > div.wrap > div p, article.boxartdisplay > div p { font-size: 1.5rem; text-align: center; margin: 0px !important; }
+article.boxartdisplay > div.wrap > div p.b, article.boxartdisplay > div p.b { border-bottom: 1px solid rgb(255, 255, 255); }
+article.boxartdisplay > div.wrap > div p.s, article.boxartdisplay > div p.s { font-size: 1.3rem; }
+.gamers li::before { width: 2rem !important; text-align: right; }
+dl.game-info { clear: both; }
+dl.game-info dt { float: left; width: 35%; margin-bottom: 2rem; clear: left; }
+dl.game-info dd { margin-bottom: 2rem; margin-left: 35%; }
+.game-info-region { float: right; margin-top: 3px; }
+@media only screen and (min-width: 768px) {
+  dl.game-info dt, dl.game-info dd { margin-bottom: 0.4rem; }
+}
+ol.gamers span { margin-left: auto; }
+.sharepanel, section.sharepanel > article { display: flex; justify-content: space-around; }
+section.sharepanel > article > span { text-align: center; background: rgb(128, 128, 128); border-radius: 2px; max-width: 30%; cursor: pointer; color: rgb(255, 255, 255) !important; }
+section.sharepanel > article > span.twitter { background: rgb(80, 171, 241); }
+section.sharepanel > article > span.reddit { background: rgb(255, 69, 0); }
+section.sharepanel > article > span.email { background: rgb(85, 127, 169); }
+section.sharepanel > article > span.friendfeed { background: rgb(0, 0, 0); }
+section.sharepanel > article > span > span { display: none; }
+section.sharepanel > article > span.bluesky { background: rgb(17, 133, 254); }
+section.sharepanel { display: block; }
+section.sharepanel > article > span { font-size: 2.3rem; line-height: 4rem; }
+.sharepanel { align-items: center; }
+@media (min-width: 576px) {
+  .sharepanel { justify-content: flex-end; }
+  section.sharepanel > article > span { display: flex; flex-grow: 1; flex-basis: 100%; flex-direction: row-reverse; align-items: center; justify-content: center; font-size: 1.6rem; }
+  section.sharepanel > article > span .fa { margin-right: 1rem; }
+  section.sharepanel > article > span + span { margin-left: 1rem; }
+  section.sharepanel > article > span > span { display: inline-block; }
+}
+@media (min-width: 900px) {
+  section.sharepanel > article > span { font-size: 2rem; flex-grow: 0; }
+  section.sharepanel > article > span .fa { margin: 0px; }
+  section.sharepanel > article > span > span { display: none; }
+}
+.ct-bar { fill: none; stroke-width: 10px; }
+.page[data-theme="dark"] .ct-axis-title { fill: rgb(255, 254, 254); }
+.ta-gs { background-image: url("/images-svg/ta-gamerscore.svg"); }
+.tgn-icon { background-repeat: no-repeat; background-position: center center; background-size: 100% auto; }
+.tgn-icon.ta-emb { background-image: url("/images-svg/ta-emblem.svg"); }
+.tgn-icon.bluesky { background-image: url("/images-svg/bluesky.svg"); }
+.tgn-icon.invt { filter: invert(100%); }
+input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.base-button { cursor: pointer; border-radius: 4px; font-weight: 600; text-align: center; text-decoration: none; transition: opacity 0.2s; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; color: rgb(255, 255, 255) !important; }
+.base-button:hover { color: rgb(252, 252, 252); opacity: 0.8; }
+.base-button.purple { background-color: rgb(66, 25, 135) !important; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] > li a.button { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+ul[id$="_Options"] > li.buttons.w-info .button { margin: 0px; }
+@media (min-width: 576px) {
+  ul[id$="_Options"] li.buttons .button { width: auto; }
+  ul[id$="_Options"] > li.buttons.w-info .button { margin: 0px; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+.button.menubutton[class*="dd-"] { display: inline-flex; align-items: center; justify-content: center; line-height: 1.5; }
+.button.menubutton[class*="dd-"] .fa { margin-right: 0px; }
+.button.menubutton[class*="dd-"] { border-radius: 50%; }
+.button.menubutton[class*="dd-"] .droparrow::before { content: ""; }
+.button.menubutton.dd-list .droparrow::before { content: ""; }
+aside > section:not(.ns) { background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] aside > section:not(.ns) { color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ol { list-style-type: none; }
+.page[data-theme="dark"] aside > section:not(.ns) ol li { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ol li { counter-increment: item 1; display: flex; }
+aside > section:not(.ns) ol li::before { content: counter(item); color: rgb(136, 136, 136); }
+.page[data-theme="dark"] aside > section:not(.ns) ol li::before { color: rgb(204, 204, 204); }
+aside > section:not(.ns) ol li::before { width: 1.5rem; flex-grow: 0; flex-shrink: 0; padding-right: 1rem; }
+aside > section:not(.ns) ol li a { flex-grow: 1; }
+aside > section:not(.ns) ul { list-style-type: none; }
+aside > section:not(.ns) ul li { border-bottom: 1px solid rgb(238, 238, 238); }
+.page[data-theme="dark"] aside > section:not(.ns) ul li { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ul li::before { color: rgb(136, 136, 136); float: left; width: 1.5em; text-align: right; padding-right: 1rem; }
+aside > section:not(.ns) ul li:last-child { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+aside > section:not(.ns) > div { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] aside > section:not(.ns) > div { color: rgb(255, 254, 254); }
+aside > section:not(.ns) a { font-weight: 600; }
+aside > section.ns { padding: 0px; margin-top: 1.5rem; }
+section.orange > div { border-color: rgb(245, 158, 11) !important; }
+section.orange .base-button { background-color: rgb(245, 158, 11); }
+section.green > div { border-color: rgb(14, 88, 20) !important; }
+section.green .base-button { background-color: rgb(14, 88, 20); }
+section.blue > div { border-color: rgb(10, 85, 140) !important; }
+section.blue .base-button { background-color: rgb(10, 85, 140); }
+section.navy > div { border-color: rgb(10, 85, 140) !important; }
+section.orange .base-button { color: rgb(101, 44, 11) !important; }
+ul.tl li { margin: 0.5rem 0px; overflow: hidden; text-overflow: ellipsis; font-size: 1.3rem; }
+ul.tl li > a { overflow: hidden; font-weight: 500; }
+ul.tl li p { font-size: 1.1rem; color: rgb(109, 109, 109); margin-bottom: 0px; padding-top: 0.25rem; }
+.page[data-theme="dark"] ul.tl li p { color: rgb(225, 224, 224); }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button > .fa { margin-right: 0.5rem; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+li.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+.popular-content { background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .popular-content { background: rgb(51, 51, 51); }
+.popular-content .base-button { display: block; width: auto; }
+.popular-content.tabbed ul.tabs-nav { margin-bottom: 1rem; background: rgb(225, 225, 225); }
+.page[data-theme="dark"] .popular-content.tabbed ul.tabs-nav { background: rgb(34, 34, 34); }
+.popular-content.tabbed ul.tabs-nav li { display: flex; justify-content: center; flex-direction: column; text-align: center; background-color: rgb(102, 102, 102); }
+.page[data-theme="dark"] .popular-content.tabbed ul.tabs-nav li { background-color: rgb(22, 22, 22); }
+.popular-content.tabbed ul.tabs-nav li { color: rgb(255, 255, 255); cursor: pointer; transition: background-color 0.2s; }
+.popular-content.tabbed ul.tabs-nav li:last-child { margin-right: 0px; }
+.popular-content.tabbed ul.tabs-nav li:first-child { margin-left: 0px; }
+.popular-content.tabbed ul.tabs-nav li:hover { background-color: rgb(140, 139, 139); }
+.page[data-theme="dark"] .popular-content.tabbed ul.tabs-nav li:hover { background-color: rgb(84, 84, 84); color: rgb(255, 255, 255); }
+.popular-content.tabbed ul.tabs-nav li.active { border-top: 3px solid rgb(63, 103, 164); color: rgb(100, 100, 100); background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .popular-content.tabbed ul.tabs-nav li.active { background-color: rgb(51, 51, 51); color: rgb(255, 255, 255); }
+.popular-content .tab-content { padding: 10px 10px 5px; }
+.popular-content .tab-content li { position: relative; }
+.popular-content .tab-content li > section { position: relative; border-radius: 10px; }
+.popular-content .tab-content li > section img { width: 100%; height: auto; min-height: 158px; display: block; }
+.popular-content .tab-content li > section article { position: absolute; display: flex; align-items: flex-end; inset: 0px; z-index: 1; }
+.popular-content .tab-content li > section article a { color: rgb(255, 255, 255); background: rgba(0, 0, 0, 0.8); padding: 0.5rem; display: block; width: 100%; }
+.popular-content .tab-content li > section article a::before { content: ""; position: absolute; inset: 0px; display: block; }
+@media (min-width: 576px) {
+  .popular-content .tab-content li:first-child { width: 35%; min-width: 285px; float: left; margin-right: 1rem; }
+  .popular-content .tab-content li:first-child img { width: 100%; }
+  .popular-content .tab-content li:first-child > section { margin-bottom: 0.75rem; }
+  .popular-content .base-button { clear: both; }
+}
+@media (min-width: 900px) {
+  .popular-content .tab-content li:first-child { width: auto; min-width: 0px; float: none; margin: 0px; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-trophy::before { content: ""; }
+.fa-twitter::before { content: ""; }
+.fa-envelope::before { content: ""; }
+.fa-gamepad::before { content: ""; }
+.fa-reddit::before { content: ""; }
+body { padding-top: 0px !important; }
+.ad-wrap, .pro-upgrade, #in-content_direct, #sidebar_1 { display: none !important; }
+.fa-difficulty-4 { color: rgb(224, 58, 47); }
+.page[data-theme="dark"] .fa-difficulty-4 { color: rgb(255, 90, 77); }
+aside > section.gd-right > div { font-weight: 800; }
+.gd-panel .gd-top { display: grid; grid-template-columns: 6.8rem 1fr; column-gap: 0.6rem; align-items: start; margin-bottom: 1rem; }
+.gd-panel .gd-avg-face { font-size: 4.4rem; line-height: 0.5; justify-self: center; }
+.gd-panel .gd-avg { font-size: 2.8rem; font-weight: 700; line-height: 1; }
+.gd-panel .gd-word { margin-right: 0.6rem; white-space: nowrap; }
+.gd-panel .gd-num { font-size: 1.9rem; font-weight: 600; }
+.gd-panel .gd-count-text { opacity: 0.7; font-size: 1.25rem; font-weight: 400; margin-left: 0.4rem; white-space: nowrap; }
+.gd-panel .gd-empty { display: none; grid-template-columns: 6.8rem 1fr; column-gap: 0.6rem; align-items: center; margin-bottom: 1rem; }
+.gd-panel .gd-empty .fa { grid-row: 1 / span 2; justify-self: center; font-size: 3.2rem; line-height: 1; color: rgb(154, 165, 177); }
+.gd-panel .gd-empty strong { grid-row: 1 / 3; align-self: center; font-size: 1.3rem; font-weight: 700; }
+.gd-panel .gd-row { display: grid; grid-template-columns: 6.8rem 1fr 3rem; align-items: center; gap: 0.6rem; font-size: 1.3rem; margin: 0.45rem 0px; }
+.gd-panel .gd-row .gd-lab { white-space: nowrap; }
+.gd-panel .gd-row .gd-bar { display: block; height: 1.5rem; background: rgb(240, 244, 248); border-radius: 3px; overflow: hidden; }
+.gd-panel .gd-row .gd-bar > span { display: block; height: 100%; background: rgb(69, 114, 167); border-radius: 3px; transition: width 0.3s; }
+.gd-panel .gd-row .gd-n { text-align: right; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.gd-panel .gd-all { margin-top: 1.1rem; }
+.page[data-theme="dark"] .gd-panel .gd-row .gd-bar { background: rgb(61, 61, 61); }
+.page[data-theme="dark"] .gd-panel .gd-empty .fa { color: rgb(127, 138, 150); }
+.ct-panel { --ct-accent: #00558a; --ct-accent-strong: #004470; }
+.ct-t1 { --tc: #d98e04; }
+aside > section.ct-right > div { font-weight: 800; }
+.ct-panel { --ct-gap: .6rem; }
+.ct-panel .ct-hist { display: grid; grid-template-columns: repeat(var(--ct-n), minmax(0, 1fr)); gap: var(--ct-gap); align-items: end; height: 13rem; padding: 2rem 1.6rem 0px; border-bottom: 2px solid var(--ta-card-line, #e7e7e7); }
+.ct-panel .ct-bar { position: relative; background: rgb(188, 214, 240); border-radius: 2px 2px 0px 0px; }
+.ct-panel .ct-bar.top { background: var(--tc); }
+.ct-panel .ct-bar-label { position: absolute; bottom: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 1.15rem; font-weight: 700; }
+.ct-panel .ct-axis { position: relative; height: 1.6rem; margin: 0.3rem 1.6rem 0.2rem; font-size: 1.05rem; opacity: 0.7; }
+.ct-panel .ct-axis span { position: absolute; top: 0px; transform: translateX(-50%); white-space: nowrap; left: calc(var(--ct-i)*(100% - (var(--ct-n) - 1)*var(--ct-gap))/var(--ct-n) + (var(--ct-i) - .5)*var(--ct-gap)); }
+.ct-panel .ct-axis-title { text-align: center; font-size: 1.05rem; opacity: 0.7; }
+.ct-panel .ct-sum { text-align: center; margin-top: 0.8rem; }
+.ct-panel .ct-sum b { display: block; font-size: 1.5rem; }
+.ct-panel .ct-sum small { display: block; opacity: 0.7; font-size: 1.15rem; }
+.ct-panel .ct-sum-line b, .ct-panel .ct-sum-line small { display: inline; }
+.ct-panel .ct-foot { display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem; }
+.ct-panel .ct-foot > * { flex: 1 1 0%; min-width: 0px; }
+.page[data-theme="dark"] .ct-panel { --ct-accent: #4a90c8; --ct-accent-strong: #7dbbff; }
+.page[data-theme="dark"] .ct-panel .ct-hist { border-bottom-color: rgb(34, 34, 34); }
+.page[data-theme="dark"] .ct-panel .ct-bar { background: rgb(59, 88, 120); }
+.page[data-theme="dark"] .ct-panel .ct-bar.top { background: var(--tc); }
+.button.menubutton[class*="dd-"] { margin: 0px; line-height: 1.5; }
+.button.menubutton[class*="dd-"]:not(.dropped) { padding: 0px; height: 28px; width: 28px; border-radius: 50%; }
+.pnl-hd .options .button { background: rgb(242, 245, 250); box-shadow: rgb(0, 0, 0) 0px 0px 4px; opacity: 1; color: rgb(129, 142, 148) !important; }
+.pnl-hd .options .button::after { color: rgb(255, 255, 255); }
+.pnl-hd.game .options .button.menubutton.dd-ellipses:not(.dropped) { display: inline-flex; }
+@keyframes circle-chart-fill { 100% { stroke-dasharray: 0, 100; } }
+div.gh-btn .button.menubutton { display: inline-block; font-size: 1.4rem; line-height: 18px; text-align: center; }
+div.gh-btn .button.menubutton span { width: 12px; margin-right: 0.3rem; display: inline-block !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+a { background-color: transparent; }
+b, strong { font-weight: 600; }
+small { font-size: 80%; }
+img { border-style: none; }
+input { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+aside { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; }
+aside > section { box-sizing: border-box; }
+aside > section.w-full, aside > section { width: 100%; }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > aside { min-height: 1px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 576px) {
+  aside > section { width: 49%; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > aside { width: 300px; box-sizing: border-box; display: block; margin-left: 1.5rem; margin-right: 1.5rem; grid-column: 2; }
+  aside { flex-direction: column; justify-content: start; }
+  aside > section { width: 100%; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+.ad-wrap { width: 100%; text-align: center; }
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul, ol, dl { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+p { margin: 0px; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+a.button.menubutton > span + span { display: none; }
+.base-button { display: inline-block; cursor: pointer; margin: 1rem auto 0px; padding: 0.7rem; width: 100%; box-sizing: border-box; line-height: 1.2; font-size: 1.3rem; font-weight: 600; text-align: center; }
+.button.menubutton[class*="dd-"] { padding: 0px; height: 28px; width: 28px; }
+.button.menubutton[class*="dd-"] .droparrow::before { margin-right: 0px; font-size: 2rem; }
+.button.menubutton.dd-list .droparrow::before { font-size: 1.4rem; margin-top: 0.475rem; height: 24px; }
+.button[class*="dd-"] { margin-left: 4px !important; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+aside > section { margin-top: 1.5rem; }
+aside > section:not(.ns) { font-size: 1.2rem; padding: 0.8rem 1rem; background-color: rgb(255, 255, 255); position: relative; }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) a { font-weight: 600; }
+aside > section:not(.ns) > div { font-size: 1.4rem; padding-left: 0.8rem; min-height: 1.6rem; line-height: 1.2; border-left: 3px solid rgb(51, 51, 51); margin-bottom: 7px; font-weight: 700; letter-spacing: 0.05rem; color: rgb(100, 100, 100); }
+.page[data-theme="dark"] aside > section:not(.ns) > div { color: rgb(255, 254, 254); }
+aside > section:not(.ns) > article { padding-top: 0.8rem; border-top: 1px solid rgb(231, 231, 231); }
+aside dl dt { float: left; width: 35%; }
+aside dl dd { margin-bottom: 0.4rem; margin-left: 35%; }
+.sharepanel article { display: flex; justify-content: space-around; margin: 0px -0.5rem; }
+.sharepanel article > span { height: 3.8rem; width: 3.8rem; flex-basis: 100%; margin: 0px 0.5rem; }
+aside > section:not(.ns) p { margin-top: 0px; margin-bottom: 0.9rem; }
+aside > section:not(.ns) ul li { padding: 2px 0px 5px; margin: 5px 0px; }
+aside > section:not(.ns) ul li:first-child { margin-top: 0px; }
+ul.tl li { font-size: 1.3rem; }
+ul.tl li p { margin-bottom: 0px; }
+ul.tl li > a { white-space: nowrap; }
+aside ul li, aside ol li { padding: 5px 0px; border-bottom: 1px solid rgb(238, 238, 238); }
+.popular-content { padding-bottom: 1rem !important; }
+.popular-content .tabs-nav { justify-content: center; display: flex; font-size: 14px; font-weight: 600; }
+.popular-content .tabs-nav li { border-top: 3px solid transparent; padding: 5px; flex-basis: 100%; margin: 0px 1px; }
+.popular-content .tabs-nav li.active { border-color: rgb(63, 103, 164); }
+.popular-content section { min-height: 160px; }
+.popular-content li { border-bottom: 0px; }
+.popular-content .base-button { margin: 0px 10px; }
+aside .boxartdisplay > div.wrap { margin: 0.75rem 0px; }
+aside .boxartdisplay > div.wrap > div { max-height: 120px; }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+.tgn-icon { width: 32px; height: 32px; display: inline-block; background-repeat: no-repeat; background-position: center center; vertical-align: top; }
+.tgn-icon.md { width: 24px; height: 24px; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+aside .ad-wrap > div { margin-top: 2rem; }
+.pro-upgrade { display: flex; font-size: 1.2rem; justify-content: center; min-height: 30px; align-items: center; border-radius: 3px; font-weight: 500; text-transform: uppercase; cursor: pointer; border: 0px !important; }
+.pro-upgrade:hover { text-decoration: underline; }
+@media only screen and (min-width: 900px) {
+  aside .ad-wrap { height: 630px; }
+  aside .ad-wrap > div { position: sticky; }
+  aside .ad-wrap > div { margin: 0px auto; }
+}
+@media screen and (min-width: 900px) {
+  .page > .main > aside { display: flex; flex-direction: column; }
+  aside .ad-wrap > div { height: 600px; align-items: flex-start; flex-grow: 0; width: 100%; }
+  aside .ad-wrap > div > * { position: sticky; top: 2rem; }
+  aside .ad-wrap:last-of-type > div { height: 100%; }
+}
+[data-modal-assets] { cursor: pointer; }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/game/Thor-God-of-Thunder/achievements" id="frm"><div class="page ta" data-pt="game" data-theme="dark" data-ach="accentuate"><div class="main middle"><aside>
+<div class="ad-wrap"> <span class="pro-upgrade" data-modal-assets="stripe|focus" data-modal-bound="">Hide ads</span> <div> <div id="in-content_direct"></div> </div></div><section class="orange sharepanel w-full" id="divSideShare">
+<div>Share Achievement list</div>
+<article>
+<span class="bluesky" title="Share via Bluesky"><span>Bluesky </span><i class="tgn-icon bluesky"></i></span><span class="twitter" title="Share via Twitter"><span>Twitter </span><i class="fa fa-twitter"></i></span><span class="reddit" title="Share via Reddit"><span>Reddit </span><i class="fa fa-reddit"></i></span><span class="email" title="Share via Email"><span>Email </span><i class="fa fa-envelope"></i></span><span class="friendfeed" title="Share via Feed"><span>Feed </span><i class="tgn-icon ta-emb" title="Share to TrueAchievements friend feed"></i></span></article>
+</section>
+<section class="navy gameinfo">
+<div><div class="game-info-region hastooltip region-uk" title="United Kingdom" alt="United Kingdom"></div>Game Information</div>
+<article>
+<dl class="game-info"><dt>Publisher</dt><dd><a href="/publisher/SEGA">SEGA</a></dd><dt>Developer</dt><dd><a href="/developer/Liquid-Entertainment">Liquid Entertainment</a></dd><dt>Release</dt><dd><a href="/xbox-releases/april-2011#d29" rel="nofollow">29 April 2011</a></dd><dt>Platform</dt><dd><a href="/xbox-360/games">Xbox 360</a></dd><dt>Genre</dt><dd><a href="/genre/Beat-em-up">Beat 'em up</a></dd><dt>Notes</dt><dd><a href="/not-backwards-compatible/games" title="Full list of Not Backwards Compatible games">Not Backwards Compatible</a></dd><dt>Medium</dt><dd>Physical only</dd><dt>Completion est</dt><dd><a href="/game/Thor-God-of-Thunder/completiontime" title="View all time estimates for this game" data-no-hover="">25-30 hours</a></dd></dl></article>
+</section><section class="blue ct-right">
+<div>Completion Estimates</div>
+<article>
+<div class="ct-panel" data-ct-game="3678" data-ct-gamer="0" data-ct-refresh="1"><div class="ct-chart ct-t1" data-ct-type="1"><div class="ct-hist" style="--ct-n:7"><div class="ct-bar ct-in" style="height:0%" title="12-15 hours: 0 votes"></div><div class="ct-bar ct-in" style="height:30%" title="15-20 hours: 3 votes"></div><div class="ct-bar ct-in" style="height:60%" title="20-25 hours: 6 votes"></div><div class="ct-bar top ct-in" style="height:100%" title="25-30 hours: 10 votes"><span class="ct-bar-label">25-30</span></div><div class="ct-bar ct-in" style="height:30%" title="30-35 hours: 3 votes"></div><div class="ct-bar ct-in" style="height:0%" title="35-40 hours: 0 votes"></div><div class="ct-bar ct-in" style="height:10%" title="40-50 hours: 1 vote"></div></div><div class="ct-axis" style="--ct-n:7"><span style="--ct-i:0">12</span><span style="--ct-i:1">15</span><span style="--ct-i:2">20</span><span style="--ct-i:3">25</span><span style="--ct-i:4">30</span><span style="--ct-i:5">35</span><span style="--ct-i:6">40</span><span style="--ct-i:7">50</span></div><div class="ct-axis-title">hours to complete</div><div class="ct-sum ct-sum-line"><b>Most common: 25-30 hours</b> <small>(26 votes)</small></div></div><div class="ct-foot"><a class="base-button ct-all" href="/game/Thor-God-of-Thunder/completiontime" rel="nofollow">View all votes for this game</a></div></div></article>
+</section><div class="ad-wrap"> <span class="pro-upgrade" data-modal-assets="stripe|focus" data-modal-bound="">Hide ads</span> <div> <div id="sidebar_1"></div>  </div></div><section class="blue gd-right">
+<div>Game Difficulty</div>
+<article>
+<div class="gd-panel" data-gd-game="3678" data-gd-dlc="0"><div class="gd-top"><i class="fa gd-avg-face fa-gamepad fa-difficulty-4"></i><div class="gd-avg"><span class="gd-word">Hard</span><span class="gd-num">3.6</span><span class="gd-count-text">(9 votes)</span></div></div><div class="gd-empty"><i class="fa fa-gamepad fa-difficulty-0"></i><strong>No difficulty votes yet</strong></div><div class="gd-chart"><div class="gd-row" data-step="1"><span class="gd-lab">Very Easy</span><span class="gd-bar"><span style="width:0%"></span></span><span class="gd-n">0</span></div><div class="gd-row" data-step="2"><span class="gd-lab">Easy</span><span class="gd-bar"><span style="width:0%"></span></span><span class="gd-n">0</span></div><div class="gd-row" data-step="3"><span class="gd-lab">Medium</span><span class="gd-bar"><span style="width:100%"></span></span><span class="gd-n">5</span></div><div class="gd-row" data-step="4"><span class="gd-lab">Hard</span><span class="gd-bar"><span style="width:60%"></span></span><span class="gd-n">3</span></div><div class="gd-row" data-step="5"><span class="gd-lab">Brutal</span><span class="gd-bar"><span style="width:20%"></span></span><span class="gd-n">1</span></div></div><a class="base-button gd-all" href="/game/Thor-God-of-Thunder/difficulty" rel="nofollow">View all votes for this game</a></div></article>
+</section><section class="popular-content tabbed ns w-full"><ul class="tabs-nav">
+    <li data-tab="1" class="active"><span>Latest News</span></li>
+  </ul>
+  <div class="tab-content" data-tab="1">
+    <ol>
+      <li><section><div class="image"><img src="/images/placeholder/thumb-ta-fill.svg" alt="Thor: God of Thunder Details" title="Thor: God of Thunder Details" width="280" height="158" loading="lazy"></div><article><a href="/n3340/thor-god-of-thunder-details">Thor: God of Thunder Details</a></article></section></li>
+    </ol>
+  </div><a class="base-button purple" href="/game/Thor-God-of-Thunder/news">All Thor: God of Thunder news</a></section>
+<section class="green">
+<div>My Friends' Scores</div>
+<article>
+<ol class="gamers">
+<li><a href="/game/Thor-God-of-Thunder/achievements" rel="nofollow">Gamer 5</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements" rel="nofollow">Gamer 6</a><span>1,244</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements" rel="nofollow">Gamer 7</a><span>994</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements" rel="nofollow">Gamer 8</a><span>82</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements" rel="nofollow">Gamer 9</a><span>47</span></li>
+</ol>
+<a class="base-button" href="/game/Thor-God-of-Thunder/scores" title="View full friends leaderboard for Thor: God of Thunder" rel="nofollow">View full friends leaderboard</a></article>
+</section><section class="blue seriesholder">
+<div>Series and Franchises for this game</div>
+<article class="boxartdisplay">
+<div class="wrap"><div><a href="/franchise/Marvel" title="Marvel Franchise"><img src="//static.trueachievements.com/boxart/GameGroupID_1264_18.jpg" alt="Marvel Franchise" width="280" height="120" loading="lazy"></a><div><div><i class="tgn-icon ta-emb md"></i><div><p class="b">32,575</p>
+<p class="s">138,498</p>
+</div></div><div><i class="tgn-icon ta-gs invt md"></i><div><p class="b">18,800</p>
+<p class="s">56,680</p>
+</div></div><div><i class="fa fa-trophy"></i><div><p class="b">762</p>
+<p class="s">2,393</p>
+</div></div><div class="prg">
+<p>23%</p><div style="height:23.52%;"></div>
+</div>
+</div></div><a href="#" class="base-button">Add franchise to my homepage</a></div><div class="wrap"><div><a href="/series/Marvel-Cinematic-Universe" title="Marvel Cinematic Universe Series"><img src="//static.trueachievements.com/boxart/GameGroupID_1266_1.jpg" alt="Marvel Cinematic Universe Series" width="280" height="120" loading="lazy"></a><div><div><i class="tgn-icon ta-emb md"></i><div><p class="b">9,985</p>
+<p class="s">13,435</p>
+</div></div><div><i class="tgn-icon ta-gs invt md"></i><div><p class="b">5,250</p>
+<p class="s">6,250</p>
+</div></div><div><i class="fa fa-trophy"></i><div><p class="b">254</p>
+<p class="s">289</p>
+</div></div><div class="prg">
+<p>74%</p><div style="height:74.32%;"></div>
+</div>
+</div></div><a href="#" class="base-button">Add series to my homepage</a></div></article>
+</section><section class="orange">
+<div>Latest Game Threads</div>
+<article>
+<ul class="tl">
+<li><a href="/forum/viewthread.aspx" rel=" ugc">Re: Thor: God of Thunder Multi-Genre Discussion</a><p>by <a href="/gamer/Gamer+1" rel="nofollow">Gamer 1</a> on 05 Apr 17 at 12:33</p></li>
+<li><a href="/forum/viewthread.aspx" rel="nofollow ugc">Re: Thor: God of Thunder - Genre Info submissions</a><p>by <a href="/gamer/Gamer+2" rel="nofollow">Gamer 2</a> on 23 Jul 15 at 23:41</p></li>
+<li><a href="/forum/viewthread.aspx" rel=" ugc">Re: Thor - solutions?</a><p>by <a href="/gamer/Gamer+3" rel="nofollow">Gamer 3</a> on 06 May 11 at 20:06</p></li>
+<li><a href="/forum/viewthread.aspx" rel=" ugc">Re: Thor: The Videogame</a><p>by <a href="/gamer/Gamer+4" rel="nofollow">Gamer 4</a> on 21 Jul 10 at 00:26</p></li>
+</ul>
+<a href="/game/Thor-God-of-Thunder/forum" class="base-button">View game forum</a>
+</article>
+</section><section class="orange">
+<div>Game Walkthrough</div>
+<article>
+<p>There is currently no walkthrough for the Thor: God of Thunder achievements. Interested in creating one? Post in the <a href="/forum/viewthread.aspx" rel="ugc nofollow">Volunteer to write a Walkthrough thread</a> for more details.</p></article>
+</section><section class="green"><div>Achievement Distribution
+        </div><article><p>This is the overall win distribution of the <b>Thor: God of Thunder Achievements</b>:
+          </p><img src="https://www.trueachievements.com/charts/thor-god-of-thunder/win-distribution-d.jpg?v=77" loading="lazy" alt="Achievement distribution chart for Thor: God of Thunder" title="Achievement distribution chart for Thor: God of Thunder" class="has-dt" width="280" height="224"></article></section><section class="orange">
+<div>Thor: God of Thunder Leaderboard</div>
+<article>
+<ol class="gamers">
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 10</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 11</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 12</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 13</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 14</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 15</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 3</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 16</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 17</a><span>3,450</span></li>
+<li><a href="/game/Thor-God-of-Thunder/achievements">Gamer 18</a><span>3,450</span></li>
+</ol>
+<a href="/game/Thor-God-of-Thunder/gamers" class="base-button" title="Full Thor: God of Thunder Leaderboard" rel="nofollow">View full leaderboard</a>
+</article>
+</section><div class="ad-wrap"> <span class="pro-upgrade" data-modal-assets="stripe|focus">Hide ads</span> <div> <div id="sidebar_3"></div>  </div></div></aside></div></div></form>
+  </body>
+</html>
