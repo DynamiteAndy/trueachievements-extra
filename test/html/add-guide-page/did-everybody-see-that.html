@@ -1,0 +1,559 @@
+<!--
+  https://www.trueachievements.com/addcomment.aspx?type=Solution&id=150897, captured 2026-12-24.
+  The Add Guide page for LEGO Pirates of the Caribbean's Did everybody see that?, signed in, nothing typed, for the emoji picker's story and specs: main whole (the game's header, the achievement, and the guide form with its toolbar). Pass 1 read our CSS with the picker closed, then open on the site's smileys, Controller and the first emoji group.
+  For a story: CSS kept for our components too, by the 38 site selectors they use, read in a tab with the script running.
+  Site CSS: the 343 of its 3788 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 13 selectors kept for our components. 4 selectors that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Gamers' pictures replaced with the site's placeholder.
+  Game, achievement and article pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta na d g-li g-li" */
+.pnl-hd .purchase { display: flex; flex-direction: column; margin-right: 0.5rem; }
+.pnl-hd .purchase a.h { opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.pnl-hd .purchase a.h.s { opacity: 1; pointer-events: all; }
+.pnl-hd .purchase a { display: flex; align-items: center; border: 2px solid transparent; opacity: 1; transition: opacity 1s; color: rgb(255, 255, 255) !important; }
+.pnl-hd .purchase a:hover { border-color: rgb(49, 130, 206); box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 4px; transition: border-color 0.1s, box-shadow 0.1s; }
+.pnl-hd .purchase > a:first-child { font-size: 1.8rem; font-weight: 600; background: rgb(43, 108, 176); border-radius: 3px 3px 0px 0px; padding: 0.25rem 0.75rem; min-width: 82px; justify-content: center; }
+.pnl-hd .purchase > a:first-child:only-child { border-radius: 3px; padding: 0.5rem 0.75rem; }
+.pnl-hd .frm-sel { max-width: none !important; }
+.button.menubutton[class*="dd-"] { margin: 0px; line-height: 1.5; }
+.button.menubutton[class*="dd-"]:not(.dropped) { padding: 0px; height: 28px; width: 28px; border-radius: 50%; }
+.pnl-hd { display: flex; position: relative; min-height: 116px; align-items: flex-end; margin: 1.5rem 0px 2rem; background: rgb(39, 39, 42); z-index: 9; }
+.pnl-hd .fa-star { margin-top: 1px !important; }
+.pnl-hd .l1 .fa, .pnl-hd .l2 .fa { display: inline-block; }
+.pnl-hd .l1 .fa { width: 16px; height: 16px; }
+.pnl-hd .l2 .fa { width: 14px; height: 15px; vertical-align: middle; margin-top: -1px; }
+.page[data-theme="dark"] .pnl-hd { background: rgb(24, 24, 27); }
+.pnl-hd .options { display: flex; position: absolute; top: 0px; right: 0px; z-index: 10; margin: 10px 1rem 0px 0px; padding: 0px; }
+.pnl-hd .options .button { background: rgb(242, 245, 250); box-shadow: rgb(0, 0, 0) 0px 0px 4px; opacity: 1; color: rgb(129, 142, 148) !important; }
+.pnl-hd .options .button::after { color: rgb(255, 255, 255); }
+.pnl-hd .bg { position: absolute; display: flex; justify-content: center; align-items: flex-start; background: none; inset: 0px; overflow: hidden; padding: 0px; z-index: 1; }
+.pnl-hd .bg img { filter: blur(2px); max-width: 840px; height: auto; width: 100%; display: block !important; }
+.pnl-hd .info { display: grid; grid-template-columns: min-content 1fr min-content; grid-template-rows: min-content min-content min-content min-content; width: 100%; position: relative; background: rgba(0, 0, 0, 0.6); z-index: 10; padding: 10px 10px 0px; margin-top: 60px; }
+.pnl-hd .info h2 { grid-column: 2 / 3; font-weight: 500; font-size: 1.8rem; line-height: 1.2; margin-bottom: 4px; align-self: center; display: flex; flex-direction: column; text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 6px, rgb(0, 0, 0) 0px 0px 3px; }
+.pnl-hd .info h2, .pnl-hd .info a { color: rgb(255, 255, 255) !important; }
+.pnl-hd .info .img { display: flex; flex-direction: column; justify-content: center; grid-area: 1 / 1 / 3; width: 48px; height: 48px; margin: 0px 9px 3px 0px; border-radius: 5px; border: 1px solid rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 4px; overflow: hidden; background: rgb(39, 39, 42); }
+.page[data-theme="dark"] .pnl-hd .info .img { background: rgb(24, 24, 27); }
+.pnl-hd .info .img img { width: 100%; height: 100%; }
+.pnl-hd .info .pp { grid-area: 2 / 2; display: flex; align-items: center; justify-content: space-between; }
+.pnl-hd .info .purchase { grid-area: 2 / 2; }
+.pnl-hd .info .l { grid-column: 1 / 4; display: flex; flex-wrap: wrap; margin: 0px -10px; padding: 5px 12px; color: rgb(255, 255, 255); align-items: center; }
+.pnl-hd .info .l div { margin: 0px 12px 0px 0px; }
+.pnl-hd .info .l i { margin-right: 7px; }
+.pnl-hd .info .l1 { grid-row: 3; display: flex; flex-wrap: wrap; background: rgba(0, 0, 0, 0.6); margin-top: 5px; }
+.pnl-hd .info .l1 div + div { margin: 0px 7px 0px 0px; }
+.pnl-hd .info .l2 { grid-row: 4; background: rgba(0, 0, 0, 0.75); font-size: 1.2rem; }
+.pnl-hd .info .l2 div + div::before { content: ""; font-family: FontAwesome; font-size: 4px; margin-right: 1rem; opacity: 0.25; vertical-align: middle; }
+.pnl-hd .info .l2 > div span { display: flex; align-items: center; }
+.pnl-hd.game { margin: 0.5rem 0px 0.25rem; }
+.pnl-hd.game .info { margin-top: 48px; display: block; }
+.pnl-hd.game .info .img { margin: -48px auto 1rem; width: 48px; height: 48px; }
+.pnl-hd.game .info h2 { text-align: center; margin-bottom: 0px; }
+.pnl-hd.game .info > h2 a { padding: 2px 0px; }
+.pnl-hd.game .info .l1 { justify-content: center; }
+.pnl-hd.game .info .l1 > div { display: flex; align-items: center; margin: 0.25rem 0.75rem; }
+.pnl-hd.game .info .l2 { justify-content: center; }
+.pnl-hd.game .info .l2 > div { margin: 0.4rem 0.75rem; font-size: 1.4rem; }
+.pnl-hd.game .info .l2 > div::before { display: none; }
+.pnl-hd.game .info .purchase { position: absolute; left: 0px; top: 0px; margin: -38px 10px 0px; }
+.pnl-hd.game .info .purchase a { min-width: 60px; }
+.pnl-hd.game .info .pp .purchase > a { max-width: none; line-height: 24px; padding: 0px 5px; }
+.pnl-hd.game .options .button.menubutton.dd-ellipses:not(.dropped) { display: inline-flex; }
+.pnl-hd.game .ta-gs { width: 18px; height: 18px; }
+.pnl-hd.game .ta-emb { border: 1px solid rgb(255, 255, 255); border-radius: 50%; box-shadow: rgb(255, 255, 255) 0px 0px 3px, rgb(255, 255, 255) 0px 0px 3px; }
+.page[data-theme="dark"] .pnl-hd.game .info .img { border-color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pnl-hd.game .info .ta-emb { box-shadow: rgb(255, 255, 255) 0px 0px 3px; }
+.pnl-hd .purchase { margin: 0px; }
+.pnl-hd .purchase > a:first-child:only-child { padding: 0px 0.5rem; font-size: 1.6rem; min-height: 24px; }
+@keyframes circle-chart-fill { 100% { stroke-dasharray: 0, 100; } }
+@media (min-width: 576px) {
+  .pnl-hd .info .img { grid-row: 1 / 3; }
+  .pnl-hd .info > h2 { margin-bottom: 4px; }
+  .pnl-hd .info .pp { grid-column: 2; flex-direction: row; align-items: center; }
+}
+@media (min-width: 576px) {
+  .pnl-hd-menu, .pnl-hd .options .menuitems { width: 235px; }
+  .pnl-hd .options ul[id$="_Options"] li select { padding: 0.5rem 0.75rem; }
+  .pnl-hd.game { margin-top: 1.5rem; }
+  .pnl-hd.game .info { display: grid; }
+  .pnl-hd.game .info .purchase { position: inherit; margin: 0px; }
+  .pnl-hd.game .info .pp .purchase > a { max-width: none; line-height: 24px; padding: 0px 5px; }
+  .pnl-hd.game .info .img { margin: 0px 9px 3px 0px; width: 48px; height: 48px; }
+  .pnl-hd.game .info > h2 { text-align: left; }
+  .pnl-hd.game .info .l1, .pnl-hd.game .info .l2 { justify-content: normal; }
+  .pnl-hd.game .info .l1 div, .pnl-hd.game .info .l2 div { margin-left: 0px; margin-right: 1.5rem; }
+}
+@media (min-width: 768px) and (max-width: 900px), (min-width: 1100px) {
+  .pnl-hd-menu, .pnl-hd .options .menuitems { width: 260px; }
+  .pnl-hd .info { grid-template-rows: min-content min-content min-content min-content; }
+  .pnl-hd .info .img { grid-row: 1 / 4; width: 96px; height: 96px; z-index: 1; margin-bottom: 10px; border-width: 2px; }
+  .pnl-hd .info h2 { font-size: 2rem; margin: 0px 10px 0px 0px; align-self: center; }
+  .pnl-hd .info .l { text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 6px, rgb(0, 0, 0) 0px 0px 3px; }
+  .pnl-hd .info .l1 { grid-area: 3 / 2; background: none; }
+  .pnl-hd .info .l2 { grid-row: 4; }
+  .pnl-hd .info .pp { grid-area: 2 / 2; justify-content: flex-end; }
+  .pnl-hd .info .pp .purchase { margin-bottom: -8px; }
+  .pnl-hd .info .pp.price-only { grid-column: 3; margin-top: 0px; }
+  .pnl-hd .info .pp.price-only ~ .l1 { grid-row: 2; }
+  .pnl-hd .info .pp.price-only .purchase { margin-bottom: 0px; }
+  .pnl-hd .info .pp.price-only ~ .l2 { grid-row: 3; padding-left: 122px; }
+  .pnl-hd .info .purchase { align-self: center; margin-right: 0px; }
+  .pnl-hd .info .l1 { margin-top: 0px; }
+  .pnl-hd.game { margin-top: 1rem; padding-top: 0px; min-height: unset; }
+  .pnl-hd.game .info { margin-top: 0px; }
+  .pnl-hd.game .info .img { width: 96px; height: 96px; margin-bottom: 10px; align-self: center; }
+  .pnl-hd.game .options { margin-top: 8px; }
+}
+.page[data-theme="dark"] .ach-panel span:first-child, .page[data-theme="dark"] .ach-panel a[data-af]::after { color: rgb(211, 211, 211); }
+.page[data-theme="dark"] .ach-panel p[data-bf]:not(.t)::before { color: rgb(0, 0, 0); filter: invert(100%); }
+.ach-panel:not(.nc) > p { padding-right: 5rem; }
+.page .ach-panel .title { margin: 0px -3px 0px 62px; padding: 0px 3px; }
+.ach-panel { display: flex; position: relative; flex-direction: column; min-height: 58px; margin: 1rem 0px 2rem; padding: 0px 0px 1rem; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", sans-serif; border-bottom: 1px solid rgb(230, 230, 230); line-height: 1.4; }
+.page[data-theme="dark"] .ach-panel { border-color: rgb(34, 34, 34); }
+.ach-panel > span, .ach-panel > a, .ach-panel > p, .ach-panel > div { margin-left: 65px; margin-right: 5px; }
+.ach-panel > p { height: auto; word-break: break-word; }
+.ach-panel > span, .ach-panel > a { font-size: 1.8rem; font-weight: 600; display: flex; justify-content: space-between; position: relative; }
+.ach-panel .tile { position: absolute; width: 48px; height: 48px; border: 3px solid rgb(255, 255, 255); border-radius: 5px; box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; background-color: rgb(0, 0, 0); color: rgb(255, 255, 255); font-size: 3rem; display: flex; align-items: center; justify-content: center; top: 0.25rem; left: 0px; margin-left: 0px; overflow: hidden; }
+.page[data-theme="dark"] .ach-panel .tile { border-color: rgb(68, 68, 68); box-shadow: none; }
+.ach-panel .tile img { width: 100%; height: 100%; }
+.ach-panel p { color: rgb(88, 88, 88); flex-grow: 1; }
+.page[data-theme="dark"] .ach-panel p { color: rgb(211, 211, 211); }
+.ach-panel [data-af]::after { content: attr(data-af); }
+.ach-panel [data-bf]::before { content: attr(data-bf); }
+.ach-panel a[data-af]::after { margin-left: 2rem; color: rgb(88, 88, 88); font-weight: 700; }
+.ach-panel span.sc { position: absolute; float: right; right: 0px; top: 28px; font-size: 1.2rem; color: rgb(74, 85, 104); margin: 0px 5px 0px 0px; }
+.page[data-theme="dark"] .ach-panel span.sc { color: rgb(226, 232, 240); }
+.ach-panel p[data-bf]:not(.t)::before { background-size: 13px auto; background-repeat: no-repeat; background-position-y: 65%; padding-left: 16px; }
+.ach-panel .progress-bar { display: flex; color: rgb(88, 88, 88); position: relative; font-size: 1.3rem; border-bottom: 5px solid rgb(230, 233, 236); justify-self: flex-end; justify-content: start; margin-top: 0.2rem; padding-bottom: 0.5rem; margin-bottom: 0.4rem; align-items: center; }
+.page[data-theme="dark"] .ach-panel .progress-bar { border-color: rgb(34, 34, 34); }
+.ach-panel .progress-bar::after { display: none; }
+.ach-panel .progress-bar.r::before { display: none; }
+.ach-panel .progress-bar > span { position: absolute; bottom: -5px; left: 0px; background: rgb(85, 162, 195); height: 5px; }
+.ach-panel div.info { color: rgb(88, 88, 88); min-height: 22px; display: flex; font-size: 1.3rem; font-weight: 500; padding-top: 0.7rem; padding-right: 0.5rem; align-items: center; }
+.page[data-theme="dark"] .ach-panel div.info { color: rgb(204, 204, 204); }
+.ach-panel div.info span { margin-right: auto; }
+.ach-panel div.info img { margin-left: 0.5rem; }
+.ach-panel div.info img:first-of-type { margin-left: auto; }
+@media (min-width: 576px) {
+  .page[data-theme="dark"] .ach-panel > div.info a { color: rgb(255, 255, 255); }
+}
+@media (min-width: 576px) {
+  .page .ach-panel .title { margin: 0px -3px 0px 77px; }
+  .ach-panel { min-height: 80px; }
+  .ach-panel .tile { position: absolute; width: 64px; height: 64px; box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 4px; }
+  .ach-panel > :not(.tile), .ach-panel > a, .ach-panel > p, .ach-panel > div { margin-left: 80px; }
+  .ach-panel .progress-bar::after { display: block; }
+  .page[data-theme="dark"] .ach-panel .progress-bar::after { color: rgb(187, 187, 187); }
+  .ach-panel .progress-bar.r::before { display: block; content: ""; font-family: FontAwesome; color: rgb(80, 171, 241); font-weight: bold; font-size: 1.1rem; margin-right: 0.5rem; width: 13px; }
+}
+.adv_editbox { padding: 1rem 0px; box-sizing: border-box; margin-top: 1rem; }
+ul[id$="_Options"].checked-list { padding: 0px; }
+ul[id$="_Options"].checked-list li { padding: 0px; }
+ul[id$="_Options"].checked-list a { display: block; text-align: center; font-size: 1.3rem; }
+ul[id$="_Options"].checked-list a:hover { text-decoration: underline; }
+ul[id$="_Options"].checked-list p { color: rgb(39, 36, 29); padding: 1rem; text-align: center; }
+.page[data-theme="dark"] ul[id$="_Options"].checked-list p { color: rgb(221, 221, 221); }
+ul[id$="_Options"].checked-list #make-list { padding: 1rem; }
+ul[id$="_Options"].checked-list #make-list a { background: rgb(10, 85, 140); border-radius: 5px; padding: 4px 8px; margin: 0px; color: rgb(255, 255, 255) !important; }
+.ta-gs, [data-bf]::before { background-image: url("/images-svg/ta-gamerscore.svg"); }
+.tgn-icon { background-repeat: no-repeat; background-position: center center; background-size: 100% auto; }
+.tgn-icon.ta-emb { background-image: url("/images-svg/ta-emblem.svg"); }
+.tgn-icon.invt { filter: invert(100%); }
+select { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  select { max-width: 350px; }
+}
+.page[data-theme="dark"] input, .page[data-theme="dark"] select { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] { background: rgb(255, 255, 255); z-index: 9000; padding: 1rem; box-sizing: border-box; overflow-y: auto; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 0px 10rem; margin: 2rem; text-align: left; }
+.page[data-theme="dark"] ul[id$="_Options"] { background: rgb(40, 40, 40); }
+ul[id$="_Options"] > li { display: flex; align-items: center; padding: 0.5rem; }
+ul[id$="_Options"] > li, ul[id$="_Options"] > li a { display: block; font-size: 1.4rem; font-weight: normal; }
+ul[id$="_Options"] > li a { color: rgb(10, 85, 140); }
+.page[data-theme="dark"] ul[id$="_Options"] > li a { color: rgb(76, 173, 219); }
+ul[id$="_Options"] > li > a { display: flex; align-items: flex-start; }
+ul[id$="_Options"] > li a > img, ul[id$="_Options"] > li div > img { margin-right: 1rem; }
+ul[id$="_Options"] > li a > img, ul[id$="_Options"] > li div > img { margin-top: 2px; }
+ul[id$="_Options"] > li a > span, ul[id$="_Options"] > li div > span { display: inline-block; text-align: left; }
+ul[id$="_Options"] > li > div { display: flex; align-items: center; }
+ul[id$="_Options"] > li.sep { height: 1px; background: rgb(204, 204, 204); margin: 0.5rem 0px 1rem; padding: 0px !important; }
+ul[id$="_Options"] li .frm-sel, ul[id$="_Options"] li select { width: 100%; }
+@media (max-width: 576px) {
+  ul[id$="_Options"] { position: fixed !important; inset: 0px !important; }
+}
+@media (min-width: 576px) {
+  ul[id$="_Options"].rightaligned { left: auto !important; right: 0px; }
+  ul[id$="_Options"] { overflow-y: hidden; padding: 1rem; box-shadow: none; margin: 0px; border: 1px solid rgb(204, 204, 204); position: absolute !important; }
+  .page[data-theme="dark"] ul[id$="_Options"] { border-color: rgb(85, 85, 85); }
+  ul[id$="_Options"] { border-radius: 5px; min-width: 175px; }
+  ul[id$="_Options"] > li { display: block; }
+  ul[id$="_Options"] > li .frm-sel { min-width: 170px; max-width: 170px; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+.button.menubutton[class*="dd-"] { display: inline-flex; align-items: center; justify-content: center; line-height: 1.5; }
+.button.menubutton[class*="dd-"] .fa { margin-right: 0px; }
+.button.menubutton[class*="dd-"] { border-radius: 50%; }
+.button.menubutton[class*="dd-"] .droparrow::before { content: ""; }
+.button.menubutton.dd-list .droparrow::before { content: ""; }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button > .fa { margin-right: 0.5rem; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+.button img { margin-right: 3px; position: relative; top: -1px; }
+div.buttons { padding-top: 5px; margin-bottom: 10px; display: block; text-align: right; }
+div.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+main > ol.breadcrumb { background: rgb(217, 226, 236); max-width: 890px; }
+main > ol.breadcrumb > li { color: rgb(100, 100, 100); display: inline-block; }
+.page[data-theme="dark"] main > ol.breadcrumb > li { color: rgb(211, 211, 211); }
+main > ol.breadcrumb > li a { color: rgb(39, 36, 29); }
+.page[data-theme="dark"] main > ol.breadcrumb > li a { color: rgb(221, 221, 221) !important; }
+main > ol.breadcrumb > li:first-child::before { display: none; }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1, .page[data-theme="dark"] h2 { color: rgb(211, 211, 211); }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-star::before { content: ""; }
+.fa-user::before { content: ""; }
+.fa-list::before { content: ""; }
+.fa-check::before { content: ""; }
+.fa-clock-o::before { content: ""; }
+.fa-camera::before { content: ""; }
+.fa-bold::before { content: ""; }
+.fa-italic::before { content: ""; }
+.fa-eye-slash::before { content: ""; }
+.fa-trophy::before { content: ""; }
+.fa-list-ol::before { content: ""; }
+.fa-strikethrough::before { content: ""; }
+.fa-underline::before { content: ""; }
+.fa-quote-right::before { content: ""; }
+.fa-smile-o::before { content: ""; }
+.fa-gamepad::before { content: ""; }
+.fa-superscript::before { content: ""; }
+.fa-header::before { content: ""; }
+.fa-sticky-note::before { content: ""; }
+.adv_editbox { width: 100%; }
+.adv_editbox .toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; background: rgb(236, 240, 241); border: 1px solid rgb(204, 204, 204); border-radius: 3px 3px 0px 0px; position: relative; box-sizing: border-box; }
+.page[data-theme="dark"] .adv_editbox .toolbar { background: rgb(34, 34, 34); border-color: rgb(85, 85, 85); }
+.adv_editbox .formatbuttons { display: flex; flex-wrap: wrap; }
+.adv_editbox .formatbuttons > span, .adv_editbox .formatbuttons > div > span, .adv_editbox .formatbuttons > div > a { display: inline-block; padding: 7px 12px; margin: 1px; color: rgb(0, 0, 0); text-align: center; font-size: 1.35rem; cursor: pointer; }
+.adv_editbox .formatbuttons > span:last-child { border-right: 0px; }
+.page[data-theme="dark"] .adv_editbox .formatbuttons > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > a { color: rgb(204, 204, 204); }
+.adv_editbox > div { width: 100%; }
+.adv_editbox .dropdownbuttonpanel { background: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); padding: 1rem; border-radius: 5px; z-index: 5; left: 0px !important; top: auto !important; }
+.page[data-theme="dark"] .adv_editbox .dropdownbuttonpanel { background: rgb(17, 17, 17); border-color: rgb(34, 34, 34); }
+.adv_editbox .dropdownbuttonpanel > span { padding: 0.5rem; cursor: pointer; }
+.adv_editbox .toolbar :not(.mainbuttons) a:hover { background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .adv_editbox .toolbar :not(.mainbuttons) a:hover { background: rgb(17, 17, 17); }
+.adv_editbox .toolbar + .aeb_wrap { border-top-left-radius: 0px; border-top-right-radius: 0px; }
+.adv_editbox .toolbar + .aeb_wrap textarea { border-top: 0px; box-sizing: border-box; }
+.adv_editbox .aeb_wrap textarea { min-width: 100%; display: block; padding: 0.5rem; }
+.page[data-theme="dark"] .adv_editbox .aeb_wrap textarea { background: rgb(68, 68, 68); color: rgb(187, 187, 187); }
+@media (min-width: 576px) {
+  .adv_editbox .dropdownbuttonpanel { max-width: 290px; left: auto !important; right: 0px !important; }
+}
+body { padding-top: 0px !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+b { font-weight: 600; }
+small { font-size: 80%; }
+img { border-style: none; }
+input, select, textarea { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+select { text-transform: none; }
+textarea { overflow: auto; }
+[type="checkbox"] { box-sizing: border-box; padding: 0px; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, select, textarea { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul, ol { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+.topmargin { margin-top: 2rem !important; }
+p { margin: 0px; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+a.button.menubutton > span + span { display: none; }
+.button.menubutton[class*="dd-"] { padding: 0px; height: 28px; width: 28px; }
+.button.menubutton[class*="dd-"] .droparrow::before { margin-right: 0px; font-size: 2rem; }
+.button.menubutton.dd-list .droparrow::before { font-size: 1.4rem; margin-top: 0.475rem; height: 24px; }
+.button[class*="dd-"] { margin-left: 4px !important; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+main > ol.breadcrumb { font-size: 1.5rem; margin: -0.5rem -0.5rem 0px; padding: 1rem 1.5rem; box-sizing: border-box; border-bottom: 1rem solid rgb(255, 255, 255); overflow-x: auto; white-space: normal; }
+.page[data-theme="dark"] main > ol.breadcrumb { border-color: rgb(34, 34, 34); background-color: rgb(40, 40, 40); }
+main > ol.breadcrumb > li { display: inline; }
+main > ol.breadcrumb > li::before { content: ""; display: inline-block; width: 4px; margin: 0px 1rem; font-family: FontAwesome; font-size: 1.2rem; }
+main > ol.breadcrumb > li:first-child::before { display: none; }
+@media (min-width: 576px) {
+  main > ol.breadcrumb { margin: -0.5rem -0.5rem 0px; }
+}
+@media (min-width: 768px) {
+  main > ol.breadcrumb { margin: -1rem -1rem 0px; }
+}
+@media (min-width: 900px) {
+  main > ol.breadcrumb { margin: -1.5rem -1.5rem 0px; overflow-x: hidden; }
+}
+h1, h2 { font-weight: bold; margin: 0px; padding: 0px; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; }
+.pagetitle { font-weight: bold; font-size: 1.8rem; margin: 0px 0px 1rem; padding: 0px 0px 2px; border-bottom: 5px solid rgb(225, 225, 225); line-height: 1.2; }
+.pagetitle { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pagetitle { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.block { font-weight: bold; font-size: 16px; margin: 25px 0px 15px; padding: 0px 0px 2px; border-bottom: 3px solid rgb(225, 225, 225); color: rgb(100, 100, 100); line-height: 1.2; }
+.page[data-theme="dark"] .block { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.block, .pagetitle { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+@media (min-width: 768px) {
+  .pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+@media (min-width: 768px) {
+  h1.pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+.tgn-icon { width: 32px; height: 32px; display: inline-block; background-repeat: no-repeat; background-position: center center; vertical-align: top; }
+.tgn-icon.md { width: 24px; height: 24px; }
+.inputform { background: rgb(237, 239, 242); padding: 1rem; }
+.page[data-theme="dark"] .inputform { background-color: rgb(40, 40, 40); }
+input[type="checkbox"] { height: 16px; width: 16px; }
+textarea { width: 100%; box-sizing: border-box; border: 1px solid rgb(204, 204, 204); border-radius: 0px 0px 3px 3px; padding: 1rem; min-height: 60px; resize: vertical; }
+.page[data-theme="dark"] textarea { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+.inputform .innerform > div, .frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.inputform .innerform > div label, .frm-grp label { min-width: 110px; }
+.inputform .innerform > div.frm-chk, .frm-grp.frm-chk { flex-direction: row; align-items: center; }
+.inputform .innerform > div.frm-chk input[type="checkbox"], .frm-grp.frm-chk input[type="checkbox"] { flex-shrink: 0; }
+.inputform .innerform > div { margin: 0px 0px 1rem; }
+.inputform .innerform > div label { min-width: 170px; }
+.inputform .innerform > div.buttons { flex-flow: wrap; justify-content: flex-end; }
+.inputform .innerform > div.buttons .button { margin-bottom: 0.5rem; }
+.frm-chk { margin-right: 3rem; }
+.frm-chk:last-child { margin-right: 0px; }
+.frm-chk input[type="checkbox"] { display: none; }
+.frm-chk label { position: relative; min-height: 22px; cursor: pointer; margin: 0.25rem 0px; padding-left: 30px !important; padding-right: 0px !important; min-width: 0px !important; }
+.frm-chk.alg-r label { padding-left: 0px !important; padding-right: 30px !important; }
+.frm-chk label::before { content: ""; position: absolute; display: block; height: 18px; width: 18px; top: 3px; left: 0px; border-radius: 50%; background: rgb(160, 174, 192); }
+.page[data-theme="dark"] .frm-chk label::before { background: rgb(98, 113, 127); }
+.frm-chk.alg-r label::before { left: auto !important; right: 0px; }
+.frm-chk input:checked + label::before { background: rgb(66, 153, 225); }
+.page[data-theme="dark"] .frm-chk input:checked + label::before { background: rgb(66, 153, 225); }
+.frm-chk input + label::after { content: ""; position: absolute; height: 12px; width: 12px; left: 5px; top: 5px; border-radius: 50%; }
+.frm-chk.alg-r input + label::after { left: auto; right: 5px; }
+.frm-chk input:checked + label::after { background: rgb(255, 255, 255); }
+.frm-chk label::before { border-radius: 5px; }
+.frm-chk input:checked + label::after { content: ""; font-family: FontAwesome; font-size: 1.4rem; color: rgb(255, 255, 255); background: none; left: 2px; top: 2px; }
+.frm-chk.alg-r input:checked + label::after { left: auto; right: 4px; }
+.frm-sel { position: relative; width: 100%; min-width: 100px; }
+.frm-sel select { background: rgb(255, 255, 255); appearance: none; padding-right: 2.5rem; box-sizing: border-box; }
+.frm-sel::after { content: ""; position: absolute; display: flex; top: 0px; bottom: 0px; right: 1rem; align-items: center; font-family: FontAwesome; color: rgb(160, 174, 192); z-index: 2; pointer-events: none; }
+@media (min-width: 576px) {
+  .inputform { padding: 2rem; }
+  .frm-sel, select { max-width: 350px; }
+  .inputform .innerform > div, .frm-grp { flex-direction: row; align-items: center; }
+  .inputform .innerform > div label, .frm-grp label { padding-right: 1rem; }
+  .inputform .innerform > div label { max-width: 170px; }
+  .inputform .innerform > div.buttons { align-items: flex-end; }
+  .inputform .innerform > div.frm-chk label { max-width: none; min-width: 200px !important; }
+}
+@media (min-width: 768px) {
+  input[type="checkbox"] { height: auto; width: auto; }
+}
+.imagehosts-hint { margin-bottom: 1rem; }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/addcomment.aspx" id="frm"><div class="page ta" data-pt="addcomment" data-theme="dark" data-ach="accentuate"><div class="main middle"><main>
+<ol itemscope="" itemtype="http://schema.org/BreadcrumbList" class="breadcrumb">
+<li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem"><a itemscope="" itemtype="http://schema.org/Thing" itemprop="item" href="/game/LEGO-Pirates-of-the-Caribbean/achievements" id="https://www.trueachievements.com/game/LEGO-Pirates-of-the-Caribbean/achievements"><span itemprop="name">LEGO Pirates of the Caribbean: The Video Game Achievements</span></a><meta itemprop="position" content="1"></li>
+<li>Did everybody see that?</li>
+</ol><div class="pnl-hd no-pills  game" data-gid="3915">
+  <div class="info">
+    <div class="img"><picture><img src="/images/placeholder/thumb-ta.svg" width="48" height="48" alt="LEGO Pirates of the Caribbean: The Video Game"></picture></div>
+    <h2><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">LEGO Pirates of the Caribbean: The Video Game</a></h2>
+    <div class="pp price-only">
+      <div class="purchase"><a class="h f s" target="_blank" rel="nofollow noopener" title="Buy LEGO Pirates of the Caribbean: The Video Game" href="/ext" data-prices="{&quot;1&quot;:&quot;$19.99&quot;,&quot;2&quot;:&quot;£11.99&quot;,&quot;4&quot;:&quot;€12.99&quot;,&quot;6&quot;:&quot;$29.95&quot;,&quot;7&quot;:&quot;$25.99&quot;,&quot;11&quot;:&quot;R$74.95&quot;}">£11.99</a></div>
+    </div>
+    <div class="l l1">
+      <div title="Maximum TrueAchievement"><i class="tgn-icon ta-emb md"></i><span>1,755</span></div>
+      <div title="Maximum Gamerscore"><i class="tgn-icon ta-gs invt md"></i><span>1,000</span></div>
+      <div title="Maximum achievements"><i class="fa fa-trophy"></i><span>40</span></div>
+    </div>
+    <div class="l l2"><div><span title="3.86 out of 5 from 6,536 votes"><i class="fa fa-star"></i>3.86</span></div><div><a href="/game/LEGO-Pirates-of-the-Caribbean/gamers" rel="nofollow" title="Played by 164,325 gamers"><i class="fa fa-user"></i>164,325</a></div><div><a href="/game/LEGO-Pirates-of-the-Caribbean/completionists" rel="nofollow" title="Completed by 29,975 TrueAchievements gamers"><i class="fa fa-check"></i>29,975 (18%)</a></div><div><a href="/game/LEGO-Pirates-of-the-Caribbean/completiontime" rel="nofollow" title="Estimated time to unlock all achievements"><i class="fa fa-clock-o"></i>20-25h</a></div><div><a href="/game/LEGO-Pirates-of-the-Caribbean/difficulty" rel="nofollow" title="Difficulty: Easy (2) from 148 votes"><i class="fa fa-gamepad fa-difficulty-2"></i>Easy</a></div></div>
+  </div>
+  <div class="options"><a class="button  menubutton dd-list" href="#" id="btnGamerLists" title="Lists"><span class="icon-button-arrow-down droparrow" id="btnGamerLists_DropArrow"></span><span>Lists</span></a><ul id="btnGamerLists_Options" style="display:none" class="menuitems rightaligned checked-list">
+<li><p>Click the button below to start making your own lists.</p></li>
+<li id="make-list"><a href="/gamer/Gamertag/lists"><span>&nbsp;</span><span>Create a list</span></a>
+</li></ul>
+<span data-modal-assets="gamer-notes|load|{^t^:^Game^,^id^:^3915^}" class="button menubutton dd-ellipses" title="Update game notes"><i class="fa fa-sticky-note"></i></span><a class="button  menubutton dd-ellipses" href="#" id="btnGame_Action" title="Game"><span class="icon-button-arrow-down droparrow" id="btnGame_Action_DropArrow"></span><span>Game</span></a><ul id="btnGame_Action_Options" style="display:none" class="menuitems rightaligned pnl-hd-menu">
+<li><a href="#"><img src="/images/icons/refresh.png" width="16" height="16" alt="Request scanner update" title="Request scanner update"><span>Request scanner update</span></a>
+</li><li><a href="#"><img src="/images/icons/addtoboostlist.png" width="16" height="16" alt="Add to my Boost List" title="Add to my Boost List"><span>Add to my Boost List</span></a>
+</li><li><a href="#"><img src="/images/icons/hidefromlists.png" width="16" height="16" alt="Hide from My Games and Session Calendar" title="Hide from My Games and Session Calendar"><span>Hide from My Games and Session Calendar</span></a>
+</li><li><a href="#"><img src="/images/icons/addtotrophycasesmall.png" width="16" height="16" alt="Add completed game to my Trophy Case" title="Add completed game to my Trophy Case"><span>Add completed game to my Trophy Case</span></a>
+</li><li><div><img src="/images/icons/game-collection-ta.png" width="16" height="16" alt="game-collection-ta.png" title="game-collection-ta.png"><span><div class="frm-sel"><select id="sddOwnershipStatusID" name="sddOwnershipStatusID" class="dropdown dropdown cs-n">
+<option value="0"></option>
+<option value="1" selected="selected">Owned</option>
+<option value="2">Loaned out</option>
+<option value="3">Looking to trade/sell</option>
+<option value="4">Borrowing</option>
+<option value="5">Renting</option>
+<option value="6">No longer have</option>
+<option value="7">Ordered</option>
+<option value="8">Games with Gold</option>
+<option value="9">Trial</option>
+<option value="10">EA Play</option>
+<option value="11">Unable to play</option>
+<option value="12">Xbox Game Pass (deprecated)</option>
+<option value="14">PC Game Pass</option>
+<option value="15">Ubisoft+</option>
+<option value="16">Xbox Game Pass Essential</option>
+<option value="17">Xbox Game Pass Premium</option>
+<option value="18">Xbox Game Pass Ultimate</option>
+</select>
+</div></span></div>
+</li><li><div><img src="/images/icons/drive_cd.png" width="16" height="16" alt="drive_cd.png" title="drive_cd.png"><span><div class="frm-sel"><select id="ddlGameMediaID" name="ddlGameMediaID" class="dropdown dropdown cs-n">
+<option value="0" selected=""></option>
+<option value="1">Disc</option>
+<option value="2">Digital</option>
+<option value="3">Disc &amp; Digital</option>
+<option value="4">Disc-to-Digital</option>
+</select>
+</div></span></div>
+</li><li><div><img src="/images/icons/control_play.png" width="16" height="16" alt="control_play.png" title="control_play.png"><span><div class="frm-sel"><select id="sddPlayStatusID" name="sddPlayStatusID" class="dropdown dropdown cs-n">
+<option value="0"></option>
+<option value="1">Playing now</option>
+<option value="2">Starting soon</option>
+<option value="3" selected="selected">Done with</option>
+<option value="4">Backlog</option>
+<option value="5">On hold</option>
+<option value="6">Hidden</option>
+</select>
+</div></span></div>
+</li><li><div><img src="/images/icons/achievement_delete.png" width="16" height="16" alt="achievement_delete.png" title="achievement_delete.png"><span><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkNotForContests" id="chkNotForContests" value="True"><label class="checkboxcaption" for="chkNotForContests">Not for contests</label></div></span></div>
+</li><li><a href="#"><img src="/images/icons/addtowishlist.png" width="16" height="16" alt="Add to my Wish List" title="Add to my Wish List"><span>Add to my Wish List</span></a>
+</li><li><a href="#"><img src="/images/icons/addsubscription.png" width="16" height="16" alt="Subscribe to news" title="Subscribe to news"><span>Subscribe to news</span></a>
+</li><li class="sep">&nbsp;</li><li><a href="/submitgameinformation.aspx"><img src="/images/icons/information.png" width="16" height="16" alt="Submit game information" title="Submit game information"><span>Submit game information</span></a>
+</li><li><a href="/submitflags.aspx"><img src="/images/icons/flag.png" width="16" height="16" alt="Submit achievement flags" title="Submit achievement flags"><span>Submit achievement flags</span></a>
+</li></ul>
+</div>
+  <div class="bg" id="game-bg"><img src="/images/placeholder/thumb-ta.svg" alt="LEGO Pirates of the Caribbean: The Video Game" title="LEGO Pirates of the Caribbean: The Video Game" fetchpriority="high" width="450" height="175"></div>
+</div><h1 class="pagetitle topmargin">Did everybody see that? achievement in LEGO Pirates of the Caribbean: The Video Game</h1><div style="--t:29;--y:29;--w:3" class="ach-panel" id="ap150897"><a class="title" data-af="40" href="/a150897/did-everybody-see-that-achievement">Did everybody see that?</a><p data-bf="20 - ">High dive into the Maelstrom</p><span class="tile"><img src="/images/placeholder/thumb-ta.svg" alt="Did everybody see that?" width="48" height="48"></span><span class="sc " title="">0</span><div class="progress-bar r" data-af="39,913 tracked gamers (24% - TA Ratio = 2.02)"><span style="width: 24%;"></span></div><div class="info"><span><a href="/a150897/did-everybody-see-that-achievement" title="How to unlock the Did everybody see that? achievement">3 guides</a></span><img src="/sprites/flags/offline-gamemode.png" srcset="/sprites/flags/offline-gamemode-lg.png 2x" alt="Offline Mode - These achievements require play in game modes that do not necessitate a connection to any online services." title="Offline Mode - These achievements require play in game modes that do not necessitate a connection to any online services." width="16" height="16"><img src="/sprites/flags/single-player.png" srcset="/sprites/flags/single-player-lg.png 2x" alt="Single Player - These achievements can be obtained by a single player." title="Single Player - These achievements can be obtained by a single player." width="16" height="16"><img src="/sprites/flags/cooperative.png" srcset="/sprites/flags/cooperative-lg.png 2x" alt="Cooperative - These achievements can be obtained by two or more players in a cooperative game mode who have met the achievement requirements." title="Cooperative - These achievements can be obtained by two or more players in a cooperative game mode who have met the achievement requirements." width="16" height="16"></div></div>
+			    
+			   	<h1 class="block">Add Guide</h1>
+			    		    		                                  
+                <div id="oAddSolution" class="inputform">
+                    <div class="innerform">
+
+                        <p id="divSolutionGuidelines">Please ensure you have read our <b><a href="/help/solutionguidelines">solutions guidelines</a></b> before submitting a guide.</p>
+                    
+                    
+                        <div class="adv_editbox" id="aeb_aebComment"><div><div class="toolbar">
+<div class="formatbuttons">
+<span class="format_bold" tabindex="0" title="Insert pair of bold tags (Alt + B)"><i class="fa fa-bold"></i></span><span class="format_underline" tabindex="0" title="Insert pair of underline tags (Alt + U)"><i class="fa fa-underline"></i></span><span class="format_italic" tabindex="0" title="Insert pair of italic tags (Alt + I)"><i class="fa fa-italic"></i></span><span class="format_strikethrough" tabindex="0" title="Insert pair of strikethrough tags (Alt + R)"><i class="fa fa-strikethrough"></i></span><span class="format_superscript" tabindex="0" title="Insert pair of superscript tags"><i class="fa fa-superscript"></i></span><span class="format_quote" tabindex="0" title="Insert pair of quote tags (Alt + Q)"><i class="fa fa-quote-right"></i></span><span class="format_bullet" tabindex="0" title="Insert pair of bullet point tags  (Alt + .)"><i class="fa fa-list"></i></span><span class="format_list" tabindex="0" title="Insert pair of ordered list tags  (Alt + L)"><i class="fa fa-list-ol"></i></span><span class="format_headone" tabindex="0" title="Insert pair of heading tags  (Alt + 2)"><i class="fa fa-header"></i></span><span class="format_headtwo" tabindex="0" title="Insert pair of sub-heading tags  (Alt + 3)"><i class="fa fa-header" style="font-size: 80%"></i></span><span class="format_spoiler" tabindex="0" title="Insert pair of spoiler tags (Alt + S)"><i class="fa fa-eye-slash"></i></span></div>
+<div class="formatbuttons"><div><span tabindex="0" title="Insert emoticons"><i class="fa fa-smile-o"></i></span><div style="display:none" class="smileydropdown dropdownbuttonpanel"><span tabindex="0"><img src="/images/smiley/smile.gif" alt="smile" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/laugh.gif" alt="laugh" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/wink.gif" alt="wink" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/redface.gif" alt="redface" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/angry.gif" alt="angry" width="18" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/cry.gif" alt="cry" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/roll.gif" alt="roll" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/shock.gif" alt="shock" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/warning.gif" alt="warning" width="22" height="19"></span>
+<span tabindex="0"><img src="/images/smiley/clap.gif" alt="clap" width="30" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/dance.gif" alt="dance" width="25" height="29"></span>
+<span tabindex="0"><img src="/images/smiley/music.gif" alt="music" width="32" height="25"></span>
+<span tabindex="0"><img src="/images/smiley/wave.gif" alt="wave" width="25" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/sleep.gif" alt="sleep" width="45" height="18"></span>
+<span tabindex="0"><img src="/images/smiley/headspin.gif" alt="headspin" width="37" height="23"></span>
+<span tabindex="0"><img src="/images/smiley/facepalm.gif" alt="facepalm" width="22" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/compute.gif" alt="compute" width="40" height="20"></span>
+<span tabindex="0"><img src="/images/smiley/toast.gif" alt="toast" width="57" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/dive.gif" alt="dive" width="34" height="33"></span>
+<span tabindex="0"><img src="/images/smiley/rock.gif" alt="rock" width="29" height="25"></span>
+</div></div><span tabindex="0" title="Insert Xbox captures"><i class="fa fa-camera"></i></span><div><span tabindex="0" title="Insert controller icons"><i class="fa fa-gamepad"></i></span><div style="display:none" class="controllerbuttondropdown dropdownbuttonpanel">
+<span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_A.png" alt="cn_A" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_B.png" alt="cn_B" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_X.png" alt="cn_X" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_Y.png" alt="cn_Y" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LB.png" alt="cn_LB" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RB.png" alt="cn_RB" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LT.png" alt="cn_LT" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RT.png" alt="cn_RT" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_up.png" alt="cn_up" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_down.png" alt="cn_down" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_left.png" alt="cn_left" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_right.png" alt="cn_right" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_upleft.png" alt="cn_upleft" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_upright.png" alt="cn_upright" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_downleft.png" alt="cn_downleft" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_downright.png" alt="cn_downright" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSu.png" alt="cn_LSu" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSd.png" alt="cn_LSd" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSl.png" alt="cn_LSl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSr.png" alt="cn_LSr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSul.png" alt="cn_LSul" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSur.png" alt="cn_LSur" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSdl.png" alt="cn_LSdl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSdr.png" alt="cn_LSdr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSu.png" alt="cn_RSu" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSd.png" alt="cn_RSd" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSl.png" alt="cn_RSl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSr.png" alt="cn_RSr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSul.png" alt="cn_RSul" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSur.png" alt="cn_RSur" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSdl.png" alt="cn_RSdl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSdr.png" alt="cn_RSdr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_dpad.png" alt="cn_dpad" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LSc.png" alt="cn_LSc" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RSc.png" alt="cn_RSc" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_LS.png" alt="cn_LS" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_RS.png" alt="cn_RS" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_back.png" alt="cn_back" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_start.png" alt="cn_start" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20360/cn_guide.png" alt="cn_guide" height="18" width="18"></span></div></div></div>
+</div><div class="aeb_wrap">
+<textarea id="aebComment" name="aebComment" rows="15" class=" textarea expandable" style="height: 380px;"></textarea></div></div></div>
+                        <p class="imagehosts-hint"><small>Paste URLs from <a href="https://www.flickr.com/" target="_blank" rel="noopener">Flickr</a>, <a href="https://imgbb.com/" target="_blank" rel="noopener">ImgBB</a>, <a href="https://postimages.org/" target="_blank" rel="noopener">Postimages</a>, <a href="https://imgpile.com/" target="_blank" rel="noopener">Imgpile</a> or <a href="https://freeimage.host/" target="_blank" rel="noopener">Freeimage.host</a> and we'll convert them to direct image URLs after saving.</small></p>
+                    
+                        
+
+                        <div class="frm-chk alg-r">
+                            <input type="checkbox" class="checkbox" name="chkDontPublicise" id="chkDontPublicise" value="True">
+                            <label id="lblDontPublicise_RD" for="chkDontPublicise" class="withinfo">Hide from lists <img src="/images/icons/information.png" id="imgHideFromLists" class="hastooltip" title="Tick this box to prevent this appearing on any Latest Solution Lists"></label>
+                        </div>
+                    
+                        
+                        <div class="buttons">
+                            <a class="button " href="#" id="btnCancel" title="Cancel"><img src="/images/icons/cancel.png" alt="Cancel" title="Cancel" width="16" height="16">Cancel</a>
+                            <a class="button " href="#" id="btnPost" title="Post"><img src="/images/icons/addsolution.png" alt="Post" title="Post" width="16" height="16">Post</a>
+                        </div>
+
+                    </div>
+                </div></main></div></div></form>
+  </body>
+</html>

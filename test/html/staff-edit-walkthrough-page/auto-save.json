@@ -1,0 +1,10 @@
+[
+  {
+    "method": "POST",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "url": "/ajaxfunctions.aspx/AutoSave",
+    "requestBody": "{\"AutoSaveOptions\":{\"AutoSaveID\":\"29225\",\"HashKey\":\"HashKey\",\"Content\":\"<p>Walkthrough</p>\",\"System\":\"Walkthrough\"}}",
+    "body": "{\"d\":\"\"}"
+  }
+]

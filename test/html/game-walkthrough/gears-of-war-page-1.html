@@ -1,0 +1,247 @@
+<!--
+  https://www.trueachievements.com/game/Gears-of-War/walkthrough/1, captured 2026-12-24.
+  Page 1 (the overview) of Gears of War's published walkthrough, signed in, for the HoverableParagraphs story and specs: main whole (the game's tabs, the walkthrough's sticky menu, its seven paragraphs, page links and disclaimers, the first linking its discussion thread, 286975).
+  For a story: CSS kept for our components too, by the 14 site selectors they use, read in a tab with the script running.
+  Site CSS: the 155 of its 3376 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 12 selectors kept for our components. 1 selector that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  People's writing replaced with lorem ipsum, each word the same length (1 passage).
+  Gamers' pictures replaced with the site's placeholder.
+  Game, achievement and article pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li" */
+.base-button { cursor: pointer; border-radius: 4px; font-weight: 600; text-align: center; text-decoration: none; transition: opacity 0.2s; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; color: rgb(255, 255, 255) !important; }
+.base-button:hover { color: rgb(252, 252, 252); opacity: 0.8; }
+.base-button.blue { background-color: rgb(10, 85, 140) !important; }
+section.green > div { border-color: rgb(14, 88, 20) !important; }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+main > div.tabs > ul > li.full.tab_red { background: rgb(234, 5, 0); }
+main > div.tabs > ul > li.full.tab_red > a { color: rgb(255, 255, 255); }
+main > div.tabs > ul > li.full.tab_red:hover { background: rgb(234, 5, 0); }
+main > div.tabs > ul > li.full.tab_red:hover > a { border-color: rgb(255, 255, 255); }
+main > div.tabs > ul > li:hover.tab_pink > a { border-color: rgb(196, 45, 120); }
+main > div.tabs > ul > li:hover.tab_red > a { border-color: rgb(207, 24, 18); }
+main > div.tabs > ul > li:hover.tab_navy > a { border-color: rgb(41, 74, 125); }
+main > div.tabs > ul > li:hover.tab_blue > a { border-color: rgb(40, 113, 164); }
+main > div.tabs > ul > li:hover.tab_orange > a { border-color: rgb(245, 121, 33); }
+main > div.tabs > ul > li:hover.tab_green > a { border-color: rgb(88, 187, 18); }
+main > div.tabs > ul > li:hover.tab_purple > a, main > div.tabs > ul > li.selected.tab_purple > a { border-color: rgb(155, 48, 255); }
+main > div.tabs > ul > li.tab_pink span.alert u { color: rgb(120, 18, 68); }
+main > div.tabs > ul > li.tab_red span.alert u { color: rgb(138, 4, 26); }
+main > div.tabs > ul > li.tab_blue span.alert u { color: rgb(3, 83, 136); }
+main > div.tabs > ul > li.tab_orange span.alert u { color: rgb(141, 43, 11); }
+main > div.tabs > ul > li.tab_purple span.alert u { color: rgb(88, 10, 148); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_pink span.alert u { color: rgb(255, 224, 240); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_red span.alert u { color: rgb(255, 227, 227); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_blue span.alert u { color: rgb(227, 248, 255); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_orange span.alert u { color: rgb(255, 243, 196); }
+.page[data-theme="dark"] main > div.tabs > ul > li.tab_purple span.alert u { color: rgb(234, 226, 248); }
+h1 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1 { color: rgb(211, 211, 211); }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-chevron-down::before { content: ""; }
+.fa-thumb-tack::before { content: ""; }
+.fa-thumbs-up::before { content: ""; }
+.fa-bookmark-o::before { content: ""; }
+body { padding-top: 0px !important; }
+.walkthroughpage { font-size: 1.6rem; line-height: 1.6; margin-bottom: 2rem; }
+.walkthroughpage .disclaimer { border-top: 1px dashed rgb(221, 221, 221); padding-top: 1rem; color: rgb(102, 102, 102); font-size: 11px; font-style: italic; margin: 1.5rem 0.5rem; }
+.walkthroughpage > p { margin-bottom: 1.5rem; }
+.walkthroughpagelinks { display: flex; flex-direction: column; padding-top: 1.5rem; }
+.walkthroughpagelinks > a { display: flex; align-items: center; justify-content: center; }
+.walkthroughpagelinks > a.next::after, .walkthroughpagelinks > a.prev::before { font-family: FontAwesome; padding: 0px 1.5rem; width: 16px; height: 16px; }
+.walkthroughpagelinks > a.next::after { content: ""; margin-right: -1rem; }
+.walkthroughpagelinks > a.prev::before { content: ""; margin-left: -1rem; }
+.walkthroughpagelinks > a.next { border: 1px solid rgb(10, 85, 140) !important; }
+.walkthroughpagelinks > a.prev.base-button.blue { background-color: transparent !important; color: rgb(10, 85, 140) !important; border: 1px solid rgb(10, 85, 140) !important; }
+.page[data-theme="dark"] .walkthroughpagelinks > a.prev.base-button.blue { color: rgb(255, 255, 255) !important; }
+@media (min-width: 768px) {
+  .walkthroughpagelinks { flex-direction: row-reverse; justify-content: space-between; }
+  .walkthroughpagelinks > a { width: auto; margin: 0px; padding-left: 1rem; padding-right: 1rem; flex-basis: 50%; }
+  .walkthroughpagelinks > a.next { margin-left: 0.5rem; }
+  .walkthroughpagelinks > a.prev { margin-right: 0.5rem; }
+}
+@media (min-width: 900px) {
+  .walkthroughpage > p { margin-left: 0px; margin-right: 0px; }
+}
+.sticky-menu { position: sticky; top: 5px; z-index: 100; opacity: 1; margin: 1.5rem 0px; transition: top 0.5s; }
+.sticky-menu .hdr { display: grid; grid-template-columns: 1fr min-content; gap: 5px; font-size: 16px; border-radius: 4px; outline: 2px solid rgb(177, 189, 205); overflow: hidden; box-shadow: rgb(255, 255, 255) 0px 0px 10px 5px; background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .sticky-menu .hdr { background: rgb(15, 23, 42); outline-color: rgb(2, 6, 23); box-shadow: rgb(0, 0, 0) 0px 0px 10px 5px; }
+.sticky-menu .lnks { display: flex; flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; }
+.sticky-menu .hdr i { color: rgb(40, 51, 66); padding: 5px 10px; display: inline-block; cursor: pointer; transition: opacity 0.2s ease-in-out; font-style: normal !important; }
+.page[data-theme="dark"] .sticky-menu .hdr i { color: rgb(209, 213, 219); }
+.sticky-menu .hdr i:hover { background: rgb(71, 85, 105); color: rgb(255, 255, 255); }
+.page[data-theme="dark"] .sticky-menu .hdr i:hover { color: rgb(255, 255, 255); background: rgb(31, 41, 55); }
+.sticky-menu .ctrls { display: flex; flex-wrap: nowrap; }
+.sticky-menu .ctrls .fa { display: flex; align-items: center; color: rgb(203, 213, 225); }
+.sticky-menu .ctrls .fa:hover { color: rgb(71, 85, 105); background: none; }
+.sticky-menu .ctrls .fa-chevron-down { transition: transform 0.2s ease-in-out; }
+.sticky-menu .container { display: block; position: absolute; background: rgb(255, 255, 255); left: 0px; right: 0px; border-radius: 0px 0px 4px 4px; padding: 5px; outline: 2px solid rgb(177, 189, 205); overflow-y: auto; max-height: calc(-70px + 100vh); }
+.page[data-theme="dark"] .sticky-menu .container { background: rgb(15, 23, 42); outline-color: rgb(2, 6, 23); }
+.sticky-menu .container.hidden { display: none; }
+.sticky-menu .ctrls .wb-split-btn { display: flex; align-items: center; outline: 1px solid rgb(209, 213, 219); border-radius: 21px; margin: 3px; overflow: hidden; background: rgb(243, 244, 246); }
+.sticky-menu .ctrls .wb-split-btn i.wb-btn { cursor: pointer; color: rgb(23, 38, 57); }
+.page[data-theme="dark"] .sticky-menu .ctrls .wb-split-btn { outline-color: rgb(75, 85, 99); background: rgb(55, 65, 81); }
+.page[data-theme="dark"] .sticky-menu .ctrls .wb-split-btn i.wb-btn.fa-bookmark-o { color: rgb(229, 231, 235); }
+@keyframes wb-pulse-flash { 0% { outline: 3px solid rgba(22, 163, 74, 0.8); outline-offset: 2px; } 100% { outline: 3px solid rgba(22, 163, 74, 0); outline-offset: 2px; } }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+strong { font-weight: 600; }
+img { border-style: none; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+p { margin: 0px; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.base-button { display: inline-block; cursor: pointer; margin: 1rem auto 0px; padding: 0.7rem; width: 100%; box-sizing: border-box; line-height: 1.2; font-size: 1.3rem; font-weight: 600; text-align: center; }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+div.tabs > ul > li > a { height: 25px; max-width: 90%; display: flex !important; }
+div.tabs > ul > li > a > em { overflow: hidden; flex-grow: 0; text-overflow: ellipsis; padding-right: 1px; white-space: nowrap; margin-right: 3px; font-style: normal; }
+@media (min-width: 576px) {
+  div.tabs > ul > li > a { max-width: 100% !important; }
+  div.tabs > ul > li > a em { display: none !important; }
+  div.tabs > ul > li > a em.no-collapse { display: inline !important; }
+}
+main > div.tabs { display: block; background: rgb(217, 226, 236); }
+.page[data-theme="dark"] main > div.tabs { background: rgb(34, 34, 34); }
+main > div.tabs > ul { box-sizing: border-box; margin-bottom: 0.7rem; height: 3.6rem; max-height: 3.6rem; overflow: hidden; position: relative; font-weight: 600; }
+main > div.tabs > ul > li { display: block; padding: 0.6rem 0.75rem; height: 3.6rem; box-sizing: border-box; }
+main > div.tabs > ul > li > a { display: block; color: rgb(66, 66, 66); }
+.page[data-theme="dark"] main > div.tabs > ul > li > a { color: rgb(221, 221, 221); }
+main > div.tabs > ul > li span.alert { position: relative; font-size: 70%; left: 0.3rem; }
+main > div.tabs > ul > li span.alert u { text-decoration: none; vertical-align: top; }
+main > div.tabs > ul > li:hover { background: rgb(84, 84, 84); }
+main > div.tabs > ul > li:hover > a { color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main > div.tabs > ul > li:hover > a { color: rgb(221, 221, 221); }
+main > div.tabs > ul > li.selected { position: absolute; top: 0px; left: 0px; right: 0px; background: rgb(219, 219, 219); }
+.page[data-theme="dark"] main > div.tabs > ul > li.selected { background: rgb(34, 34, 34); }
+.page[data-theme="dark"] main > div.tabs > ul > li.selected span { color: rgb(255, 254, 254) !important; }
+main > div.tabs > ul > li.f { margin-top: 3.6rem; }
+@media (min-width: 576px) {
+  main > div.tabs { margin: -0.5rem -0.5rem 0px; padding-top: 0.5rem; }
+  main > div.tabs ul { display: flex; flex-wrap: wrap; background: linear-gradient(rgb(232, 232, 232), rgb(232, 232, 232)) 0px 3.6rem no-repeat; box-sizing: border-box; padding-right: 30px; }
+  .page[data-theme="dark"] main > div.tabs ul { background: linear-gradient(rgb(17, 17, 17), rgb(17, 17, 17)) 0px 3.6rem no-repeat; }
+  main > div.tabs ul li { border-top-right-radius: 3px; border-top-left-radius: 3px; line-height: normal; flex-grow: 0; }
+  main > div.tabs ul li:hover { background: none; }
+  main > div.tabs ul li:hover > a { color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li:hover > a { color: rgb(255, 254, 254); }
+  main > div.tabs ul li:hover > a { border-bottom: 2px solid rgb(0, 0, 0); }
+  main > div.tabs ul li.selected { background: rgb(255, 255, 255); position: relative; color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li.selected { background: rgb(40, 40, 40); color: rgb(255, 254, 254); }
+  main > div.tabs ul li.selected > a { border-bottom: 2px solid; }
+  main > div.tabs ul li.f { margin: 0px; }
+  .page[data-theme="dark"] main > div.tabs ul li a { color: rgb(185, 185, 185); }
+  .page[data-theme="dark"] main > div.tabs ul li.full a { color: rgb(255, 254, 254); }
+}
+@media (min-width: 768px) {
+  main > div.tabs { margin: -1rem -1rem 0px; }
+}
+@media (min-width: 900px) {
+  main > div.tabs { margin: -1.5rem -1.5rem 0px; }
+}
+h1 { font-weight: bold; margin: 0px; padding: 0px; }
+h1 { font-size: 2.1rem; line-height: 2.5rem; }
+.pagetitle { font-weight: bold; font-size: 1.8rem; margin: 0px 0px 1rem; padding: 0px 0px 2px; border-bottom: 5px solid rgb(225, 225, 225); line-height: 1.2; }
+.pagetitle { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pagetitle { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.pagetitle { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+@media (min-width: 768px) {
+  .pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+@media (min-width: 768px) {
+  h1.pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+[data-modal-assets] { cursor: pointer; }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/game/Gears-of-War/walkthrough/1" id="frm"><div class="page ta" data-pt="walkthroughpage" data-theme="dark" data-ach="accentuate"><div class="main middle"><main>
+<div class="tabs page-middle" id="divTabs">
+<ul><li class="tab_green f"><a href="/game/Gears-of-War/achievements" data-no-hover="" title="Gears of War Achievements"><em class="no-collapse">Gears of War </em>Achievements</a></li>
+<li class="tab_blue"><a href="/game/Gears-of-War" data-no-hover=""><em>Gears of War </em>News</a></li>
+<li class="tab_pink"><a href="/game/Gears-of-War/forum" data-no-hover="" title="Gears of War Forum">Forum<span class="alert"><u>444</u></span></a></li>
+<li class="tab_red"><a href="/game/Gears-of-War/videos" data-no-hover="" title="Gears of War Videos" rel="nofollow">Clips<span class="alert"><u>10k</u></span></a></li>
+<li class="tab_purple selected"><a href="/game/Gears-of-War/walkthrough" data-no-hover="" title="Gears of War Walkthrough">Walkthrough<span class="alert"><u>*</u></span></a></li>
+<li class="tab_blue"><a href="/game/Gears-of-War/reviews" data-no-hover="" rel=" ugc">Reviews<span class="alert"><u>5</u></span></a></li>
+<li class="tab_navy can-hide"><a href="/game/Gears-of-War/scores" data-no-hover="" rel="nofollow">Scores</a></li>
+<li class="tab_orange"><a href="/game/Gears-of-War/dlc" data-no-hover="" rel="nofollow">DLC<span class="alert"><u>2</u></span></a></li>
+<li class="tab_red full"><a href="/game/Gears-of-War/price" data-no-hover="" title="Gears of War price tracker For Xbox 360">Price</a></li>
+</ul></div><div class="sticky-menu" style="position: sticky;"><div class="hdr"><div class="lnks"><i data-copy=".page-index article" data-class="pages">Pages</i><i data-copy=".walkthrough-right article" data-class="items" data-interact="close">Achievements</i></div><div class="ctrls"><span class="wb-split-btn"><i class="fa wb-btn fa-bookmark-o" title="Bookmark this page"></i></span><i data-copy=".walkthroughthanks article" data-class="thank-author" class="fa fa-thumbs-up"></i><i class="fa fa-thumb-tack"></i><i class="collapse fa fa-chevron-down"></i></div></div><div class="container hidden"></div></div><h1 class="pagetitle" id="h1WalkthroughPageName">1. Gears of War Walkthrough overview<span data-modal-assets="gamer-notes|load|{^t^:^Walkthrough^,^id^:^821^}" class="edit-notes" title="Edit notes" data-modal-bound=""><img src="/images/icons/storyadd.png" alt="Update notes" width="16" height="16"></span></h1><div id="divWalkthroughPagePreview">
+<div class="walkthroughpage" data-w="821" data-wp="3492" data-mg="1201">
+<p data-bm-index="0">Laboris quis, magna, est dolore et qui Eiusmodtemporin consectetur est <em>Magna in Non</em>!</p><p data-bm-index="1">Sint ea est irure et enim eiusmod velit nisi sed qui tempor in qui excepteur occaecat in qui consectetur. Ipsum, dolore, Sed aute et non voluptate sed in qui est lorem et irure. A consectetur, in nisi nisi fugiat, ut irure et lorem quis aliquip in qui anim ad et adipiscing:</p><p data-bm-index="2"><strong>Lorem amet et pariatur in amet consectetur</strong></p><p data-bm-index="3">Aute dolor sunt, I amet do ad nisi quis et nulla nisi est culpa pariatur, est minim enim et deserunt laborum, qui dolore, est/et voluptate occaecat. Lorem amet et do occaecat pariatur, I aliquip.</p><p data-bm-index="4">Qui <em>Laborum Quis est Elit</em> officia amet nisi sed in et quis culpa adipiscing aute amet tempor sed in esse deserunt exercitation, est I fugiat cupidatat aute sed sunt qui nisi et duis ullamco et. Nisi est nisi nisi est et amet est sed elit qui nisi dolor est aute ullamco Labore adipiscing consectetur ex sed est laborum in qui dolor in dolor qui adipiscing excepteur lorem. Qui <em>Culpa Consectetur</em> occaecat amet irure sed ullamco duis officia in duis est, est sed amet elit quis consectetur cupidatat in duis consectetur <em>SIT Sunt</em> in qui anim. Et qui qui in amet officia sed amet quis quis sunt est qui voluptate adipiscing aliquip exercitation ut aute ut qui ad-do exercitation. </p><p data-bm-index="5">Qui <em>Consectetur</em> officia amet irure sed ullamco nisi magna et et amet et aliqua qui ET exercitation consequat dolore qui elit anim, nulla qui <em>EST Exercitation</em> officia amet officia consequat est qui ET exercitation aute id enim qui qui EST magna.</p><p data-bm-index="6"> Ad duis in, anim magna...</p><div class="walkthroughpagelinks" data-bm-index="7"><a class="base-button blue next" href="/game/Gears-of-War/walkthrough/2" title="General hints and tips">2. General hints and tips</a>
+<a class="base-button blue prev" href="/game/Gears-of-War/walkthrough" title="Gears of War Walkthrough Index">Gears of War Walkthrough Index</a>
+</div>
+<div class="disclaimer" data-bm-index="8">Find anything you think is wrong with this walkthrough? Help us fix it by posting in its <a href="/forum/viewthread.aspx?tid=286975">Walkthrough Thread</a>.
+</div>
+<div class="disclaimer" data-bm-index="9">This walkthrough is the property of TrueAchievements.com. This walkthrough and any content included may not be reproduced without written permission. TrueAchievements.com and its users have no affiliation with any of this game's creators or copyright holders and any trademarks used herein belong to their respective owners. 
+</div>
+</div>
+</div></main></div></div></form>
+  </body>
+</html>

@@ -1,0 +1,238 @@
+<!--
+  https://www.trueachievements.com/game/Rebel-Galaxy/price, captured 2026-12-29.
+  For the add to cart button story. In a sale, which TUNIC was not. Kept: the product details, pictures and included games.
+  For a story: CSS kept for our components too, by the 16 site selectors they use, read in a tab with the script running.
+  Site CSS: the 151 of its 3555 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 15 selectors kept for our components. Left out: @import. 2 selectors that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Gamers' pictures replaced with the site's placeholder.
+  Game, achievement and article pictures replaced with the site's placeholder.
+  Attributes kept as the site wrote them: data-prices-full.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+.ta-gs { background-image: url("/images-svg/ta-gamerscore.svg"); }
+.tgn-icon { background-repeat: no-repeat; background-position: center center; background-size: 100% auto; }
+.tgn-icon.ta-emb { background-image: url("/images-svg/ta-emblem.svg"); }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1, .page[data-theme="dark"] h2 { color: rgb(211, 211, 211); }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v18/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v18/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-star::before { content: ""; }
+.fa-clock-o::before { content: ""; }
+.fa-trophy::before { content: ""; }
+.fa-shopping-cart::before { content: ""; }
+body { padding-top: 0px !important; }
+:root { --ta-radius-sm: 3px; --ta-radius-md: 5px; --ta-radius-lg: 8px; --ta-card: #fff; --ta-card-line: #e6e8ee; --ta-card-divider: #eef0f4; --ta-surface-alt: #f5f7fa; --ta-muted: #6d7885; --ta-shadow-sm: 0 1px 2px rgba(20, 22, 28, .06); --ta-shadow-hover: 0 3px 9px rgba(20, 22, 28, .09); --ta-green: #3F9142; --ta-green-tint: rgba(63, 145, 66, .12); --ta-green-fill: #15803d; --ta-green-fill-text: #fff; --ta-win: #2F855A; --ta-penalty: #C53030; --ta-select: rgba(10, 85, 140, .10); }
+.page[data-theme="dark"] { --ta-card: #1a1c22; --ta-card-line: #2a2d35; --ta-card-divider: #2a2d35; --ta-surface-alt: #333; --ta-muted: #93a0af; --ta-shadow-sm: 0 1px 2px rgba(0, 0, 0, .4); --ta-shadow-hover: 0 3px 9px rgba(0, 0, 0, .40); --ta-green: #4ade80; --ta-green-tint: rgba(74, 222, 128, .14); --ta-win: #68D391; --ta-penalty: #F56565; --ta-select: rgba(76, 173, 219, .14); }
+.content-record { display: flex; flex-direction: column; overflow: hidden; padding: 1rem; }
+.content-record h2 { color: rgb(15, 23, 42); margin-bottom: 1rem; font-size: 1.5rem; line-height: 1.6; }
+.page[data-theme="dark"] .content-record h2 { color: rgb(209, 213, 219); }
+.content-record section { display: inline-block; padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid rgb(203, 213, 225); }
+.page[data-theme="dark"] .content-record section { border-bottom-color: rgb(55, 65, 81); }
+.content-record .product-details { order: 1; display: grid; }
+.content-record .media { order: 2; }
+.content-record .games { order: 8; }
+.content-record section:target { outline: 2px solid rgba(37, 99, 235, 0.25); outline-offset: 10px; border-radius: 1px; }
+.product-details { display: flex; flex-direction: column; color: rgb(75, 85, 99); grid-area: 1 / 1; z-index: 2; }
+.page[data-theme="dark"] .product-details { color: rgb(209, 213, 219); }
+.product-details h1 { font-size: 2.8rem; font-weight: 700; color: rgb(15, 23, 42); margin-bottom: 1.25rem; line-height: 1.2; }
+.page[data-theme="dark"] .product-details h1 { color: rgb(209, 213, 219); }
+.product-details .description { font-size: 1.4rem; overflow-y: auto; margin-bottom: 1.5rem; flex-grow: 1; max-height: 210px; }
+.scroll::-webkit-scrollbar { width: 20px; height: 20px; }
+.scroll::-webkit-scrollbar-track { background-color: rgba(0, 0, 0, 0); }
+.scroll::-webkit-scrollbar-thumb { background-color: rgb(214, 222, 225); border-radius: 20px; border: 6px solid rgba(0, 0, 0, 0); background-clip: content-box; cursor: pointer; }
+.page[data-theme="dark"] .scroll::-webkit-scrollbar-thumb { background-color: rgb(71, 85, 105); }
+.scroll:hover::-webkit-scrollbar-thumb { background-color: rgb(168, 187, 191); }
+.page[data-theme="dark"] .scroll:hover::-webkit-scrollbar-thumb { background-color: rgb(100, 116, 139); }
+.price-info { display: flex; align-items: center; color: rgb(71, 85, 105); font-size: 1.4rem; opacity: 1; transition: opacity 0.2s ease-in-out; }
+.page[data-theme="dark"] .price-info { color: rgb(156, 163, 175); }
+.price-props .discount { display: flex; margin-left: 1.25rem; flex-direction: column; }
+.price-props .discount b { font-weight: 500; font-size: 1.2rem; margin-top: -2px; }
+.price-props { display: flex; margin-bottom: 2rem; }
+.price { display: flex; align-items: center; padding: 4px 10px; border-radius: 3px; font-size: 1.8rem; background: rgb(37, 99, 235); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-weight: 500; color: rgb(255, 255, 255) !important; }
+.price:hover { outline-offset: 2px; outline: 2px solid rgb(37, 99, 235) !important; }
+.price strike { font-size: 1.3rem; font-weight: 400; opacity: 0.75; margin-left: 6px; }
+.price .fa { margin-left: 7px; }
+.price-props { align-items: center; justify-content: space-between; }
+.pills { display: flex; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 4px; }
+.properties { display: flex; flex-direction: column; justify-content: flex-start; }
+.pill { padding: 0px 6px; border-radius: 15px; font-size: 1.1rem; align-self: center; margin: 0px 3px; color: rgb(255, 255, 255); background: rgb(76, 90, 110); }
+.page[data-theme="dark"] .pill { color: rgb(243, 244, 246); background: rgb(63, 63, 70); }
+.rating { position: relative; margin-left: 5px; margin-top: 1px; margin-right: 0px !important; }
+.rating .fa-star { margin-left: 3px; font-size: 15px; color: rgb(209, 213, 219); }
+.rating .fill { position: absolute; white-space: nowrap; overflow: hidden; }
+.rating .fill .fa-star { color: rgb(251, 191, 36); }
+.fa-trophy { color: rgb(251, 191, 36); }
+.product-details { position: relative; }
+.actions { display: flex; margin: 0px -1rem; }
+.actions a { margin: 0px 1rem; }
+.actions a:hover { color: rgb(15, 23, 42); }
+.actions span::before { width: 13px; transition: transform 0.1s; }
+.actions a:hover span::before { transform: scale(1.2); }
+.actions .heart span::before { content: ""; color: rgb(239, 68, 68); }
+.actions .collection span::before { content: ""; color: rgb(59, 130, 246); }
+.actions .track span::before { content: ""; color: rgb(5, 150, 105); }
+.actions a span::before { font-family: FontAwesome; margin-top: 2px; margin-right: 0.75rem; }
+.actions a span { display: flex; margin-right: 5px; align-items: center; }
+.actions a { font-size: 1.4rem; color: rgb(71, 85, 105); }
+.product-details:has(> .actions.merge) { align-content: start; }
+.product-details .actions.merge:not(.extras) { flex-wrap: wrap; gap: 0.8rem; margin: 0px; }
+.product-details .actions.merge:not(.extras) a { flex: 1 1 auto; display: flex; justify-content: center; margin: 0px; padding: 0.7rem 1.2rem; border: 1px solid rgb(226, 232, 240); border-radius: 6px; background: rgb(255, 255, 255); white-space: nowrap; transition: border-color 0.15s, background 0.15s; }
+.product-details .actions.merge:not(.extras) a:hover { background: rgb(248, 250, 252); border-color: rgb(203, 213, 225); }
+.product-details .actions.merge:not(.extras) a span { margin-right: 0px; }
+.product-details .actions.merge:not(.extras) .heart.active { background: rgb(254, 242, 242); border-color: rgb(254, 202, 202); }
+.page[data-theme="dark"] .product-details .actions.merge:not(.extras) a { background: rgb(26, 28, 34); border-color: rgb(42, 45, 53); color: rgb(203, 213, 225); }
+.page[data-theme="dark"] .product-details .actions.merge:not(.extras) a:hover { background: rgb(34, 37, 45); border-color: rgb(58, 62, 72); }
+.page[data-theme="dark"] .product-details .actions.merge:not(.extras) .heart.active { background: rgb(42, 26, 29); border-color: rgb(91, 42, 48); }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+.media { display: grid; grid-template-rows: min-content min-content; order: 2; align-self: center; width: 100%; }
+.media .i { position: relative; padding-top: 56.25%; overflow: hidden; background: rgba(0, 0, 0, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.media .i a { position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; display: flex; justify-content: center; }
+.media .i img { height: 100%; width: auto; }
+.media .i a::before { content: ""; font-family: FontAwesome; position: absolute; right: 1rem; bottom: 1rem; color: rgb(255, 255, 255); text-shadow: rgb(0, 0, 0) 0px 0px 3px, rgb(0, 0, 0) 0px 0px 3px; }
+.media div > img { display: block; opacity: 0; }
+.media img { background: rgba(0, 0, 0, 0.1); transition: opacity 0.2s; }
+.media .thumbs { display: flex; overflow-y: auto; padding: 1rem 0px 4px; }
+.media .thumbs img { width: auto; height: 51px; margin: 0px 4px; border-radius: 3px; transition: opacity 0.2s; cursor: pointer; opacity: 0.7; flex-shrink: 0; flex-grow: 0; }
+.media .thumbs img:hover { opacity: 1; }
+.media .thumbs .selected { outline-offset: 2px; opacity: 1; outline: 1px solid rgb(37, 99, 235) !important; }
+.games > div { display: grid; grid-template-columns: min-content auto; margin-bottom: 2rem; align-items: center; position: relative; }
+.games > div img { grid-area: 1 / 1 / 4; border-radius: 3px; margin-right: 1.5rem; height: 48px; width: 48px; }
+.games > div > div { grid-column: 2; }
+.games > div a { color: rgb(37, 99, 235); border-bottom: 1px dashed rgba(71, 85, 105, 0.5); }
+.games > div a:hover { border-bottom: 1px solid rgba(37, 99, 255, 0.6); }
+.games > div .stats { display: flex; font-size: 1.4rem; margin: 4px -15px; }
+.games > div .stats > div { display: flex; margin: 0px 15px; min-width: 60px; align-items: center; }
+.games > div .stats > div i { margin-right: 5px; }
+.games > div .stats > div.sm { min-width: 40px; }
+@media (min-width: 768px) {
+  .content-record { display: block; column-gap: 4rem; padding: 0px 1.5rem 2rem; margin: -1rem; columns: 2 !important; }
+  .content-record .top { column-span: all; display: flex; grid-template-columns: auto auto; margin: 0px -1.5rem 3rem; padding: 2rem 1.5rem 1.5rem; gap: 4rem; border-bottom: 2px solid rgb(203, 213, 225); border-top: 2px solid rgb(203, 213, 225); }
+  .content-record .top section { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; margin: 0px; padding: 0px; overflow: hidden; }
+  .content-record .top .product-details { overflow: visible; }
+  .page[data-theme="dark"] .content-record .top { border-bottom: 2px solid rgb(55, 65, 81); border-top: 2px solid rgb(55, 65, 81); }
+  .content-record section { display: inline-block; width: 100%; }
+  .product-details { grid-area: 1 / 1; height: 375px; }
+  .media { order: 1; grid-area: 1 / 2; z-index: 2; max-width: none; }
+}
+@media (min-width: 1050px) {
+  .content-record { padding: 0px 3rem 2rem; margin: -1rem -1.5rem; }
+  .content-record .top { margin: 0px -5.5rem 3rem; padding: 4rem 7rem 1.5rem; }
+}
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+b { font-weight: 600; }
+img { border-style: none; }
+button { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+button { overflow: visible; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page > .main > main.no-aside { overflow-x: auto; max-width: none; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main.no-aside { grid-template-columns: 1fr; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+h1, h2 { font-weight: bold; margin: 0px; padding: 0px; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; }
+.tgn-icon { width: 32px; height: 32px; display: inline-block; background-repeat: no-repeat; background-position: center center; vertical-align: top; }
+.tgn-icon.sm { margin-top: 2px; width: 16px; height: 16px; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/game/Rebel-Galaxy/price" id="frm"><div class="page ta" data-pt="contentrecord" data-ach="accentuate" data-theme="dark"><div class="main middle no-aside"><main class="no-aside"><div class="content-record"><div class="top"><section class="product-details"><h1>Rebel Galaxy</h1>
+      <div class="price-props">
+        <div class="price-info"><a class="price sale" target="_blank" rel="noopener external nofollow" data-prices-full="{&quot;1&quot;:&quot;$19.99_$4.99_2027-01-07T09:59:59&quot;, &quot;2&quot;:&quot;£15.99_£3.99_2027-01-07T09:59:59&quot;, &quot;4&quot;:&quot;€19.99_€4.99_2027-01-07T09:59:59&quot;, &quot;6&quot;:&quot;$26.95_$6.73_2027-01-07T09:59:59&quot;, &quot;7&quot;:&quot;$19.99_$4.99_2027-01-07T09:59:59&quot;, &quot;11&quot;:&quot;R$41.01_R$10.25_2027-01-07T09:59:59&quot;}" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FRebel-Galaxy%2FC3MVXTCDKT77&amp;s=6">£3.99<strike>£15.99</strike> <i class="fa fa-shopping-cart"></i></a><div class="discount">75% off <b>8 days 20 hours left</b></div>
+        </div>
+        <div class="properties">
+          <div class="pills"><span class="pill blue">Game</span></div>
+          <div class="rating" title="3.91 from 138 votes">
+            <div class="fill" style="width:78.25999999999999%;"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+            <div><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="description scroll">Rebel Galaxy is a swashbuckling space adventure, with action-packed combat, exploration, discovery, trade, and “negotiation” with the outlandish denizens at the edge of the known universe. <br><br>As the commander of an immensely powerful star destroyer, you’ll battle pirates, explore anomalies, befriend aliens, scavenge battle wreckage, mine asteroids, and discover artifacts. Choose your path as a roguish do-gooder, crafty space-trader or power-hungry privateer – or maybe a little of each! Buy larger and more powerful craft with your hard-earned credits, and outfit them with a variety of wicked weapons and defenses. Set in a galaxy of fantastic sights, and secrets to be found, Rebel Galaxy is above all a space epic of adventure, exploration, and combat. <br><br>The edge of the universe is a pretty dangerous place, so watch your back.</div>
+      <div class="actions merge"><a id="add-wishlist" class="heart active"><span>Remove from wishlist</span></a><a class="collection" id="game-collection"><span>Add to collection</span></a><a href="#price-tracking" class="track" id="price-track"><span>Set price tracking</span></a></div></section><section class="media" data-carousel=""><div class="i"><a href="https://store-images.s-microsoft.com/image/apps.65309.66116763722435122.67b2ead2-9bf6-4090-b5b9-b51ab46fbf45.439d08dc-3a84-4270-9e51-e489d6d3aecb" target="_blank" title="Rebel Galaxy screenshot" rel="nofollow" class=""><img data-target="" src="https://store-images.s-microsoft.com/image/apps.65309.66116763722435122.67b2ead2-9bf6-4090-b5b9-b51ab46fbf45.439d08dc-3a84-4270-9e51-e489d6d3aecb?w=520" alt="Rebel Galaxy screenshot" loading="lazy"></a></div>
+      <div class="thumbs scroll">
+        <div class="image"><img width="91" height="51" loading="lazy" data-src-o="https://store-images.s-microsoft.com/image/apps.65309.66116763722435122.67b2ead2-9bf6-4090-b5b9-b51ab46fbf45.439d08dc-3a84-4270-9e51-e489d6d3aecb" data-type="image" src="/images/placeholder/thumb-ta-fill.svg" alt="screenshot" class="selected"></div>
+        <div class="image"><img width="91" height="51" loading="lazy" data-src-o="https://store-images.s-microsoft.com/image/apps.50259.66116763722435122.67b2ead2-9bf6-4090-b5b9-b51ab46fbf45.3eae06fa-f8a1-48b8-9f62-9e941bd253d2" data-type="image" src="/images/placeholder/thumb-ta-fill.svg" alt="screenshot"></div>
+        <div class="image"><img width="91" height="51" loading="lazy" data-src-o="https://store-images.s-microsoft.com/image/apps.11168.66116763722435122.67b2ead2-9bf6-4090-b5b9-b51ab46fbf45.104de980-9be0-4c09-8999-ceb5ab6ab185" data-type="image" src="/images/placeholder/thumb-ta-fill.svg" alt="screenshot"></div>
+        <div class="image"><img width="91" height="51" loading="lazy" data-src-o="https://store-images.s-microsoft.com/image/apps.62612.66116763722435122.67b2ead2-9bf6-4090-b5b9-b51ab46fbf45.cfdce918-1854-46bd-b633-bdfd0ebb7377" data-type="image" src="/images/placeholder/thumb-ta-fill.svg" alt="screenshot"></div>
+        <div class="image"><img width="91" height="51" loading="lazy" data-src-o="https://store-images.s-microsoft.com/image/apps.18904.66116763722435122.67b2ead2-9bf6-4090-b5b9-b51ab46fbf45.d6fba9c3-e06d-40c6-8b2c-e1e1fdf524cb" data-type="image" src="/images/placeholder/thumb-ta-fill.svg" alt="screenshot"></div>
+      </div></section></div><section class="games"><h2>Included Achievements</h2>
+    <div><img src="https://www.trueachievements.com/imagestore/0007165700/7165751.jpg" alt="Rebel Galaxy" width="64" height="64" loading="lazy"><div><a href="/game/Rebel-Galaxy/achievements">Rebel Galaxy</a></div>
+      <div class="stats">
+        <div><i class="tgn-icon ta-emb sm"></i>1,953</div>
+        <div><i class="tgn-icon ta-gs sm"></i>1,000</div>
+        <div class="sm"><i class="fa fa-trophy"></i>37</div>
+        <div class="time"><i class="fa fa-clock-o"></i>60-80 hours</div>
+      </div>
+    </div></section></div></main></div></div></form>
+  </body>
+</html>

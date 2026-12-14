@@ -1,0 +1,110 @@
+@use 'sass:list';
+
+// A selected tab's line, by its place in the bar, then round again from the first
+$tab-colours: #58bb12, #2871a4, #cf1812, #c42d78, #9b30ff, #f57921, #294a7d, #000, #fff, #e9b949;
+
+// The width of the fade at a bar's edge with more tabs past it (fadeWidth in use-tab-bar-scroll.ts is the same)
+$fade: 30px;
+
+body {
+  &.trueachievement-extras {
+    .ta-x-tabs {
+      &-link-container {
+        --ta-x-tabs-fade-start: 0px;
+        --ta-x-tabs-fade-end: 0px;
+        display: flex;
+        overflow-x: auto;
+        margin: -1rem;
+        margin-bottom: 0.5rem;
+        scrollbar-width: none;
+
+        li {
+          flex-shrink: 0;
+        }
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        &[data-more-before] {
+          --ta-x-tabs-fade-start: #{$fade};
+        }
+
+        &[data-more-after] {
+          --ta-x-tabs-fade-end: #{$fade};
+        }
+
+        // A mask rather than a colour laid over the tabs, as each bar has a background of its own
+        &[data-more-before],
+        &[data-more-after] {
+          mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 var(--ta-x-tabs-fade-start),
+            #000 calc(100% - var(--ta-x-tabs-fade-end)),
+            transparent
+          );
+        }
+
+        &.ta-x-tabs-scroll {
+          cursor: grabbing;
+          transform: scale(1);
+
+          .ta-x-tabs-link {
+            cursor: grabbing;
+          }
+        }
+      }
+
+      &-link {
+        padding: 0.6rem 0.75rem;
+        user-select: none;
+
+        &.ta-x-tabs-selected {
+          border-bottom: 2px solid;
+          pointer-events: none;
+          background: #e8e8e8;
+
+          &[data-border-top] {
+            border-bottom: 0;
+            border-top: 2px solid;
+          }
+
+          // Important, over import guides' tabbed section, whose own top border would otherwise take the selected
+          // tab's colour
+          @each $colour in $tab-colours {
+            &:nth-child(10n + #{list.index($tab-colours, $colour)}) {
+              border-color: $colour !important;
+            }
+          }
+        }
+
+        &:hover {
+          border-bottom: 2px solid;
+          cursor: pointer;
+
+          &[data-border-top] {
+            border-bottom: 0;
+            border-top: 2px solid;
+          }
+        }
+      }
+
+      &-content {
+        display: none;
+
+        &[data-tab-visible] {
+          display: block;
+        }
+      }
+    }
+
+    [data-theme='dark'] {
+      .ta-x-tabs {
+        &-selected {
+          background: #282828;
+        }
+      }
+    }
+  }
+}

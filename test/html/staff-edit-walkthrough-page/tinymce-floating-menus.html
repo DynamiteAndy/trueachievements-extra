@@ -1,0 +1,76 @@
+<!--
+  https://www.trueachievements.com/staff/walkthrough/editwalkthroughpage.aspx?walkthroughpageid=22623&walkthroughpagecontentid=308818, captured 2026-12-20.
+  The staff edit walkthrough page for page 22623 (Asdivine Dios), script off: two of TinyMCE's floating menus, which it adds to <body> the first time each is opened: the toolbar's Paragraph menu (opened, then closed again, so hidden) and the Alignment menu of the Table properties dialog (opened with the editor's own mceInsertTable, nothing inserted, the dialog closed with Cancel after), showing. TinyMCE gives a menu opened inside its fixed dialog mce-fixed; the toolbar's menus never have it. Each menu cut to its first two items.
+  Site CSS: the 32 of its 4510 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 1 selector that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Gamers' pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta na d g-li g-li" */
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+body { min-width: 1200px !important; padding-top: 0px !important; }
+body { height: 100%; }
+body { padding-top: 0px !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.mce-container, .mce-container * { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: none; text-decoration: none; color: rgb(51, 51, 51); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: normal; text-align: left; box-sizing: content-box; direction: ltr; max-width: none; }
+.mce-container, .mce-container-body { display: block; }
+.mce-panel { border: 0px solid rgb(158, 158, 158); background-color: rgb(240, 240, 240); background-image: linear-gradient(rgb(253, 253, 253), rgb(221, 221, 221)); background-repeat: repeat-x; zoom: 1; }
+.mce-floatpanel { position: absolute; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 10px; }
+.mce-floatpanel.mce-fixed { position: fixed; }
+.mce-menu-item { display: block; padding: 6px 15px 6px 12px; clear: both; font-weight: normal; color: rgb(51, 51, 51); white-space: nowrap; cursor: pointer; line-height: normal; border-left: 4px solid transparent; margin-bottom: 1px; }
+.mce-menu-item .mce-ico, .mce-menu-item .mce-text { color: rgb(51, 51, 51); }
+.mce-menu-item:hover .mce-text, .mce-menu-item:focus .mce-text { color: rgb(255, 255, 255); }
+.mce-menu-item:hover .mce-ico, .mce-menu-item:focus .mce-ico { color: rgb(255, 255, 255); }
+.mce-menu-item.mce-active i { visibility: visible; }
+.mce-menu-item-normal.mce-active { background-color: rgb(200, 222, 244); }
+.mce-menu-item-normal.mce-active .mce-text { color: rgb(51, 51, 51); }
+.mce-menu-item-normal.mce-active:hover .mce-text, .mce-menu-item-normal.mce-active:hover .mce-ico { color: rgb(255, 255, 255); }
+.mce-menu-item-normal.mce-active:focus .mce-text, .mce-menu-item-normal.mce-active:focus .mce-ico { color: rgb(255, 255, 255); }
+.mce-menu-item:hover, .mce-menu-item:focus { text-decoration: none; color: rgb(255, 255, 255); background-color: rgb(0, 129, 194); background-image: linear-gradient(rgb(0, 136, 204), rgb(0, 119, 179)); background-repeat: repeat-x; zoom: 1; }
+.mce-menu { position: absolute; left: 0px; top: 0px; padding: 5px 0px; margin: 2px 0px 0px; min-width: 160px; background: rgb(255, 255, 255); border: 1px solid rgba(0, 0, 0, 0.2); z-index: 1002; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 10px; max-height: 400px; overflow: hidden auto; }
+.mce-menu i { display: none; }
+.mce-stack-layout-item { display: block; }
+@font-face { font-family: tinymce; src: url("/js-responsive/libs/tiny_mce/skins/light/fonts/tinymce.woff") format("woff"), url("/js-responsive/libs/tiny_mce/skins/light/fonts/tinymce.ttf") format("truetype"); font-weight: normal; font-style: normal; }
+@font-face { font-family: tinymce-small; src: url("/js-responsive/libs/tiny_mce/skins/light/fonts/tinymce-small.woff") format("woff"), url("/js-responsive/libs/tiny_mce/skins/light/fonts/tinymce-small.ttf") format("truetype"); font-weight: normal; font-style: normal; }
+.mce-ico { font-family: tinymce, Arial; font-style: normal; font-weight: normal; font-variant: normal; font-size: 16px; line-height: 16px; speak: none; vertical-align: text-top; -webkit-font-smoothing: antialiased; display: inline-block; background: center center / cover; width: 16px; height: 16px; color: rgb(51, 51, 51); }
+[class*="mce-"] { border-radius: 0px !important; }
+.mce-panel { background: rgb(255, 255, 255); filter: none; border: 0px solid rgb(255, 255, 255); }
+.mce-floatpanel { box-shadow: rgba(0, 0, 0, 0.3) 0px 3px 7px; }
+.mce-menu-item:hover, .mce-menu-item:focus { background: rgb(238, 238, 238); }
+.mce-menu-item:hover .mce-text { color: rgb(51, 51, 51); }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <div id="mceu_56" class="mce-container mce-panel mce-floatpanel mce-menu mce-menu-align" hidefocus="1" tabindex="-1" role="application" style="border-width: 1px; z-index: 65536; left: 17px; top: 425px; width: 164px; display: none;"><div id="mceu_56-body" class="mce-container-body mce-stack-layout" role="menu" style="width: 164px;"><div id="mceu_57" class="mce-active mce-menu-item mce-menu-item-normal mce-first mce-stack-layout-item" tabindex="-1" role="menuitem" aria-checked="true" aria-pressed="true"><i class="mce-ico mce-i-none"></i>&nbsp;<span id="mceu_57-text" class="mce-text" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:11px;font-weight:400;font-style:normal;text-decoration:none;text-transform:none;padding:0 2px;border:0px none rgb(0, 0, 0);border-radius:0px;outline:3px none rgb(0, 0, 0);text-shadow:none;">Paragraph</span></div><div id="mceu_58" class="mce-menu-item mce-menu-item-normal mce-stack-layout-item" tabindex="-1" role="menuitem" aria-checked="false" aria-pressed="false"><i class="mce-ico mce-i-none"></i>&nbsp;<span id="mceu_58-text" class="mce-text" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:11px;font-weight:400;font-style:italic;text-decoration:none;text-transform:none;padding:0 2px;border:0px none rgb(0, 0, 0);border-radius:0px;outline:3px none rgb(0, 0, 0);text-shadow:none;">Address</span></div></div></div><div id="mceu_100" class="mce-container mce-panel mce-floatpanel mce-menu mce-fixed mce-menu-align" hidefocus="1" tabindex="-1" role="application" style="border-width: 1px; z-index: 65538; left: 538px; top: 527px; width: 216px;"><div id="mceu_100-body" class="mce-container-body mce-stack-layout" role="menu" style="width: 216px;"><div id="mceu_101" class="mce-menu-item mce-menu-item-normal mce-first mce-stack-layout-item" tabindex="-1" role="menuitem"><i class="mce-ico mce-i-none"></i>&nbsp;<span id="mceu_101-text" class="mce-text">None</span></div><div id="mceu_102" class="mce-menu-item mce-menu-item-normal mce-stack-layout-item" tabindex="-1" role="menuitem"><i class="mce-ico mce-i-none"></i>&nbsp;<span id="mceu_102-text" class="mce-text">Left</span></div></div></div>
+  </body>
+</html>

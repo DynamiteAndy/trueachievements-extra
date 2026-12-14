@@ -1,0 +1,29 @@
+@use 'variables';
+
+body {
+  &.trueachievement-extras {
+    // A text-only button in the site's search and filter bar. The site's own button there ("More filter options") is
+    // 1px taller, because its 19px arrow icon sets the line height instead of the 18px text, so match it
+    .search-and-filter {
+      .ta-x-search-and-filter-button {
+        line-height: 19px;
+      }
+
+      // The bar's width, below the site's own button and as far from it as that is from the search box
+      @media (max-width: variables.$ta-x-mobile-breakpoint-max) {
+        .ta-x-search-and-filter-button {
+          box-sizing: border-box;
+          width: 100%;
+          margin: 1rem 0 0;
+        }
+      }
+
+      // For when our button wraps onto a line of its own
+      @media (min-width: variables.$ta-x-tablet-breakpoint-min) {
+        &:has(> .ta-x-search-and-filter-button) {
+          row-gap: 1rem;
+        }
+      }
+    }
+  }
+}

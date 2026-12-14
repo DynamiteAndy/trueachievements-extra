@@ -1,0 +1,321 @@
+@use 'variables';
+
+// What the panels opened from our icons in the site's header share (the settings menu, the shopping cart)
+body {
+  &.trueachievement-extras {
+    // An icon in the header, in the size of the site's Font Awesome glyphs there
+    .ta-x-header-panel-button svg {
+      @include variables.icon-at-text-size;
+    }
+
+    // Below the desktop width the site hides its own gamer-page link, whose class our icons borrow for their look
+    .nav-primary > .ta-x-header-panel-button {
+      display: flex;
+    }
+
+    .ta-x-header-panel {
+      // Opening it moves focus to the dialog itself (for its name), which would ring the whole page after a key opened
+      // it: a container, not a control, so no ring (its controls keep theirs)
+      &:focus {
+        outline: none;
+      }
+
+      // The tab bar sits in the site's dark `labels` bar (the same on both themes), so its tabs take the colours of the
+      // site's own gamer menu tabs on it: grey, and the selected one filled green with white text.
+      // The tabs' own lines (and their per-position colours) aren't used here.
+      .tabs-nav {
+        margin: 0;
+
+        li {
+          padding-top: 1rem;
+          padding-bottom: 1.1rem;
+          font-size: 14px;
+          font-weight: 600;
+          color: #9c9c9c;
+          border: 0 !important;
+
+          &:hover {
+            color: #fff;
+          }
+
+          // The site shows no keyboard focus (site-quirks.md), and the browser's ring is near-black on this bar: from the
+          // keyboard, a tab takes its hover look and a white ring inside it
+          &:focus-visible {
+            color: #fff;
+            outline: 2px solid #fff;
+            outline-offset: -2px;
+          }
+
+          &.ta-x-tabs-selected {
+            color: #fff;
+            background: #107c10;
+          }
+        }
+      }
+
+      .labels {
+        .close {
+          width: 5rem;
+          padding: 1rem;
+
+          // On the same dark bar: a white ring inside it from the keyboard
+          [role='button']:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -2px;
+          }
+
+          // In the size and red of the site's fa-close glyph it replaces
+          svg {
+            width: auto;
+            height: 1em;
+            color: #e53e3e;
+            vertical-align: -0.0625em;
+            pointer-events: none;
+          }
+        }
+      }
+
+      // Under what scrolls, always in view
+      .ta-x-header-panel-footer {
+        background: #4a5568;
+        flex-shrink: 0;
+        display: block;
+        width: 100%;
+        padding: 0 1rem !important;
+
+        // In the navy of the site's own buttons (the homepage's "More news"), in both themes: the grey of the dark
+        // theme's menu buttons would vanish into this footer, and the menu's light blue is too pale for white text. The ul
+        // outranks the site's own dark rule (.page[data-theme='dark'] .nav-gamer ul.buttons a), which comes later
+        ul.buttons :is(a, button) {
+          background: #0a558c;
+
+          // The same white ring inside it from the keyboard as the tabs; important, as the site's a { outline: 0 } is
+          &:focus-visible {
+            outline: 2px solid #fff !important;
+            outline-offset: -2px;
+          }
+        }
+
+        // The site's rules lay out the links there; a button is given the same
+        ul.buttons button {
+          display: block;
+          width: 100%;
+          height: 100%;
+          padding: 0.5rem;
+          border: 0;
+          border-radius: 5px;
+          color: #fff;
+          font: inherit;
+          cursor: pointer;
+
+          &:hover:not(:disabled) {
+            text-decoration: underline;
+          }
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: default;
+          }
+        }
+      }
+    }
+
+    [data-theme='dark'] .ta-x-header-panel-footer .buttons {
+      border-color: #000 !important;
+    }
+  }
+}
+
+// The panel in the look of the site's gamer panel (.nav-gamer), whose styles the site only loads for a signed-in gamer:
+// its rules, copied from the live site, so the menu looks the same signed out. Each keeps the site's own selector and
+// specificity (our class only through :where(), which adds none), so our menu's own styles above still win over them,
+// as they do over the site's (e.g. which tab shows). Only what can apply to the menu is kept: the site's `.label-group`
+// halves, which match nothing here, and heights the `!important` rule already sets are left out
+:where(.ta-x-header-panel).nav-gamer {
+  display: none;
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  align-items: flex-start;
+  z-index: 2147483647;
+}
+
+body :where(.ta-x-header-panel).nav-gamer {
+  top: 0 !important;
+  height: 100% !important;
+}
+
+:where(.ta-x-header-panel).nav-gamer.open {
+  display: flex;
+}
+
+:where(.ta-x-header-panel).nav-gamer .middle {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 1200px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+:where(.ta-x-header-panel).nav-gamer > .close {
+  background: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  position: absolute;
+}
+
+:where(.ta-x-header-panel).nav-gamer .wrap {
+  position: sticky;
+  display: flex;
+  flex-direction: column;
+  margin: 1rem;
+  top: 1rem;
+  bottom: 1rem;
+  min-width: 250px;
+  background: #fff;
+  border-radius: 5px;
+  z-index: 2;
+  max-height: calc(100vh - 2rem);
+  box-sizing: border-box;
+  pointer-events: all;
+}
+
+.page[data-theme='dark'] :where(.ta-x-header-panel).nav-gamer .wrap {
+  background: #333;
+}
+
+:where(.ta-x-header-panel).nav-gamer .labels {
+  display: flex;
+  background: #161616;
+  flex-shrink: 0;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  overflow: hidden;
+}
+
+:where(.ta-x-header-panel).nav-gamer .labels label {
+  padding: 1rem 0;
+  flex-grow: 1;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  color: #9c9c9c !important;
+}
+
+// A column: the shown tab, then the footer under it
+:where(.ta-x-header-panel).nav-gamer .contents {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+:where(.ta-x-header-panel).nav-gamer .contents > div {
+  display: none;
+  overflow: hidden;
+  animation: ta-x-header-panel-fade-content 0.3s ease forwards;
+  padding: 1rem;
+  color: #495057;
+  box-sizing: border-box;
+}
+
+.page[data-theme='dark'] :where(.ta-x-header-panel).nav-gamer .contents > div {
+  color: #ddd;
+}
+
+:where(.ta-x-header-panel).nav-gamer .contents > div.open {
+  display: block;
+}
+
+:where(.ta-x-header-panel).nav-gamer li.buttons a,
+:where(.ta-x-header-panel).nav-gamer ul.buttons a {
+  background: #4299e1;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  border-radius: 5px;
+  color: #fff !important;
+}
+
+.page[data-theme='dark'] :where(.ta-x-header-panel).nav-gamer li.buttons a,
+.page[data-theme='dark'] :where(.ta-x-header-panel).nav-gamer ul.buttons a {
+  background: #4a5568;
+}
+
+:where(.ta-x-header-panel).nav-gamer li.buttons a:hover,
+:where(.ta-x-header-panel).nav-gamer ul.buttons a:hover {
+  text-decoration: underline;
+}
+
+@media only screen and (min-width: 375px) {
+  :where(.ta-x-header-panel).nav-gamer .wrap {
+    width: 350px;
+    max-height: 700px;
+    height: calc(100vh - 2rem);
+    min-height: 350px;
+    margin-left: auto;
+  }
+}
+
+:where(.ta-x-header-panel).nav-gamer li {
+  display: flex;
+  position: relative;
+  padding: 0.5rem 0;
+  font-size: 1.3rem;
+  align-items: flex-start;
+}
+
+:where(.ta-x-header-panel).nav-gamer li > div {
+  flex-grow: 1;
+}
+
+:where(.ta-x-header-panel).nav-gamer li span {
+  flex-basis: 90px;
+}
+
+:where(.ta-x-header-panel).nav-gamer ul.buttons {
+  text-align: center;
+  padding: 0.5rem 0;
+  font-size: 1.3rem;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.page[data-theme='dark'] :where(.ta-x-header-panel).nav-gamer ul.buttons {
+  border-color: #616161;
+}
+
+:where(.ta-x-header-panel).nav-gamer ul.buttons li {
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+:where(.ta-x-header-panel).nav-gamer .list-links {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+:where(.ta-x-header-panel).nav-gamer .list-links > li {
+  box-sizing: border-box;
+  flex-grow: 1;
+  width: auto;
+}
+
+:where(.ta-x-header-panel).nav-gamer .list-links > li > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// The site's fade-content, which it only loads for a signed-in gamer (see the panel above)
+@keyframes ta-x-header-panel-fade-content {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
