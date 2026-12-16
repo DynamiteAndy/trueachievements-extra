@@ -1,0 +1,70 @@
+// Every spec starts with empty storage and settings at their defaults, without importing @ta-x-test (the reset is in
+// test/mocks, which vitest.config.mts loads for every spec). The tests run in order: the first leaves values behind,
+// the second checks none of them carried over.
+import { settings } from '@ta-x-storage';
+
+import { pickedGuides } from '../../src/features/game/extra-guides/picked-guides';
+import { setHtml, testStylesAttribute } from '../support/document';
+
+describe('state reset between tests', { shuffle: false }, () => {
+  const stickyHeader = settings.allPages.stickyHeader.enabled;
+
+  test('leaves a Tampermonkey value, a setting and a session value behind', () => {
+    GM_setValue('ta-x-reset-check', 'left behind');
+    GM_setValue('allPages.stickyHeader.enabled', true);
+    sessionStorage.setItem('ta-x-reset-check', 'left behind');
+
+    expect(GM_getValue('ta-x-reset-check')).toBe('left behind');
+    expect(stickyHeader.peek()).toBe(true);
+  });
+
+  test('starts the next test without any of them', () => {
+    expect(GM_getValue('ta-x-reset-check')).toBeUndefined();
+    expect(localStorage.length).toBe(0);
+    expect(stickyHeader.peek()).toBe(false);
+    expect(sessionStorage.getItem('ta-x-reset-check')).toBeNull();
+  });
+});
+
+// The guides picked for achievements are a signal read from storage once, at import, so emptying storage leaves it
+describe('the guide picks a test leaves', { shuffle: false }, () => {
+  test('are in the signal while it runs', () => {
+    pickedGuides.value = { 'https://www.xboxachievements.com/game/g-force/guide/': { 'Combat Veteran': { 34853: 1 } } };
+
+    expect(Object.keys(pickedGuides.value)).toHaveLength(1);
+  });
+
+  test('are gone from the next', () => {
+    expect(pickedGuides.value).toEqual({});
+  });
+});
+
+// setHtml always sets the page's address, so a test that gives none doesn't run at the one the test before it set
+describe('the page address setHtml leaves', { shuffle: false }, () => {
+  test('is the one it was given', () => {
+    setHtml('@ta-x-test-views/empty.html', { url: 'https://www.trueachievements.com/game/BLUD/achievements' });
+
+    expect(window.location.href).toBe('https://www.trueachievements.com/game/BLUD/achievements');
+  });
+
+  test("is the test page's own when it's given none", () => {
+    setHtml('@ta-x-test-views/empty.html');
+
+    expect(window.location.href).toBe('http://localhost:3000/');
+  });
+});
+
+// setHtml's `styles` puts the site's CSS and ours in <head>, which spec files share: the setup takes them off
+describe("the sheets setHtml's styles adds", { shuffle: false }, () => {
+  const sheets = (): number => document.head.querySelectorAll(`[${testStylesAttribute}]`).length;
+
+  test('are on the page while its test runs', () => {
+    setHtml('@ta-x-test-views/game-reviews/official-review-only.html', { styles: true });
+
+    expect(sheets()).toBe(2);
+  });
+
+  test('are gone before the next test starts', () => {
+    expect(sheets()).toBe(0);
+  });
+});

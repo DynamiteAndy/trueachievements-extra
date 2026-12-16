@@ -1,0 +1,67 @@
+import { fetchOk } from '@ta-x-fetch';
+import { timed } from '@ta-x-lib';
+import { mount, waitForElement, waitForSideColumnSlot, whenParsed } from '@ta-x-page';
+
+import type { GuideSiteId } from '../shared';
+
+import { gameLink, getAchievement, loadGuideSite, type LoadedGuideSite } from './guide-site-links';
+import { guideSites } from './guide-sites';
+import { ImportGuides } from './ImportGuides';
+import { readRelatedRows, refreshRelatedGuides, relatedSection, type RelatedRow } from './related-guides';
+
+const noStop = (): void => undefined;
+
+// The last section of the late side column the site fetches (?sbonly=1) and adds to the page, Related section and all
+const lateSideColumn = '.main aside > section.follow-us';
+
+// The achievement's Related Achievements and Trophies rows, read from the late side column once the site has added it,
+// as Extra Reviews does; fetched only if it never comes
+const loadRelatedRows = async (): Promise<RelatedRow[]> => {
+  if (relatedSection(document) || (await waitForElement(lateSideColumn))) {
+    return readRelatedRows(document, window.location.href);
+  }
+
+  const sideColumn = await (await fetchOk(`${window.location.pathname}?sbonly=1`)).text();
+  return readRelatedRows(new DOMParser().parseFromString(sideColumn, 'text/html'), window.location.href);
+};
+
+// The Extra Guides section, with a tab for each guide site that's turned on (none: no section), above the side
+// column's first full section. Each site's links and guide for the achievement are loaded first, so the section and the
+// achievement's imported solutions show complete. Mounted whatever the sites' settings, as they apply live
+// (ImportGuides reads them); returns the stop, which takes the section and the solutions away
+export const importGuides = async (): Promise<() => void> => {
+  if (!(await waitForElement(gameLink))) {
+    return noStop;
+  }
+
+  // This achievement's page may be a version whose guides were imported from another version's page
+  void whenParsed()
+    .then(() => refreshRelatedGuides(document, window.location.href))
+    .catch(() => undefined);
+
+  const achievement = await getAchievement();
+  // Every site, the ones turned off too, so turning one on shows it at once
+  const initialLoaded = Object.fromEntries(
+    await timed('Guide sites: load', () =>
+      Promise.all(guideSites.map(async (site) => [site.id, await loadGuideSite(site)] as const))
+    )
+  ) as Record<GuideSiteId, LoadedGuideSite>;
+
+  const slot = await waitForSideColumnSlot();
+  if (!slot) {
+    return noStop;
+  }
+
+  const root = mount(
+    <ImportGuides
+      sites={guideSites}
+      initialLoaded={initialLoaded}
+      achievement={achievement}
+      loadRelatedRows={loadRelatedRows}
+    />,
+    slot.parent,
+    slot.before
+  );
+
+  return root.unmount;
+};

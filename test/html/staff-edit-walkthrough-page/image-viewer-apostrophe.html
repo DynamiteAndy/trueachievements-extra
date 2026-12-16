@@ -1,0 +1,76 @@
+<!--
+  https://www.trueachievements.com/staff/walkthrough/editwalkthroughpage.aspx?walkthroughpageid=29227&walkthroughpagecontentid=379922, captured 2026-12-11.
+  Staff edit walkthrough page with our script off: the walkthrough's image viewer, hidden until TinyMCE's "Add Image" opens it, holding an image whose name has an apostrophe ("Inside the Converter's door", uploaded to Area 86, an In progress test walkthrough). Taken from the tab, as the server answered a second GET of the edit page with 403. The rest of the editor page removed.
+  Site CSS: the 42 of its 4598 rules that match, each with only its selectors that match. Left out: Container, FontFace, Keyframes.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta na d g-li g-li" */
+a { color: rgb(41, 84, 104); text-decoration: none; }
+body { min-width: 1200px !important; padding-top: 0px !important; }
+main.no-aside { box-sizing: border-box; }
+body, main { height: 100%; }
+div.page { height: 100%; }
+main { box-sizing: border-box; min-height: 3000px !important; }
+div.imageviewerholder { width: 293px; height: 350px; overflow-y: scroll; border: 1px solid rgb(170, 170, 170); background-color: rgb(248, 248, 248); }
+div.imageviewerholder .itemname { font-size: 1.1rem !important; font-weight: bold; }
+div.imageviewerholder div.addimages { text-align: center; margin-top: 30px; }
+div.imageviewerholder div.addimages a { border: 1px solid rgb(170, 170, 170); padding: 2px; }
+div.imageviewer div.ivimage { position: relative; }
+div.imageviewer div.itemname { padding-top: 5px; text-align: center; }
+#oWalkthroughImageViewer { position: absolute; top: 28px; margin-left: 5px; width: 270px; z-index: 1000; }
+.admin-page { position: relative; }
+.page[data-theme="dark"] div.imageviewer { background-color: rgb(34, 34, 34); }
+body { padding-top: 0px !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+a { background-color: transparent; }
+img { border-style: none; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page > .main > main.no-aside { overflow-x: auto; max-width: none; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main.no-aside { grid-template-columns: 1fr; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/staff/walkthrough/editwalkthroughpage.aspx?walkthroughpageid=29227&amp;walkthroughpagecontentid=379922" id="frm"><div class="page ta" undefined="" data-theme="dark" data-ach="accentuate"><div class="main middle no-aside"><main class="no-aside"><div class="admin-page"><div class="imageviewerholder" id="oWalkthroughImageViewer" style="display:none">
+<div class="imageviewer">
+<div class="itemname">Area 86</div>
+<div class="ivimage" id="iv181801">
+<a href="#">
+<img src="https://www.trueachievements.com/customimages/thumbs/181801.jpg" alt="'Inside the Converter's door' uploaded by Gamertag Today at 21:30" title="'Inside the Converter's door' uploaded by Gamertag Today at 21:30"></a>
+</div>
+<div class="ivimage" id="iv181800">
+<a href="#">
+<img src="https://www.trueachievements.com/customimages/thumbs/181800.jpg" alt="'Image 1' uploaded by Gamertag Today at 21:21" title="'Image 1' uploaded by Gamertag Today at 21:21"></a>
+</div>
+<div class="addimages"><a href="#" title="Add images">Add images</a></div></div>
+</div></div></main></div></div></form>
+  </body>
+</html>

@@ -1,0 +1,953 @@
+<!--
+  https://psnprofiles.com/guide/24344-tunic-trophy-guide, captured 2026-12-11, as the server sent it (before the site's scripts).
+  TUNIC's other trophy guide (chisomo1206 and armamac14), read from the server's HTML, whose authors colour their highlights (orange, red, blue, purple, gold), readable on TrueAchievements' dark theme; tunic.html is Tio__Zer0's, whose black text isn't on the dark one. Kept: the byline (.guide-info .title-author) and three of #sections' forty containers: the overview and the roadmap (not guides) and Bring it to the wrong fight. Note corrected by hand after capture.
+  Site CSS: the 135 of its 2821 rules that match, each with only its selectors that match. Left out: Container, FontFace, Keyframes, Supports. Not readable: https://fonts.googleapis.com/css?family=Roboto:100,100italic,300,300italic,400,400italic,500,500italic,700,700italic, https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "app  " */
+html { color: rgb(0, 0, 0); background: rgb(255, 255, 255); }
+body, div, h1, h3, th, td { margin: 0px; padding: 0px; }
+table { border-collapse: collapse; border-spacing: 0px; }
+img { border: 0px; }
+strong, th { font-style: normal; font-weight: normal; }
+th { text-align: left; }
+h1, h3 { font-size: 100%; font-weight: normal; }
+html { font-family: Roboto, Arial, Verdana, sans-serif; font-size: 10px; background: rgb(41, 43, 45); box-sizing: border-box; height: 100%; }
+*, ::before, ::after { box-sizing: inherit; }
+body { font-size: 1.4rem; line-height: 1.6rem; color: rgb(100, 100, 100); text-size-adjust: none; position: relative; height: 100%; background: rgb(41, 43, 45) !important; }
+body > * { cursor: initial; }
+body:not(.responsive) { min-width: 1070px; }
+::selection { background-color: rgb(5, 127, 204); color: rgb(255, 255, 255); }
+a { color: rgb(68, 134, 198); transition: color 0.1s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.1s cubic-bezier(0.645, 0.045, 0.355, 1); text-decoration: none; }
+a:hover { color: rgb(68, 72, 75); }
+strong { font-weight: 500; }
+bullet { padding: 0px 1px; font-size: 1.7rem; vertical-align: -2px; line-height: 0; }
+img { vertical-align: middle; }
+.floatr { float: right; }
+.floatl { float: left; }
+a.title { font-size: 1.5rem; line-height: 1.9rem; font-weight: 400; }
+table { border-collapse: separate; }
+.clearfix::after { content: "."; display: block; clear: both; visibility: hidden; line-height: 0; height: 0px; }
+.clearfix { display: inline-block; }
+.ellipsis { display: table; table-layout: fixed; width: 100%; white-space: nowrap; }
+.ellipsis > * { display: table-cell; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+.width { width: calc(100% - 40px); min-width: 1070px; margin: 0px auto; }
+:not(.guide) h1 { font-size: 2.5rem; line-height: 3.5rem; color: rgb(85, 85, 85); }
+.banner { height: 370px; position: relative; margin: 0px auto; border-bottom: 2px solid rgb(51, 98, 145); overflow: hidden; }
+.banner { transition: height 0.25s cubic-bezier(0.645, 0.045, 0.355, 1); }
+.banner-overlay { position: absolute; top: 62px; height: calc(100% - 62px); margin: 0px auto; z-index: 10; width: 100%; background: linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%); }
+.banner-overlay > .width { position: relative; height: 100%; padding-bottom: 104px; }
+.banner-overlay.darker { background: linear-gradient(rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.5) 35%, rgba(0, 0, 0, 0.7) 100%); }
+.banner-overlay .guide-info { z-index: 15; bottom: 96px; width: 100%; color: rgb(255, 255, 255); position: absolute; text-align: center; font-family: DP, Arial, Verdana, sans-serif; }
+.banner-overlay .guide-info h3 { font-size: 3.5rem; line-height: 5.5rem; font-weight: 300; text-shadow: rgba(0, 0, 0, 0.7) 0px 0px 20px; }
+.banner-overlay .guide-info .title-author { font-size: 14px; font-weight: 400; text-align: center; text-shadow: rgba(0, 0, 0, 0.7) 0px 0px 10px; }
+.banner-overlay .guide-info a { color: rgb(255, 255, 255); }
+.banner-overlay .guide-info a:hover { color: rgb(118, 202, 255); }
+.page { background: rgb(247, 247, 247); box-sizing: border-box; border-top-width: medium; border-top-style: none; border-top-color: currentcolor; padding: 10px; z-index: 11; position: relative; }
+.page:not(.higher) { border-top: 2px solid rgb(206, 207, 207); margin-top: -2px; }
+body:not(.full) .page { min-height: 970px; }
+.box { border: 2px solid rgb(227, 227, 230); background: rgb(245, 245, 247); }
+.box.light { background: rgb(252, 252, 252); }
+.box.no-top-border { border-top-width: medium; border-top-style: none; border-top-color: currentcolor; }
+div.title { background: rgb(51, 98, 145); padding: 5px; height: 40px; }
+div.title h3 { font-weight: 600; font-size: 14px; color: rgb(244, 249, 255); padding: 0px 4px 2px; display: inline-block; font-family: DP, Arial, Verdana, sans-serif; text-transform: uppercase; line-height: 16px; }
+div.title + .box { border-top-width: medium; border-top-style: none; border-top-color: currentcolor; }
+.no-top-border { border-top-width: medium !important; border-top-style: none !important; border-top-color: currentcolor !important; }
+.typo-top { font-size: 20px; font-weight: 400; color: rgb(68, 72, 75); line-height: 20px; font-family: DP, Arial, Verdana, sans-serif; }
+.typo-bottom { font-size: 11px; text-transform: uppercase; font-weight: 400; font-family: DP, Arial, Verdana, sans-serif; color: rgb(68, 72, 75); line-height: 14px; }
+.icon-sprite { background-image: url("/lib/img/icons/icon-sprite.png?8"); background-repeat: no-repeat; background-size: 100px 558px; }
+body.app table td { padding: 5px; }
+body.app table td:first-child { }
+body.app table td:last-child { padding-right: 10px; }
+table.zebra td { border-bottom: 1px solid rgb(234, 235, 239); }
+table.zebra tr:last-child td { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+table.zebra tr:nth-child(2n+1) { background: rgb(249, 249, 249); }
+table.zebra tr:nth-child(2n) { background: rgb(245, 245, 247); }
+table { width: 100%; }
+img.trophy { background: rgb(41, 43, 45); width: 56px; height: 56px; }
+img.trophy.unearned:not(.unowned) { border: 4px solid rgb(206, 207, 207); opacity: 0.75; transition: opacity 0.1s ease-in-out; box-sizing: content-box; }
+tr:hover td img.trophy.unearned { opacity: 1; }
+.small-info { font-size: 1.2rem; line-height: 1rem; color: rgb(102, 102, 102); }
+.clearfix { }
+.clearfix::before, .clearfix::after { display: table; content: ""; line-height: 0; }
+.clearfix::after { clear: both; }
+#tags { font-size: 13px; padding: 5px 5px 5px 8px; line-height: 1.6em; }
+.guide { font-size: 1.6rem; line-height: 2.4rem; text-align: justify; color: rgb(51, 51, 51); padding: 10px; }
+.guide h1 { border-bottom: 1px solid rgb(221, 221, 221); font-size: 22px; font-weight: 400; color: rgb(85, 85, 85); font-family: DP, Arial, Verdana, sans-serif; margin-top: 0px; position: relative; text-align: left; margin-bottom: 5px !important; }
+.guide div.right-info { border: 1px solid rgb(204, 204, 204); background: rgb(255, 255, 255); float: right; margin-left: 10px; padding: 5px; text-align: center; }
+.guide div.left-info { border: 1px solid rgb(204, 204, 204); background: rgb(255, 255, 255); float: left; margin-right: 10px; padding: 5px; text-align: center; }
+.guide img.input { height: 24px; }
+.guide div.left-info img, .guide div.right-info img { margin: 0px; max-width: 100%; }
+.section-tags { z-index: 12; }
+.roadmap-trophies img { margin-right: 5px; width: 34px; height: 34px; margin-top: 0px !important; }
+.roadmap-trophies { margin-bottom: -10px; border-top: 1px solid rgb(221, 221, 221); padding-top: 10px; margin-top: 10px; }
+.roadmap-trophies .trophy { border-radius: 2px; background: rgba(0, 0, 0, 0.02); padding: 6px; box-shadow: rgb(211, 211, 211) 0px 0px 0px 1px inset; overflow: hidden; margin-bottom: 10px; }
+.section-holder .section-original #tags .floatr { opacity: 0.3; transition: opacity 0.3s ease-in-out; }
+.section-holder:hover .section-original #tags .floatr { opacity: 1; transition: opacity 0.1s ease-in-out; }
+.section-holder + .section-holder { margin-top: 10px; }
+#roadmapSteps > div + div { border-top: 2px solid rgb(227, 227, 230); padding-top: 10px; margin-top: 10px; }
+#roadmapSteps > div:first-child { margin-top: 0px; }
+#roadmapSteps > div .step-original { padding: 0px 10px; }
+#roadmapSteps > div:first-child .step-original { padding-top: 10px; }
+#roadmapSteps > div:last-child .step-original { padding-bottom: 10px; }
+.guide img { max-width: 100%; }
+.guide table { border-spacing: 0px; border: 2px solid rgb(227, 227, 230); background: rgb(245, 245, 247); text-align: left; }
+.guide tr:nth-child(2n) td { background: rgb(247, 247, 247); }
+.guide table tr td { border-bottom: 1px solid rgb(227, 227, 230); border-left: 1px solid rgb(227, 227, 230); padding: 6px; color: rgb(102, 102, 102); }
+.guide table th { border-bottom: 1px solid rgb(227, 227, 230); border-left: 1px solid rgb(227, 227, 230); padding: 6px; font-weight: 500; color: rgb(102, 102, 102); background: rgb(235, 235, 237); }
+.guide table tr td:first-child, .guide table th:first-child { border-left-width: medium !important; border-left-style: none !important; border-left-color: currentcolor !important; }
+.guide table tr:last-child td { border-bottom-width: medium !important; border-bottom-style: none !important; border-bottom-color: currentcolor !important; }
+.guide table.invisible, .guide table.invisible tr, .guide table.invisible td { background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(51, 51, 51); padding: 0px; }
+.guide.overview table { border-top: 2px solid rgb(227, 227, 230); padding-top: 3px; margin-top: 10px; }
+.guide.overview table td:first-child { padding: 3px 7px 3px 0px; width: 1%; }
+.guide.overview table td:last-child { padding: 3px 0px; text-align: left; width: 100%; line-height: 17px; }
+.guide.overview .tags .tag { text-align: center; margin: 0px; display: block; }
+.guide.overview .tag { float: none; }
+.guide.overview table td { border-bottom: 1px solid rgb(227, 227, 230); }
+.guide.overview table td nobr:last-child .silver { margin-right: 0px; }
+.guide.overview .trophy { color: rgb(102, 127, 178); padding-left: 18px; margin-right: 7px; font-size: 0.9em; }
+.guide.overview .gold { color: rgb(194, 144, 62); background-position: 0px -18px; }
+.guide.overview .silver { color: rgb(119, 119, 119); background-position: 0px -38px; }
+.guide.overview .bronze { color: rgb(196, 100, 56); background-position: 0px -58px; }
+.overview-info { text-align: center; }
+.overview-info .tag { width: 106px; text-align: center; font-size: 12px; line-height: 11px; margin: 0px 0px 0px 9px; }
+.overview-info .tag > span { color: rgb(255, 255, 255); }
+.tag { margin: 3px 1px; display: inline-block; padding: 2px 8px 4px; border-radius: 2px; cursor: default; float: left; font-size: 1.1rem; text-transform: uppercase; font-weight: 400; font-family: DP, Arial, Verdana, sans-serif; color: rgb(255, 255, 255); line-height: 14px; }
+.tag.Status { background: rgb(221, 131, 1); }
+.tag.Type { background: rgb(185, 74, 72); }
+.flex { display: flex; }
+.flex > .grow { flex-grow: 1; }
+.flex > .no-shrink { flex-shrink: 0; }
+.flex.v-align { align-items: center; }
+.row { min-width: 100%; }
+@media only screen and (min-width: 62em) {
+  .banner { height: 370px; }
+}
+@media only screen and (min-width: 1070px) {
+  .page:not(.higher) { border-radius: 0px 0px 2px 2px; }
+  .page { border-radius: 2px; }
+}
+@media only screen and (min-width: 72em) {
+  body:not(.responsive) .width { max-width: 1220px; margin-left: auto; margin-right: auto; }
+}
+@media only screen and (min-width: 75em) {
+  .banner { height: 420px; }
+  body:not(.responsive) .width { max-width: 1400px; margin-left: auto; margin-right: auto; }
+}
+@media only screen and (min-width: 87em) {
+  .banner { height: 470px; }
+}
+@media only screen and (min-width: 98em) {
+  .banner { height: 522px; }
+}
+.clearfix::after { clear: both; display: block; content: ""; height: 0px; }
+.fr-view strong { font-weight: 700; }
+.fr-view table { empty-cells: show; max-width: 100%; }
+.fr-view table td, .fr-view table th { }
+.fr-view table th { }
+.fr-view img.fr-dib { margin: 5px auto; display: block; float: none; vertical-align: top; max-width: 100%; }
+.fr-view img.fr-dii { display: inline-block; float: none; max-width: calc(100% - 10px); }
+.row { box-sizing: border-box; display: flex; flex: 0 1 auto; flex-flow: wrap; margin-right: -5px; margin-left: -5px; }
+.col-xs, .col-xs-12, .col-xs-6 { box-sizing: border-box; flex: 0 0 auto; padding-right: 5px; padding-left: 5px; }
+.col-xs { flex-grow: 1; flex-basis: 0px; max-width: 100%; }
+.col-xs-6 { flex-basis: 50%; max-width: 50%; }
+.col-xs-12 { flex-basis: 100%; max-width: 100%; }
+    </style>
+  </head>
+  <body>
+    <!--Google Tag Manager Body code--><!--End of Google Tag Manager Body code--><!--[if lte IE 10]>
+	    <div id="ie-notice" style="display: none;">
+			You are using an unsupported and unsecure version of Internet Explorer. <a href="http://browsehappy.com/" target="_blank">Update your browser</a>
+			<a href="" onclick="hideIeBar(); return false;" /><i class="fa fa-times-circle"></i></a>
+	    </div>
+	    <script type="text/javascript">
+			function hideIeBar()
+			{
+				setCookie('hideIeBar', true, 10);
+				$('#ie-notice').slideUp();
+			}
+
+			$(function()
+			{
+				if (!readCookie('hideIeBar'))
+				{
+					$('#ie-notice').show();
+				}
+			});
+	    </script>
+	<![endif]--><div id="banner" class="banner "><div class="banner-overlay  darker"><div class="width"><div class="guide-info"><div class="title-author">
+			<h3 id="desc-name">
+                Tunic Trophy Guide
+                
+                                
+							</h3>
+            			    By <a href="/chisomo1206">chisomo1206</a> and <a href="/armamac14">armamac14</a>
+            
+							<bullet>•</bullet> Published 15th November 2026
+
+																
+		</div></div></div></div></div><div class="flex"><div style="-webkit-order: 2; -ms-flex-order: 2; order: 2;" class="width"><div id="content" class="page"><div class="row"><div id="sections" class="col-xs">
+
+				
+									
+					
+					
+													<div id="SectionContainer1" class="section-holder">
+	<div id="1-overview">
+
+					
+		
+
+				
+				
+					
+											<div class="box light guide overview" style="padding: 10px;">
+
+							<div class="overview-info">
+								<span class="tag" style="background-color: #dd7e04">
+									<span class="typo-top">5/10</span><br>
+									<span class="typo-bottom">Difficulty</span>
+								</span>
+								<span class="tag" style="background-color: #488846">
+									<span class="typo-top">1</span><br>
+									<span class="typo-bottom">Playthrough</span>
+								</span>
+								<span class="tag" style="background-color: #618839">
+									<span class="typo-top">15</span><br>
+									<span class="typo-bottom">Hours</span>
+								</span>
+
+								
+
+							</div>
+
+															<table class="invisible tags">
+																			
+										<tbody><tr><td><span class="tag Status">Story</span></td><td>
+
+																					<nobr><a class="icon-sprite trophy bronze" href="#5-a-stick">A Stick!</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#6-a-sword">A Sword!</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#14-at-the-root-of-the-world">At The Root of The World</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#12-deep-in-the-forest">Deep In The Forest</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#8-ding">Ding</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#9-dong">Dong</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#13-high-above-the-clouds">High Above The Clouds</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#15-what-now">What now?</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#16-you-feel-a-tingling">You feel a tingling...</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#10-you-hear-a-strange-hum">You hear a strange hum</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#17-your-body-is-restored">Your body is restored.</a></nobr> 
+										
+										</td></tr>
+																			
+										<tr><td><span class="tag Status">Missable</span></td><td>
+
+																					<nobr><a class="icon-sprite trophy gold" href="#38-bring-it-to-the-wrong-fight">Bring it to the wrong fight</a></nobr> 
+																					<nobr><a class="icon-sprite trophy gold" href="#18-game-over">Game Over</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#34-too-cute-to-smash">Too Cute To Smash</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#7-what-just-happened">What just happened?</a></nobr> 
+										
+										</td></tr>
+																			
+										<tr><td><span class="tag Type">Collectable</span></td><td>
+
+																					<nobr><a class="icon-sprite trophy silver" href="#22-a-secret-legend">A Secret Legend</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#29-back-to-work">Back to Work</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#31-dusty">Dusty</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#32-forever-friend">Forever Friend</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#25-just-some-pals">Just Some Pals</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#21-mr-mayor">Mr Mayor</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#30-phonomath">Phonomath</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#28-power-up">Power Up</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#26-regal-weasel">Regal Weasel</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#27-spring-falls">Spring Falls</a></nobr> 
+																					<nobr><a class="icon-sprite trophy gold" href="#19-thank-you-for-playing">Thank you for playing!</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#34-too-cute-to-smash">Too Cute To Smash</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#24-vintage">Vintage</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#36-well-done">Well done!</a></nobr> 
+										
+										</td></tr>
+																			
+										<tr><td><span class="tag Status">Post Game</span></td><td>
+
+																					<nobr><a class="icon-sprite trophy silver" href="#22-a-secret-legend">A Secret Legend</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#32-forever-friend">Forever Friend</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#25-just-some-pals">Just Some Pals</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#30-phonomath">Phonomath</a></nobr> 
+																					<nobr><a class="icon-sprite trophy silver" href="#28-power-up">Power Up</a></nobr> 
+																					<nobr><a class="icon-sprite trophy bronze" href="#36-well-done">Well done!</a></nobr> 
+										
+										</td></tr>
+																	</tbody></table>
+													</div>
+					 
+
+
+					
+					 
+			
+				
+
+			</div>
+</div> 																				
+					
+					
+													<div id="SectionContainer2" class="section-holder">
+	<div id="2-roadmap">
+
+									<div class="title flex v-align ">
+					<h3 class="grow">Roadmap</h3>
+					<div class="no-shrink">
+											</div>
+				</div>
+			
+		
+
+				
+				
+					
+					 
+
+
+					
+											<div id="roadmapSteps" class="box light no-top-border guide roadmap" style="padding: 0;">
+
+							
+																	<div id="roadmapStep1">
+
+	
+	<div class="fr-view step-original guide">
+		<h1>Stage 1: Grab All Fairies, Pre-Game Coins, Secret Treasures, and All But One Manual Pages to Get Bad Ending
+
+	</h1>
+
+	<div>When you boot up the game and begin your playthrough, collect all the fairies and as many coins, effigies, and treasures as possible. Some of the treasures and coins are best collected after completing the game.</div><div style="text-align:center;"><br></div><div>When you are collecting the Manual Pages, collect all except for one or a few, so that you get the <img alt="Gold" title="Gold" src="/lib/img/icons/buttons/gold.png" class="input fr-fic fr-dii">&nbsp;<a href="https://psnprofiles.com/guide/24344-tunic-trophy-guide#18-game-over" target="_blank" rel="noreferrer noopener">Game Over</a> trophy out of the way, because it is missable if you collect all the manual pages and beat the final boss.</div><div style="text-align:center;"><br></div><div>To save you from playing the game a second time, leave out a few pages, defeat the final boss, get the trophy out of the way, and clean up after. When you beat the game without collecting all the manuals, after the credits, the game gives you the option to go back and clean up or start New Game +, as seen in the image below. Pick Retry, and you will be back in the game and can begin cleaning up</div><div><br></div><table class="invisible" style="width:100%;"><tbody><tr><td style="width:3.2017%;"><div><br></div></td><td style="width:93.1697%;"><table class="invisible" style="width:100%;"><tbody><tr><td style="width:100%;"><img src="https://i.psnprofiles.com/guides/24344/3074d3.jpg" alt="3074d3.jpg" class="fr-fic fr-dii"><br></td></tr></tbody></table></td><td style="width:3.2017%;"><div><br></div></td></tr></tbody></table><div><br></div><div>There are also a few trophies that can be missed, and if you don't obtain them, you will need to replay the game, such as <img alt="Gold" title="Gold" src="/lib/img/icons/buttons/gold.png" class="input fr-fic fr-dii">&nbsp;<a href="https://psnprofiles.com/guide/24344-tunic-trophy-guide#38-bring-it-to-the-wrong-fight" target="_blank" rel="noreferrer noopener">Bring it to the wrong fight</a>, <img alt="Bronze" title="Bronze" src="/lib/img/icons/buttons/bronze.png" class="input fr-fic fr-dii">&nbsp;<a href="https://psnprofiles.com/guide/24344-tunic-trophy-guide#7-what-just-happened" target="_blank" rel="noreferrer noopener">What just happened</a>, and <img alt="Silver" title="Silver" src="/lib/img/icons/buttons/silver.png" class="input fr-fic fr-dii">&nbsp;<a href="https://psnprofiles.com/guide/24344-tunic-trophy-guide#34-too-cute-to-smash" target="_blank" rel="noreferrer noopener">Too Cute To Smash</a>.</div>
+
+		<div class="roadmap-intended-trophies">
+			<!--<h1 class="step">Trophies you should work towards in Stage 1</h1>-->
+						<div class="row roadmap-trophies">
+						<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#5-a-stick" class="title">A Stick!</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found a stick</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#6-a-sword" class="title">A Sword!</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found a sword</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#7-what-just-happened" class="title">What just happened?</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Was resurrected</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#8-ding" class="title">Ding</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Rang the Eastern Bell</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#9-dong" class="title">Dong</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Rang the Western Bell</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#10-you-hear-a-strange-hum" class="title">You hear a strange hum</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Engaged a strange device</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#11-your-gift-is-accepted" class="title">Your gift is accepted</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Made an offering</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#12-deep-in-the-forest" class="title">Deep In The Forest</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found the red key</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#13-high-above-the-clouds" class="title">High Above The Clouds</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found the green key</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#14-at-the-root-of-the-world" class="title">At The Root of The World</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found the blue key</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#15-what-now" class="title">What now?</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Completed key collection</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#16-you-feel-a-tingling" class="title">You feel a tingling...</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Earned the Cathedral's Prize</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-silver.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#17-your-body-is-restored" class="title">Your body is restored.</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Restored corporeal form</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-gold.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#18-game-over" class="title">Game Over</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found your rightful place</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-silver.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#33-lawnmower" class="title">Lawnmower</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Chopped down 1000 blades of grass</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-silver.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#34-too-cute-to-smash" class="title">Too Cute To Smash</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Had 10 moneybanks at once</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#35-nothing-happened" class="title">Nothing happened...</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Made a wish</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#37-it-uses-stamina" class="title">It uses stamina</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Perfectly executed a special technique</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-gold.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#38-bring-it-to-the-wrong-fight" class="title">Bring it to the wrong fight</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found a certain weapon before getting a sword. (Page 38)</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#39-whoops" class="title">Whoops</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Froze yourself</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-12">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#40-your-pocket-feels-heavier" class="title">Your pocket feels heavier...</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Understood the margin of page 17</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			</div>		</div>
+
+	</div>
+</div>								 
+							
+																	<div id="roadmapStep2">
+
+	
+	<div class="fr-view step-original guide">
+		<h1>Stage 2: Post-Game Clean Up
+
+	</h1>
+
+	<div>With the bad ending out of the way, it is time to clean up any remaining collectibles you have left, like the final <strong><span style="color:rgb(243,121,52);">Manual Pages, coins</span></strong> and <span style="color:rgb(243,121,52);"><strong>Treasures</strong></span>. If you did everything highlighted in stage one, there is no need for a second playthrough, and you can just focus on the clean-up, as you will have the majority of the trophies.</div><div><br></div><img class="fr-dib" src="https://i.psnprofiles.com/guides/24344/29fec8.png" alt="29fec8.png"><table style="width:100%;"><thead><tr><th><div style="text-align:center;"><span style="color:rgb(65,168,95);">WITH ACCESSIBILITY MODE TURN ON</span></div></th><th><div style="text-align:center;"><span style="color:rgb(209,72,65);">WITHOUT ACCESSIBILITY MODE TURNED ON</span></div></th></tr></thead><tbody><tr><td style="width:50%;"><div style="text-align:center;"><strong><span style="color:rgb(44,130,201);">TIME TO PLATINUM: 5 - 7 HOURS</span></strong></div><div style="text-align:center;"><strong><span style="color:rgb(44,130,201);">DIFFICULTY: 1 OR 2 / 10</span></strong></div></td><td style="width:50%;"><div style="text-align:center;"><strong><span style="color:rgb(147,101,184);">TIME TO PLATINUM: 10 - 15 HOURS</span></strong></div><div style="text-align:center;"><strong><span style="color:rgb(147,101,184);">DIFFICULTY: 5 OR 6 / 10</span></strong></div></td></tr></tbody></table><div><br></div><div>This game is very cryptic, and some of the boss fights can be problematic or tricky for some players. To complete this game as quickly as possible, it is highly recommended to turn on accessibility mode because it does not disable any of the trophies, and you don't have to worry about dying.&nbsp;</div><div><br></div><div>You can enjoy this lovely game without the stress of losing progress because you died unexpectedly. There is a trophy that will require you to turn off accessibility mode to get it, but that has been highlighted already in the guide. Once you have finished the post-game clean-up, you will pop the <img alt="Platinum" title="Platinum" src="/lib/img/icons/buttons/platinum.png" class="input fr-fic fr-dii">&nbsp;trophy.</div>
+
+		<div class="roadmap-intended-trophies">
+			<!--<h1 class="step">Trophies you should work towards in Stage 2</h1>-->
+						<div class="row roadmap-trophies">
+						<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-gold.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#19-thank-you-for-playing" class="title">Thank you for playing!</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Completed the Manual</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-silver.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#22-a-secret-legend" class="title">A Secret Legend</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found Secret Treasure #2</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-silver.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#28-power-up" class="title">Power Up</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found Secret Treasure #8</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-silver.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#30-phonomath" class="title">Phonomath</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found Secret Treasure #10</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-silver.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#32-forever-friend" class="title">Forever Friend</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Found Secret Treasure #12</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div class="col-xs-6">
+				<div class="trophy flex v-align ">
+					<img class="floatl" src="/lib/img/icons/40-bronze.png">
+					<div>
+						<div class="ellipsis">
+							<a href="#36-well-done" class="title">Well done!</a>
+						</div>
+						<div class="ellipsis">
+							<span class="small-info">Made 15 wishes</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			</div>		</div>
+
+	</div>
+</div>								 
+							 
+						</div>
+											 
+			
+				
+
+			</div>
+</div> 																				
+					
+					
+													<div id="SectionContainer3" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer4" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer5" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer6" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer7" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer8" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer9" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer10" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer11" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer12" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer13" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer14" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer15" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer16" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer17" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer18" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer19" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer20" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer21" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer22" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer23" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer24" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer25" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer26" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer27" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer28" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer29" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer30" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer31" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer32" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer33" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer34" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer35" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer36" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer37" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer38" class="section-holder">
+	<div id="38-bring-it-to-the-wrong-fight">
+
+					<div id="Bring-it-to-the-wrong-fight" class="box section-holder">
+				<table class="zebra">
+					<tbody><tr></tr>
+					<tr>
+						<td style="padding: 6px 10px 6px 6px; width: 1%;">
+							<a href="/trophy/18334-tunic/35-bring-it-to-the-wrong-fight">
+								<img class="trophy unearned" src="https://img.psnprofiles.com/trophy/s/18334/9aab3e95-0a0a-4a3b-8c4c-aefdb4a9b732.png">
+							</a>
+						</td>
+
+						<td style="padding: 10px 10px 10px 0; width: 100%;">
+							<a class="title" href="/trophy/18334-tunic/35-bring-it-to-the-wrong-fight">Bring it to the wrong fight</a><br>Found a certain weapon before getting a sword. (Page 38)
+						</td>
+
+						<td style="width: 1%; padding-right: 5px;">
+													</td>
+
+						<td style="width: 1%;">
+							<center style="padding: 0 0 0 10px;"><span class="typo-top">28.57%</span><br><span class="typo-bottom"><nobr>Uncommon</nobr></span></center>
+						</td>
+
+						<td style="padding: 0 0 0 10px;">
+							<center class="gradient-separator" style="padding: 0 10px;border-left:1px solid #dddddd"><img alt="Gold" src="/lib/img/icons/40-gold.png"></center>
+						</td>
+
+					</tr>
+				</tbody></table>
+			</div>
+		
+
+				
+				
+					<div>
+
+						
+						<div class="section-original" style="" "="">
+															<div id="tags" class="section-tags box light clearfix no-top-border" style="padding: 5px 5px 5px 4px;">
+						<span class="tag Status">Missable</span>
+			
+	<span class="floatr">
+			</span>
+</div>							
+															<div class="fr-view box light guide no-top-border" style="padding: 10px;">
+																			<div>You will lock yourself out of this trophy if you grab the <strong><span style="color:rgb(196,100,56);">Sword&nbsp;</span></strong>first before the <strong><span style="color:rgb(196,100,56);">Gun</span></strong>. Make sure you grab the gun first if you don't want to miss out on this trophy.</div><div><br></div><table style="width:100%;"><thead><tr><th><div style="text-align:center;"><strong><span style="color:rgb(209,72,65);">IMPORTANT</span></strong></div></th></tr></thead><tbody><tr><td style="width:100%;"><div style="text-align:center;">To make this as easy as possible, make sure you have <strong>NO FAIL MODE</strong> turned on when you start the game. This will protect you from death when you are in <strong><span style="color:rgb(44,130,201);">the Quarry</span></strong> because there is a <strong><span style="color:rgb(147,101,184);">purple fog/mist</span></strong> in there that can kill you. There is an item you can grab later in the game that will protect you from this <strong><span style="color:rgb(147,101,184);">purple mist/fog</span></strong>, but to speed things along and make life easier, just turn <strong>NO FAIL MODE</strong> on, and you won't die in <strong><span style="color:rgb(44,130,201);">the Quarry</span></strong>.</div></td></tr></tbody></table><div><br></div><table class="invisible" style="width:100%;"><tbody><tr><td style="width:33.3333%;"><div class="left-info"><img src="https://i.psnprofiles.com/guides/24344/41ebc8.jpg" class="fr-fic fr-dii" alt="41ebc8.jpg"><br></div></td><td style="width:33.3333%;"><div class="left-info"><img src="https://i.psnprofiles.com/guides/24344/19bd23.jpg" class="fr-fic fr-dii" alt="19bd23.jpg"><br></div></td><td style="width:33.3333%;"><div class="left-info"><img src="https://i.psnprofiles.com/guides/24344/bdbcf5.jpg" alt="bdbcf5.jpg" class="fr-fic fr-dii"><br></div></td></tr></tbody></table><div><br></div>After you have used the Key to open the <strong><span style="color:rgb(44,130,201);">Old House</span></strong><span style="color:rgb(44,130,201);">&nbsp;</span>and made it outside. You will see a windmill. Using that as a reference, head west until you see an area where you can grapple to get to the bottom level (use the pictures as a reference). Once you get down, follow the path north, and you will end up in the <strong><span style="color:rgb(44,130,201);">Quarry.</span></strong><div><br></div><table class="invisible" style="width:100%;"><tbody><tr><td style="width:50%;"><div class="left-info"><img src="https://i.psnprofiles.com/guides/24344/e01ed4.jpg" class="fr-fic fr-dii" alt="e01ed4.jpg"><br></div></td><td style="width:50%;"><div class="right-info"><img src="https://i.psnprofiles.com/guides/24344/23883b.jpg" class="fr-fic fr-dii" alt="23883b.jpg"><br></div></td></tr></tbody></table><div><br></div><div>Follow the path and trigger the <strong><span style="color:rgb(194,144,62);">Obelisks</span></strong> you come across to create paths until you reach a wheelbarrow. Once you get to the area where you see the wheelbarrow, go behind it, and there is a path that will lead you to the bottom and into the next area. In this area, head west until you reach a section where you see some Archery Targets. Defeat the enemies and open the chest to grab the gun, and this will pop the trophy.</div>
+																	</div>
+													</div>
+
+					</div>
+
+					</div>
+</div> 																				
+					
+					
+													<div id="SectionContainer39" class="section-holder">
+	
+</div> 																				
+					
+					
+													<div id="SectionContainer40" class="section-holder">
+	
+</div> 																		</div></div></div></div></div>
+  </body>
+</html>

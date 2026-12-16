@@ -1,0 +1,259 @@
+<!--
+  https://www.trueachievements.com/, captured 2026-12-14.
+  Signed-in home page header for the header stories (sticky header, header spacer, settings wrench and its menu, open while our selectors were read). Specs keep header-signed-in.html.
+  For a story: CSS kept for our components too, by the 53 site selectors they use, read in a tab with the script running.
+  Site CSS: the 191 of its 3661 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 58 selectors kept for our components.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their score set to 0 and their picture left out.
+  Other gamers given stand-ins throughout (Gamer 1 to Gamer 21).
+  Gamers' pictures replaced with the site's placeholder.
+  Game and achievement pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+#searchform input[type="text"]#txtSearch { max-width: none !important; }
+@media (min-width: 576px) {
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.autosuggestholder { position: relative; width: 100%; }
+.autosuggestholder input[type="text"] { line-height: normal; }
+.autosuggestholder::after { content: ""; font-family: FontAwesome; position: absolute; display: flex; top: 0px; bottom: 0px; right: 1rem; align-items: center; margin-top: -1px; }
+.autosuggestholder .autosuggesttextbox { min-width: 280px; max-width: none; }
+.autosuggestholder .autosuggestcontainer { position: absolute; top: 100%; left: 0px; width: 100%; padding: 1rem; background: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); }
+.page[data-theme="dark"] .autosuggestholder .autosuggestcontainer { background: rgb(40, 40, 40); border-color: rgb(34, 34, 34); }
+.autosuggestholder .autosuggestcontainer { border-radius: 5px; min-width: 290px; box-sizing: border-box; margin-top: 0.5rem; max-height: 500px; overflow-y: scroll; z-index: 5; font-size: 1.6rem; }
+.autosuggestholder .autosuggestlist { display: flex; flex-direction: column; }
+@media (min-width: 576px) {
+  .autosuggestholder .autosuggestcontainer { font-size: 1.4rem; max-height: none; overflow-y: hidden; padding: 0.5rem; }
+}
+.nav-primary .items { display: none; flex-direction: column; position: fixed; inset: 40px 0px 0px; background: rgb(53, 53, 53); overflow-y: scroll; margin: 0px; z-index: 10; }
+.nav-primary .items li > div, .nav-primary .items li > div > div { display: none; border-width: 1px medium; border-style: solid none; border-color: rgba(255, 255, 255, 0.2) currentcolor; border-image: none; }
+.nav-primary .items li > div > div > a { padding-left: 1.75rem; }
+.nav-primary .items li > div > div > a { padding-left: 2.5rem; }
+.nav-primary .items .open { display: block !important; }
+.nav-primary .items span, .nav-primary .items a { position: relative; box-sizing: border-box; }
+.nav-primary .items span[data-tgl]::after { font-family: FontAwesome; }
+.nav-primary .items div span, .nav-primary .items div a { display: flex; align-items: center; }
+.nav-primary .items li .active, .nav-primary .items li :not([data-tgl], input, .fa, b):hover, .page[data-theme="dark"] .nav-primary .items li :not([data-tgl], input, .fa, b):hover { color: rgb(192, 248, 0); }
+.nav-primary .search .search-form, .nav-primary .search .autosuggestholder, .nav-primary .search .autosuggestlist { display: block; }
+.nav-primary .search { order: -1; }
+.nav-primary .search .autosuggestholder::after { content: ""; display: none; }
+.nav-primary .search .full-search { position: absolute; top: 3px; right: 3px; bottom: 3px; width: auto; border-radius: 0px 2px 2px 0px; padding: 0px; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; opacity: 0.75; color: rgb(10, 85, 140) !important; }
+.page[data-theme="dark"] .nav-primary .search .full-search { color: rgb(255, 255, 255) !important; }
+.nav-primary .search .full-search .fa { padding: 0px 0.75rem; margin-top: -2px; }
+.nav-primary .search .full-search:hover { opacity: 1; }
+@media only screen and (min-width: 768px) {
+  .nav-primary .items { position: relative; flex-direction: row; flex-grow: 1; inset: auto; overflow: visible; background: none; height: 50px; display: flex !important; }
+  .nav-primary .items li { position: relative; }
+  .nav-primary .items li.search { margin-left: auto; }
+  .nav-primary .items .open { display: none !important; flex-direction: row; }
+  .nav-primary .items li:not(.search):hover div { display: block !important; }
+  .nav-primary .items li:not(.search):hover > div { position: absolute; top: 100%; z-index: 1000; }
+  .nav-primary .items li:not(.search):hover div > div { display: flex !important; }
+  .nav-primary .items li > div, .nav-primary .items li > div > div { border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; }
+  .nav-primary .items li > div { background: rgb(22, 22, 22); width: 300px; border-radius: 5px; }
+  .nav-primary .items li div > div { display: flex; flex-wrap: wrap; }
+  .nav-primary .items li:not(.search) > div { padding: 0.5rem; }
+  .nav-primary .items li:not(.search) > div > div:not(:last-child) { margin-bottom: 1rem; }
+  .nav-primary .items li:not(.search) div > span, .nav-primary .items li:not(.search) div > a { font-size: 12px; width: 50%; box-sizing: border-box; padding: 4px 8px !important; }
+  .nav-primary .items li div > [data-tgl] { background: rgb(53, 53, 53); justify-content: center; font-weight: 500; border-radius: 3px; width: 100% !important; cursor: default !important; }
+  .nav-primary .items li div > [data-tgl]::after { display: none; }
+  .nav-primary .items .active { color: rgb(255, 255, 255) !important; }
+  .nav-primary .search { order: 0; margin-left: auto; margin-right: 0.25rem !important; }
+  .nav-primary .search .search-form, .nav-primary .search .autosuggestholder, .nav-primary .search .autosuggestlist { display: block; }
+  .nav-primary .search .search-form { display: none; align-self: center; order: 0; min-width: 150px; max-width: 175px; padding: 0px; margin-left: auto; box-sizing: border-box; }
+  .nav-primary .search .autosuggestcontainer, .nav-primary .search #txtSearch { min-width: 0px; }
+  .nav-primary .search span { color: rgb(45, 94, 118); width: 100%; }
+  .nav-primary .search input[type="text"] { padding: 0.5rem; }
+  #divtxtSearchContainer { width: 250px; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+h1 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1 { color: rgb(211, 211, 211); }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-search::before { content: ""; }
+.fa-home::before { content: ""; }
+.fa-bars::before { content: ""; }
+body { padding-top: 0px !important; }
+body .nav-gamer { top: 0px !important; height: 100% !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+small { font-size: 80%; }
+img { border-style: none; }
+input { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+[type="checkbox"] { box-sizing: border-box; padding: 0px; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+header { order: initial; }
+.page > header { z-index: 11000; }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .nav-gamer a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+p { margin: 0px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; }
+.nav-primary .items { display: none; flex-grow: 1; }
+.nav-primary .items span, .nav-primary .items a { display: block; width: 100%; text-decoration: none; color: rgb(255, 255, 255); padding: 0.5rem 1rem; cursor: pointer; }
+.page[data-theme="dark"] .nav-primary .items span, .page[data-theme="dark"] .nav-primary .items a { color: rgb(217, 217, 217); }
+.nav-primary .items [data-tgl]::after { content: ""; position: absolute; right: 1rem; top: 0.6rem; }
+.nav-primary .items .search span { display: flex; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.page > header { background: rgb(22, 22, 22); }
+.nav-primary { display: flex; align-items: center; color: rgb(255, 255, 255); justify-content: space-between; }
+.nav-primary > .fa, .nav-primary > .gamer-page, .nav-primary .gamer { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page.active { background: rgb(16, 124, 16); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+.nav-primary .gamer .image { position: relative; }
+.nav-primary .gamer img { border-radius: 50%; border: 2px solid rgb(255, 255, 255); height: 26px; width: 26px; }
+.page[data-theme="dark"] .nav-primary .gamer img { border-color: rgb(68, 68, 68); }
+.nav-primary .gamer .info { display: none; font-size: 1.2rem; flex-direction: column; margin-left: 1rem; }
+.nav-primary .gamer [class^="unread-"] { content: ""; position: absolute; width: 8px; height: 8px; display: block; border-radius: 50%; right: -2px; bottom: 0px; background: rgb(66, 153, 225); border: 1px solid; }
+.page[data-theme="dark"] .nav-primary .gamer [class^="unread-"] { border-color: rgb(100, 100, 100); }
+.nav-primary .gamer i[class="unread-m"] { background: rgb(229, 62, 62); top: 0px; bottom: auto; }
+.nav-primary .home { background-image: url("/amp-images/ta-logo.svg"); background-repeat: no-repeat; background-position: center center; background-size: auto 38px; text-indent: -1000%; height: 40px; width: 185px; flex-shrink: 0; margin: 0px auto; }
+.nav-primary .search-icon { color: rgb(255, 255, 255); right: 4rem; width: 30px; height: 40px; margin-left: -30px; display: none; align-items: center; justify-content: center; }
+.page[data-theme="dark"] .nav-primary .search-icon { color: rgb(217, 217, 217); }
+.nav-primary .search .search-form { padding: 0.5rem 1rem; border: 0px; }
+.nav-primary .search .autosuggestholder { border: 0px !important; }
+.nav-primary .search .autosuggestholder::after { color: rgb(51, 51, 51); }
+.page[data-theme="dark"] .nav-primary .search .autosuggestholder::after { color: rgb(185, 184, 184); }
+@media only screen and (min-width: 768px) {
+  .nav-primary .items { display: flex; height: 50px; align-items: center; }
+  .nav-primary .items li { margin: 0px 1.25rem; }
+  .nav-primary .items li.search { margin: 0px 0px 0px auto; }
+  .nav-primary .items li:not(.search) > span { font-size: 1.4rem; padding: 0px; }
+  .nav-primary .items li > div { display: none; }
+  .nav-primary .items [data-tgl]::after { position: relative; top: 1px; right: auto; margin-left: 5px; width: 10px; display: inline-block; }
+  .nav-primary .search-icon { position: relative; right: 1rem; z-index: 20; display: flex; }
+  .nav-primary > .gamer-page { display: flex; }
+  .nav-primary .home { padding-left: 1.5rem; }
+  .nav-primary [data-tgl="items"] { display: none; }
+}
+@media only screen and (min-width: 1000px) {
+  .nav-primary .items { margin-left: 4rem; }
+}
+@media only screen and (min-width: 900px) {
+  .nav-primary .search .search-form { max-width: 200px; padding: 0.5rem 2px 0.5rem 0px; }
+  .nav-primary .items > li > span { padding: 0px 1rem !important; margin: 0px 1rem !important; }
+  .nav-primary .home { background-size: auto 45px; text-indent: -1000%; height: 50px; width: 225px; }
+  .nav-primary .gamer { max-width: 160px; min-width: 150px; width: auto; height: 50px; justify-content: flex-start; align-items: center; padding-left: 0.5rem; }
+  .nav-primary .gamer .info { display: flex; font-size: 1.4rem; }
+  .nav-primary .gamer .image { position: relative; }
+  #divtxtSearchContainer { width: 350px; }
+}
+@media only screen and (min-width: 1200px) {
+  .nav-primary .search .search-form { max-width: 250px; }
+  .nav-primary .items li { margin: 0px 0px 0px 4rem; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+h1 { font-weight: bold; margin: 0px; padding: 0px; }
+h1 { font-size: 2.1rem; line-height: 2.5rem; }
+input[type="checkbox"] { height: 16px; width: 16px; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+.frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.frm-grp label { min-width: 110px; }
+.frm-tgl { margin-right: 3rem; }
+.frm-tgl:last-child { margin-right: 0px; }
+.frm-tgl input[type="checkbox"] { display: none; }
+.frm-tgl label { position: relative; min-height: 22px; cursor: pointer; margin: 0.25rem 0px; padding-left: 30px !important; padding-right: 0px !important; min-width: 0px !important; }
+.frm-tgl label::before { content: ""; position: absolute; display: block; height: 18px; width: 18px; top: 3px; left: 0px; border-radius: 50%; background: rgb(160, 174, 192); }
+.page[data-theme="dark"] .frm-tgl label::before { background: rgb(98, 113, 127); }
+.frm-tgl input:checked + label::before { background: rgb(66, 153, 225); }
+.page[data-theme="dark"] .frm-tgl input:checked + label::before { background: rgb(66, 153, 225); }
+.frm-tgl input + label::after { content: ""; position: absolute; height: 12px; width: 12px; left: 5px; top: 5px; border-radius: 50%; }
+.frm-tgl input:checked + label::after { background: rgb(255, 255, 255); }
+.frm-tgl label { padding-left: 42px !important; }
+.frm-tgl label::before { height: 22px; width: 22px; top: 0px; }
+.frm-tgl input + label::before { width: 42px; border-radius: 21px; }
+.frm-tgl input + label::after { background: rgb(255, 255, 255); transition: 0.3s; }
+.frm-tgl input:checked + label::after { left: 26px; }
+@media (min-width: 576px) {
+  .frm-grp { flex-direction: row; align-items: center; }
+  .frm-grp label { padding-right: 1rem; }
+}
+@media (min-width: 768px) {
+  input[type="checkbox"] { height: auto; width: auto; }
+}
+.nav-gamer { display: none; }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes pulse--fp4Jc { 0% { transform: scale3d(1, 1, 1); } 50% { transform: scale3d(1.05, 1.05, 1.05); } 100% { transform: scale3d(1, 1, 1); } }
+@keyframes shake-2--b6TNO { 10% { transform: translateX(6px); } 20% { transform: translateX(-2px); } 30% { transform: translateX(2px); } 40% { transform: translateX(-2px); } 50% { transform: translateX(0px); } 100% { transform: translateX(0px); } }
+@keyframes skeleton-loading--bSbYg { 0% { background-position: 100% 50%; } 100% { background-position: 0px 50%; } }
+#ssSearchTrigger { cursor: pointer; }
+#ssMobileToolbarSlot { padding: 1rem 0px; display: block !important; border-top-width: medium !important; border-top-style: none !important; border-top-color: currentcolor !important; width: auto !important; }
+.nav-gamer { display: none; position: absolute; width: 100%; height: 100%; inset: 0px; align-items: flex-start; z-index: 2147483647; }
+.nav-gamer.open { display: flex; }
+.nav-gamer .middle { position: relative; height: 100%; width: 100%; max-width: 1200px; z-index: 2; pointer-events: none; }
+.nav-gamer > .close { background: rgba(0, 0, 0, 0.5); width: 100%; height: 100%; z-index: 1; position: absolute; }
+.nav-gamer .wrap { position: sticky; display: flex; flex-direction: column; margin: 1rem; top: 1rem; bottom: 1rem; min-width: 250px; background: rgb(255, 255, 255); border-radius: 5px; z-index: 2; max-height: calc(-2rem + 100vh); box-sizing: border-box; pointer-events: all; }
+.page[data-theme="dark"] .nav-gamer .wrap { background: rgb(51, 51, 51); }
+.nav-gamer .labels { display: flex; background: rgb(22, 22, 22); flex-shrink: 0; border-top-left-radius: 4px; border-top-right-radius: 4px; overflow: hidden; }
+.nav-gamer .labels label { padding: 1rem 0px; flex-grow: 1; text-align: center; cursor: pointer; position: relative; color: rgb(156, 156, 156) !important; }
+.nav-gamer .contents { overflow-y: auto; flex-grow: 1; }
+.nav-gamer .contents > div { display: none; overflow: hidden; animation: 0.3s ease 0s 1 normal forwards running fade-content; padding: 1rem; color: rgb(73, 80, 87); box-sizing: border-box; }
+.page[data-theme="dark"] .nav-gamer .contents > div { color: rgb(221, 221, 221); }
+.nav-gamer .contents > div.open { display: block; }
+.nav-gamer ul.buttons a { background: rgb(66, 153, 225); padding: 0.5rem; box-sizing: border-box; border-radius: 5px; color: rgb(255, 255, 255) !important; }
+.page[data-theme="dark"] .nav-gamer ul.buttons a { background: rgb(74, 85, 104); }
+.nav-gamer ul.buttons a:hover { text-decoration: underline; }
+@media only screen and (min-width: 375px) {
+  .nav-gamer .wrap { width: 350px; max-height: 700px; height: calc(-2rem + 100vh); min-height: 350px; margin-left: auto; }
+}
+@media only screen and (min-width: 900px) {
+  body:not(.na) .nav-gamer { height: 100%; }
+}
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.nav-gamer li { display: flex; position: relative; padding: 0.5rem 0px; font-size: 1.3rem; align-items: flex-start; }
+.nav-gamer ul.buttons { text-align: center; padding: 0.5rem 0px; font-size: 1.3rem; border-bottom: 1px solid rgb(230, 230, 230); }
+.page[data-theme="dark"] .nav-gamer ul.buttons { border-color: rgb(97, 97, 97); }
+.nav-gamer ul.buttons li { padding: 0.5rem; box-sizing: border-box; }
+.nav-gamer .list-links { display: flex; flex-wrap: wrap; list-style: none; }
+.nav-gamer .list-links > li { box-sizing: border-box; flex-grow: 1; width: auto; }
+.nav-gamer .list-links > li > a { display: block; width: 100%; height: 100%; }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) .frm-grp label { margin: 0px; }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/" id="frm"><div class="page ta" data-pt="home" data-theme="dark" data-ach="accentuate"><header><nav class="nav-primary middle"><i class="fa fa-bars" data-tgl="items" data-h=""></i><a href="/"><h1 class="home">TrueAchievements</h1></a><ul class="items"><li><span class="active" data-tgl="m-1" aria-haspopup="true" data-h="">Gaming</span><div class="m-1 open"><span data-tgl="m-1-1" data-h="">News</span><div class="m-1-1"><a href="/news">Xbox News</a><a href="/newslist/community" rel="nofollow">Community News</a><a href="/news/tags/site-feature" rel="nofollow">Site Updates</a><a href="/xbox-live-status">Xbox Live Status</a><a href="/suggestnews.aspx" rel="nofollow">Suggest News</a></div><span data-tgl="m-1-2" data-h="">Gaming</span><div class="m-1-2"><a href="/games.aspx">Xbox Games</a><a href="/xbox-series-x/games">Xbox Series X|S Games</a><a href="/xbox-game-lists">Xbox Game Lists</a><a href="/xbox-series">Xbox Series &amp; Franchises</a><a href="/xbox-achievements.aspx">Xbox Achievements</a><a href="/popularachievements.aspx" rel="nofollow">Popular Achievements</a><a href="/walkthrough-hub">Xbox Walkthroughs</a><a href="/xbox-badges">Xbox Profile Badges</a><a href="/reviews">Xbox Game Reviews</a><a href="/reviews.aspx" rel="nofollow">User Game Reviews</a><a href="/solutions" rel="nofollow">Achievement Guides</a><a href="/xbox-server-closures">Xbox Server Closures</a><a href="/TAPlaylist" rel="nofollow">TA Playlist</a></div><span data-tgl="m-1-3" data-h="">New Releases, Sales and Subscriptions</span><div class="m-1-3"><a href="/xbox-releases/december-2026" data-month-link="/xbox-releases">Upcoming Releases</a><a href="/win-xbox-games">Daily Game Giveaway</a><a href="/products/latest" rel="nofollow">Xbox Game Prices</a><a href="/products/xbox-sales">Xbox Sales</a><a href="/game-pass-ultimate/games">Game Pass Ultimate Games</a><a href="/game-pass-standard/games">Game Pass Premium Games</a><a href="/game-pass-core/games">Game Pass Essential Games</a><a href="/pc-game-pass/games">PC Game Pass</a><a href="/ea-play/games">EA Play Games</a><a href="/ubisoft-plus/games">Ubisoft+ Games</a></div></div></li><li><span class="active" data-tgl="m-2" aria-haspopup="true" data-h="">Community</span><div class="m-2 open"><span data-tgl="m-2-1" data-h="">Forums</span><div class="m-2-1"><a href="/forum/viewthreads.aspx">My Threads</a><a href="/forum/forums.aspx">My Forums</a><a href="/forum/forums.aspx">All Forums</a><a href="/forum/newthreads.aspx" rel="nofollow">New Threads</a><a href="/forum/search.aspx" rel="nofollow">Search</a></div><span data-tgl="m-2-3" data-h="">Gaming Sessions</span><div class="m-2-3"><a href="/creategamingsession.aspx">Make a Session</a><a href="/gamer/Gamertag/gamingsessions">My Gaming Sessions</a><a href="/gamerfeedback.aspx">Session Feedback</a><a href="/gamerfeedbackgiven.aspx">Feedback Given</a><a href="/gamingsessions.aspx">Session Calendar</a></div><span data-tgl="m-2-4" data-h="">Leaderboards</span><div class="m-2-4"><a href="/leaderboard/index">Xbox Leaderboards</a><a href="/userleaderboards.aspx" rel="nofollow">Custom Leaderboards</a><a href="/leaderboard/annual/2025/index" rel="nofollow">2025 Leaderboards</a><a href="/leaderboard/weekly/gamerscore" rel="nofollow">Weekly Leaderboards</a></div><span data-tgl="m-2-5" data-h="">Targets</span><div class="m-2-5"><a href="/targets" rel="nofollow">Targets</a></div><span data-tgl="m-2-6" data-h="">Help &amp; Support</span><div class="m-2-6"><a href="/help/index" rel="nofollow">Help &amp; Support Hub</a><a href="/news/tags/Site-Help" rel="nofollow">Help Articles</a><a href="/help/contactus" rel="nofollow">Contact Us</a><a href="/careers" rel="nofollow">Careers at TGN</a><a href="https://gamertag.world">Xbox Gamertag Checker</a></div></div></li><li><span class="active" data-tgl="m-3" data-h="">My Links</span><div class="m-3 open"><span data-tgl="m-3-1" data-h="">Gaming</span><div class="m-3-1"><a href="/gamer/Gamertag/news">My Gaming News</a><a href="/gamer/Gamertag/achievements">My Achievements</a><a href="/gamer/Gamertag/mythics">My Mythic Achievements</a><a href="/gamer/Gamertag/achievements">Easy Achievements</a><a href="/game-recommendations">Game Recommendations</a><a href="/gamer/Gamertag/dlc">My DLC</a><a href="/xbox-series">My Series</a><a href="/gamer-comparison/0">Compare games</a><a href="/gamer/Gamertag/challenges">My Challenges</a><a href="/gamer/Gamertag/completiontimes">Completion Times</a><a href="/my-difficulty-votes">My Difficulty Votes</a><a href="/gamer/Gamertag/todolist">To Do Lists</a><a href="/gamer/Gamertag/trophycase">Trophy Case</a><a href="/gamer/Gamertag/wishlist">Wish List</a><a href="/xbox-store-library">My Xbox Store Library</a><a href="/gamer/Gamertag/disc-to-digital">Xbox Disc to Digital</a></div><span data-tgl="m-3-2" data-h="">Contests &amp; Events</span><div class="m-3-2"><a href="/event/Twelve-Days-Of-Christmas-2026">12 Days of Christmas</a><a href="/TAPlaylist">TA Playlist</a><a href="/event/xbox25-community-challenge">Xbox25</a></div><span data-tgl="m-3-3" data-h="">Statistics</span><div class="m-3-3"><a href="/gamer/Gamertag/stats">My Stats</a><a href="/gamer/Gamertag/periods">My Period Summaries</a><a href="/gamer/Gamertag/leaderboards">My Leaderboards</a><a href="/gamer/Gamertag/goals">My Goals</a><a href="/gamer/Gamertag/stats/milestones">My Milestones</a><a href="/gamer/Gamertag/winstreaks">My Achievement Streaks</a></div><span data-tgl="m-3-6" data-h="">Social &amp; Content</span><div class="m-3-6"><a href="/editbiography.aspx">My Biography</a><a href="/gamer/Gamertag/blog">My Blog</a><a href="/gamer/Gamertag/solutions">My Solutions</a><a href="/gamer/Gamertag/reviews">My Reviews</a><a href="/gamer/Gamertag/subscriptions">My Subscriptions</a><a href="/gamercardsettings.aspx">My GamerCard</a><a href="/gamer/Gamertag/lists">My Game Lists</a><a href="/my-xbox-story/0">My Xbox Story</a><a href="/xbox25/0">My Xbox25 Milestones</a></div><span data-tgl="m-3-s" data-h="">Staff Hubs</span><div class="m-3-s"><a href="/staff/walkthrough/managewalkthrough.aspx">Walkthrough Team</a></div></div></li><li class="search"><div id="ssMobileToolbarSlot"></div><div id="searchform" class="search-form" style="display: none;"><div class="autosuggestholder" id="divtxtSearchHolder"><label for="txtSearch" class="sr-only">Search</label><input type="text" data-keep-text="false" name="txtSearch" id="txtSearch" placeholder="Search site..." class="autosuggesttextbox textbox" value="" autocomplete="off"><span title="Full site search" class="full-search"><i class="fa fa-search"></i></span><div id="divtxtSearchContainer" style="visibility:hidden;display:none" class="autosuggestcontainer"><div id="divtxtSearchList" class="autosuggestlist"></div></div><div id="divtxtSearchMask" class="autosuggestmask" style="visibility:hidden;display:none"></div></div></div></li></ul><span class="search-icon ss-search-trigger" id="ssSearchTrigger" aria-haspopup="dialog" aria-expanded="false" title="Search site"><i class="fa fa-search"></i></span><div class="gamer" data-tgl="nav-gamer" aria-haspopup="True" data-h=""><div class="image"><img width="32" height="32" alt="Gamertag" loading="lazy" src="/images/placeholder/thumb-ta-sm.png"><i class="unread-m"></i></div><div class="info"><span>Gamertag</span><small>0</small></div></div><a class="gamer-page" title="My gamer page" data-no-hover="" href="/gamer/Gamertag"><i class="fa fa-home"></i></a></nav></header></div></form>
+  </body>
+</html>

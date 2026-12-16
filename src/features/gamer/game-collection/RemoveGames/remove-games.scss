@@ -1,0 +1,9 @@
+body {
+  &.trueachievement-extras {
+    // In the multi game Edit values menu, whose items the site shades on hover: this item holds the button and the
+    // status line, so only the button shows a hover, as the site's own buttons do
+    #btnMultiEditEdit_Options > li.ta-x-remove-games:hover {
+      background-color: transparent;
+    }
+  }
+}

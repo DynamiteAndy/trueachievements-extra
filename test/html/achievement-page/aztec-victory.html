@@ -1,0 +1,621 @@
+<!--
+  https://www.trueachievements.com/a287371/aztec-victory-achievement, captured 2026-12-13.
+  Age of Empires II: Definitive Edition's Aztec Victory, for the ImportGuides story: a game the gamer hasn't played, with solutions on the site (its link reads 5 guides; the first of its solutions kept). The page as the site's scripts leave it, with the script off, and the site CSS our import guides section and solutions use, read with it running and the game's XboxAchievements guide imported. Kept: main, the first ad slot and Unlock Percentages, and the guide link's showguides query, as the guide counts read it.
+  For a story: CSS kept for our components too, by the 54 site selectors they use, read in a tab with the script running.
+  Site CSS: the 453 of its 4035 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 30 selectors kept for our components. 3 selectors that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their score set to 0 and their picture left out.
+  Other gamers given stand-ins throughout (Gamer 1 to Gamer 37).
+  Gamers' pictures replaced with the site's placeholder.
+  Game and achievement pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+.ff-item.sm { display: flex; font-size: 1.4rem; line-height: 1.3; margin: 1rem 0px; }
+.ff-item.sm img { flex-shrink: 0; flex-grow: 0; border-radius: 4px; width: 42px; height: 42px; margin-right: 0.5rem; padding: 2px; }
+.ff-item.sm > span { flex-grow: 1; padding: 0.5rem; border-radius: 3px; }
+.ff-item.sm > span span { font-size: 1.3rem; color: rgb(72, 72, 72); }
+.page[data-theme="dark"] .ff-item.sm > span span { color: rgb(221, 221, 221); }
+.ff-item.sm a { font-weight: 500; }
+.ff-item.sm .blue { background: rgb(248, 250, 255); }
+.page[data-theme="dark"] .ff-item.sm .blue { background: rgb(16, 85, 132); }
+.ff-item.sm span { display: block; }
+.sub-comments-info p { margin-bottom: 0.5rem; border-bottom: 1px solid rgb(229, 232, 229); padding-bottom: 0.75rem; }
+.page[data-theme="dark"] .sub-comments-info p { border-bottom: 1px solid rgb(85, 85, 85); }
+.sub-comments { font-size: 1.4rem; margin: 1.5rem -0.5rem 0px; background: rgb(246, 246, 246); }
+.page[data-theme="dark"] .sub-comments { background: rgb(34, 34, 34); }
+.sub-comments > [id^="c"] { margin: 0.5rem 0px; padding: 1rem; border-bottom: 1px solid rgb(229, 232, 229); word-break: break-word; }
+.page[data-theme="dark"] .sub-comments > [id^="c"] { border-color: rgb(17, 17, 17); }
+.sub-comments > [id^="c"] > div { font-size: 1.1rem; color: rgb(74, 74, 74); margin-top: 0.75rem; clear: both; }
+.page[data-theme="dark"] .sub-comments > [id^="c"] > div { color: rgb(154, 154, 154); }
+.sub-comments .subcommentimage { float: left; margin-right: 1rem; min-height: 40px; }
+.sub-comments .subcommentimage img { border-radius: 50%; }
+.adv_editbox { padding: 1rem 0px; box-sizing: border-box; margin-top: 1rem; }
+#oQuestionsInfo { display: none; }
+@media (min-width: 768px) {
+  #oQuestionsInfo { display: block; }
+}
+ul[id$="_Options"].checked-list { padding: 0px; }
+ul[id$="_Options"].checked-list li { padding: 0px; }
+ul[id$="_Options"].checked-list a { display: block; text-align: center; font-size: 1.3rem; }
+ul[id$="_Options"].checked-list a:hover { text-decoration: underline; }
+ul[id$="_Options"].checked-list p { color: rgb(39, 36, 29); padding: 1rem; text-align: center; }
+.page[data-theme="dark"] ul[id$="_Options"].checked-list p { color: rgb(221, 221, 221); }
+ul[id$="_Options"].checked-list #make-list { padding: 1rem; }
+ul[id$="_Options"].checked-list #make-list a { background: rgb(10, 85, 140); border-radius: 5px; padding: 4px 8px; margin: 0px; color: rgb(255, 255, 255) !important; }
+.ta-gs, [data-bf]::before { background-image: url("/images-svg/ta-gamerscore.svg"); }
+.tgn-icon { background-repeat: no-repeat; background-position: center center; background-size: 100% auto; }
+.tgn-icon.ta-emb { background-image: url("/images-svg/ta-emblem.svg"); }
+.tgn-icon.xbox-emb { background-image: url("/images-svg/xbox-emblem.svg"); }
+.tgn-icon.invt { filter: invert(100%); }
+input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.base-button { cursor: pointer; border-radius: 4px; font-weight: 600; text-align: center; text-decoration: none; transition: opacity 0.2s; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; color: rgb(255, 255, 255) !important; }
+.base-button:hover { color: rgb(252, 252, 252); opacity: 0.8; }
+.base-button.purple { background-color: rgb(66, 25, 135) !important; }
+.base-button.green { background-color: rgb(14, 88, 20) !important; }
+.base-button.blue { background-color: rgb(10, 85, 140) !important; }
+.base-button i.fa { font-size: 90%; margin-left: 0.5rem; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] { background: rgb(255, 255, 255); z-index: 9000; padding: 1rem; box-sizing: border-box; overflow-y: auto; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 0px 10rem; margin: 2rem; text-align: left; }
+.page[data-theme="dark"] ul[id$="_Options"] { background: rgb(40, 40, 40); }
+ul[id$="_Options"] > li { display: flex; align-items: center; padding: 0.5rem; }
+ul[id$="_Options"] > li, ul[id$="_Options"] > li a { display: block; font-size: 1.4rem; font-weight: normal; }
+ul[id$="_Options"] > li a { color: rgb(10, 85, 140); }
+.page[data-theme="dark"] ul[id$="_Options"] > li a { color: rgb(76, 173, 219); }
+ul[id$="_Options"] > li > a { display: flex; align-items: flex-start; }
+ul[id$="_Options"] > li a > img, ul[id$="_Options"] > li a > .fa { margin-right: 1rem; }
+ul[id$="_Options"] > li a > .fa { margin-top: 0.5rem; color: inherit; }
+ul[id$="_Options"] > li a > img { margin-top: 2px; }
+ul[id$="_Options"] > li a > span { display: inline-block; text-align: left; }
+@media (max-width: 576px) {
+  ul[id$="_Options"] { position: fixed !important; inset: 0px !important; }
+}
+@media (min-width: 576px) {
+  ul[id$="_Options"].rightaligned { left: auto !important; right: 0px; }
+  ul[id$="_Options"] { overflow-y: hidden; padding: 1rem; box-shadow: none; margin: 0px; border: 1px solid rgb(204, 204, 204); position: absolute !important; }
+  .page[data-theme="dark"] ul[id$="_Options"] { border-color: rgb(85, 85, 85); }
+  ul[id$="_Options"] { border-radius: 5px; min-width: 175px; }
+  ul[id$="_Options"] > li { display: block; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+.button.menubutton[class*="dd-"] { display: inline-flex; align-items: center; justify-content: center; line-height: 1.5; }
+.button.menubutton[class*="dd-"] .fa { margin-right: 0px; }
+.button.menubutton[class*="dd-"] { border-radius: 50%; }
+.button.menubutton[class*="dd-"] .droparrow::before { content: ""; }
+.button.menubutton.dd-list .droparrow::before { content: ""; }
+aside > section:not(.ns) { background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] aside > section:not(.ns) { color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ul { list-style-type: none; }
+aside > section:not(.ns) ul li { border-bottom: 1px solid rgb(238, 238, 238); }
+.page[data-theme="dark"] aside > section:not(.ns) ul li { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ul li::before { color: rgb(136, 136, 136); float: left; width: 1.5em; text-align: right; padding-right: 1rem; }
+aside > section:not(.ns) ul li:last-child { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+aside > section:not(.ns) > div { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] aside > section:not(.ns) > div { color: rgb(255, 254, 254); }
+aside > section:not(.ns) a { font-weight: 600; }
+section.blue > div { border-color: rgb(10, 85, 140) !important; }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button > .fa { margin-right: 0.5rem; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+.button img { margin-right: 3px; position: relative; top: -1px; }
+div.buttons { padding-top: 5px; margin-bottom: 10px; display: block; text-align: right; }
+div.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+.informationpanel, div.information { border-radius: 4px; }
+.informationpanel a:not(.button), div.information a:not(.button) { font-weight: 700; }
+.informationpanel, div.information { background-color: rgb(255, 243, 196); color: rgb(62, 76, 89); border-color: rgb(250, 219, 95) !important; }
+.page[data-theme="dark"] .informationpanel, .page[data-theme="dark"] div.information { background-color: rgb(0, 107, 178); color: rgb(255, 255, 255); text-shadow: none; border-color: rgb(0, 107, 178) !important; }
+main > ol.breadcrumb { background: rgb(217, 226, 236); max-width: 890px; }
+main > ol.breadcrumb > li { color: rgb(100, 100, 100); display: inline-block; }
+.page[data-theme="dark"] main > ol.breadcrumb > li { color: rgb(211, 211, 211); }
+main > ol.breadcrumb > li a { color: rgb(39, 36, 29); }
+.page[data-theme="dark"] main > ol.breadcrumb > li a { color: rgb(221, 221, 221) !important; }
+main > ol.breadcrumb > li:first-child::before { display: none; }
+img.smallicon { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+img.smallicon { width: 32px; height: 32px; }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1, .page[data-theme="dark"] h2 { color: rgb(211, 211, 211); }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-star::before { content: ""; }
+.fa-user::before { content: ""; }
+.fa-check::before { content: ""; }
+.fa-clock-o::before { content: ""; }
+.fa-bold::before { content: ""; }
+.fa-italic::before { content: ""; }
+.fa-pencil::before { content: ""; }
+.fa-eye-slash::before { content: ""; }
+.fa-comment::before { content: ""; }
+.fa-comments::before { content: ""; }
+.fa-trophy::before { content: ""; }
+.fa-users::before { content: ""; }
+.fa-strikethrough::before { content: ""; }
+.fa-underline::before { content: ""; }
+.fa-quote-right::before { content: ""; }
+.fa-smile-o::before { content: ""; }
+.fa-superscript::before { content: ""; }
+.fa-unlock-alt::before { content: ""; }
+.fa-thumbs-up::before { content: ""; }
+.fa-thumbs-down::before { content: ""; }
+.fa-share-alt::before { content: ""; }
+.fa-sticky-note::before { content: ""; }
+.adv_editbox { width: 100%; }
+.adv_editbox .toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; background: rgb(236, 240, 241); border: 1px solid rgb(204, 204, 204); border-radius: 3px 3px 0px 0px; position: relative; box-sizing: border-box; }
+.page[data-theme="dark"] .adv_editbox .toolbar { background: rgb(34, 34, 34); border-color: rgb(85, 85, 85); }
+.adv_editbox .formatbuttons { display: flex; flex-wrap: wrap; }
+.adv_editbox .formatbuttons > span, .adv_editbox .formatbuttons > div > span, .adv_editbox .formatbuttons > div > a { display: inline-block; padding: 7px 12px; margin: 1px; color: rgb(0, 0, 0); text-align: center; font-size: 1.35rem; cursor: pointer; }
+.adv_editbox .formatbuttons > span:last-child { border-right: 0px; }
+.page[data-theme="dark"] .adv_editbox .formatbuttons > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > a { color: rgb(204, 204, 204); }
+.adv_editbox > div { width: 100%; }
+.adv_editbox .dropdownbuttonpanel { background: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); padding: 1rem; border-radius: 5px; z-index: 5; left: 0px !important; top: auto !important; }
+.page[data-theme="dark"] .adv_editbox .dropdownbuttonpanel { background: rgb(17, 17, 17); border-color: rgb(34, 34, 34); }
+.adv_editbox .dropdownbuttonpanel > span { padding: 0.5rem; cursor: pointer; }
+.adv_editbox .toolbar :not(.mainbuttons) a:hover { background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .adv_editbox .toolbar :not(.mainbuttons) a:hover { background: rgb(17, 17, 17); }
+.adv_editbox .toolbar + .aeb_wrap { border-top-left-radius: 0px; border-top-right-radius: 0px; }
+.adv_editbox .toolbar + .aeb_wrap textarea { border-top: 0px; box-sizing: border-box; }
+.adv_editbox .aeb_wrap textarea { min-width: 100%; display: block; padding: 0.5rem; }
+.page[data-theme="dark"] .adv_editbox .aeb_wrap textarea { background: rgb(68, 68, 68); color: rgb(187, 187, 187); }
+@media (min-width: 576px) {
+  .adv_editbox .dropdownbuttonpanel { max-width: 290px; left: auto !important; right: 0px !important; }
+}
+body { padding-top: 0px !important; }
+.ad-wrap, .pro-upgrade, .dyn-lb, #in-content_direct { display: none !important; }
+.pnl-hd .purchase { display: flex; flex-direction: column; margin-right: 0.5rem; }
+.pnl-hd .purchase a.h { opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.pnl-hd .purchase a.h.s { opacity: 1; pointer-events: all; }
+.pnl-hd .purchase a { display: flex; align-items: center; border: 2px solid transparent; opacity: 1; transition: opacity 1s; color: rgb(255, 255, 255) !important; }
+.pnl-hd .purchase a:hover { border-color: rgb(49, 130, 206); box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 4px; transition: border-color 0.1s, box-shadow 0.1s; }
+.pnl-hd .purchase > a:first-child { font-size: 1.8rem; font-weight: 600; background: rgb(43, 108, 176); border-radius: 3px 3px 0px 0px; padding: 0.25rem 0.75rem; min-width: 82px; justify-content: center; }
+.pnl-hd .purchase > a:first-child:only-child { border-radius: 3px; padding: 0.5rem 0.75rem; }
+.button.menubutton[class*="dd-"] { margin: 0px; line-height: 1.5; }
+.button.menubutton[class*="dd-"]:not(.dropped) { padding: 0px; height: 28px; width: 28px; border-radius: 50%; }
+.pnl-hd ~ .pnl-hd { z-index: 8; }
+.pnl-hd { display: flex; position: relative; min-height: 116px; align-items: flex-end; margin: 1.5rem 0px 2rem; background: rgb(39, 39, 42); z-index: 9; }
+.pnl-hd .fa-star { margin-top: 1px !important; }
+.pnl-hd .l1 .fa, .pnl-hd .l2 .fa { display: inline-block; }
+.pnl-hd .l1 .fa { width: 16px; height: 16px; }
+.pnl-hd .l2 .fa { width: 14px; height: 15px; vertical-align: middle; margin-top: -1px; }
+.page[data-theme="dark"] .pnl-hd { background: rgb(24, 24, 27); }
+.pnl-hd .options { display: flex; position: absolute; top: 0px; right: 0px; z-index: 10; margin: 10px 1rem 0px 0px; padding: 0px; }
+.pnl-hd .options .button { background: rgb(242, 245, 250); box-shadow: rgb(0, 0, 0) 0px 0px 4px; opacity: 1; color: rgb(129, 142, 148) !important; }
+.pnl-hd .options .button::after { color: rgb(255, 255, 255); }
+.pnl-hd .bg { position: absolute; display: flex; justify-content: center; align-items: flex-start; background: none; inset: 0px; overflow: hidden; padding: 0px; z-index: 1; }
+.pnl-hd .bg img { filter: blur(2px); max-width: 840px; height: auto; width: 100%; display: block !important; }
+.pnl-hd .info { display: grid; grid-template-columns: min-content 1fr min-content; grid-template-rows: min-content min-content min-content min-content; width: 100%; position: relative; background: rgba(0, 0, 0, 0.6); z-index: 10; padding: 10px 10px 0px; margin-top: 60px; }
+.pnl-hd .info h2 { grid-column: 2 / 3; font-weight: 500; font-size: 1.8rem; line-height: 1.2; margin-bottom: 4px; align-self: center; display: flex; flex-direction: column; text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 6px, rgb(0, 0, 0) 0px 0px 3px; }
+.pnl-hd .info h2, .pnl-hd .info a { color: rgb(255, 255, 255) !important; }
+.pnl-hd .info .img { display: flex; flex-direction: column; justify-content: center; grid-area: 1 / 1 / 3; width: 48px; height: 48px; margin: 0px 9px 3px 0px; border-radius: 5px; border: 1px solid rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 4px; overflow: hidden; background: rgb(39, 39, 42); }
+.page[data-theme="dark"] .pnl-hd .info .img { background: rgb(24, 24, 27); }
+.pnl-hd .info .img img { width: 100%; height: 100%; }
+.pnl-hd .info .pp { grid-area: 2 / 2; display: flex; align-items: center; justify-content: space-between; }
+.pnl-hd .info .pills { display: flex; justify-content: flex-end; flex-wrap: wrap; margin-top: 5px; margin-left: -2px; }
+.pnl-hd .info .pills > a { background: rgb(15, 121, 57); color: rgb(255, 255, 255); padding: 2px 6px; border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.15); display: inline-block; margin: 1px 2.5px; font-size: 1.2rem; }
+.pnl-hd .info .purchase { grid-area: 2 / 2; }
+.pnl-hd .info .l { grid-column: 1 / 4; display: flex; flex-wrap: wrap; margin: 0px -10px; padding: 5px 12px; color: rgb(255, 255, 255); align-items: center; }
+.pnl-hd .info .l div { margin: 0px 12px 0px 0px; }
+.pnl-hd .info .l i { margin-right: 7px; }
+.pnl-hd .info .l1 { grid-row: 3; display: flex; flex-wrap: wrap; background: rgba(0, 0, 0, 0.6); margin-top: 5px; }
+.pnl-hd .info .l1 div + div { margin: 0px 7px 0px 0px; }
+.pnl-hd .info .l2 { grid-row: 4; background: rgba(0, 0, 0, 0.75); font-size: 1.2rem; }
+.pnl-hd .info .l2 div + div::before { content: ""; font-family: FontAwesome; font-size: 4px; margin-right: 1rem; opacity: 0.25; vertical-align: middle; }
+.pnl-hd .info .l2 > div span { display: flex; align-items: center; }
+.pnl-hd.game { margin: 0.5rem 0px 0.25rem; }
+.pnl-hd.game .info { margin-top: 48px; display: block; }
+.pnl-hd.game .info .img { margin: -48px auto 1rem; width: 48px; height: 48px; }
+.pnl-hd.game .info h2 { text-align: center; margin-bottom: 0px; }
+.pnl-hd.game .info > h2 a { padding: 2px 0px; }
+.pnl-hd.game .info .l1 { justify-content: center; }
+.pnl-hd.game .info .l1 > div { display: flex; align-items: center; margin: 0.25rem 0.75rem; }
+.pnl-hd.game .info .l2 { justify-content: center; }
+.pnl-hd.game .info .l2 > div { margin: 0.4rem 0.75rem; font-size: 1.4rem; }
+.pnl-hd.game .info .l2 > div::before { display: none; }
+.pnl-hd.game .info .purchase { position: absolute; left: 0px; top: 0px; margin: -38px 10px 0px; }
+.pnl-hd.game .info .purchase a { min-width: 60px; }
+.pnl-hd.game .info .pp .purchase > a { max-width: none; line-height: 24px; padding: 0px 5px; }
+.pnl-hd.game .info .pp .pills { margin: 6px auto 0px; justify-content: center; }
+.pnl-hd.game .options .button.menubutton.dd-ellipses:not(.dropped) { display: inline-flex; }
+.pnl-hd.game .ta-gs { width: 18px; height: 18px; }
+.pnl-hd.game .ta-emb { border: 1px solid rgb(255, 255, 255); border-radius: 50%; box-shadow: rgb(255, 255, 255) 0px 0px 3px, rgb(255, 255, 255) 0px 0px 3px; }
+.pnl-hd.gamer { justify-content: space-around; margin-top: 0px; z-index: 1; }
+.pnl-hd.gamer { overflow: hidden; }
+.page[data-theme="dark"] .pnl-hd.game .info .img { border-color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pnl-hd.game .info .ta-emb { box-shadow: rgb(255, 255, 255) 0px 0px 3px; }
+.pnl-hd .purchase { margin: 0px; }
+.pnl-hd .purchase > a:first-child:only-child { padding: 0px 0.5rem; font-size: 1.6rem; min-height: 24px; }
+.pnl-hd.game + .pnl-hd.game { margin-bottom: 2rem; margin-top: 0.25rem !important; }
+.pnl-hd.game.gamer.short { min-height: 95px; }
+.pnl-hd.game.gamer.short .tracking { color: rgb(255, 255, 255); text-align: center; padding: 1rem 1.5rem; box-sizing: border-box; width: 100%; align-self: center; }
+@keyframes circle-chart-fill { 100% { stroke-dasharray: 0, 100; } }
+@media (min-width: 576px) {
+  .pnl-hd .info .img { grid-row: 1 / 3; }
+  .pnl-hd .info > h2 { margin-bottom: 4px; }
+  .pnl-hd .info .pp { grid-column: 2; flex-direction: row; align-items: center; }
+  .pnl-hd .info .pills { margin-left: 0px; margin-top: 0px; }
+}
+@media (min-width: 576px) {
+  .pnl-hd-menu, .pnl-hd .options .menuitems { width: 235px; }
+  .pnl-hd.game { margin-top: 1.5rem; }
+  .pnl-hd.game .info { display: grid; }
+  .pnl-hd.game .info .purchase { position: inherit; margin: 0px; }
+  .pnl-hd.game .info .pp .purchase > a { max-width: none; line-height: 24px; padding: 0px 5px; }
+  .pnl-hd.game .info .pp .pills { margin-top: 5px; margin-left: -2px; }
+  .pnl-hd.game .info .img { margin: 0px 9px 3px 0px; width: 48px; height: 48px; }
+  .pnl-hd.game .info > h2 { text-align: left; }
+  .pnl-hd.game .info .l1, .pnl-hd.game .info .l2 { justify-content: normal; }
+  .pnl-hd.game .info .l1 div, .pnl-hd.game .info .l2 div { margin-left: 0px; margin-right: 1.5rem; }
+  .pnl-hd.gamer { justify-content: flex-end; }
+}
+@media (min-width: 768px) and (max-width: 900px), (min-width: 1100px) {
+  .pnl-hd-menu, .pnl-hd .options .menuitems { width: 260px; }
+  .pnl-hd .info { grid-template-rows: min-content min-content min-content min-content; }
+  .pnl-hd .info .img { grid-row: 1 / 4; width: 96px; height: 96px; z-index: 1; margin-bottom: 10px; border-width: 2px; }
+  .pnl-hd .info h2 { font-size: 2rem; margin: 0px 10px 0px 0px; align-self: center; }
+  .pnl-hd .info .l { text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 6px, rgb(0, 0, 0) 0px 0px 3px; }
+  .pnl-hd .info .l1 { grid-area: 3 / 2; background: transparent; }
+  .pnl-hd .info .l2 { grid-row: 4; }
+  .pnl-hd .info .pp { grid-area: 2 / 2; justify-content: flex-end; }
+  .pnl-hd .info .pp .purchase { margin-bottom: -8px; }
+  .pnl-hd .info .purchase { align-self: center; margin-right: 0px; }
+  .pnl-hd .info .pills { margin: 2px 8px 2px 0px; }
+  .pnl-hd .info .l1 { margin-top: 0px; }
+  .pnl-hd.game { margin-top: 1rem; padding-top: 0px; min-height: unset; }
+  .pnl-hd.game .info { margin-top: 0px; }
+  .pnl-hd.game .info .img { width: 96px; height: 96px; margin-bottom: 10px; align-self: center; }
+  .pnl-hd.game .options { margin-top: 8px; }
+}
+@media (min-width: 576px) {
+  .pnl-hd.game.gamer.short { min-height: 76px; }
+}
+ul.posts > li:not(.no-style) { display: flex; flex-direction: column; border: 1px solid rgb(229, 232, 229); box-sizing: border-box; border-radius: 0.3rem; margin-bottom: 1rem; }
+.page[data-theme="dark"] ul.posts > li:not(.no-style) { border-color: rgb(34, 34, 34); }
+ul.posts > li:not(.no-style) > div { display: flex; padding: 0.5rem; flex-direction: row; align-items: center; box-sizing: border-box; background: rgb(217, 226, 236); }
+.page[data-theme="dark"] ul.posts > li:not(.no-style) > div { background-color: rgb(34, 34, 34); }
+ul.posts > li:not(.no-style) > div > img { height: 3.2rem; width: 3.2rem; margin-right: 1rem; border: 2px solid rgb(255, 255, 255); border-radius: 50%; }
+.page[data-theme="dark"] ul.posts > li:not(.no-style) > div > img { border-color: rgb(68, 68, 68); }
+ul.posts > li:not(.no-style) > div > a { display: block; word-break: break-word; line-height: 1; }
+ul.posts > li:not(.no-style) > div > .info { display: none; }
+ul.posts > li:not(.no-style) > article { display: flex; flex-basis: auto; padding: 1rem 1.25rem; flex-grow: 1; flex-direction: column; }
+ul.posts > li:not(.no-style) > article .info { display: flex; align-items: center; color: rgb(85, 85, 85); font-size: 1.3rem; margin-bottom: 1rem; border-bottom: 1px solid rgb(229, 232, 229); padding: 1rem 0px; margin-top: -1rem; }
+.page[data-theme="dark"] ul.posts > li:not(.no-style) > article .info { border-color: rgb(85, 85, 85); color: rgb(148, 148, 148); }
+ul.posts > li:not(.no-style) > article .info > div { position: relative; margin-left: auto; }
+ul.posts > li:not(.no-style) > article .info > span, ul.posts > li:not(.no-style) > article .info > a { display: inline-block; margin: 0px 0.25rem 0.25rem; padding: 0.25rem 0.7rem; border-radius: 3px; color: rgb(255, 255, 255); font-weight: 600; border: 2px solid rgb(0, 0, 0); }
+ul.posts > li:not(.no-style) > article .info > .pos { border-color: rgb(16, 124, 16); color: rgb(16, 124, 16); }
+.page[data-theme="dark"] ul.posts > li:not(.no-style) > article .info > .pos { border-color: rgb(16, 124, 16); color: rgb(16, 124, 16); }
+ul.posts > li:not(.no-style) > article .info > .neg { border-color: rgb(197, 48, 48); color: rgb(197, 48, 48); }
+.page[data-theme="dark"] ul.posts > li:not(.no-style) > article .info > .neg { border-color: rgb(207, 17, 36); color: rgb(207, 17, 36); }
+ul.posts > li:not(.no-style) > article .info > .cmt { background-color: rgb(32, 85, 139); border-color: rgb(32, 85, 139); margin-left: 1rem; }
+.page[data-theme="dark"] ul.posts > li:not(.no-style) > article .info > .cmt { background-color: rgb(10, 85, 140); border-color: rgb(10, 85, 140); }
+ul.posts > li:not(.no-style) > article .info ul { min-width: 200px; }
+ul.posts > li:not(.no-style) > article .body { flex-grow: 1; line-height: 1.6; word-break: break-word; }
+ul.posts .sig { justify-content: flex-end; border-top: 1px dashed rgb(221, 221, 221); color: rgb(85, 85, 85); margin-top: 1.5rem; padding-top: 0.75rem; font-size: 1.2rem; word-break: break-word; }
+.page[data-theme="dark"] ul.posts .sig { border-color: rgb(85, 85, 85); color: rgb(148, 148, 148); }
+@media (min-width: 768px) {
+  ul.posts > li:not(.no-style) { flex-direction: row; }
+  ul.posts > li:not(.no-style) > div { width: 150px; flex-shrink: 0; flex-direction: column; padding-top: 1rem; justify-content: flex-start; }
+  ul.posts > li:not(.no-style) > div > img { height: 6.4rem; width: 6.4rem; margin-right: 0px; margin-bottom: 1rem; border-width: 3px; }
+  ul.posts > li:not(.no-style) > div > a { text-align: center; width: 100%; flex-grow: 0; line-height: 1.2; }
+  ul.posts > li:not(.no-style) > div .info { display: flex; flex-direction: column; font-size: 1.3rem; text-align: center; margin-top: 2rem; }
+  ul.posts > li:not(.no-style) > div .info span { margin-bottom: 0.5rem; }
+  ul.posts > li:not(.no-style) > div .info .fa { color: rgb(128, 128, 128); margin-right: 0.5rem; }
+  ul.posts > li:not(.no-style) > article { flex-basis: 100%; }
+  ul.posts > li:not(.no-style) > article .body { font-size: 1.4rem; }
+}
+div.flex-ctr { display: flex; justify-content: center; }
+.page[data-theme="dark"] .ach-panel span:first-child, .page[data-theme="dark"] .ach-panel span[data-af]::after, .page[data-theme="dark"] .ach-panel a[data-af]::after { color: rgb(211, 211, 211); }
+.page[data-theme="dark"] .ach-panel span.lock { color: rgb(221, 221, 221); }
+.page[data-theme="dark"] .ach-panel p[data-bf]:not(.t)::before { color: rgb(0, 0, 0); filter: invert(100%); }
+.ach-panel:not(.nc) > p { padding-right: 5rem; }
+.page .ach-panel .title { margin: 0px -3px 0px 62px; padding: 0px 3px; }
+.ach-panel { display: flex; position: relative; flex-direction: column; min-height: 58px; margin: 1rem 0px 2rem; padding: 0px 0px 1rem; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", sans-serif; border-bottom: 1px solid rgb(230, 230, 230); line-height: 1.4; }
+.page[data-theme="dark"] .ach-panel { border-color: rgb(34, 34, 34); }
+.ach-panel > span, .ach-panel > a, .ach-panel > p, .ach-panel > div { margin-left: 65px; margin-right: 5px; }
+.ach-panel > p { height: auto; word-break: break-word; }
+.ach-panel > span, .ach-panel > a { font-size: 1.8rem; font-weight: 600; display: flex; justify-content: space-between; position: relative; }
+.ach-panel .tile { position: absolute; width: 48px; height: 48px; border: 3px solid rgb(255, 255, 255); border-radius: 5px; box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; background-color: rgb(0, 0, 0); color: rgb(255, 255, 255); font-size: 3rem; display: flex; align-items: center; justify-content: center; top: 0.25rem; left: 0px; margin-left: 0px; overflow: hidden; }
+.page[data-theme="dark"] .ach-panel .tile { border-color: rgb(68, 68, 68); box-shadow: none; }
+.ach-panel .tile img { width: 100%; height: 100%; }
+.ach-panel p { color: rgb(88, 88, 88); flex-grow: 1; }
+.page[data-theme="dark"] .ach-panel p { color: rgb(211, 211, 211); }
+.ach-panel [data-af]::after { content: attr(data-af); }
+.ach-panel [data-bf]::before { content: attr(data-bf); }
+.ach-panel span[data-af]::after, .ach-panel a[data-af]::after { margin-left: 2rem; color: rgb(88, 88, 88); font-weight: 700; }
+.ach-panel span.sc { position: absolute; float: right; right: 0px; top: 28px; font-size: 1.2rem; color: rgb(74, 85, 104); margin: 0px 5px 0px 0px; }
+.page[data-theme="dark"] .ach-panel span.sc { color: rgb(226, 232, 240); }
+.ach-panel p[data-bf]:not(.t)::before { background-size: 13px auto; background-repeat: no-repeat; background-position-y: 65%; padding-left: 16px; }
+.ach-panel .progress-bar { display: flex; color: rgb(88, 88, 88); position: relative; font-size: 1.3rem; border-bottom: 5px solid rgb(230, 233, 236); justify-self: flex-end; justify-content: start; margin-top: 0.2rem; padding-bottom: 0.5rem; margin-bottom: 0.4rem; align-items: center; }
+.page[data-theme="dark"] .ach-panel .progress-bar { border-color: rgb(34, 34, 34); }
+.ach-panel .progress-bar::after { display: none; }
+.ach-panel .progress-bar.r::before { display: none; }
+.ach-panel .progress-bar > span { position: absolute; bottom: -5px; left: 0px; background: rgb(85, 162, 195); height: 5px; }
+.ach-panel div.info { color: rgb(88, 88, 88); min-height: 22px; display: flex; font-size: 1.3rem; font-weight: 500; padding-top: 0.7rem; padding-right: 0.5rem; align-items: center; }
+.page[data-theme="dark"] .ach-panel div.info { color: rgb(204, 204, 204); }
+.ach-panel div.info span { margin-right: auto; }
+.ach-panel div.info img { margin-left: 0.5rem; }
+.ach-panel div.info img:first-of-type { margin-left: auto; }
+@media (min-width: 576px) {
+  .ach-panel > div.info .lock { flex-direction: row; margin-left: 0px; }
+  .page[data-theme="dark"] .ach-panel > div.info a { color: rgb(255, 255, 255); }
+}
+@media (min-width: 576px) {
+  .page .ach-panel .title { margin: 0px -3px 0px 77px; }
+  .ach-panel { min-height: 80px; }
+  .ach-panel .tile { position: absolute; width: 64px; height: 64px; box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 4px; }
+  .ach-panel > :not(.tile), .ach-panel > a, .ach-panel > p, .ach-panel > div { margin-left: 80px; }
+  .ach-panel .progress-bar::after { display: block; }
+  .page[data-theme="dark"] .ach-panel .progress-bar::after { color: rgb(187, 187, 187); }
+  .ach-panel a.progress-bar::after { margin-left: 0px; font-weight: normal; color: rgb(45, 94, 118); }
+  .page[data-theme="dark"] .ach-panel a.progress-bar::after { color: rgb(76, 173, 219); }
+  .ach-panel .progress-bar.r::before { display: block; content: ""; font-family: FontAwesome; color: rgb(80, 171, 241); font-weight: bold; font-size: 1.1rem; margin-right: 0.5rem; width: 13px; }
+}
+.ach-buttons { display: flex; flex-wrap: wrap; justify-content: center; margin: -2rem 0px 0px; }
+.ach-buttons .base-button { width: auto; margin: 1rem 0.5rem 0px; flex-grow: 1; flex-shrink: 1; }
+.ach-buttons .share { display: flex; align-items: center; padding: 0.25rem 0.75rem; min-height: 30px; justify-content: center; }
+.ach-buttons .share .fa { margin: 2px 0px 0px; padding: 0px 0.5rem; font-size: 100%; }
+@media (min-width: 576px) {
+  .ach-buttons { justify-content: flex-end; margin: -1rem 0px 0px; }
+  .ach-buttons .base-button { margin: 0px; flex-grow: 0; }
+  .ach-buttons .base-button + .base-button { margin-left: 1rem; }
+}
+.unlock-percentages { display: grid; text-align: center; grid-template-columns: 1fr 1fr; gap: 5px; }
+.unlock-percentages .percentage p { display: inline-block; font-size: 22px; margin-left: 10px; margin-bottom: 0px; vertical-align: top; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+b, strong { font-weight: 600; }
+img { border-style: none; }
+input, textarea { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+textarea { overflow: auto; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+aside { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; }
+aside > section { box-sizing: border-box; }
+aside > section { width: 100%; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page > .main > aside { min-height: 1px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 576px) {
+  aside > section { width: 49%; }
+}
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  .page > .main > aside { width: 300px; box-sizing: border-box; display: block; margin-left: 1.5rem; margin-right: 1.5rem; grid-column: 2; }
+  aside { flex-direction: column; justify-content: start; }
+  aside > section { width: 100%; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+.ad-wrap { width: 100%; text-align: center; }
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, textarea { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul, ol { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+.topmargin { margin-top: 2rem !important; }
+p { margin: 0px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; }
+.displaynone { display: none !important; }
+img.rnd { border-radius: 50% !important; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+a.button.menubutton > span + span { display: none; }
+.base-button { display: inline-block; cursor: pointer; margin: 1rem auto 0px; padding: 0.7rem; width: 100%; box-sizing: border-box; line-height: 1.2; font-size: 1.3rem; font-weight: 600; text-align: center; }
+.button.menubutton[class*="dd-"] { padding: 0px; height: 28px; width: 28px; }
+.button.menubutton[class*="dd-"] .droparrow::before { margin-right: 0px; font-size: 2rem; }
+.button.menubutton.dd-list .droparrow::before { font-size: 1.4rem; margin-top: 0.475rem; height: 24px; }
+.button[class*="dd-"] { margin-left: 4px !important; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+aside > section { margin-top: 1.5rem; }
+aside > section:not(.ns) { font-size: 1.2rem; padding: 0.8rem 1rem; background-color: rgb(255, 255, 255); position: relative; }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) a { font-weight: 600; }
+aside > section:not(.ns) > div { font-size: 1.4rem; padding-left: 0.8rem; min-height: 1.6rem; line-height: 1.2; border-left: 3px solid rgb(51, 51, 51); margin-bottom: 7px; font-weight: 700; letter-spacing: 0.05rem; color: rgb(100, 100, 100); }
+.page[data-theme="dark"] aside > section:not(.ns) > div { color: rgb(255, 254, 254); }
+aside > section:not(.ns) > article { padding-top: 0.8rem; border-top: 1px solid rgb(231, 231, 231); }
+aside > section:not(.ns) p { margin-top: 0px; margin-bottom: 0.9rem; }
+aside > section:not(.ns) ul li { padding: 2px 0px 5px; margin: 5px 0px; }
+aside > section:not(.ns) ul li:first-child { margin-top: 0px; }
+aside ul li { padding: 5px 0px; border-bottom: 1px solid rgb(238, 238, 238); }
+img.smallicon { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+img.smallicon { width: 32px; height: 32px; }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+main > ol.breadcrumb { font-size: 1.5rem; margin: -0.5rem -0.5rem 0px; padding: 1rem 1.5rem; box-sizing: border-box; border-bottom: 1rem solid rgb(255, 255, 255); overflow-x: auto; white-space: normal; }
+.page[data-theme="dark"] main > ol.breadcrumb { border-color: rgb(34, 34, 34); background-color: rgb(40, 40, 40); }
+main > ol.breadcrumb > li { display: inline; }
+main > ol.breadcrumb > li::before { content: ""; display: inline-block; width: 4px; margin: 0px 1rem; font-family: FontAwesome; font-size: 1.2rem; }
+main > ol.breadcrumb > li:first-child::before { display: none; }
+@media (min-width: 576px) {
+  main > ol.breadcrumb { margin: -0.5rem -0.5rem 0px; }
+}
+@media (min-width: 768px) {
+  main > ol.breadcrumb { margin: -1rem -1rem 0px; }
+}
+@media (min-width: 900px) {
+  main > ol.breadcrumb { margin: -1.5rem -1.5rem 0px; overflow-x: hidden; }
+}
+h1, h2 { font-weight: bold; margin: 0px; padding: 0px; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; }
+.pagetitle { font-weight: bold; font-size: 1.8rem; margin: 0px 0px 1rem; padding: 0px 0px 2px; border-bottom: 5px solid rgb(225, 225, 225); line-height: 1.2; }
+.pagetitle { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pagetitle { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.block { font-weight: bold; font-size: 16px; margin: 25px 0px 15px; padding: 0px 0px 2px; border-bottom: 3px solid rgb(225, 225, 225); color: rgb(100, 100, 100); line-height: 1.2; }
+.page[data-theme="dark"] .block { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.block, .pagetitle { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+@media (min-width: 768px) {
+  .pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+@media (min-width: 768px) {
+  h1.pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+.informationpanel, div.information { padding: 1rem; margin: 1rem 0px; border: 1px solid rgb(0, 0, 0); }
+.tgn-icon { width: 32px; height: 32px; display: inline-block; background-repeat: no-repeat; background-position: center center; vertical-align: top; }
+.tgn-icon.md { width: 24px; height: 24px; }
+textarea { width: 100%; box-sizing: border-box; border: 1px solid rgb(204, 204, 204); border-radius: 0px 0px 3px 3px; padding: 1rem; min-height: 60px; resize: vertical; }
+.page[data-theme="dark"] textarea { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+.frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.frm-grp label { min-width: 110px; }
+@media (min-width: 576px) {
+  .frm-grp { flex-direction: row; align-items: center; }
+  .frm-grp label { padding-right: 1rem; }
+  .frm-grp.frm-a-top { align-items: flex-start; }
+}
+aside .ad-wrap > div { margin-top: 2rem; }
+.pro-upgrade { display: flex; font-size: 1.2rem; justify-content: center; min-height: 30px; align-items: center; border-radius: 3px; font-weight: 500; text-transform: uppercase; cursor: pointer; border: 0px !important; }
+.pro-upgrade:hover { text-decoration: underline; }
+.dyn-lb { display: flex; justify-content: center; align-items: center; margin: 1rem 0px; flex-direction: column; height: 250px; }
+@media only screen and (min-width: 900px) {
+  aside .ad-wrap { height: 630px; }
+  aside .ad-wrap > div { position: sticky; }
+  aside .ad-wrap > div { margin: 0px auto; }
+  .dyn-lb { height: 90px; }
+}
+@media screen and (min-width: 900px) {
+  .page > .main > aside { display: flex; flex-direction: column; }
+  aside .ad-wrap > div { height: 600px; align-items: flex-start; flex-grow: 0; width: 100%; }
+  aside .ad-wrap > div > * { position: sticky; top: 2rem; }
+  aside .ad-wrap:last-of-type > div { height: 100%; }
+}
+[data-modal-assets] { cursor: pointer; }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes pulse--fp4Jc { 0% { transform: scale3d(1, 1, 1); } 50% { transform: scale3d(1.05, 1.05, 1.05); } 100% { transform: scale3d(1, 1, 1); } }
+@keyframes shake-2--b6TNO { 10% { transform: translateX(6px); } 20% { transform: translateX(-2px); } 30% { transform: translateX(2px); } 40% { transform: translateX(-2px); } 50% { transform: translateX(0px); } 100% { transform: translateX(0px); } }
+@keyframes skeleton-loading--bSbYg { 0% { background-position: 100% 50%; } 100% { background-position: 0px 50%; } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/a287371/aztec-victory-achievement" id="frm"><div class="page ta" data-pt="achievement" data-theme="dark" data-ach="accentuate"><div class="main middle"><main>
+<ol itemscope="" itemtype="http://schema.org/BreadcrumbList" class="breadcrumb">
+<li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem"><a itemscope="" itemtype="http://schema.org/Thing" itemprop="item" href="/game/Age-of-Empires-II-Definitive-Edition/achievements" id="https://www.trueachievements.com/game/Age-of-Empires-II-Definitive-Edition/achievements"><span itemprop="name">Age of Empires II: Definitive Edition Achievements</span></a><meta itemprop="position" content="1"></li>
+<li>Aztec Victory achievement</li>
+</ol><div class="pnl-hd  game" data-gid="8135">
+  <div class="info">
+    <div class="img"><picture><img src="/images/placeholder/thumb-ta.png" width="48" height="48" alt="Age of Empires II: Definitive Edition"></picture></div>
+    <h2><a href="/game/Age-of-Empires-II-Definitive-Edition/achievements">Age of Empires II: Definitive Edition</a></h2>
+    <div class="pp">
+      <div class="pills"><a href="/game-pass-standard/games">Premium</a><a href="/pc-game-pass/games">PC Game Pass</a><a href="/xbox-game-pass/games">Xbox Game Pass</a></div>
+      <div class="purchase"><a class="h f s" target="_blank" rel="nofollow noopener" title="Buy Age of Empires II: Definitive Edition" href="/ext" data-prices="{&quot;1&quot;:&quot;$34.99&quot;,&quot;2&quot;:&quot;£25.99&quot;,&quot;4&quot;:&quot;€32.99&quot;,&quot;6&quot;:&quot;$39.95&quot;,&quot;7&quot;:&quot;$39.99&quot;,&quot;11&quot;:&quot;R$89.99&quot;}">£25.99</a></div>
+    </div>
+    <div class="l l1">
+      <div title="Maximum TrueAchievement"><i class="tgn-icon ta-emb md"></i><span class="">20,817</span></div>
+      <div title="Maximum Gamerscore"><i class="tgn-icon ta-gs invt md"></i><span class="">3,640</span></div>
+      <div title="Maximum achievements"><i class="fa fa-trophy"></i><span class="">370</span></div>
+    </div>
+    <div class="l l2"><div><span title="4.41 out of 5 from 1,553 votes - Rating excluding any DLC"><i class="fa fa-star"></i>4.41*</span></div><div><a href="/game/Age-of-Empires-II-Definitive-Edition/gamers" rel="no follow" title="Played by 179,445 gamers"><i class="fa fa-user"></i>179,445</a></div><div><a href="/game/Age-of-Empires-II-Definitive-Edition/completionists" rel="no follow" title="Completed by 68 gamers"><i class="fa fa-check"></i>68 (0%)</a></div><div><a href="/game/Age-of-Empires-II-Definitive-Edition/completiontime" rel="no follow" title="Estimated time to unlock all achievements (Including all DLC)"><i class="fa fa-clock-o"></i>368-484h</a></div></div>
+  </div>
+  <div class="options"><a class="button menubutton dd-list" href="#" id="btnGamerLists" title="Lists"><span class="icon-button-arrow-down droparrow" id="btnGamerLists_DropArrow"></span><span>Lists</span></a><ul id="btnGamerLists_Options" style="display:none" class="menuitems rightaligned checked-list">
+<li><p>Sign in or sign up to start making your own lists.</p></li>
+<li id="make-list"><a href="/register"><span>&nbsp;</span><span>Create a list</span></a>
+</li></ul>
+<span data-modal-assets="gamer-notes|load|{^t^:^Game^,^id^:^8135^}" class="button menubutton dd-ellipses" title="Update game notes" data-modal-bound=""><i class="fa fa-sticky-note"></i></span><a class="button  menubutton dd-ellipses" href="#" id="btnGame_Action" title="Game"><span class="icon-button-arrow-down droparrow" id="btnGame_Action_DropArrow"></span><span>Game</span></a><ul id="btnGame_Action_Options" style="display:none" class="menuitems rightaligned pnl-hd-menu">
+<li><a href="/game/Age-of-Empires-II-Definitive-Edition/boost"><i class="fa fa-users"></i><span>75 want to boost</span></a>
+</li></ul>
+</div>
+  <div class="bg" id="game-bg"><img src="/images/placeholder/thumb-ta.png" alt="Age of Empires II: Definitive Edition" title="Age of Empires II: Definitive Edition" fetchpriority="high" width="450" height="175"></div>
+</div><div class="pnl-hd no-pills no-pr game gamer short"><div class="tracking"><span class="gmrs">179,445 gamers are</span> tracking their Age of Empires II: Definitive Edition  achievements.<br><span data-modal-bound="">Start this game to track your progress.</span></div></div><h1 class="pagetitle topmargin">Aztec Victory achievement in Age of Empires II: Definitive Edition</h1><div style="--t:1;--y:1;--w:3" class="ach-panel" id="ap287371"><span class="title" data-af="12">Aztec Victory</span><p class="" data-bf="5 - ">Win a game playing as the Aztecs.</p><span class="tile"><img src="/images/placeholder/thumb-ta.png" alt="Aztec Victory" width="48" height="48"></span><span class="sc">0</span><a href="/a287371/aztec-victory-achievement/gamers" rel="nofollow" title="Gamers with achievement" class="progress-bar r" data-af="26,845 tracked gamers (14% - TA Ratio = 2.58)"><span style="width: 14%;"></span></a><div class="info"><span class="lock"><a href="/a287371/aztec-victory-achievement?showguides=1" title="How to unlock the Aztec Victory achievement">5 guides</a></span><img src="/sprites/flags/online-offline.png" srcset="/sprites/flags/online-offline-lg.png 2x" alt="Online/Offline - These achievements can be obtained in either an online or offline game mode." title="Online/Offline - These achievements can be obtained in either an online or offline game mode." width="16" height="16"><img src="/sprites/flags/single-player.png" srcset="/sprites/flags/single-player-lg.png 2x" alt="Single Player - These achievements can be obtained by a single player." title="Single Player - These achievements can be obtained by a single player." width="16" height="16"><img src="/sprites/flags/versus.png" srcset="/sprites/flags/versus-lg.png 2x" alt="Versus - These achievements can be obtained by two or more players in a face off gamemode who have met the achievement requirements." title="Versus - These achievements can be obtained by two or more players in a face off gamemode who have met the achievement requirements." width="16" height="16"></div></div><div class="ach-buttons"><a href="/itemhelp.aspx" class="base-button blue">Request help</a><span id="atc287371" class="base-button green">Add to To Do List</span><a href="/game/Age-of-Empires-II-Definitive-Edition/walkthrough" class="base-button purple">Age of Empires II: Definitive Edition  walkthrough</a><span class="base-button blue share" title="Share achievement">Share <i class="fa fa-share-alt"></i></span></div><div id="divDynLb"><div class="dyn-lb"><div id="in-content_6" style="max-height: 250px !important; overflow: hidden !important;"></div></div></div><h2 id="oSolutions" class="block topmargin">How to unlock the Aztec Victory achievement</h2><ul class="posts"><li class="solution" id="c1314045"><div class="gamer"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 1" class="rnd" loading="lazy"><a href="/gamer/Gamer+1" rel="nofollow">Gamer 1</a><div class="info"><span><i class="fa fa-unlock-alt"></i> <span data-date-utc="2019-11-15T07:33:16" data-date-only="1">15 Nov 2019</span></span><span><i class="fa fa-comment"></i> <span data-date-utc="2019-11-15T07:52:46" data-date-only="1">15 Nov 2019</span></span><span><i class="fa fa-pencil"></i> <span data-date-utc="2021-12-15T16:41:26" data-date-only="1">15 Dec 2021</span></span></div></div><article><div class="info"><span class="pos"><i class="fa fa-thumbs-up"></i> 22</span><span class="neg"><i class="fa fa-thumbs-down"></i> 2</span><a class="cmt" href="/viewcomment.aspx" title="8 comments" rel="nofollow"><i class="fa fa-comments"></i> 8</a><div class="dd-solution"><a class="button  menubutton dd-ellipses" href="#" id="btnCommentActions_1314045" title="Actions"><span class="icon-button-arrow-down droparrow" id="btnCommentActions_1314045_DropArrow"></span><span>Actions</span></a><ul id="btnCommentActions_1314045_Options" style="display:none" class="menuitems">
+ <li><a href="/reportcomment.aspx" rel="nofollow"><img src="/images/icons/reportwrite.png" width="16" height="16" alt="Report solution" title="Report solution"><span>Report solution</span></a></li></ul>
+</div></div><div class="body">If you are looking for a quick way to win with all civilizations, then select a standard game and adjust the options below:<br><br>Civilization: : Any you need for the achievement<br>Game Mode: Wonder Race<br>AI Difficulty: Easiest<br>Resources: Infinite<br>Reveal Map: All Visible<br>Starting age: Post-Imperial<br><br>The minute the game begins, click on one villager and select him to build 5-6 houses<br>The rest select to build a wonder<br>Click on your town Center to built non stop villagers so you can add them on building the wonder.<br><br>Once the wonder is finished you win the game and the achievement with the desired civilization.<br><br>Dont start late on building your wonder as your opponent is also starting buliding the wonder too.<br><br>Also if you havent done it already will net you:<br><br><div class="ff-item sm"><a href="/game/Age-of-Empires-II-Definitive-Edition/achievements"><img src="/images/placeholder/thumb-ta-sm.png" alt="Age of Empires II: Definitive Edition" class="smallicon" width="32" height="32" loading="lazy"></a><a href="/a287407/the-wonder-the-wonder-noooooo-achievement"><img src="/images/placeholder/thumb-ta-sm.png" alt="The Wonder, the Wonder, Noooooo..." class="smallicon" width="32" height="32" loading="lazy"></a><span class="blue">The <a href="/a287407/the-wonder-the-wonder-noooooo-achievement">The Wonder, the Wonder, Noooooo...</a> achievement in <a href="/game/Age-of-Empires-II-Definitive-Edition/achievements">Age of Empires II: Definitive Edition</a> worth 9 points<span>Build a Wonder.</span></span></div><br><br>Good luck</div><div class="sig sub-comments-info" id="sc1314045"><p>Guide not helping? <a data-no-hover="" href="/a287371/aztec-victory-achievement?showguides=1%23c1708709" rel="nofollow">View <b>4 more guides</b> for this achievement</a>.</p>Showing most recent comments. <a href="/viewcomment.aspx" rel="nofollow">View <b>all comments</b></a>.</div><div class="sub-comments"><div id="c1568641">
+<a href="/gamer/Gamer+2" class="subcommentimage" rel="nofollow"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 2" class="smallicon" width="32" height="32" loading="lazy"></a>I can confirm, even when using the "reccommended" settings that pops up when selecting Wonder Race, I still had to change the starting age from "Standard" to either Post-Imperial or Imperial.<div class="subcommentinfo">Posted by <a href="/gamer/Gamer+2" rel="nofollow">Gamer 2</a> on <span data-date-utc="2021-12-12T11:43:11">12 Dec 2021 at 11:43</span></div></div>
+<div id="c1568698">
+<a href="/gamer/Gamer+1" class="subcommentimage" rel="nofollow"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 1" class="smallicon" width="32" height="32" loading="lazy"></a>copy i will fix the solutions accordingly! Thanks for the heads up! Most propably had something to do with the updates because i played the game when was first released!<div class="subcommentinfo">Posted by <a href="/gamer/Gamer+1" rel="nofollow">Gamer 1</a> on <span data-date-utc="2021-12-12T15:30:06">12 Dec 2021 at 15:30</span></div></div>
+<div id="c2027380">
+<a href="/gamer/Gamer+3" class="subcommentimage" rel="nofollow"><img src="/images/placeholder/thumb-ta-sm.png" alt="Gamer 3" class="smallicon" width="32" height="32" loading="lazy"></a>no matter what I do even no cheats playing the game fair and square, this will not pop for me. :(<div class="subcommentinfo">Posted by <a href="/gamer/Gamer+3" rel="nofollow">Gamer 3</a> on <span data-date-utc="2026-02-09T09:23:45">09 Feb 2026 at 09:23</span></div></div>
+</div><div class="adv_editbox frm-grp frm-a-top" id="aeb_txtAddSubComment"><label class="sr-only" for="txtAddSubComment">Leave a comment</label><div><div class="toolbar">
+<div class="formatbuttons">
+<span class="format_bold" tabindex="0" title="Insert pair of bold tags (Alt + B)"><i class="fa fa-bold"></i></span><span class="format_underline" tabindex="0" title="Insert pair of underline tags (Alt + U)"><i class="fa fa-underline"></i></span><span class="format_italic" tabindex="0" title="Insert pair of italic tags (Alt + I)"><i class="fa fa-italic"></i></span><span class="format_strikethrough" tabindex="0" title="Insert pair of strikethrough tags (Alt + R)"><i class="fa fa-strikethrough"></i></span><span class="format_superscript" tabindex="0" title="Insert pair of superscript tags"><i class="fa fa-superscript"></i></span><span class="format_quote" tabindex="0" title="Insert pair of quote tags (Alt + Q)"><i class="fa fa-quote-right"></i></span><span class="format_spoiler" tabindex="0" title="Insert pair of spoiler tags (Alt + S)"><i class="fa fa-eye-slash"></i></span></div>
+<div class="formatbuttons"><div><span tabindex="0" title="Insert emoticons"><i class="fa fa-smile-o"></i></span><div style="display:none" class="smileydropdown dropdownbuttonpanel"><span tabindex="0"><img src="/images/smiley/smile.gif" alt="smile" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/laugh.gif" alt="laugh" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/wink.gif" alt="wink" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/redface.gif" alt="redface" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/angry.gif" alt="angry" width="18" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/cry.gif" alt="cry" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/roll.gif" alt="roll" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/shock.gif" alt="shock" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/warning.gif" alt="warning" width="22" height="19"></span>
+<span tabindex="0"><img src="/images/smiley/clap.gif" alt="clap" width="30" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/dance.gif" alt="dance" width="25" height="29"></span>
+<span tabindex="0"><img src="/images/smiley/music.gif" alt="music" width="32" height="25"></span>
+<span tabindex="0"><img src="/images/smiley/wave.gif" alt="wave" width="25" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/sleep.gif" alt="sleep" width="45" height="18"></span>
+<span tabindex="0"><img src="/images/smiley/headspin.gif" alt="headspin" width="37" height="23"></span>
+<span tabindex="0"><img src="/images/smiley/facepalm.gif" alt="facepalm" width="22" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/compute.gif" alt="compute" width="40" height="20"></span>
+<span tabindex="0"><img src="/images/smiley/toast.gif" alt="toast" width="57" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/dive.gif" alt="dive" width="34" height="33"></span>
+<span tabindex="0"><img src="/images/smiley/rock.gif" alt="rock" width="29" height="25"></span>
+</div></div></div>
+</div><div class="aeb_wrap">
+<textarea id="txtAddSubComment" name="txtAddSubComment" rows="3" class=" textarea expandable" placeholder="Leave a comment..." style="height: 92px;"></textarea></div></div></div><div class="buttons"><a href="#" id="btnSaveComment" class="button"><img src="/images/icons/storyadd.png" alt="Add comment" title="Add comment"> Add comment</a></div></article></li></ul><div class="information">There are <a rel="nofollow" data-no-hover="" href="/a287371/aztec-victory-achievement?showguides=1%23c1954935">2 other guides</a> for this achievement</div><div id="hidden-sol-link" class="flex-ctr displaynone"></div><div class="informationpanel" id="oQuestionsInfo">
+Do you have a question about this achievement? Please post it in the <a href="/game/Age-of-Empires-II-Definitive-Edition/forum">Age of Empires II: Definitive Edition Forum</a></div>
+</main><aside><div class="ad-wrap"> <span class="pro-upgrade" data-modal-assets="stripe|focus" data-modal-bound="">Hide ads</span> <div> <div id="in-content_direct"></div> </div></div><section class="blue">
+<div>Unlock Percentages</div>
+<article>
+<div class="unlock-percentages"><div class="percentage"><i class="tgn-icon ta-emb hastooltip" title="TrueAchievements unlock percentage"></i><p class="">14.96%</p></div><div class="percentage"><i class="tgn-icon xbox-emb hastooltip" title="Global Xbox unlock percentage"></i><p class="">6.96%</p></div></div></article>
+</section></aside></div></div></form>
+  </body>
+</html>
