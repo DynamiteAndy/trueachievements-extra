@@ -6,5 +6,6 @@ export * from './support/timers';
 export * from './support/actions';
 export * from './support/elements';
 export * from './support/fixtures';
+export * from './support/globals';
 export * from './support/resize-observer';
 export * from './support/axe';

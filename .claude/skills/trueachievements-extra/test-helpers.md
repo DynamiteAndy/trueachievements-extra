@@ -33,7 +33,7 @@ Use these rather than writing them again in a spec:
 ## Leaving nothing behind
 
 - **A feature that mounts something returns its unmount** (`walkthroughPage`, `manageWalkthrough`, `populateAsideContent`, `improveImageSelector`, the toast); its spec registers it with `onTestFinished`, only if it's a function: `onTestFinished(undefined)` fails the test when it ends.
-- **Clean-up goes in `afterEach` or `onTestFinished`, never at the end of a test body**, which a failed assertion skips. The shared helpers do theirs (fake timers, mounts, `recordEvents`); a spec's own covers a global deleted, a listener removed (an `AbortController` signal) and an IndexedDB connection closed (indexed-db.spec's `holdOpen` closes its own when the test ends).
+- **Clean-up goes in `afterEach` or `onTestFinished`, never at the end of a test body**, which a failed assertion skips. The shared helpers do theirs (fake timers, mounts, `recordEvents`); a page global a spec replaces or adds goes through `stubPageGlobal(name, value)`, which puts it back as it was, never `vi.stubGlobal`, which leaves it for later files; a spec's own covers a listener removed (an `AbortController` signal) and an IndexedDB connection closed (indexed-db.spec's `holdOpen` closes its own when the test ends).
 - **`setHtml` always sets the address**: `http://localhost:3000/` (where happy-dom starts) unless given a `url`; state-reset.spec pins this.
 
 ## Exact-check matchers

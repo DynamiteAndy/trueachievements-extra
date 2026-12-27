@@ -12,6 +12,7 @@ import {
   required,
   setHtml,
   setSettings,
+  stubPageGlobal,
   tick,
   useFakeTimers
 } from '@ta-x-test';
@@ -79,15 +80,6 @@ describe('staff/walkthrough/edit-walkthrough-page/improved-image-selector', () =
     [...document.querySelectorAll(`#iv${imageId} .${styles.improvedImageSelectorActions} button`)].map(
       (button) => button.getAttribute('aria-label') ?? ''
     );
-
-  // A page global the test environment lacks (the browser's confirm, the site's tinymce), taken away again after the
-  // test: unstubGlobals would also undo the setup's Tampermonkey stubs (vitest.config.mts)
-  const stubPageGlobal = (name: 'confirm' | 'tinymce', value: unknown): void => {
-    vi.stubGlobal(name, value);
-    onTestFinished(() => {
-      Reflect.deleteProperty(globalThis, name);
-    });
-  };
 
   beforeEach(() => {
     setHtml('@ta-x-test-views/staff-edit-walkthrough-page/asdivine-dios-edit-page.html');

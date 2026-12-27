@@ -5,6 +5,7 @@ import { settings } from '@ta-x-storage';
 
 import { pickedGuides } from '../../src/features/game/extra-guides/picked-guides';
 import { setHtml, testStylesAttribute } from '../support/document';
+import { stubPageGlobal } from '../support/globals';
 
 describe('state reset between tests', { shuffle: false }, () => {
   const stickyHeader = settings.allPages.stickyHeader.enabled;
@@ -85,5 +86,42 @@ describe('a stylesheet a test leaves in <head>', { shuffle: false }, () => {
     expect(document.head.children).toHaveLength(0);
     expect(document.styleSheets).toHaveLength(0);
     expect(rootFontSize()).toBe('16px');
+  });
+});
+
+// Tests that load no page of their own still read these: a feature's class on <body>, a check on the address
+describe('the address and the marks on <html> and <body> a test leaves', { shuffle: false }, () => {
+  const marks = (): string[] =>
+    [document.documentElement, document.body].flatMap((element) => [...element.attributes].map(({ name }) => name));
+
+  test('are there while it runs', () => {
+    window.location.href = 'https://www.trueachievements.com/game/BLUD/achievements';
+    document.documentElement.style.setProperty('--ta-x-reset-check', '1px');
+    document.body.className = 'ta-x-reset-check';
+
+    expect(marks()).toEqual(['style', 'class']);
+  });
+
+  test('are gone from the next', () => {
+    expect(marks()).toEqual([]);
+    expect(window.location.href).toBe('http://localhost:3000/');
+  });
+});
+
+describe('a page global a test stubs', { shuffle: false }, () => {
+  const before = Object.getOwnPropertyDescriptor(globalThis, 'confirm');
+
+  test('is the stub while it runs, one the page has or not', () => {
+    stubPageGlobal('confirm', 'an earlier stub');
+    stubPageGlobal('confirm', 'stub');
+    stubPageGlobal('taXResetCheck', 'stub');
+
+    expect([Reflect.get(globalThis, 'confirm'), Reflect.get(globalThis, 'taXResetCheck')]).toEqual(['stub', 'stub']);
+  });
+
+  test('is as it was for the next', () => {
+    expect(before).toBeDefined();
+    expect(Object.getOwnPropertyDescriptor(globalThis, 'confirm')).toEqual(before);
+    expect('taXResetCheck' in globalThis).toBe(false);
   });
 });

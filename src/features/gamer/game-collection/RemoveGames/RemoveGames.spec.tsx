@@ -335,11 +335,17 @@ describe('gamer/game-collection/RemoveGames', () => {
     select(cafeteria, pocketClothier, metalGear);
     mountInMenu();
     const clicked: string[] = [];
-    document.addEventListener('click', (event) => {
-      if (event.target instanceof HTMLInputElement) {
-        clicked.push(event.target.id);
-      }
-    });
+    const listening = new AbortController();
+    onTestFinished(() => listening.abort());
+    document.addEventListener(
+      'click',
+      (event) => {
+        if (event.target instanceof HTMLInputElement) {
+          clicked.push(event.target.id);
+        }
+      },
+      { signal: listening.signal }
+    );
 
     find(`.${styles.removeGames} a.button`).click();
     await vi.advanceTimersByTimeAsync(pauseBetweenGames.max);

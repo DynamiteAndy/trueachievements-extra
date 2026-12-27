@@ -1,5 +1,5 @@
 import sheet from '@ta-x-scss/index.scss';
-import { setHtml, tick, withoutBody } from '@ta-x-test';
+import { setHtml, stubPageGlobal, tick, withoutBody } from '@ta-x-test';
 
 import { rootClass } from './constants';
 import { stylesheet } from './stylesheet';
@@ -8,7 +8,7 @@ describe('stylesheet', () => {
   const addStyle = vi.fn();
 
   beforeEach(() => {
-    vi.stubGlobal('GM_addStyle', addStyle);
+    stubPageGlobal('GM_addStyle', addStyle);
     addStyle.mockReset();
     setHtml('@ta-x-test-views/empty.html');
   });

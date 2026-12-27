@@ -1,4 +1,4 @@
-import { find, setHtml, setSettings, tick } from '@ta-x-test';
+import { find, setHtml, setSettings, stubPageGlobal, tick } from '@ta-x-test';
 import { rootClass } from '@ta-x-ui';
 
 import staffStyles from '../../styles';
@@ -13,7 +13,7 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/editor-theme', () => {
   const bodyTheme = (): string | null => document.body.getAttribute(attributes.theme);
 
   beforeEach(() => {
-    vi.stubGlobal('GM_addStyle', addStyle);
+    stubPageGlobal('GM_addStyle', addStyle);
     addStyle.mockReset();
     // The site's page, which carries its theme (dark here)
     setHtml('@ta-x-test-views/home-page/header-signed-in.html');

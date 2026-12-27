@@ -4,13 +4,8 @@ import { rootClass } from '@ta-x-ui';
 import { siteCssAttribute } from '../../src/dev/capture/capture';
 import { siteCssBodyClass } from '../../src/dev/capture/site-css';
 
+import { clearPageAttributes, defaultUrl } from './blank-page';
 import { readFixture } from './fixtures';
-
-// Features mark the page with classes and attributes on <html> and <body> (e.g. the staff pages' body class), which
-// would otherwise carry over into the next test's page
-const clearAttributes = (element: Element): void => {
-  [...element.attributes].forEach(({ name }) => element.removeAttribute(name));
-};
 
 // Takes <body> off the page, as it is when our script starts (document-start). Call the function it returns to have
 // the parser add it back; setHtml puts one back too, should a test end without it
@@ -20,9 +15,6 @@ export const withoutBody = (): (() => HTMLElement) => {
 
   return () => document.documentElement.appendChild(body);
 };
-
-// Where happy-dom starts each spec file: a page that's none of the site's
-const defaultUrl = 'http://localhost:3000/';
 
 // Marks the sheets setHtml's `styles` adds (`site` and `ours`, for siteViolations), which the spec setup takes off with the rest of <head> before every test (test/mocks/page.ts)
 export const testStylesAttribute = 'data-ta-x-test-styles';
@@ -55,8 +47,7 @@ export const setHtml = (path: string, opts?: { url?: string; styles?: boolean })
     document.documentElement.appendChild(document.createElement('body'));
   }
 
-  clearAttributes(document.documentElement);
-  clearAttributes(document.body);
+  clearPageAttributes();
   const markup = readFixture(path);
   // The site's CSS stays off the page unless asked for, as a <style> in the body would style every spec's page
   document.body.innerHTML = markup.replace(siteCss, '');

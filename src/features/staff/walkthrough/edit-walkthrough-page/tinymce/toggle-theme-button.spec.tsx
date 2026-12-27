@@ -1,7 +1,7 @@
 import { faMoon } from '@fortawesome/free-solid-svg-icons/faMoon';
 import { faSun } from '@fortawesome/free-solid-svg-icons/faSun';
 import { logger } from '@ta-x-lib';
-import { find, neverFinds, required, setHtml, setSettings, tick } from '@ta-x-test';
+import { find, neverFinds, required, setHtml, setSettings, stubPageGlobal, tick } from '@ta-x-test';
 
 import attributes from '../attributes';
 import styles from '../styles';
@@ -53,7 +53,7 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/addToggleThemeButton',
   };
 
   beforeEach(() => {
-    vi.stubGlobal('GM_addStyle', addStyle);
+    stubPageGlobal('GM_addStyle', addStyle);
     addStyle.mockReset();
     // The toolbar group with its Toggle Theme button already rendered, as the site's TinyMCE draws it once our page
     // script has run (the script itself needs the page's TinyMCE)
