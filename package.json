@@ -88,6 +88,6 @@
   "engines": {
     "node": ">=26.13.1"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.31.0",
   "url": "https://github.com/dynamiteandy/trueachievements-extra"
 }

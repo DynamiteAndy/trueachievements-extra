@@ -1,6 +1,6 @@
 # Setup: Node, pnpm and dependencies
 
-The project needs **Node 26.13.1** (`.nvmrc`, which CI reads; `engines.node` in package.json is the minimum, `>=`, enforced at install by `engineStrict: true` in `pnpm-workspace.yaml`: a wrong Node fails `pnpm install` with `ERR_PNPM_UNSUPPORTED_ENGINE`) and **pnpm 12.23.0** (`packageManager`; `devEngines.packageManager`, with `onFail: "error"`, makes npm refuse to install).
+The project needs **Node 26.13.1** (`.nvmrc`, which CI reads; `engines.node` in package.json is the minimum, `>=`, enforced at install by `engineStrict: true` in `pnpm-workspace.yaml`: a wrong Node fails `pnpm install` with `ERR_PNPM_UNSUPPORTED_ENGINE`) and **pnpm 12.31.0** (`packageManager`; `devEngines.packageManager`, with `onFail: "error"`, makes npm refuse to install).
 
 ## 0. First time on a machine (a new developer)
 
@@ -19,7 +19,7 @@ The project needs **Node 26.13.1** (`.nvmrc`, which CI reads; `engines.node` in 
 
 ## 1. Node and pnpm
 
-Once set up, agent shells (Bash and PowerShell) should resolve `node` and `pnpm` to the same install as the user's terminal (where that is on this machine: local.md → Machine). Check `node -v` (expect `v26.13.1`) and `pnpm -v` (expect `12.23.0`). Inside the repo a different pnpm stops with an error (`devEngines.packageManager.onFail: "error"`, the maintainer's choice), so install the pinned version globally (`npm install -g pnpm@<version>`), and `pnpm -v` there shows it.
+Once set up, agent shells (Bash and PowerShell) should resolve `node` and `pnpm` to the same install as the user's terminal (where that is on this machine: local.md → Machine). Check `node -v` (expect `v26.13.1`) and `pnpm -v` (expect `12.31.0`). Inside the repo a different pnpm stops with an error (`devEngines.packageManager.onFail: "error"`, the maintainer's choice), so install the pinned version globally (`npm install -g pnpm@<version>`), and `pnpm -v` there shows it.
 
 - **How it's set up** (Node manager, its paths, where pnpm is installed, the pnpm store) is per machine: local.md → Machine. If local.md doesn't say, ask the user rather than guess.
 - **The desktop app sees a private copy of `AppData`:** the Claude desktop app is a packaged Windows app, so Windows gives it its own copy of the user's `AppData` folders, on every drive. Keep Node versions and global tools out of `AppData` (or agent shells won't find them), and:

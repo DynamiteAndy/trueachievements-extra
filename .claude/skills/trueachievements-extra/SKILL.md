@@ -7,7 +7,7 @@ description: TrueAchievements Extra (Preact/TypeScript Tampermonkey userscript) 
 
 **At the start of a session:**
 1. **Read [local.md](local.md) if it exists** (git-ignored): this developer's account (staff access, walkthroughs, edit page ids, threads), site preferences (theme, settings to put back, games played) and machine (repo path, Node, Chrome and Tampermonkey, file-handle tools). **If it doesn't exist,** offer to create it now ([creating-local.md](creating-local.md)); if the user would rather not, ask only for what the task needs. Never guess another developer's account facts.
-2. Check `node -v` (expect `v26.13.1`) and `pnpm -v` (expect `12.23.0`). If either is wrong or missing, `node_modules` isn't installed, or an install fails, read [setup.md](setup.md).
+2. Check `node -v` (expect `v26.13.1`) and `pnpm -v` (expect `12.31.0`). If either is wrong or missing, `node_modules` isn't installed, or an install fails, read [setup.md](setup.md).
 3. List [open-items.md](open-items.md)'s headings (`grep -E '^#{2,3} ' .claude/skills/trueachievements-extra/open-items.md`), mention any item the user might now unblock (local.md, "Who each open item waits on"), and read a section only when the task touches it.
 
 "The user" is whoever you're working with; "the maintainer" is the repo's owner, whose rulings bind everyone.
