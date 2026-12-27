@@ -1,21 +1,13 @@
 import { logger } from '@ta-x-lib';
-import { stubPageFetch } from '@ta-x-test';
+import { stubPageFetch, stubPageGlobal } from '@ta-x-test';
 
 import { httpIntercept } from './http-intercept';
 
 describe('HttpInterceptService', () => {
-  // What the spec replaces, put back after each test (not vi.unstubAllGlobals, which would take the setup's
-  // Tampermonkey stubs too)
-  const specXMLHttpRequest = globalThis.XMLHttpRequest;
-
   // By default the page's fetch answers every request with 200 "ok"
   let siteFetch: ReturnType<typeof stubPageFetch<() => Promise<Response>>>;
   beforeEach(() => {
     siteFetch = stubPageFetch(async () => new Response('ok'));
-  });
-
-  afterEach(() => {
-    globalThis.XMLHttpRequest = specXMLHttpRequest;
   });
 
   test('delivers response events, with their request, to listeners', async () => {
@@ -525,7 +517,7 @@ describe('HttpInterceptService', () => {
       });
 
     beforeEach(() => {
-      globalThis.XMLHttpRequest = FakeXHR as unknown as typeof XMLHttpRequest;
+      stubPageGlobal('XMLHttpRequest', FakeXHR);
     });
 
     test('delivers response events, with their request, to listeners, and the response to the page', async () => {

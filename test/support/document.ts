@@ -61,14 +61,23 @@ export const setHtml = (path: string, opts?: { url?: string; styles?: boolean })
 };
 
 // The page still being parsed, as it is when our document-start script runs (happy-dom's document is always parsed).
-// Returns what finishing the parse does: the parser's DOMContentLoaded
+// Returns what finishing the parse does: the parser's DOMContentLoaded. A test that never calls it has the parse
+// finished as it ends, or what waits for that would wait on into a later test's parse
 export const stillParsing = (): (() => void) => {
   const readyState = vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading');
-
-  return () => {
+  let parsing = true;
+  const finish = (): void => {
+    parsing = false;
     readyState.mockReturnValue('interactive');
     document.dispatchEvent(new Event('DOMContentLoaded'));
   };
+  onTestFinished(() => {
+    if (parsing) {
+      finish();
+    }
+  });
+
+  return finish;
 };
 
 // The tab put in the background, as one opened with Ctrl+click starts. Returns what looking at the tab does

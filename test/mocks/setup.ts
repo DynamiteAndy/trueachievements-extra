@@ -1,3 +1,4 @@
+import './leaks';
 import './tampermonkey';
 import './settings';
 import './element';

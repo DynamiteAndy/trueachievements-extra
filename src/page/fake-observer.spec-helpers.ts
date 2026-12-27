@@ -1,3 +1,5 @@
+import { stubPageGlobal } from '@ta-x-test';
+
 // happy-dom has no `IntersectionObserver`, and its `ResizeObserver` does nothing (there's no layout to measure), so the
 // two observer services' specs swap the global for this fake: it records what it observes and lets a test report
 // entries by hand.
@@ -40,13 +42,9 @@ export const useFakeObserver = <Entry>(name: 'IntersectionObserver' | 'ResizeObs
     }
   }
 
-  const original = globalThis[name];
   beforeEach(() => {
     instances.length = 0;
-    Object.defineProperty(globalThis, name, { value: Fake, writable: true, configurable: true });
-  });
-  afterEach(() => {
-    Object.defineProperty(globalThis, name, { value: original, writable: true, configurable: true });
+    stubPageGlobal(name, Fake);
   });
 
   return instances;
