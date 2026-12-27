@@ -24,7 +24,7 @@ export const withoutBody = (): (() => HTMLElement) => {
 // Where happy-dom starts each spec file: a page that's none of the site's
 const defaultUrl = 'http://localhost:3000/';
 
-// Marks the sheets setHtml's `styles` adds (`site` and `ours`, for siteViolations), which the spec setup takes off before every test (test/mocks/page.ts)
+// Marks the sheets setHtml's `styles` adds (`site` and `ours`, for siteViolations), which the spec setup takes off with the rest of <head> before every test (test/mocks/page.ts)
 export const testStylesAttribute = 'data-ta-x-test-styles';
 
 // The site's CSS inlined in a fixture by capture mode (src/dev/capture), which setHtml takes out of the markup

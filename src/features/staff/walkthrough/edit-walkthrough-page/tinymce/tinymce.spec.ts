@@ -47,7 +47,6 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce', () => {
   };
 
   beforeEach(() => {
-    document.head.querySelectorAll('[href*="skin.min.css"]').forEach((link) => link.remove());
     vi.spyOn(taxLib, 'allConcurrently').mockResolvedValue([]);
     openEditor();
   });

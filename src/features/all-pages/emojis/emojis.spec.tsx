@@ -25,8 +25,6 @@ import emojis from '.';
 
 describe('emojis', () => {
   beforeEach(() => {
-    // The toggle script goes in <head>, which setHtml doesn't reset
-    document.querySelectorAll('script#ta-x-emojis-dropdown-toggle').forEach((script) => script.remove());
     setHtml('@ta-x-test-views/empty.html');
   });
 

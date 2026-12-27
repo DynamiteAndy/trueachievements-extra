@@ -16,6 +16,7 @@ import {
   useFakeTimers
 } from '@ta-x-test';
 import * as taxUi from '@ta-x-ui';
+import { act } from 'preact/test-utils';
 
 import { improveImageSelector } from './improved-image-selector';
 import { thumbnailRetryMs } from './retry-thumbnails';
@@ -32,11 +33,12 @@ describe('staff/walkthrough/edit-walkthrough-page/improved-image-selector', () =
   };
 
   // Runs the feature, stopping it when the test ends: left mounted, its document click and window blur listeners would
-  // fire in later tests. Its waits settle in a later task
+  // fire in later tests. Its waits settle in a later task, and act runs the selector's effects (its thumbnails' error
+  // listeners), which Preact leaves till after a frame
   const run = async (): Promise<() => void> => {
     const stop = improveImageSelector();
     onTestFinished(stop);
-    await tick();
+    await act(() => tick());
     return stop;
   };
 

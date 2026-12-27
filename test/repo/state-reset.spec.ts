@@ -68,3 +68,22 @@ describe("the sheets setHtml's styles adds", { shuffle: false }, () => {
     expect(sheets()).toBe(0);
   });
 });
+
+// A stylesheet a test adds itself, or one in a page it wrote whole, would style the pages of every later spec file: its
+// rules read as the site's, its root font size setting what a rem is
+describe('a stylesheet a test leaves in <head>', { shuffle: false }, () => {
+  const rootFontSize = (): string => getComputedStyle(document.documentElement).fontSize;
+
+  test('styles the page while its test runs', () => {
+    document.head.innerHTML = '<style>html { font-size: 10px; }</style>';
+
+    expect(document.styleSheets).toHaveLength(1);
+    expect(rootFontSize()).toBe('10px');
+  });
+
+  test('is gone before the next test starts', () => {
+    expect(document.head.children).toHaveLength(0);
+    expect(document.styleSheets).toHaveLength(0);
+    expect(rootFontSize()).toBe('16px');
+  });
+});

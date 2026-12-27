@@ -1,4 +1,4 @@
-import { readFixture, setSettings } from '@ta-x-test';
+import { setHtml, setSettings } from '@ta-x-test';
 
 import { isOtherSisterSite, readRelatedPage } from './read-related-page';
 
@@ -21,10 +21,7 @@ describe('game/extra-guides/read-related-page', () => {
   describe('readRelatedPage', () => {
     // TrueTrophies' page for A Friendship Resurrected in Grand Theft Auto V (PS4), as an import opened it or the user visited it
     const openPage = (): void => {
-      document.documentElement.innerHTML = readFixture(
-        '@ta-x-test-views/truetrophies-achievement/a-friendship-resurrected.html'
-      );
-      window.location.href = ps4Url;
+      setHtml('@ta-x-test-views/truetrophies-achievement/a-friendship-resurrected.html', { url: ps4Url });
     };
 
     test("should hand an imported version's page over whenever it's visited", async () => {

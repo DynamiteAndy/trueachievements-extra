@@ -12,8 +12,6 @@ import autoSortBy, { sortSaleTables } from '.';
 describe('news/sales/auto-sort-by', () => {
   beforeEach(() => {
     setHtml('@ta-x-test-views/sale-article/shocktober-groups.html');
-    // The script goes in <head>, which a new page's HTML doesn't replace
-    document.querySelectorAll('script#ta-x-sales-auto-sort-by').forEach((script) => script.remove());
   });
 
   const sortBy = (value: string[], order: 'asc' | 'desc'): void =>
