@@ -75,11 +75,10 @@ describe('game/price/trailer-fallback', () => {
     await tick();
   };
 
-  // Each restart of a stuck trailer: the script that does it in the page. It's in the head, which stays between tests
+  // Each restart of a stuck trailer: the script that does it in the page
   const restartScripts = () => [...document.querySelectorAll('#ta-x-restart-trailer')];
   const restarts = (): (string | null)[] => restartScripts().map((script) => script.textContent);
   const restarted = [taxPage.pageScript(restartTrailer, movedTrailer)];
-  afterEach(() => restartScripts().forEach((script) => script.remove()));
 
   // Runs it, stopping it when the test ends
   const run = async (): Promise<void> => {

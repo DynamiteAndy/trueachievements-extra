@@ -54,7 +54,6 @@ describe('the settings menu lines', () => {
     const style = document.createElement('style');
     style.textContent = sheet;
     document.head.append(style);
-    onTestFinished(() => style.remove());
     document.body.classList.add(rootClass);
 
     const page = document.createElement('div');

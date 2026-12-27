@@ -218,7 +218,6 @@ describe('staff/walkthrough/edit-walkthrough-page/improved-image-selector', () =
     required(imageViewer()).style.display = 'block';
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     find('.admin-page').append(icon);
-    onTestFinished(() => icon.remove());
 
     icon.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
@@ -249,7 +248,6 @@ describe('staff/walkthrough/edit-walkthrough-page/improved-image-selector', () =
 
     // Any control on the page past it (the image viewer's fixture has none of the page's own)
     const outside = document.body.appendChild(document.createElement('button'));
-    onTestFinished(() => outside.remove());
     outside.focus();
     expect(required(imageViewer()).style.display).toBe('none');
   });

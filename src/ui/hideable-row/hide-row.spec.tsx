@@ -116,10 +116,6 @@ describe('hideRow', () => {
       style.textContent = sheet;
       document.head.append(style);
       document.body.classList.add(rootClass);
-      onTestFinished(() => {
-        style.remove();
-        document.body.classList.remove(rootClass);
-      });
       const cell = find('table tbody tr td:first-child:has(.indent)');
       const row = cell.closest('tr') as HTMLTableRowElement;
 

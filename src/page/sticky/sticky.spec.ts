@@ -64,10 +64,6 @@ describe('page/sticky/sticky', () => {
     applyStickyElementStyle(top, element, container, siteHeader, opts);
   };
 
-  beforeEach(() => {
-    document.documentElement.removeAttribute('style');
-  });
-
   test('should leave an element in place while its container is below the header', () => {
     setUp({});
 

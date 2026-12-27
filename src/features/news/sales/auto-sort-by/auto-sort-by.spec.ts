@@ -74,7 +74,6 @@ describe('news/sales/auto-sort-by', () => {
 
     test('should still sort while its script is on the page', () => {
       const script = document.head.appendChild(document.createElement('script'));
-      onTestFinished(() => script.remove());
       const { sorted, ready } = runInPage(['discount'], 'desc', { currentScript: script });
 
       ready();

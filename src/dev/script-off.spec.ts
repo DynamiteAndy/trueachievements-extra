@@ -6,14 +6,8 @@ import * as captureMode from './capture/capture-mode';
 import { captureModeValue, captureWithScriptValue, scriptOffKey, switchScriptOff } from './script-off';
 
 describe('script-off', () => {
-  // Each test is a new page load, with no copy running yet
-  beforeEach(() => {
-    document.documentElement.removeAttribute(runningAttribute);
-  });
-
   test('should mark the page as taken, so the script stands down, while the tab has the key', () => {
     sessionStorage.setItem(scriptOffKey, '');
-    onTestFinished(() => sessionStorage.removeItem(scriptOffKey));
     vi.spyOn(logger, 'warn').mockImplementation(() => {});
 
     switchScriptOff();
@@ -25,7 +19,6 @@ describe('script-off', () => {
   test('should start capture mode as well when the key says capture, and only then', () => {
     vi.spyOn(logger, 'warn').mockImplementation(() => {});
     const started = vi.spyOn(captureMode, 'startCaptureMode').mockReturnValue(() => {});
-    onTestFinished(() => sessionStorage.removeItem(scriptOffKey));
 
     sessionStorage.setItem(scriptOffKey, '');
     switchScriptOff();
@@ -41,7 +34,6 @@ describe('script-off', () => {
     // A release copy ordered above the dev script in Tampermonkey starts first
     document.documentElement.setAttribute(runningAttribute, 'trueachievements-extras.user.js');
     sessionStorage.setItem(scriptOffKey, captureModeValue);
-    onTestFinished(() => sessionStorage.removeItem(scriptOffKey));
     const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
     const started = vi.spyOn(captureMode, 'startCaptureMode').mockReturnValue(() => {});
 
@@ -57,7 +49,6 @@ describe('script-off', () => {
 
   test('should start capture mode with the script still running when the key says capture-on', () => {
     sessionStorage.setItem(scriptOffKey, captureWithScriptValue);
-    onTestFinished(() => sessionStorage.removeItem(scriptOffKey));
     const started = vi.spyOn(captureMode, 'startCaptureMode').mockReturnValue(() => {});
 
     switchScriptOff();

@@ -42,7 +42,6 @@ describe('staff/walkthrough/edit-walkthrough-page/image-selector-theme', () => {
     sheet.textContent = `${siteSkin}${skin}`;
     // Before the site's CSS: happy-dom counts the `*` as a tag, so after it the skin would win over the selector's own box
     document.head.prepend(sheet);
-    onTestFinished(() => sheet.remove());
 
     find('.page').setAttribute('data-theme', site);
     document.body.classList.add(staffStyles.staff);

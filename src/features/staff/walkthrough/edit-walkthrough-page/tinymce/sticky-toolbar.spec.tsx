@@ -56,7 +56,6 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/sticky-toolbar', () =>
     useFakeTimers();
     stickUnderHeader = vi.spyOn(taxPage, 'stickUnderHeader');
     setHtml('@ta-x-test-views/staff-edit-walkthrough-page/tinymce-editor.html');
-    document.documentElement.removeAttribute('style');
     editor = { iframe: iframe(), loaded: editorLoaded(iframe()) };
     placeToolbarAt(399);
     const setProperty = vi.spyOn(document.documentElement.style, 'setProperty');
@@ -136,7 +135,6 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/sticky-toolbar', () =>
       readFixture('@ta-x-test-views/staff-edit-walkthrough-page/tinymce-floating-menus.html')
     );
     const [toolbar, dialog] = [find('body > .mce-menu:not(.mce-fixed)'), find('body > .mce-menu.mce-fixed')];
-    onTestFinished(() => [toolbar, dialog].forEach((menu) => menu.remove()));
     [toolbar, dialog].forEach((menu) => (menu.style.display = 'none'));
     return { toolbar, dialog };
   };

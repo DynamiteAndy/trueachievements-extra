@@ -39,10 +39,6 @@ describe('dev/capture/capture', () => {
     const sheet = document.createElement('style');
     sheet.textContent = 'body.ta .newsitem { color: red; } header { color: blue; }';
     document.head.appendChild(sheet);
-    onTestFinished(() => {
-      sheet.remove();
-      document.body.className = '';
-    });
   });
 
   test('should save the condensed page with its header and the site CSS it matches inlined', () => {
@@ -234,11 +230,6 @@ describe('dev/capture/capture', () => {
         ' .toast { color: lime; } .bar { color: aqua; } .lone { color: silver; } .nav-link { color: coral; }' +
         ' .swatch { color: plum; } .tint { color: wheat; }';
       document.head.append(site);
-      onTestFinished(() => {
-        scriptOff();
-        site.remove();
-        localStorage.removeItem(forOursKey);
-      });
     });
 
     test('should read, with the script running, only the site selectors our components use, and capture nothing', () => {
@@ -264,7 +255,6 @@ describe('dev/capture/capture', () => {
         'beforeend',
         '<div class="ta-x-ask-form"><span class="form-label">Link</span></div>'
       );
-      onTestFinished(() => find('.ta-x-ask-form').remove());
       site.textContent += ' .form-label { color: teal; }';
 
       expect(leaveSelectorsForOurs(document)).toBe(6);

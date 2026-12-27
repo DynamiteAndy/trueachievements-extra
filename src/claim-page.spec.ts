@@ -27,11 +27,6 @@ describe('claim-page', () => {
 
   const running = (): string | null => document.documentElement.getAttribute(runningAttribute);
 
-  // Each test is a new page load, with no copy running yet
-  beforeEach(() => {
-    document.documentElement.removeAttribute(runningAttribute);
-  });
-
   test.each([
     { copy: 'dev', named: 'trueachievements-extras.dev.user.js' },
     { copy: 'release', named: 'trueachievements-extras.user.js' },

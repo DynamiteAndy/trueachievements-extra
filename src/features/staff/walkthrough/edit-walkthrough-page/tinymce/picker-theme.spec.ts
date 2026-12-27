@@ -26,13 +26,11 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/picker-theme', () => {
     border.className = 'jscolor-border';
     wrap.append(border);
     parent.append(wrap);
-    onTestFinished(() => wrap.remove());
     return border;
   };
 
   const editorTheme = (theme: 'dark' | ''): void => {
     document.body.setAttribute('data-ta-x-theme', theme);
-    onTestFinished(() => document.body.removeAttribute('data-ta-x-theme'));
   };
 
   beforeEach(() => {
@@ -59,7 +57,6 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/picker-theme', () => {
     const panel = document.createElement('div');
     panel.className = 'ta-x-text-color-picker';
     document.body.append(panel);
-    onTestFinished(() => panel.remove());
 
     expect(pickerIn(panel).matches(menuBox())).toBe(false);
     expect(pickerIn(panel).matches(darkMenuBox())).toBe(false);

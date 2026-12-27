@@ -184,7 +184,6 @@ describe('game/extra-guides/guide-posts', () => {
 
   test("shows the guide's videos like the site's own, where the cleaner left their placeholders", async () => {
     const list = document.body.appendChild(document.createElement('ul'));
-    onTestFinished(() => list.remove());
     await act(() => {
       mountForTest(
         <GuidePost

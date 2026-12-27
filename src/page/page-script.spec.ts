@@ -26,7 +26,6 @@ describe('page/page-script', () => {
     const fn = (columns: string[]): string => columns.join('');
 
     const script = addPageScript('ta-x-test', fn, [['a', 'b']]);
-    onTestFinished(() => script.remove());
 
     expect(script.parentNode).toBe(document.head);
     expect(script.id).toBe('ta-x-test');

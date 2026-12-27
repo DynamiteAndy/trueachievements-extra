@@ -182,10 +182,6 @@ describe('staff/walkthrough/manage-walkthrough', () => {
       style.textContent = sheet;
       document.head.append(style);
       document.body.classList.add(rootClass, 'ta-x-staff');
-      onTestFinished(() => {
-        style.remove();
-        document.body.classList.remove(rootClass, 'ta-x-staff');
-      });
       onPage(true);
       stubBatch();
     });

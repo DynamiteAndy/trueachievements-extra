@@ -162,7 +162,6 @@ describe('game/extra-guides/ImportGuides', () => {
       }
     };
     const container = document.body.appendChild(document.createElement('div'));
-    onTestFinished(() => container.remove());
     await act(() => {
       mountForTest(<ImportGuides {...props()} initialLoaded={initialLoaded} />, container);
     });

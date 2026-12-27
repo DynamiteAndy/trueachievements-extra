@@ -10,7 +10,6 @@ describe('dev/capture/site-css', () => {
     const sheet = document.createElement('style');
     sheet.textContent = css;
     document.head.appendChild(sheet);
-    onTestFinished(() => sheet.remove());
     return sheet.sheet!.cssRules;
   };
   // The sheet holding `css`, linked from the site's bundles, trimmed against the fixture's markup

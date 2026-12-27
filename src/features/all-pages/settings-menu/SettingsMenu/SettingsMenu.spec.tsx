@@ -423,7 +423,6 @@ describe('SettingsMenu with the keyboard', () => {
       const style = document.createElement('style');
       style.textContent = '.tabs-nav, [role="tabpanel"], .ta-x-settings-menu-bottom .title { display: none; }';
       document.head.append(style);
-      onTestFinished(() => style.remove());
       setOpen(true);
     });
 
@@ -475,7 +474,6 @@ describe('SettingsMenu with the keyboard', () => {
     const style = document.createElement('style');
     style.textContent = '[role="tabpanel"], .ta-x-settings-menu-bottom .title { display: none; }';
     document.head.append(style);
-    onTestFinished(() => style.remove());
     setOpen(true);
     click(link('Version 3.2.0'));
 
@@ -489,7 +487,6 @@ describe('SettingsMenu with the keyboard', () => {
     const style = document.createElement('style');
     style.textContent = '[role="tabpanel"], .ta-x-settings-menu-bottom .title { display: none; }';
     document.head.append(style);
-    onTestFinished(() => style.remove());
     setOpen(true);
     const newsTab = find('[aria-controls="ta-x-tabs-news"]', getMenu());
     click(newsTab);

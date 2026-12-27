@@ -26,13 +26,11 @@ describe('capture-mode', () => {
     const sheet = document.createElement('style');
     sheet.textContent = '.newsitem { color: red; }';
     document.head.appendChild(sheet);
-    onTestFinished(() => sheet.remove());
     vi.spyOn(logger, 'warn').mockImplementation(() => {});
     downloads.length = 0;
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
       downloads.push(this.download);
     });
-    onTestFinished(() => document.documentElement.removeAttribute(captureResultAttribute));
   });
 
   test('should download the capture and leave what it did on <html>', async () => {
@@ -86,11 +84,9 @@ describe('capture-mode', () => {
   });
 
   test('should leave the CSS our components use with the script running, for the next capture with it off', async () => {
-    onTestFinished(() => localStorage.removeItem(forOursKey));
     const sheet = document.createElement('style');
     sheet.textContent = '.button { color: green; }';
     document.head.appendChild(sheet);
-    onTestFinished(() => sheet.remove());
     document.documentElement.setAttribute(runningAttribute, 'trueachievements-extras.dev.user.js');
     document.body.insertAdjacentHTML('beforeend', '<div class="ta-x-extra-reviews"><a class="button">More</a></div>');
 
@@ -111,7 +107,6 @@ describe('capture-mode', () => {
   });
 
   test('should keep what was left for our components when the capture fails, for the next try', async () => {
-    onTestFinished(() => localStorage.removeItem(forOursKey));
     localStorage.setItem(forOursKey, JSON.stringify({ page: '/game/X/reviews', at: Date.now(), selectors: ['.x'] }));
 
     await runCapture(() => ({ name: 'review', note: 'A review.', keep: ['.missing'] }));
@@ -200,10 +195,8 @@ describe('capture-mode', () => {
   describe('signed in', () => {
     beforeEach(() => {
       document.cookie = 'GamerID=12345';
-      sessionStorage.removeItem(rememberedGamerKey);
       onTestFinished(() => {
         document.cookie = 'GamerID=; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-        sessionStorage.removeItem(rememberedGamerKey);
       });
     });
 
