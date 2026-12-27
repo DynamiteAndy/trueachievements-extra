@@ -55,18 +55,19 @@ describe('game/challenges/individual-progress', () => {
 
   describeOverrideLive('challenges', {
     individualProgress,
-    // Not every status shown: the game's achievements page is fetched each time it's turned on
+    // No All achievements status on the page: the game's achievements page is fetched each time it's turned on
     open: () => {
-      setHtml('@ta-x-test-views/game-challenges/none-won-with-dlc.html', {
+      setHtml('@ta-x-test-views/game-challenges/won-with-dlc.html', {
         url: 'https://www.trueachievements.com/game/Sea-of-Thieves/challenges'
       });
       vi.spyOn(taxFetch, 'fetchOk').mockImplementation(
-        async () => new Response(readFixture('@ta-x-test-views/game-challenges/none-won-with-dlc.html'))
+        async () =>
+          new Response(readFixture('@ta-x-test-views/game-achievements/elder-scrolls-online-won-with-dlc.html'))
       );
     },
     read: () => progressOf(progressHeaders().baseGame),
-    served: { trueAchievement: '4,592', gamerscore: '1,000', achievements: '78' },
-    shown: { trueAchievement: '0/4,592', gamerscore: '0/1,000', achievements: '0/78' },
+    served: { trueAchievement: '6,340', gamerscore: '1,000', achievements: '45' },
+    shown: { trueAchievement: '42/6,340', gamerscore: '30/1,000', achievements: '6/45' },
     own: challenges.individualProgress,
     registered: [
       challenges.overrideAchievementsIndividualProgress,

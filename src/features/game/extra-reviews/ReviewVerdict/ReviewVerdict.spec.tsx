@@ -54,11 +54,11 @@ describe('game/extra-reviews/ReviewVerdict', () => {
       shown: { text: [], rings: ['9 / 10'], notes: ['Community', 'based on 4,455 ratings'], bars: [] }
     },
     {
-      name: "PlaystationTrophies' old Outlast review: its score from the side column, and no verdict or sub-scores",
+      name: "PlaystationTrophies' old Adventure Time review: its score from the side column, and no verdict or sub-scores",
       id: 'playstation-trophies' as const,
-      fixture: 'playstation-trophies-review/no-score-box',
-      url: 'https://www.playstationtrophies.org/game/outlast/review/',
-      shown: { text: [], rings: ['75%'], notes: [], bars: [] }
+      fixture: 'playstation-trophies-review/adventure-time',
+      url: 'https://www.playstationtrophies.org/game/adventure-time-explore-the-dungeon-because-i-dont-know/review/',
+      shown: { text: [], rings: ['40%'], notes: [], bars: [] }
     },
     {
       name: "Gamertag Nation's GTA VI players: their average, counts and ratings breakdown",

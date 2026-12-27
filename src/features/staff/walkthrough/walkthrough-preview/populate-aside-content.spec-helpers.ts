@@ -24,10 +24,11 @@ export const pageIds = [
 ];
 export const managePage = 'managewalkthrough.aspx?walkthroughid=4138';
 
-// Page 3 ("Intro") of #BLUD, its walkthrough's pages read through memoizeFetch's spy: each spec's beforeEach
+// Page 3 ("Intro") of #BLUD by its address, on another walkthrough's page preview (the aside reads nothing from it but
+// the address's page id), its walkthrough's pages read through memoizeFetch's spy: each spec's beforeEach
 export const loadPagePreview = (): void => {
   fetchDocumentsThroughMemoizeFetch();
-  setHtml('@ta-x-test-views/staff-walkthrough-page-preview/in-progress.html', {
+  setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', {
     url: 'https://www.trueachievements.com/staff/walkthrough/walkthroughpagepreview.aspx?pageid=26660'
   });
 };
@@ -68,7 +69,7 @@ export const fetchPages = (pages: Record<string, string> = {}) =>
   fetchPagesByUrl({
     [managePage]: readFixture('@ta-x-test-views/staff-manage-walkthrough/in-progress.html'),
     'walkthroughpreview.aspx?walkthroughid=4138': readFixture(
-      '@ta-x-test-views/staff-walkthrough-preview/in-progress.html'
+      '@ta-x-test-views/staff-walkthrough-preview/in-progress-whole-page.html'
     ),
     '/game/BLUD/achievements': readFixture('@ta-x-test-views/game-achievements/blud.html'),
     ...pages

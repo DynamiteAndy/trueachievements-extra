@@ -62,17 +62,13 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
     fetchDocumentsThroughMemoizeFetch();
     fetchPagesByUrl({
       'walkthroughpreview.aspx?walkthroughid=3567': readFixture(
-        '@ta-x-test-views/staff-walkthrough-preview/for-walkthrough-selected.html'
+        '@ta-x-test-views/staff-walkthrough-preview/asdivine-dios.html'
       ),
-      '/game/Asdivine-Dios/achievements': readFixture('@ta-x-test-views/game-achievements/asdivine-dios.html')
+      '/game/Asdivine-Dios/achievements': readFixture(
+        '@ta-x-test-views/game-achievements/asdivine-dios-for-walkthrough.html'
+      )
     });
-    setHtml('@ta-x-test-views/staff-manage-walkthrough/walkthrough-selected.html');
-    // The fixture's links are stripped to #: the site's are postbacks carrying the walkthrough id (checked live)
-    document
-      .querySelectorAll('#scrolllstWalkthroughID td a')
-      .forEach((anchor, index) =>
-        anchor.setAttribute('href', `javascript:Postback('lstWalkthroughIDE','${3567 + index}')`)
-      );
+    setHtml('@ta-x-test-views/staff-manage-walkthrough/asdivine-dios-walkthrough-selected.html');
   });
 
   test("should have the table links fetch the selected walkthrough's preview, by the id in its postback link", async () => {

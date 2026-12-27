@@ -138,7 +138,7 @@ describe('staff/walkthrough/walkthrough-preview/populate-aside-content asking fo
     await populate();
     await vi.waitFor(() => expect(askShown()).toBe(true));
 
-    const otherPreview = readFixture('@ta-x-test-views/staff-walkthrough-preview/in-progress.html')
+    const otherPreview = readFixture('@ta-x-test-views/staff-walkthrough-preview/in-progress-whole-page.html')
       .replaceAll('/game/BLUD', '/game/Asdivine-Dios')
       .replaceAll('tid=1572263', 'tid=1234567');
     const memoizeFetch = fetchPagesByUrl({
@@ -146,7 +146,9 @@ describe('staff/walkthrough/walkthrough-preview/populate-aside-content asking fo
         '@ta-x-test-views/staff-manage-walkthrough/in-progress.html'
       ),
       'walkthroughpreview.aspx?walkthroughid=3567': otherPreview,
-      '/game/Asdivine-Dios/achievements': readFixture('@ta-x-test-views/game-achievements/asdivine-dios.html')
+      '/game/Asdivine-Dios/achievements': readFixture(
+        '@ta-x-test-views/game-achievements/asdivine-dios-for-walkthrough.html'
+      )
     });
     typeWalkthroughId('3567');
     await vi.waitFor(() => expect(achievementsSection()).not.toBeNull());

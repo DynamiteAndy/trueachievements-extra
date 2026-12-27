@@ -19,13 +19,13 @@ describe('game/extra-reviews/review-site-links', () => {
   const mgs3 = 'https://www.playstationtrophies.org/game/metal-gear-solid-3-snake-eater-hd/guide/';
 
   beforeEach(() => {
-    setHtml('@ta-x-test-views/game-reviews/user-review-only.html', {
-      url: 'https://www.trueachievements.com/game/Outlast/reviews'
+    setHtml('@ta-x-test-views/game-reviews/g-force-user-review.html', {
+      url: 'https://www.trueachievements.com/game/GForce/reviews'
     });
   });
 
   test('should list the review page of each guide page the game links, with any review read', async () => {
-    setGuideLinks(playstation, 'Outlast', [mgs2, mgs3]);
+    setGuideLinks(playstation, 'GForce', [mgs2, mgs3]);
     handOverImportedReview('https://www.playstationtrophies.org/game/metal-gear-solid-2-hd/review/', {
       kind: 'not-found',
       readAt: 1
@@ -46,7 +46,7 @@ describe('game/extra-reviews/review-site-links', () => {
   });
 
   test("should link a page as the game's guide page, shared with its guides, adding to a site that takes several", () => {
-    setGuideLinks(playstation, 'Outlast', [mgs2]);
+    setGuideLinks(playstation, 'GForce', [mgs2]);
 
     expect(
       linkReviewPage(
@@ -54,12 +54,12 @@ describe('game/extra-reviews/review-site-links', () => {
         'https://www.playstationtrophies.org/game/metal-gear-solid-3-snake-eater-hd/'
       )
     ).toBe('https://www.playstationtrophies.org/game/metal-gear-solid-3-snake-eater-hd/review/');
-    expect(getGuideLinks(playstation, 'Outlast')).toEqual([mgs2, mgs3]);
+    expect(getGuideLinks(playstation, 'GForce')).toEqual([mgs2, mgs3]);
   });
 
   test("should replace the link on a site that takes one, and refuse another site's page", () => {
     const xbox = 'gameAchievementsXboxAchievementsGuideUrl';
-    setGuideLinks(xbox, 'Outlast', ['https://www.xboxachievements.com/game/mgs-hd/guide/']);
+    setGuideLinks(xbox, 'GForce', ['https://www.xboxachievements.com/game/mgs-hd/guide/']);
 
     expect(linkReviewPage(site('xbox-achievements'), mgs2)).toBeNull();
     expect(
@@ -68,40 +68,40 @@ describe('game/extra-reviews/review-site-links', () => {
         'https://www.xboxachievements.com/game/metal-gear-solid-hd-collection/review/'
       )
     ).toBe('https://www.xboxachievements.com/game/metal-gear-solid-hd-collection/review/');
-    expect(getGuideLinks(xbox, 'Outlast')).toEqual([
+    expect(getGuideLinks(xbox, 'GForce')).toEqual([
       'https://www.xboxachievements.com/game/metal-gear-solid-hd-collection/guide/'
     ]);
   });
 
   test('should unlink the guide page a review page came from, for its guides as well', () => {
-    setGuideLinks(playstation, 'Outlast', [mgs2, mgs3]);
+    setGuideLinks(playstation, 'GForce', [mgs2, mgs3]);
 
     unlinkReviewPage(
       site('playstation-trophies'),
       'https://www.playstationtrophies.org/game/metal-gear-solid-2-hd/review/'
     );
 
-    expect(getGuideLinks(playstation, 'Outlast')).toEqual([mgs3]);
+    expect(getGuideLinks(playstation, 'GForce')).toEqual([mgs3]);
   });
 
   describe('the game the links are kept under', () => {
     test('should be the game as the site writes it when the address was typed in another case, as the site serves it', async () => {
-      setHtml('@ta-x-test-views/game-reviews/user-review-only.html', {
-        url: 'https://www.trueachievements.com/game/outlast/reviews'
+      setHtml('@ta-x-test-views/game-reviews/g-force-user-review.html', {
+        url: 'https://www.trueachievements.com/game/gforce/reviews'
       });
-      setGuideLinks(playstation, 'Outlast', [mgs2]);
+      setGuideLinks(playstation, 'GForce', [mgs2]);
 
       expect(await loadReviewLinks(site('playstation-trophies'))).toHaveLength(1);
       linkReviewPage(site('playstation-trophies'), mgs3);
-      expect(getGuideLinks(playstation, 'Outlast')).toEqual([mgs2, mgs3]);
-      expect(getGuideLinks(playstation, 'outlast')).toEqual([]);
+      expect(getGuideLinks(playstation, 'GForce')).toEqual([mgs2, mgs3]);
+      expect(getGuideLinks(playstation, 'gforce')).toEqual([]);
     });
 
     test("should be the game in the address on a page without the game's tabs", () => {
       document.querySelector('#divTabs')?.remove();
 
       linkReviewPage(site('playstation-trophies'), mgs2);
-      expect(getGuideLinks(playstation, 'Outlast')).toEqual([mgs2]);
+      expect(getGuideLinks(playstation, 'GForce')).toEqual([mgs2]);
     });
   });
 });

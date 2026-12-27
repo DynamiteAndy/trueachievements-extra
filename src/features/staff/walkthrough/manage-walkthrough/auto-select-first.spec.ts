@@ -53,7 +53,7 @@ describe('staff/walkthrough/manage-walkthrough/auto-select-first', () => {
   });
 
   test('should leave a selected walkthrough', async () => {
-    setHtml('@ta-x-test-views/staff-manage-walkthrough/walkthrough-selected.html');
+    setHtml('@ta-x-test-views/staff-manage-walkthrough/asdivine-dios-walkthrough-selected.html');
     const clickCounts = watchRows();
 
     await autoSelectFirst();
@@ -62,7 +62,7 @@ describe('staff/walkthrough/manage-walkthrough/auto-select-first', () => {
   });
 
   test('should leave a selected walkthrough whose row is parsed after the others', async () => {
-    setHtml('@ta-x-test-views/staff-manage-walkthrough/walkthrough-selected.html');
+    setHtml('@ta-x-test-views/staff-manage-walkthrough/asdivine-dios-walkthrough-selected.html');
     const clickCounts = watchRows();
     const selectedRow = find('#lstWalkthroughIDselectedrow');
     const rows = required(selectedRow.parentElement);

@@ -25,7 +25,7 @@ describe('staff/walkthrough/walkthrough-preview', () => {
   const pagePreview = 'https://www.trueachievements.com/staff/walkthrough/walkthroughpagepreview.aspx?pageid=26660';
 
   test('should leave a page that is not a walkthrough preview alone', async () => {
-    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/in-progress.html', {
+    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', {
       url: 'https://www.trueachievements.com/'
     });
     setSettings({ 'staff.walkthrough.walkthroughPreview.populateAsideContent': false });
@@ -37,7 +37,7 @@ describe('staff/walkthrough/walkthrough-preview', () => {
   });
 
   test('should hide the side column when "Fill In Side Column" is off', async () => {
-    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/in-progress.html', { url: pagePreview });
+    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', { url: pagePreview });
     setSettings({ 'staff.walkthrough.walkthroughPreview.populateAsideContent': false });
 
     await run();
@@ -47,7 +47,7 @@ describe('staff/walkthrough/walkthrough-preview', () => {
   });
 
   test('should fill the side column, not hiding it, when the setting is on, handing back its unmount', async () => {
-    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/in-progress.html', { url: pagePreview });
+    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', { url: pagePreview });
     setSettings({ 'staff.walkthrough.walkthroughPreview.populateAsideContent': true });
     const unmount = vi.fn();
     vi.mocked(populateAsideContent).mockResolvedValue(unmount);
@@ -89,7 +89,11 @@ describe('staff/walkthrough/walkthrough-preview', () => {
         '@ta-x-test-views/staff-manage-walkthrough/eight-pages-before-move.html',
         'managewalkthrough.aspx'
       ],
-      ['walkthrough page', '@ta-x-test-views/staff-walkthrough-page/page-selected.html', 'walkthroughpage.aspx']
+      [
+        'walkthrough page',
+        '@ta-x-test-views/staff-walkthrough-page/asdivine-dios-page-selected.html',
+        'walkthroughpage.aspx'
+      ]
     ])(
       "should drop that walkthrough's cached manage page after a reload of its %s, keeping the others, whatever the setting",
       async (_page, fixture, path) => {

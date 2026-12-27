@@ -22,7 +22,7 @@ describe('staff/walkthrough/walkthrough-preview/populate-aside-content a publish
   // Page 2 ("Microsoft Store") of walkthrough 1578, published, whose id was remembered from an earlier preview. The
   // "View public page" post lands on `landsOn`, answered with `status`. Returns the post
   const previewLandingOn = async (landsOn: string, status = 200) => {
-    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/in-progress.html', {
+    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', {
       url: 'https://www.trueachievements.com/staff/walkthrough/walkthroughpagepreview.aspx?pageid=7876'
     });
     await rememberPages('1578', ['7881', '7876']);

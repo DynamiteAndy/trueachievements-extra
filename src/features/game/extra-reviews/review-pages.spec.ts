@@ -106,12 +106,12 @@ describe('game/extra-reviews/review-pages', () => {
 
     test("should read an old review's score from the page's header, as it has no score box", () => {
       const review = getReseroReview(
-        readFixtureDocument('@ta-x-test-views/playstation-trophies-review/no-score-box.html'),
-        'https://www.playstationtrophies.org/game/outlast/review/'
+        readFixtureDocument('@ta-x-test-views/playstation-trophies-review/adventure-time.html'),
+        'https://www.playstationtrophies.org/game/adventure-time-explore-the-dungeon-because-i-dont-know/review/'
       );
 
       expect(review).toEqual(
-        expect.objectContaining({ kind: 'staff', verdict: '', score: { text: '75%', share: 0.75 }, subScores: [] })
+        expect.objectContaining({ kind: 'staff', verdict: '', score: { text: '40%', share: 0.4 }, subScores: [] })
       );
     });
 

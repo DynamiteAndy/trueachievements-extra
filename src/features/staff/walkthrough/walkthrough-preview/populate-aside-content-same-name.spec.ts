@@ -37,8 +37,8 @@ describe('staff/walkthrough/walkthrough-preview/populate-aside-content with two 
 
   beforeEach(() => {
     fetchDocumentsThroughMemoizeFetch();
-    // A page preview's frame (another walkthrough's: the aside reads nothing from it but the page's id)
-    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/in-progress.html', {
+    // A page preview's frame (page 2's, at page 3's address: the aside reads nothing from it but the address's page id)
+    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', {
       url: 'https://www.trueachievements.com/staff/walkthrough/walkthroughpagepreview.aspx?pageid=29269'
     });
   });

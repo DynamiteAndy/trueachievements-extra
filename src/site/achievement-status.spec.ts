@@ -16,7 +16,7 @@ describe('site/achievement-status', () => {
       expected: false
     },
     { name: 'a DLC page set to All', view: 'game-dlc/won.html', expected: true },
-    { name: 'a DLC page set to Won', view: 'game-dlc/won-won-status.html', expected: false },
+    { name: 'a DLC page set to Won', view: 'game-dlc/gears-of-war-dlc-won.html', expected: false },
     { name: 'a challenges page, with no status to set', view: 'game-challenges/won-with-dlc.html', expected: null }
   ])('should read $name as $expected', ({ view, expected }) => {
     expect(allAchievementsShown(readFixtureDocument(`@ta-x-test-views/${view}`))).toBe(expected);
@@ -24,7 +24,7 @@ describe('site/achievement-status', () => {
 
   test.each([
     { name: 'an achievements page set to Won', view: 'game-achievements/won-with-dlc-won-status.html', expected: true },
-    { name: 'a DLC page set to Won', view: 'game-dlc/won-won-status.html', expected: true },
+    { name: 'a DLC page set to Won', view: 'game-dlc/gears-of-war-dlc-won.html', expected: true },
     { name: 'an achievements page set to All', view: 'game-achievements/won-with-dlc.html', expected: false },
     {
       name: 'an achievements page set to Not Won',

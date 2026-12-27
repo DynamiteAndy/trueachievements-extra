@@ -7,7 +7,7 @@ describe('staff/walkthrough/manage-walkthrough/add-missing-buttons', () => {
   const readyForReview = (): HTMLAnchorElement | null => document.querySelector('#btnReadyForReview');
   const missingButtons = (): HTMLElement | null =>
     document.querySelector(missingButtonsSelector)?.parentElement ?? null;
-  // Ours is the only Add page button: the site's shows only once the page is being added
+  // With a page selected, ours is the only Add page button: the site's shows only once the page is being added
   const missingButtonsSelector = `a[href="javascript:Postback('btnAddPage')"]`;
   const siteButtons = (): HTMLElement | null => find('#btnCancel').parentElement;
   // Runs it, stopping it when the test ends
@@ -86,16 +86,16 @@ describe('staff/walkthrough/manage-walkthrough/add-missing-buttons', () => {
 
   describe('no page selected', () => {
     beforeEach(() => {
-      setHtml('@ta-x-test-views/staff-manage-walkthrough/walkthrough-selected.html');
+      setHtml('@ta-x-test-views/staff-manage-walkthrough/asdivine-dios-walkthrough-selected.html');
     });
 
     test('should not add the buttons without the page fields', async () => {
       neverFinds('#txtPageName');
+      const before = document.body.innerHTML;
 
       await run();
 
-      expect(readyForReview()).toBeNull();
-      expect(missingButtons()).toBeNull();
+      expect(document.body.innerHTML).toBe(before);
     });
   });
 });

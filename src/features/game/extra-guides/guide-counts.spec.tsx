@@ -142,22 +142,23 @@ describe('game/extra-guides/guide-counts', () => {
   });
 
   test("should count a game the viewer hasn't played, drawing a count of its own where the site shows none, and take it away again", async () => {
-    const url = 'https://www.xboxachievements.com/game/among-us/guide/';
-    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Among-Us', [url]);
-    handOverImportedGuides(url, [guide('A TASTE FOR IT'), guide('NEVER SUSPECT A THING')]);
-    await open('game-achievements/none-won-with-dlc', {});
-    const info = (): string => required(required(guideLink('A TASTE FOR IT').closest('li')).parentElement).innerHTML;
+    const url = 'https://www.xboxachievements.com/game/thor-the-video-game/guide/';
+    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Thor-God-of-Thunder', [url]);
+    handOverImportedGuides(url, [guide('Legend of Valhalla'), guide('Savior of Asgard')]);
+    await open('game-achievements/thor-not-played', {});
+    const info = (): string =>
+      required(required(guideLink('Legend of Valhalla').closest('li')).parentElement).innerHTML;
     const before = info();
 
     setSettings({ 'game.extraGuides.showXboxAchievementGuides': true });
-    await vi.waitFor(() => expect(linkText('NEVER SUSPECT A THING')).toBe('1 guide'));
+    await vi.waitFor(() => expect(linkText('Savior of Asgard')).toBe('1 guide'));
 
-    expect(linkText('A TASTE FOR IT')).toBe('5 guides');
+    expect(linkText('Legend of Valhalla')).toBe('4 guides');
     // As the site draws its counts where the viewer hasn't played: a link in a plain span, first in the row's info
-    expect(required(guideLink('NEVER SUSPECT A THING').parentElement).outerHTML).toBe(
-      '<span><a href="/a345745/never-suspect-a-thing-achievement#oSolutions" title="How to unlock the NEVER SUSPECT A THING achievement">1 guide</a></span>'
+    expect(required(guideLink('Savior of Asgard').parentElement).outerHTML).toBe(
+      '<span><a href="/a149855/savior-of-asgard-achievement#oSolutions" title="How to unlock the Savior of Asgard achievement">1 guide</a></span>'
     );
-    const drawn = required(guideLink('NEVER SUSPECT A THING').parentElement);
+    const drawn = required(guideLink('Savior of Asgard').parentElement);
     expect(required(drawn.parentElement).firstElementChild).toBe(drawn);
 
     setSettings({ 'game.extraGuides.showXboxAchievementGuides': false });

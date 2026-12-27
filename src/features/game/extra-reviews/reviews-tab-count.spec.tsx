@@ -61,9 +61,9 @@ describe('game/extra-reviews/reviews-tab-count', () => {
   });
 
   test("should add every site's copied reviews that's on", async () => {
-    linkReviews('Outlast');
+    linkReviews('GForce');
 
-    await openReviews('user-review-only', 'Outlast', {
+    await openReviews('g-force-user-review', 'GForce', {
       showXboxAchievementsReviews: true,
       showGamertagNationReviews: true
     });
@@ -72,8 +72,8 @@ describe('game/extra-reviews/reviews-tab-count', () => {
   });
 
   test('should give the tab a count of its own where the site shows none, as the site does, and take it away again', async () => {
-    linkReviews('Wagon-Keep');
-    await openReviews('no-reviews', 'Wagon-Keep');
+    linkReviews('Thor-God-of-Thunder');
+    await openReviews('thor-no-reviews', 'Thor-God-of-Thunder');
     expect(tab().querySelector('span.alert')).toBeNull();
 
     await expectAppliesLive(extraReviews.showGamertagNationReviews, page, reviewReadsSettled);
@@ -83,8 +83,8 @@ describe('game/extra-reviews/reviews-tab-count', () => {
 
   test('should keep its own count up to date as another site is turned on and off, still one count', async () => {
     const counts = (): string[] => [...tab().querySelectorAll('span.alert > u')].map((count) => count.textContent);
-    linkReviews('Wagon-Keep');
-    await openReviews('no-reviews', 'Wagon-Keep', { showGamertagNationReviews: true });
+    linkReviews('Thor-God-of-Thunder');
+    await openReviews('thor-no-reviews', 'Thor-God-of-Thunder', { showGamertagNationReviews: true });
     // Settled before a site is turned on, so the read it brings comes from the effect running again
     await act(reviewReadsSettled);
     expect(counts()).toEqual(['1']);
@@ -153,13 +153,18 @@ describe('game/extra-reviews/reviews-tab-count', () => {
   });
 
   test.each([
-    { fixture: 'reviews-tab-with-count', game: 'Tunic', before: 'Reviews4', after: 'Reviews6' },
-    { fixture: 'reviews-tab-without-count', game: 'Hela-of-Mice-and-Magic', before: 'Reviews', after: 'Reviews2' }
+    {
+      fixture: 'game-achievements/lego-pirates',
+      game: 'LEGO-Pirates-of-the-Caribbean',
+      before: 'Reviews5',
+      after: 'Reviews7'
+    },
+    { fixture: 'game-achievements/thor-not-played', game: 'Thor-God-of-Thunder', before: 'Reviews', after: 'Reviews2' }
   ])(
     "should count the copied reviews in the Reviews tab's link on the game's other pages ($game)",
     async ({ fixture, game, before, after }) => {
       linkReviews(game);
-      setHtml(`@ta-x-test-views/game-hub/${fixture}.html`, {
+      setHtml(`@ta-x-test-views/${fixture}.html`, {
         url: `https://www.trueachievements.com/game/${game}/achievements`
       });
       setSettings({

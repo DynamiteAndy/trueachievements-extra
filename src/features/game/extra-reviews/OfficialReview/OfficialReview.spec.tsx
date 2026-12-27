@@ -61,8 +61,8 @@ describe('game/extra-reviews/OfficialReview', () => {
     });
 
     test('should read nothing where the main column has no official review', () => {
-      setHtml('@ta-x-test-views/game-reviews/no-reviews.html', {
-        url: 'https://www.trueachievements.com/game/Wagon-Keep/reviews'
+      setHtml('@ta-x-test-views/game-reviews/thor-no-reviews.html', {
+        url: 'https://www.trueachievements.com/game/Thor-God-of-Thunder/reviews'
       });
 
       expect(readOfficialReview(find('main .game-review-holder'))).toBeUndefined();

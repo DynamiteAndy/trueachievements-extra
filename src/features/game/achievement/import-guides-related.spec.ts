@@ -27,10 +27,10 @@ describe('game/achievement import guides: related guides', () => {
   const xboxOneUrl = 'https://www.trueachievements.com/a195089/a-friendship-resurrected-achievement';
   const ps4Url = 'https://www.truetrophies.com/t94736/a-friendship-resurrected-trophy';
 
-  // The achievement's side column (its Related Achievements and Trophies rows) and its versions' pages on
-  // TrueAchievements, as the site answers them
+  // The achievement's page, for its late side column's Related Achievements and Trophies rows (the same on both), and
+  // its versions' pages on TrueAchievements, as the site answers them
   const pages: Record<string, string> = {
-    '?sbonly=1': '@ta-x-test-views/achievement-page/related-side-column.html',
+    '?sbonly=1': '@ta-x-test-views/achievement-page/a-friendship-resurrected.html',
     '/a179383/': '@ta-x-test-views/achievement-page/related-solutions.html',
     '/a195089/': '@ta-x-test-views/achievement-page/related-solutions-xbox-one.html'
   };

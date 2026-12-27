@@ -11,7 +11,7 @@ const pagePreviews: Record<string, string> = {
 // The walkthrough's preview and the game's achievements page, keyed for fetchPagesByUrl
 export const area86Pages = (): Record<string, string> => ({
   'walkthroughpreview.aspx?walkthroughid=4543': readFixture(
-    '@ta-x-test-views/staff-walkthrough-preview/same-name-achievements.html'
+    '@ta-x-test-views/staff-walkthrough-preview/area-86-in-progress-whole-page.html'
   ),
   '/game/Area-86/achievements': readFixture('@ta-x-test-views/game-achievements/area-86.html')
 });

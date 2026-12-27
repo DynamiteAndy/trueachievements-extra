@@ -64,7 +64,7 @@ describe('staff/walkthrough/walkthrough-page team button', () => {
 
   describe("page selected (the walkthrough's owner, who has the site's own button)", () => {
     beforeEach(() => {
-      setHtml('@ta-x-test-views/staff-walkthrough-page/page-selected.html');
+      setHtml('@ta-x-test-views/staff-walkthrough-page/asdivine-dios-page-selected.html');
     });
 
     test('should not add the button if the site already shows one', async () => {
@@ -73,7 +73,7 @@ describe('staff/walkthrough/walkthrough-page team button', () => {
 
       expect(teamButton()).toBeNull();
       expect(document.querySelectorAll('#btnBackToWalkthrough')).toHaveLength(1);
-      expect(historyButtons().children).toHaveLength(0);
+      expect([...historyButtons().children].map(({ id }) => id)).toEqual(['btnBackToWalkthrough']);
     });
 
     test("should still leave it out turned on live, the site's own being there", async () => {

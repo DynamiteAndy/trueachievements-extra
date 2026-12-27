@@ -18,7 +18,7 @@ describe('staff/walkthrough/shared/walkthrough-markup', () => {
 
   describe('selectedWalkthroughId', () => {
     const selectRow = (href: string): void => {
-      setHtml('@ta-x-test-views/staff-manage-walkthrough/walkthrough-selected.html');
+      setHtml('@ta-x-test-views/staff-manage-walkthrough/asdivine-dios-walkthrough-selected.html');
       find('#lstWalkthroughIDselectedrow a').setAttribute('href', href);
     };
 

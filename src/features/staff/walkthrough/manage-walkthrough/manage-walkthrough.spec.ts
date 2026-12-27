@@ -35,7 +35,7 @@ describe('staff/walkthrough/manage-walkthrough', () => {
   };
 
   beforeEach(() => {
-    setHtml('@ta-x-test-views/staff-manage-walkthrough/walkthrough-selected.html');
+    setHtml('@ta-x-test-views/staff-manage-walkthrough/asdivine-dios-walkthrough-selected.html');
   });
 
   test('should not run if not on the manage walkthrough page', async () => {

@@ -6,7 +6,7 @@ import { ManageWalkthroughAchievementRow } from './ManageWalkthroughAchievementR
 
 describe('ManageWalkthroughAchievementRow', () => {
   beforeEach(() => {
-    setHtml('@ta-x-test-views/staff-manage-walkthrough/walkthrough-selected.html');
+    setHtml('@ta-x-test-views/staff-manage-walkthrough/asdivine-dios-walkthrough-selected.html');
   });
 
   test('should render a site table row with a linked achievement and no page', () => {

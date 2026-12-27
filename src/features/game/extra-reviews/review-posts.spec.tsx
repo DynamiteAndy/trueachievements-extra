@@ -100,7 +100,7 @@ describe('game/extra-reviews/review-posts', () => {
         <ReviewPosts
           site={site('xbox-achievements')}
           link={{ url: xboxGta6, review: { ...read, ...unnamed }, importing: false }}
-          holder={reviewsTab('no-reviews')}
+          holder={reviewsTab('thor-no-reviews')}
         />
       );
 
@@ -117,7 +117,7 @@ describe('game/extra-reviews/review-posts', () => {
         <ReviewPosts
           site={site('gamertag-nation')}
           link={{ url: gtnGears, review: read, importing: false }}
-          holder={reviewsTab('no-reviews')}
+          holder={reviewsTab('thor-no-reviews')}
           players={[{ ...player, ...unnamed }]}
         />
       );
@@ -127,7 +127,7 @@ describe('game/extra-reviews/review-posts', () => {
   });
 
   test("should show a player's review, its votes and comments, and the site's pagination after them", () => {
-    const holder = reviewsTab('no-reviews');
+    const holder = reviewsTab('thor-no-reviews');
     const read = readReviewFixture('gamertag-nation-reviews/gears-of-war', gtnGears);
     if (read.kind !== 'players') {
       throw new Error('gears-of-war read no players');
@@ -163,7 +163,7 @@ describe('game/extra-reviews/review-posts', () => {
   });
 
   test("should make the site's list on a game with no reviews yet, and give the holder back exactly when it goes", async () => {
-    const holder = reviewsTab('no-reviews');
+    const holder = reviewsTab('thor-no-reviews');
     const before = holder.innerHTML;
 
     const { root } = mountInPage(

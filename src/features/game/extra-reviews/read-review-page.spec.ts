@@ -14,8 +14,8 @@ describe('game/extra-reviews/read-review-page', () => {
     },
     {
       site: 'PlaystationTrophies',
-      fixture: 'playstation-trophies-review/no-score-box.html',
-      url: 'https://www.playstationtrophies.org/game/outlast/review/',
+      fixture: 'playstation-trophies-review/adventure-time.html',
+      url: 'https://www.playstationtrophies.org/game/adventure-time-explore-the-dungeon-because-i-dont-know/review/',
       setting: 'game.extraReviews.showPlaystationTrophiesReviews',
       kind: 'staff'
     },
@@ -71,7 +71,7 @@ describe('game/extra-reviews/read-review-page', () => {
   test("should hand nothing over from Cloudflare's check, nor from a guide page", async () => {
     setSettings({ 'game.extraReviews.showPlaystationTrophiesReviews': true });
     setHtml('@ta-x-test-views/playstation-trophies-guide/cloudflare-check.html', {
-      url: 'https://www.playstationtrophies.org/game/outlast/review/'
+      url: 'https://www.playstationtrophies.org/game/adventure-time-explore-the-dungeon-because-i-dont-know/review/'
     });
     await readReviewPage();
     setHtml('@ta-x-test-views/playstation-trophies-guide/g-force.html', {

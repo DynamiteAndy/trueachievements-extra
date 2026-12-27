@@ -66,7 +66,7 @@ describe('staff/walkthrough/shared/game-achievements', () => {
   });
 
   test("should give the game's platforms too, from the page and from its copy", async () => {
-    const pageFetch = answerWith(readFixture('@ta-x-test-views/game-achievements/halo-master-chief-collection.html'));
+    const pageFetch = answerWith(readFixture('@ta-x-test-views/game-achievements/asdivine-dios-for-walkthrough.html'));
     const platforms = ['Xbox One', 'Xbox Series X|S', 'Windows'];
 
     expect((await getGamePage(hubUrl)).platforms).toEqual(platforms);
@@ -259,9 +259,9 @@ describe('staff/walkthrough/shared/game-achievements', () => {
       expect((await getGamePage(gameUrl)).platforms).toEqual([]);
       visit();
       // The saved page has no Game Information, so another game's
-      const halo = readFixtureDocument('@ta-x-test-views/game-achievements/halo-master-chief-collection.html');
+      const asdivineDios = readFixtureDocument('@ta-x-test-views/game-achievements/asdivine-dios-for-walkthrough.html');
       required(document.querySelector('main')).append(
-        document.importNode(required(halo.querySelector('.gameinfo')), true)
+        document.importNode(required(asdivineDios.querySelector('.gameinfo')), true)
       );
 
       await updateAchievementsCopy();

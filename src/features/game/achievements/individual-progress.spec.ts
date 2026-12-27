@@ -14,6 +14,7 @@ import {
   tick
 } from '@ta-x-test';
 
+import { dlcGroupHeader } from '../shared/achievement-groups';
 import { progressHeaders, progressOf, start } from '../shared/individual-progress.spec-helpers';
 
 import { collapsibleGroups } from './collapsible-groups';
@@ -59,7 +60,7 @@ describe('game/achievements/individual-progress', () => {
   // A copy cached earlier (here from before anything was won) would miss what's been won since
   test('should fetch the page with every status shown, fresh and keeping no copy, when set to Not Won', async () => {
     const url = 'https://www.trueachievements.com/game/Gears-of-War-4/achievements';
-    await memoizedFetches.set(url, readFixture('@ta-x-test-views/game-achievements/none-won-with-dlc.html'));
+    await memoizedFetches.set(url, readFixture('@ta-x-test-views/game-achievements/age-of-empires-2.html'));
     setHtml('@ta-x-test-views/game-achievements/won-with-dlc-not-won-status.html', { url });
     setSettings({ 'game.achievements.individualProgress': true });
     const fetchSpy = vi
@@ -103,9 +104,11 @@ describe('game/achievements/individual-progress', () => {
 
   test.each([
     {
-      view: '@ta-x-test-views/game-achievements/none-won-with-dlc.html',
-      baseGame: { trueAchievement: '0/2,458', gamerscore: '0/1,000', achievements: '0/24' },
-      dlc: { trueAchievement: '0/1,036', gamerscore: '0/180', achievements: '0/9' }
+      view: '@ta-x-test-views/game-achievements/age-of-empires-2.html',
+      baseGame: { trueAchievement: '0/6,540', gamerscore: '0/1,000', achievements: '0/100' },
+      // The one DLC group the capture keeps an achievement of
+      dlcGroup: 'Return of Rome',
+      dlc: { trueAchievement: '0/1,446', gamerscore: '0/300', achievements: '0/36' }
     },
     {
       view: '@ta-x-test-views/game-achievements/won-with-dlc.html',
@@ -126,7 +129,7 @@ describe('game/achievements/individual-progress', () => {
     }
   ])(
     "should show each header's TrueAchievement score, gamerscore and achievements if enabled",
-    async ({ view, memoizedView, baseGame, dlc }) => {
+    async ({ view, memoizedView, baseGame, dlcGroup, dlc }) => {
       setHtml(view);
 
       setSettings({ 'game.achievements.individualProgress': true });
@@ -137,18 +140,25 @@ describe('game/achievements/individual-progress', () => {
 
       const headers = progressHeaders();
       expect(progressOf(headers.baseGame)).toEqual(baseGame);
-      expect(progressOf(headers.dlc)).toEqual(dlc);
+      const dlcHeader = dlcGroup
+        ? required(
+            [...document.querySelectorAll<HTMLElement>(dlcGroupHeader)].find(
+              (header) => find('h2', header).textContent.trim() === dlcGroup
+            )
+          )
+        : headers.dlc;
+      expect(progressOf(dlcHeader)).toEqual(dlc);
     }
   );
 
   // It starts with the other list features once the page is parsed, so it waits for a task of its own
   test('should leave the list alone until it has a task of its own', async () => {
-    setHtml('@ta-x-test-views/game-achievements/none-won-with-dlc.html');
+    setHtml('@ta-x-test-views/game-achievements/age-of-empires-2.html');
     setSettings({ 'game.achievements.individualProgress': true });
     // Its first step reads the game's page (this one shows achievements not won, so it fetches the full list)
     const read = vi
       .spyOn(taxFetch, 'fetchOk')
-      .mockResolvedValue(new Response(readFixture('@ta-x-test-views/game-achievements/none-won-with-dlc.html')));
+      .mockResolvedValue(new Response(readFixture('@ta-x-test-views/game-achievements/age-of-empires-2.html')));
 
     // Queued before it starts, so this comes just before a task of its own would
     const taskBefore = tick();

@@ -166,10 +166,11 @@ describe('game/extra-reviews/import-reviews', () => {
   });
 
   describe('a site with several copied reviews (PlaystationTrophies)', () => {
-    // Wagon Keep, which has no reviews on TrueAchievements, linked to PlaystationTrophies' GTA 6 and Outlast reviews,
+    // Thor, which has no reviews on TrueAchievements, linked to PlaystationTrophies' GTA 6 and Adventure Time reviews,
     // both read: the cases where each copied review once made its own list, or took the other's away with its own
     const gta6 = 'https://www.playstationtrophies.org/game/grand-theft-auto-6/review/';
-    const outlast = 'https://www.playstationtrophies.org/game/outlast/review/';
+    const adventureTime =
+      'https://www.playstationtrophies.org/game/adventure-time-explore-the-dungeon-because-i-dont-know/review/';
     const pager = (): string[] =>
       [...document.querySelectorAll(`li.${styles.copiedReview} ul.pagination > li`)].map(
         (page) => `${page.className}:${page.textContent}`
@@ -181,18 +182,18 @@ describe('game/extra-reviews/import-reviews', () => {
       );
 
     beforeEach(async () => {
-      setGuideLinks('gameAchievementsPlaystationTrophiesGuideUrl', 'Wagon-Keep', [
+      setGuideLinks('gameAchievementsPlaystationTrophiesGuideUrl', 'Thor-God-of-Thunder', [
         'https://www.playstationtrophies.org/game/grand-theft-auto-6/guide/',
-        'https://www.playstationtrophies.org/game/outlast/guide/'
+        'https://www.playstationtrophies.org/game/adventure-time-explore-the-dungeon-because-i-dont-know/guide/'
       ]);
       for (const [url, fixture] of [
         [gta6, 'gta-6'],
-        [outlast, 'no-score-box']
+        [adventureTime, 'adventure-time']
       ]) {
         handOverReviewFixture(`playstation-trophies-review/${fixture}`, url);
       }
 
-      await openReviews('no-reviews', 'Wagon-Keep', { showPlaystationTrophiesReviews: true });
+      await openReviews('thor-no-reviews', 'Thor-God-of-Thunder', { showPlaystationTrophiesReviews: true });
     });
 
     test('should show one review at a time, in one list, with the pagination and the verdict following it', () => {
@@ -205,9 +206,9 @@ describe('game/extra-reviews/import-reviews', () => {
 
       expect(event.defaultPrevented).toBe(true);
       expect(document.querySelectorAll('main .game-review-holder > ul.posts')).toHaveLength(1);
-      expect(copiedReviewers()).toEqual(['Lee Bradley']);
+      expect(copiedReviewers()).toEqual(['Lee Abrahams']);
       expect(pager()).toEqual(['prevnext:<', ':1', 'current:2', 'prevnext:>']);
-      expect(ringText()).toEqual(['75%']);
+      expect(ringText()).toEqual(['40%']);
     });
 
     test('should keep the pagination where it was clicked when the next review, of another height, is shown', () => {
@@ -226,9 +227,9 @@ describe('game/extra-reviews/import-reviews', () => {
         )
       );
 
-      expect(copiedReviewers()).toEqual(['Lee Bradley']);
+      expect(copiedReviewers()).toEqual(['Lee Abrahams']);
       expect(pager()).toEqual([]);
-      expect(ringText()).toEqual(['75%']);
+      expect(ringText()).toEqual(['40%']);
     });
 
     test('should stay on the page shown when another page is linked, rather than going back to the first', async () => {
@@ -242,15 +243,15 @@ describe('game/extra-reviews/import-reviews', () => {
       submitAsk(tab, 'https://www.playstationtrophies.org/game/minecraft/guide/');
       await vi.waitFor(() => expect(pager()).toEqual(['prevnext:<', ':1', 'current:2', ':3', 'prevnext:>']));
 
-      expect(copiedReviewers()).toEqual(['Lee Bradley']);
+      expect(copiedReviewers()).toEqual(['Lee Abrahams']);
     });
   });
 
   test("should show the site's community rating in a ring beside the staff score, each named", async () => {
-    // Gears of War's XboxAchievements review, read with its community rating, linked on Wagon Keep's page (the capture
+    // Gears of War's XboxAchievements review, read with its community rating, linked on Thor's page (the capture
     // with no reviews)
     const gears = 'https://www.xboxachievements.com/game/gears-of-war/review/';
-    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Wagon-Keep', [
+    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Thor-God-of-Thunder', [
       'https://www.xboxachievements.com/game/gears-of-war/guide/'
     ]);
     const read = readReviewFixture('xbox-achievements-review/gears-of-war', gears);
@@ -259,7 +260,7 @@ describe('game/extra-reviews/import-reviews', () => {
     }
     // Its score from the side column's header, which the condensed page leaves out
     handOverImportedReview(gears, { ...read, score: { text: '96%', share: 0.96 } });
-    await openReviews('no-reviews', 'Wagon-Keep', { showXboxAchievementsReviews: true });
+    await openReviews('thor-no-reviews', 'Thor-God-of-Thunder', { showXboxAchievementsReviews: true });
 
     expect(
       [...document.querySelectorAll(`.${styles.extraReviews} [data-tab-visible] .${styles.reviewScore}`)].map(
@@ -285,10 +286,10 @@ describe('game/extra-reviews/import-reviews', () => {
       ]);
 
     // Gears of War, linked to its player reviews on Gamertag Nation (the first with 3 comments, the second with none),
-    // read with the given number of them, linked on Wagon Keep's page (the capture with no reviews)
+    // read with the given number of them, linked on Thor's page (the capture with no reviews)
     const openGearsOfWar = async (reviews: number): Promise<void> => {
       const gears = 'https://www.gamertagnation.com/game/gears-of-war/reviews/';
-      setGuideLinks('gameAchievementsGamertagNationGuideUrl', 'Wagon-Keep', [
+      setGuideLinks('gameAchievementsGamertagNationGuideUrl', 'Thor-God-of-Thunder', [
         'https://www.gamertagnation.com/game/gears-of-war/guides/'
       ]);
       const read = readReviewFixture('gamertag-nation-reviews/gears-of-war', gears);
@@ -296,7 +297,7 @@ describe('game/extra-reviews/import-reviews', () => {
         throw new Error('gears-of-war read no reviews');
       }
       handOverImportedReview(gears, { ...read, reviews: read.reviews.slice(0, reviews) });
-      await openReviews('no-reviews', 'Wagon-Keep', { showGamertagNationReviews: true });
+      await openReviews('thor-no-reviews', 'Thor-God-of-Thunder', { showGamertagNationReviews: true });
     };
 
     test("should show them without pagination on a site's only review, which alone has no top bar", async () => {
@@ -340,9 +341,9 @@ describe('game/extra-reviews/import-reviews', () => {
   });
 
   test("should make the review list on a game with no reviews yet, above the site's notice, and take it away again", async () => {
-    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Wagon-Keep', [xboxGuide]);
+    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Thor-God-of-Thunder', [xboxGuide]);
     handOverReviewFixture('xbox-achievements-review/gta-6', xboxReview);
-    await openReviews('no-reviews', 'Wagon-Keep');
+    await openReviews('thor-no-reviews', 'Thor-God-of-Thunder');
 
     await expectAppliesLive(extraReviews.showXboxAchievementsReviews, page);
 
@@ -397,12 +398,12 @@ describe('game/extra-reviews/import-reviews', () => {
   });
 
   test('should say when the site has no review at the linked page, copying nothing', async () => {
-    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Outlast', [
-      'https://www.xboxachievements.com/game/outlast/guide/'
+    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'GForce', [
+      'https://www.xboxachievements.com/game/g-force/guide/'
     ]);
-    handOverImportedReview('https://www.xboxachievements.com/game/outlast/review/', { kind: 'not-found', readAt: 0 });
+    handOverImportedReview('https://www.xboxachievements.com/game/g-force/review/', { kind: 'not-found', readAt: 0 });
 
-    await openReviews('user-review-only', 'Outlast', { showXboxAchievementsReviews: true });
+    await openReviews('g-force-user-review', 'GForce', { showXboxAchievementsReviews: true });
 
     expect(find(`.${styles.extraReviewsVerdict}`).textContent).toBe(
       'XboxAchievements.com has no review at this page. If the game has another address there, change the link below.'
@@ -530,10 +531,11 @@ describe('game/extra-reviews/import-reviews', () => {
 
     // As Extra Guides does: the import running finishes, and the one waiting its turn shows as not imported
     test("should import none of a site's pages waiting their turn once the site is turned off", async () => {
-      const outlast = 'https://www.playstationtrophies.org/game/outlast/review/';
+      const adventureTime =
+        'https://www.playstationtrophies.org/game/adventure-time-explore-the-dungeon-because-i-dont-know/review/';
       setGuideLinks('gameAchievementsPlaystationTrophiesGuideUrl', 'Grand-Theft-Auto-VI', [
         'https://www.playstationtrophies.org/game/grand-theft-auto-6/guide/',
-        'https://www.playstationtrophies.org/game/outlast/guide/'
+        'https://www.playstationtrophies.org/game/adventure-time-explore-the-dungeon-because-i-dont-know/guide/'
       ]);
       openTab();
       openTab();
@@ -560,7 +562,7 @@ describe('game/extra-reviews/import-reviews', () => {
       await vi.waitFor(() => expect(rowStatus()).toEqual(['Review, 100%', 'Import']));
 
       expect(GM_openInTab).toHaveBeenCalledOnce();
-      expect(GM_openInTab).not.toHaveBeenCalledWith(outlast, expect.anything());
+      expect(GM_openInTab).not.toHaveBeenCalledWith(adventureTime, expect.anything());
     });
 
     test("should end the import when the review can't be read back, offering Import again", async () => {
@@ -638,7 +640,7 @@ describe('game/extra-reviews/import-reviews', () => {
       game: 'Grand-Theft-Auto-VI',
       order: ['red news', styles.extraReviews, 'hotthreadlist']
     },
-    { fixture: 'user-review-only', game: 'Outlast', order: [styles.extraReviews, 'hotthreadlist'] }
+    { fixture: 'g-force-user-review', game: 'GForce', order: [styles.extraReviews, 'hotthreadlist'] }
   ])(
     'should go under the Official Site Review where there is one, else at the top of the side column ($fixture)',
     async ({ fixture, game, order }) => {
@@ -673,10 +675,10 @@ describe('game/extra-reviews/import-reviews', () => {
   });
 
   test("should unlink the game's page on the site, for its guides too, and take its copied review away exactly", async () => {
-    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Wagon-Keep', [xboxGuide]);
+    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Thor-God-of-Thunder', [xboxGuide]);
     handOverReviewFixture('xbox-achievements-review/gta-6', xboxReview);
-    setHtml('@ta-x-test-views/game-reviews/no-reviews.html', {
-      url: 'https://www.trueachievements.com/game/Wagon-Keep/reviews'
+    setHtml('@ta-x-test-views/game-reviews/thor-no-reviews.html', {
+      url: 'https://www.trueachievements.com/game/Thor-God-of-Thunder/reviews'
     });
     const holder = find('main .game-review-holder').innerHTML;
     setSettings({ 'game.extraReviews.showXboxAchievementsReviews': true });
@@ -685,7 +687,7 @@ describe('game/extra-reviews/import-reviews', () => {
 
     click(find(guideLinkSelectors.removeLink, find(`.${styles.extraReviews} ${guideLinkSelectors.row}`)));
 
-    expect(getGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Wagon-Keep')).toEqual([]);
+    expect(getGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Thor-God-of-Thunder')).toEqual([]);
     expect(rowStatus()).toEqual([]);
     expect(copied()).toHaveLength(0);
     expect(find('main .game-review-holder').innerHTML).toBe(holder);

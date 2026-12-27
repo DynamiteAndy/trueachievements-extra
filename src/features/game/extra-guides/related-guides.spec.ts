@@ -39,7 +39,7 @@ describe('game/extra-guides/related-guides', () => {
   describe('relatedSection', () => {
     const sideColumn = (heading: string): Document =>
       new DOMParser().parseFromString(
-        readFixture('@ta-x-test-views/achievement-page/related-side-column.html').replace(
+        readFixture('@ta-x-test-views/achievement-page/a-friendship-resurrected.html').replace(
           '<div>Related Achievements and Trophies</div>',
           `<div>${heading}</div>`
         ),
@@ -71,7 +71,7 @@ describe('game/extra-guides/related-guides', () => {
 
   describe('readRelatedRows', () => {
     test('should read the rows that count guides, on every sister site, with the game as the row writes it', () => {
-      const sideColumn = readFixtureDocument('@ta-x-test-views/achievement-page/related-side-column.html');
+      const sideColumn = readFixtureDocument('@ta-x-test-views/achievement-page/a-friendship-resurrected.html');
 
       expect(readRelatedRows(sideColumn, pageUrl)).toEqual([
         { site: 'trueachievements', href: xbox360Url, name: 'Grand Theft Auto V (Xbox 360)', guides: 3 },

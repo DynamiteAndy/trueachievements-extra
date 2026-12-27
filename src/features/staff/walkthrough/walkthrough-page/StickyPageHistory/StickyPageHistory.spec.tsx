@@ -26,7 +26,7 @@ describe('staff/walkthrough/walkthrough-page/StickyPageHistory', () => {
 
   beforeEach(() => {
     stickUnderHeader = vi.spyOn(taxPage, 'stickUnderHeader');
-    setHtml('@ta-x-test-views/staff-walkthrough-page/page-selected.html');
+    setHtml('@ta-x-test-views/staff-walkthrough-page/asdivine-dios-page-selected.html');
     setSettings({ 'staff.walkthrough.walkthroughPage.stickyPageHistory': true });
   });
 

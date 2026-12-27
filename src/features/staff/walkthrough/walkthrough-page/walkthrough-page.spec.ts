@@ -14,7 +14,7 @@ describe('staff/walkthrough/walkthrough-page', () => {
   };
 
   test('should not run if not on the walkthrough page', async () => {
-    setHtml('@ta-x-test-views/staff-walkthrough-page/page-selected.html');
+    setHtml('@ta-x-test-views/staff-walkthrough-page/asdivine-dios-page-selected.html');
     onPage(false);
 
     expect(await walkthroughPage()).toBeUndefined();
@@ -22,7 +22,7 @@ describe('staff/walkthrough/walkthrough-page', () => {
   });
 
   test('should wrap the page history and preview in the container', async () => {
-    setHtml('@ta-x-test-views/staff-walkthrough-page/page-selected.html');
+    setHtml('@ta-x-test-views/staff-walkthrough-page/asdivine-dios-page-selected.html');
     onPage();
 
     onTestFinished(required(await walkthroughPage()));
@@ -49,7 +49,7 @@ describe('staff/walkthrough/walkthrough-page', () => {
   });
 
   test('should not run without the page history', async () => {
-    setHtml('@ta-x-test-views/staff-walkthrough-page/page-selected.html');
+    setHtml('@ta-x-test-views/staff-walkthrough-page/asdivine-dios-page-selected.html');
     onPage();
     vi.spyOn(taxPage, 'waitForElement').mockResolvedValueOnce(null);
 

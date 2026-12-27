@@ -36,16 +36,16 @@ describe('ManageWalkthroughTableLinks', () => {
   const fetchPages = () =>
     fetchPagesByUrl({
       'walkthroughpreview.aspx?walkthroughid=3567': readFixture(
-        '@ta-x-test-views/staff-walkthrough-preview/for-walkthrough-selected.html'
+        '@ta-x-test-views/staff-walkthrough-preview/asdivine-dios.html'
       ),
-      '/game/Asdivine-Dios/achievements': readFixture('@ta-x-test-views/game-achievements/asdivine-dios.html')
+      '/game/Asdivine-Dios/achievements': readFixture(
+        '@ta-x-test-views/game-achievements/asdivine-dios-for-walkthrough.html'
+      )
     });
 
   beforeEach(() => {
     fetchDocumentsThroughMemoizeFetch();
-    setHtml('@ta-x-test-views/staff-manage-walkthrough/walkthrough-selected.html');
-    // The fixture's links are stripped to #: the site's are postbacks carrying the walkthrough id
-    find('#lstWalkthroughIDselectedrow a').setAttribute('href', "javascript:Postback('lstWalkthroughIDE','3567')");
+    setHtml('@ta-x-test-views/staff-manage-walkthrough/asdivine-dios-walkthrough-selected.html');
   });
 
   // The controller has moved its panels, so its effects have run
@@ -70,7 +70,7 @@ describe('ManageWalkthroughTableLinks', () => {
     expect(isAppliedLive(setting)).toBe(true);
 
     await changeSettingLive(setting, true);
-    await vi.waitFor(() => expect(total()).toBe('Total records: 20/4'));
+    await vi.waitFor(() => expect(total()).toBe('Total records: 20/5'));
     expect(links('scrolllstWalkthroughGames')).toEqual(['Asdivine Dios -> /game/Asdivine-Dios']);
     const on = holder().innerHTML;
 
@@ -78,7 +78,7 @@ describe('ManageWalkthroughTableLinks', () => {
     expect(holder().innerHTML).toBe(off);
 
     await changeSettingLive(setting, true);
-    await vi.waitFor(() => expect(total()).toBe('Total records: 20/4'));
+    await vi.waitFor(() => expect(total()).toBe('Total records: 20/5'));
     expect(holder().innerHTML).toBe(on);
 
     root.unmount();
@@ -114,7 +114,7 @@ describe('ManageWalkthroughTableLinks', () => {
       required(first.parentElement).append(copy);
       const totalCell = find('#lstWalkthroughAchievementID .total');
       // As live, the total counts every row the site sent, the copy included (the fixture's list is cut short)
-      totalCell.textContent = 'Total records: 4';
+      totalCell.textContent = 'Total records: 5';
       const totalParent = required(totalCell.parentElement);
       totalCell.remove();
 
@@ -128,19 +128,19 @@ describe('ManageWalkthroughTableLinks', () => {
 
       totalParent.append(totalCell);
 
-      await vi.waitFor(() => expect(totalCell.textContent).toBe('Total records: 3/4'));
+      await vi.waitFor(() => expect(totalCell.textContent).toBe('Total records: 4/5'));
       root.unmount();
-      expect(totalCell.textContent).toBe('Total records: 4');
+      expect(totalCell.textContent).toBe('Total records: 5');
     });
 
     test('should add the achievements the walkthrough is missing, with no page', async () => {
       mountController();
 
-      await vi.waitFor(() => expect(total()).toBe('Total records: 20/4'));
+      await vi.waitFor(() => expect(total()).toBe('Total records: 20/5'));
       const rows = [...document.querySelectorAll('#scrolllstWalkthroughAchievementID tr')];
       const added = rows[rows.length - 1];
       // The row's cells are ManageWalkthroughAchievementRow's own spec
-      expect(rows).toHaveLength(4);
+      expect(rows).toHaveLength(5);
       const link = find<HTMLAnchorElement>('.c1 a.title', added);
       expect(`${link.pathname}${link.hash}`).toBe('/a274848/damage-dealer-achievement');
       expect(find('.c1', added).textContent.trim()).toBe('Damage Dealer');
@@ -200,15 +200,19 @@ describe('ManageWalkthroughTableLinks', () => {
       const gameRow = required(row.closest('tr'));
       required(gameRow.parentElement).append(gameRow.cloneNode(true));
 
-      const preview = readFixtureDocument('@ta-x-test-views/staff-walkthrough-preview/for-walkthrough-selected.html');
+      const preview = readFixtureDocument('@ta-x-test-views/staff-walkthrough-preview/asdivine-dios.html');
       const gameLink = find<HTMLAnchorElement>('.walkthroughsummary .games a.gamelink', preview);
       const otherGame = gameLink.cloneNode(true) as HTMLAnchorElement;
       otherGame.setAttribute('href', '/game/Asdivine-Dios-2');
       gameLink.after(otherGame);
       fetchPagesByUrl({
         'walkthroughpreview.aspx?walkthroughid=3567': preview.documentElement.outerHTML,
-        '/game/Asdivine-Dios/achievements': readFixture('@ta-x-test-views/game-achievements/asdivine-dios.html'),
-        '/game/Asdivine-Dios-2/achievements': readFixture('@ta-x-test-views/game-achievements/asdivine-dios.html')
+        '/game/Asdivine-Dios/achievements': readFixture(
+          '@ta-x-test-views/game-achievements/asdivine-dios-for-walkthrough.html'
+        ),
+        '/game/Asdivine-Dios-2/achievements': readFixture(
+          '@ta-x-test-views/game-achievements/asdivine-dios-for-walkthrough.html'
+        )
       });
 
       mountController();
@@ -230,7 +234,9 @@ describe('ManageWalkthroughTableLinks', () => {
         'walkthroughpreview.aspx?walkthroughid=616': readFixture(
           '@ta-x-test-views/staff-walkthrough-preview/viva-pinata-game-stack.html'
         ),
-        '/game/Viva-Pinata/achievements': readFixture('@ta-x-test-views/game-achievements/viva-pinata.html'),
+        '/game/Viva-Pinata/achievements': readFixture(
+          '@ta-x-test-views/game-achievements/viva-pinata-for-walkthrough.html'
+        ),
         '/game/Viva-Pinata-PC/achievements': readFixture(
           '@ta-x-test-views/game-achievements/viva-pinata-gfwl-for-walkthrough.html'
         )
@@ -265,7 +271,7 @@ describe('ManageWalkthroughTableLinks', () => {
       const before = holder().innerHTML;
 
       const root = mountController();
-      await vi.waitFor(() => expect(total()).toBe('Total records: 20/4'));
+      await vi.waitFor(() => expect(total()).toBe('Total records: 20/5'));
       expect(links('scrolllstWalkthroughGames')).toEqual(['Asdivine Dios -> /game/Asdivine-Dios']);
       root.unmount();
 
@@ -296,7 +302,9 @@ describe('ManageWalkthroughTableLinks', () => {
       // No live walkthrough is known to have one: a second version of Area 86, its page the capture's with ids of its own
       test("should give each of a stack's same-named achievements the other version's of the same place, not add it as missing", async () => {
         answerPagePreviews();
-        const preview = readFixtureDocument('@ta-x-test-views/staff-walkthrough-preview/same-name-achievements.html');
+        const preview = readFixtureDocument(
+          '@ta-x-test-views/staff-walkthrough-preview/area-86-in-progress-whole-page.html'
+        );
         const gameLink = find<HTMLAnchorElement>('.walkthroughsummary .games a.gamelink', preview);
         const otherVersion = gameLink.cloneNode(true) as HTMLAnchorElement;
         otherVersion.setAttribute('href', '/game/Area-86-PC');

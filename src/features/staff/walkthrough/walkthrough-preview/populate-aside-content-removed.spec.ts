@@ -46,9 +46,11 @@ describe('staff/walkthrough/walkthrough-preview/populate-aside-content removing 
   );
 
   describe("a walkthrough the gamer can't open", () => {
-    // The site answers its manage page with the walkthrough list instead of the walkthrough
+    // The site answers its manage page with the walkthrough list instead of the walkthrough, as when none is selected
     const fetchWithoutAccess = () =>
-      fetchPages({ [managePage]: readFixture('@ta-x-test-views/staff-manage-walkthrough/no-access.html') });
+      fetchPages({
+        [managePage]: readFixture('@ta-x-test-views/staff-manage-walkthrough/no-walkthrough-selected.html')
+      });
 
     test('should remove the aside on a page whose remembered walkthrough it can no longer open', async () => {
       await rememberBlud();
