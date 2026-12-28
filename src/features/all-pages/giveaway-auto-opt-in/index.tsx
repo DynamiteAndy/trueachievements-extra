@@ -1,4 +1,4 @@
-import { fetchOk, isChallenged, memoizeFetchExtract } from '@ta-x-fetch';
+import { fetchAskingAgain, fetchOk, isChallenged, memoizeFetchExtract } from '@ta-x-fetch';
 import { durationMs, logger } from '@ta-x-lib';
 import { whenParsed } from '@ta-x-page';
 import { MiscellaneousRegex, parsePostback, postbackBody, signedInGamerId, siteUrl } from '@ta-x-site';
@@ -59,10 +59,27 @@ const readEntry = (page: Document): GiveawayEntry | null => {
   return { argument: postback.argument, body: postbackBody(form, postback).toString() };
 };
 
-// Only the entry is kept, not the giveaway page, so a page loaded later skips parsing it; a visit to the page reads it
-// afresh. Its fetch is fetchOk's, looked up at each call
 const giveawayUrl = `${siteUrl}/win-xbox-games`;
-const fetchEntry = memoizeFetchExtract((url, options) => fetchOk(url, options), readEntry, '#entry');
+
+// The giveaway page. While Cloudflare's check blocks it, it's kept a while as having none to enter, or every page would
+// open a background tab for it or warn about it. Kept before fetchOk opens the tab, as the user can move on before the
+// tab answers; its answer, if it comes, is kept in its place
+const fetchGiveawayPage = async (url: string, options?: RequestInit): Promise<Response> => {
+  const response = await fetchAskingAgain(url, options);
+  if (response.ok) {
+    return response;
+  }
+  if (!isChallenged(response)) {
+    throw response;
+  }
+
+  await fetchEntry.update(url, new Document(), { deleteAfter: { value: 15, period: 'minutes' } });
+  return fetchOk(url, options);
+};
+
+// Only the entry is kept, not the giveaway page, so a page loaded later skips parsing it; a visit to the page reads it
+// afresh
+const fetchEntry = memoizeFetchExtract(fetchGiveawayPage, readEntry, '#entry');
 
 // On the giveaway page itself the script starts while the page is still parsing, so it waits for the giveaway and the
 // form's fields

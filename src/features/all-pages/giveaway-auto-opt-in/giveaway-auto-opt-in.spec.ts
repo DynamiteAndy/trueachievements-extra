@@ -5,11 +5,13 @@ import {
   changeSettingLive,
   emptyMemoizedFetches,
   find,
+  openTab,
   readFixture,
   required,
   setHtml,
   setSettings,
   stillParsing,
+  stubPageFetch,
   tick,
   useFakeTimers
 } from '@ta-x-test';
@@ -45,17 +47,15 @@ describe('giveaway-auto-opt-in', () => {
     return container;
   };
 
-  // The site, through fetchOk: the giveaway page's fetch answered with `fixture`, and an entry post with what `post` is
-  // set to answer
+  // The site: the giveaway page's fetch (`getPage`) answered with `fixture`, and an entry post with what `post` is set
+  // to answer
   const site = (fixture: string) => {
-    const post = vi.fn<typeof taxFetch.fetchOk>();
-    const fetchOk = vi
-      .spyOn(taxFetch, 'fetchOk')
-      .mockImplementation(async (url, options) =>
-        options?.method === 'POST' ? post(url, options) : new Response(page(fixture), { status: 200 })
-      );
+    const getPage = vi
+      .spyOn(taxFetch, 'fetchAskingAgain')
+      .mockImplementation(async () => new Response(page(fixture), { status: 200 }));
+    const post = vi.spyOn(taxFetch, 'fetchOk');
 
-    return { fetchOk, post };
+    return { getPage, post };
   };
 
   // The giveaway page shows a competition not yet entered; entering it answers with the page entered
@@ -102,22 +102,22 @@ describe('giveaway-auto-opt-in', () => {
   ])('should not look for a giveaway, or enter one, $name', async ({ cookie, enabled }) => {
     vi.spyOn(document, 'cookie', 'get').mockReturnValue(cookie);
     setSettings({ 'allPages.giveawayAutoOptIn': enabled });
-    const { fetchOk } = site('active.html');
+    const { getPage } = site('active.html');
 
     await run();
 
-    expect(fetchOk).not.toHaveBeenCalled();
+    expect(getPage).not.toHaveBeenCalled();
   });
 
   test.each([
     { name: 'when there is no giveaway', fixture: 'none.html' },
     { name: 'when the giveaway is already entered', fixture: 'entered.html' }
   ])('should enter nothing $name', async ({ fixture }) => {
-    const { fetchOk, post } = site(fixture);
+    const { getPage, post } = site(fixture);
 
     await run();
 
-    expect(fetchOk).toHaveBeenCalledExactlyOnceWith(giveawayUrl, {});
+    expect(getPage).toHaveBeenCalledExactlyOnceWith(giveawayUrl, {});
     // No entry is posted, and none is kept
     expect(post).not.toHaveBeenCalled();
     expect(cacheSet).toHaveBeenCalledExactlyOnceWith(entryKey, 'null', expect.any(Date));
@@ -126,11 +126,11 @@ describe('giveaway-auto-opt-in', () => {
   // Kept a short while, as an entered giveaway has no countdown to keep it by
   test('should enter a giveaway not yet entered, then keep it as having none to enter, each kept an hour', async () => {
     useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-28T12:00:00Z') });
-    const { fetchOk, post } = activeGiveaway();
+    const { getPage, post } = activeGiveaway();
 
     await run();
 
-    expect(fetchOk).toHaveBeenNthCalledWith(1, giveawayUrl, {});
+    expect(getPage).toHaveBeenCalledExactlyOnceWith(giveawayUrl, {});
     expectEntryPost(post);
     const inAnHour = new Date('2026-11-28T13:00:00Z');
     expect(cacheSet.mock.calls).toEqual([
@@ -142,7 +142,7 @@ describe('giveaway-auto-opt-in', () => {
   // The page is large and only its entry is read, so later page loads read the kept entry, not the page
   test('should fetch and parse the giveaway page once while its entry is kept', async () => {
     realCache();
-    const { fetchOk } = site('none.html');
+    const { getPage } = site('none.html');
     const parse = vi.spyOn(DOMParser.prototype, 'parseFromString');
 
     await run();
@@ -152,8 +152,35 @@ describe('giveaway-auto-opt-in', () => {
     await vi.waitFor(() => expect(get).toHaveBeenCalledWith(entryKey));
     await tick();
 
-    expect(fetchOk).toHaveBeenCalledOnce();
+    expect(getPage).toHaveBeenCalledOnce();
     expect(parse).toHaveBeenCalledOnce();
+  });
+
+  // Every page the user opens looks for the giveaway: with its page blocked, each would open a tab, left open when the
+  // user moves on before it answers
+  test("should keep a giveaway page Cloudflare's check blocks as having none to enter for a while, before opening its tab", async () => {
+    useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'], now: new Date('2026-11-28T12:00:00Z') });
+    stubPageFetch(async () => new Response('', { status: 403, headers: { 'cf-mitigated': 'challenge' } }));
+    openTab();
+
+    onTestFinished(giveawayAutoOptIn());
+    await vi.advanceTimersByTimeAsync(taxFetch.challengeRetryMs);
+    expect(cacheSet).toHaveBeenCalledExactlyOnceWith(entryKey, 'null', new Date('2026-11-28T12:15:01Z'));
+    expect(GM_openInTab).not.toHaveBeenCalled();
+
+    // fetchOk asks again itself before it opens the tab
+    await vi.advanceTimersByTimeAsync(taxFetch.challengeRetryMs);
+    expect(GM_openInTab).toHaveBeenCalledOnce();
+  });
+
+  test('should keep nothing when the giveaway page fails to load for another reason', async () => {
+    stubPageFetch(async () => new Response('', { status: 500 }));
+    vi.spyOn(logger, 'error').mockImplementation(() => {});
+    vi.spyOn(logger, 'warn').mockImplementation(() => {});
+
+    await run();
+
+    expect(cacheSet).not.toHaveBeenCalled();
   });
 
   test('should show a toast linking to the giveaway game once entered', async () => {
@@ -374,13 +401,13 @@ describe('giveaway-auto-opt-in', () => {
     });
 
     test("should enter nothing in another tab, whose menu isn't open (that tab enters on its next page load)", async () => {
-      const { fetchOk } = activeGiveaway();
+      const { getPage } = activeGiveaway();
       await run();
 
       // The change arrives from another tab's menu
       await changeSettingLive(settings.allPages.giveawayAutoOptIn, true);
 
-      expect(fetchOk).not.toHaveBeenCalled();
+      expect(getPage).not.toHaveBeenCalled();
     });
 
     // The page's own markup still shows the giveaway not entered once entered (as on /win-xbox-games itself)
