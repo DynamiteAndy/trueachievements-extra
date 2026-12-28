@@ -1,4 +1,5 @@
-import { find, mountForTest, pressKey, required, setHtml, visibleTabs } from '@ta-x-test';
+import { settings } from '@ta-x-storage';
+import { changeSettingLive, find, mountForTest, pressKey, required, setHtml, visibleTabs } from '@ta-x-test';
 import { hideClass, TabsStyles } from '@ta-x-ui';
 import { act } from 'preact/test-utils';
 
@@ -116,6 +117,31 @@ describe('all-pages/emojis/EmojiPicker', () => {
 
     expect(items('smileysemotion')).toHaveLength(1);
     expect(items('flags')[0]).toBe(flag);
+  });
+
+  test('shows the emojis of the ticked skin tones, following a tick while a tab is open', async () => {
+    const people = [
+      { char: '👍', name: 'thumbs up' },
+      { char: '👍🏻', name: 'thumbs up: light skin tone' },
+      { char: '👪', name: 'family' }
+    ];
+    const picker = mountForTest(
+      <EmojiPicker textareaId="txtQuickReply" groups={[{ group: 'People & Body', emojis: people }]} />,
+      document.body
+    ).element;
+    await act(() => find<HTMLElement>('[aria-controls$="-peoplebody"]', picker).click());
+    const shown = () =>
+      [...required(panelOf(picker, 'peoplebody')).querySelectorAll(':scope > span')].map((item) => item.textContent);
+
+    expect(shown()).toEqual(['👍', '👪']);
+
+    await changeSettingLive(settings.allPages.emojiSkinTones.light, true);
+    expect(shown()).toEqual(['👍', '👍🏻', '👪']);
+
+    await changeSettingLive(settings.allPages.emojiSkinTones.yellow, false);
+    expect(shown()).toEqual(['👍🏻', '👪']);
+    // Still on the tab it was on
+    expect(visibleTabs(picker)).toEqual([panelId('peoplebody')]);
   });
 
   test("hides the site's buttons it stands in for, and gives them back when it goes", async () => {

@@ -16,6 +16,10 @@ import { settingsTabs } from './settings-tabs';
 // Every settings panel (each area's <Area>Settings), checked here in place of a spec each: a new setting adds its row
 // to `menu`, plus one to the tables below if a toggle hides it, it has text under it or it's a dropdown
 
+const skinTones = ['yellow', 'light', 'mediumLight', 'medium', 'mediumDark', 'dark'].map(
+  (tone) => `allPages.emojiSkinTones.${tone}`
+);
+
 // Each tab as the menu shows it with every setting on: each group's title ('' for the rows outside one) and the
 // settings its rows save to, in order
 const menu: Record<string, Record<string, string[]>> = {
@@ -25,6 +29,7 @@ const menu: Record<string, Record<string, string[]>> = {
       'allPages.stickyHeader.remainStuck',
       'allPages.stickyHeader.fitMenus',
       'allPages.emojis',
+      ...skinTones,
       'allPages.oneClickVideos',
       'allPages.giveawayAutoOptIn'
     ],
@@ -133,6 +138,7 @@ const menu: Record<string, Record<string, string[]>> = {
 // The settings whose rows go while a toggle is off, by that toggle; every other setting hides nothing
 const hiddenWhileOff: Record<string, string[]> = {
   'allPages.stickyHeader.enabled': ['allPages.stickyHeader.remainStuck', 'allPages.stickyHeader.fitMenus'],
+  'allPages.emojis': skinTones,
   'forum.threadFilter': ['forum.threadFilterKeywords'],
   'forum.myThreads.overrideForumThreadFilter': ['forum.myThreads.threadFilter', 'forum.myThreads.threadFilterKeywords'],
   'forum.myThreads.threadFilter': ['forum.myThreads.threadFilterKeywords'],

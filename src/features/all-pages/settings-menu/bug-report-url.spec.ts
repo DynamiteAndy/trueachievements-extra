@@ -19,6 +19,7 @@ describe('all-pages/settings-menu/bug-report-url', () => {
     setEveryToggle(false);
     setSettings({
       'allPages.emojis': true,
+      'allPages.emojiSkinTones.dark': true,
       'forum.threadFilter': true,
       'forum.threadFilterKeywords': ['a private word']
     });

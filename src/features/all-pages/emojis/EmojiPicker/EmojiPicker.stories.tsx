@@ -11,6 +11,7 @@ import { useLayoutEffect } from 'preact/hooks';
 import type { Meta, StoryObj } from 'storybook-preact-rsbuild';
 
 import startEmojis from '..';
+import { skinTones } from '../skin-tones';
 import styles from '../styles';
 
 // A page of each kind the picker goes on (bar private messages), its box where the site puts it: the Grand Theft Auto VI
@@ -32,12 +33,23 @@ const tabs = {
   closed: 'Nothing: the panel closed',
   smileys: "The picker's button clicked: open on the site's smileys",
   controller: 'The Controller tab chosen',
-  emojiGroup: 'The first emoji group chosen (its items built when it first opens)'
+  emojiGroup: 'The first emoji group chosen (its items built when it first opens)',
+  people: 'The People & Body tab chosen, whose emojis come in skin tones'
 } as const;
+
+// The skin tones ticked under the setting, by their modifiers
+const ticks = {
+  yellow: [''],
+  light: ['\u{1F3FB}'],
+  both: ['', '\u{1F3FB}'],
+  all: skinTones.map(({ modifier }) => modifier),
+  none: []
+};
 
 interface StoryArgs {
   page: keyof typeof sitePages;
   tab: keyof typeof tabs;
+  tones: keyof typeof ticks;
 }
 
 type Toggle = (button: HTMLElement) => void;
@@ -92,7 +104,7 @@ const open = async (tab: StoryArgs['tab'], stopped: () => boolean) => {
 
   button.click();
 
-  const tabIndex = { smileys: 0, controller: 1, emojiGroup: 2 }[tab];
+  const tabIndex = { smileys: 0, controller: 1, emojiGroup: 2, people: 3 }[tab];
   panel.querySelectorAll<HTMLElement>('[role="tab"]')[tabIndex]?.click();
   // Under a news article's comments, it opens past the page's end
   panel.scrollIntoView({ block: 'nearest' });
@@ -100,7 +112,7 @@ const open = async (tab: StoryArgs['tab'], stopped: () => boolean) => {
 
 // The page with the emojis feature started on it, as it starts on every page, scrolled to its box (under a thread's posts
 // or an achievement's guides), then the tab opened
-const OnPage = ({ page, tab }: StoryArgs) => {
+const OnPage = ({ page, tab }: Omit<StoryArgs, 'tones'>) => {
   useLayoutEffect(() => {
     let stopped = false;
     const putToggleBack = giveToggle();
@@ -122,9 +134,13 @@ const OnPage = ({ page, tab }: StoryArgs) => {
 const meta = {
   title: 'All Pages/Emojis/EmojiPicker',
   parameters: { sitePage: ({ page }: StoryArgs) => sitePages[page] },
-  render: (args: StoryArgs) => <OnPage key={`${args.page}-${args.tab}`} {...args} />,
+  render: ({ page, tab, tones }: StoryArgs) => {
+    const ticked: string[] = ticks[tones];
+    skinTones.forEach(({ modifier, setting }) => (setting.value = ticked.includes(modifier)));
+    return <OnPage key={`${page}-${tab}`} page={page} tab={tab} />;
+  },
   beforeEach: settingsOn(settings.allPages.emojis),
-  args: { page: 'thread', tab: 'closed' } as StoryArgs,
+  args: { page: 'thread', tab: 'closed', tones: 'yellow' } as StoryArgs,
   argTypes: {
     page: choice('Page', 'Page', {
       thread: 'A forum thread, in its quick reply',
@@ -133,6 +149,13 @@ const meta = {
       news: 'A news article, in its quick reply',
       achievement: "An achievement's page, in its comment box",
       addGuide: "An achievement's Add Guide page"
+    }),
+    tones: choice('Settings', 'More Emojis', {
+      yellow: 'Yellow ticked, as it comes',
+      light: 'The light skin tone ticked',
+      both: 'Yellow and the light skin tone ticked',
+      all: 'Every skin tone ticked',
+      none: 'No skin tone ticked'
     }),
     tab: choice('State', whatsDone, tabs)
   }

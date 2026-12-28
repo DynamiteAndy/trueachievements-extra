@@ -35,6 +35,15 @@ export const settings = settingsOf({
       fitMenus: false
     },
     emojis: false,
+    // The skin tones the emoji picker shows
+    emojiSkinTones: {
+      yellow: true,
+      light: false,
+      mediumLight: false,
+      medium: false,
+      mediumDark: false,
+      dark: false
+    },
     oneClickVideos: false,
     giveawayAutoOptIn: false,
     fallbacks: {

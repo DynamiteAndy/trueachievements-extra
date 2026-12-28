@@ -19,8 +19,8 @@ import { SettingsMenu } from './SettingsMenu';
 const views = { settings: null, changelogAndCredits: /^Version/, featureDocumentation: /^Feature Documentation$/ };
 
 // The story's own args: the menu's open state (which the wrench's click toggles), the view it shows, and on the settings
-// the tab, its groups all opened, and every on/off setting on or off (Storybook leaves out an arg whose control is
-// hidden)
+// the tab, its groups all opened, and every on/off setting on or as it comes (Storybook leaves out an arg whose control
+// is hidden)
 interface Args {
   open: boolean;
   view: keyof typeof views;
@@ -108,7 +108,7 @@ const meta = {
   decorators: [
     (Story, { args }) => {
       settingsMenuOpen.value = args.open;
-      switches.forEach((setting) => (setting.value = Boolean(args.settingsOn)));
+      switches.forEach((setting) => (setting.value = args.settingsOn || setting.defaultValue));
       return <Story />;
     }
   ],

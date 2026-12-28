@@ -6,6 +6,7 @@ import { useLayoutEffect, useMemo } from 'preact/hooks';
 
 import type { VNode } from 'preact';
 
+import { inTones, tickedTones } from '../skin-tones';
 import styles from '../styles';
 
 export interface EmojiGroup {
@@ -49,8 +50,10 @@ export const EmojiPicker = ({ textareaId, groups, siteButtons = [] }: EmojiPicke
   );
   const panel = (id: string) => ({ id, tabGroupId: tabs.tabGroupId, visible: tabs.selected === id });
 
-  // Each panel's items, built once (on first open for the emoji groups), so switching tabs only re-renders the tabs and
-  // which panel shows; Preact skips vnodes it has already rendered
+  const tones = tickedTones.value;
+
+  // Each panel's items, built once (on first open for the emoji groups, and again when the ticked skin tones change), so
+  // switching tabs only re-renders the tabs and which panel shows; Preact skips vnodes it has already rendered
   const items = useMemo(() => {
     const insert = (code: string) =>
       inlineOnClick(`InsertAtCursor('${textareaId}','${code}', '${styles.jsEmojiDropdown}'); return false;`);
@@ -71,7 +74,7 @@ export const EmojiPicker = ({ textareaId, groups, siteButtons = [] }: EmojiPicke
         if (!built.has(index)) {
           built.set(
             index,
-            groups[index].emojis.map(({ char, name }) => (
+            inTones(groups[index].emojis, tones).map(({ char, name }) => (
               <span
                 key={name}
                 ref={insert(char)}
@@ -90,7 +93,7 @@ export const EmojiPicker = ({ textareaId, groups, siteButtons = [] }: EmojiPicke
         return built.get(index) ?? [];
       }
     };
-  }, [textareaId, groups]);
+  }, [textareaId, groups, tones]);
 
   return (
     <div class={`${styles.jsEmojis} ${styles.emojis}`}>

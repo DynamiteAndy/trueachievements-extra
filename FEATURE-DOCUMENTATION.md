@@ -14,6 +14,8 @@ Keeps the header at the top of the page, hiding it as you scroll down and showin
 
 Adds unicode emojis to the site's own, in forum replies and quick replies, direct messages, news quick replies, a solution's add-comment page and an achievement's comment box.
 
+The thumbs under it choose the skin tones the picker shows: tick a tone to add its emojis, starting with yellow. An emoji of two people in different tones shows once both tones are ticked, and one that comes in no skin tone (a face, a flag) always shows, so with none ticked those are all that's left.
+
 ### Play Videos With One Click
 
 Plays the site's YouTube videos (in solutions, walkthroughs, reviews and news articles) on the first click. Without it, the first click may only load the player, which then waits for a second. It also stops the browser taking a video away as an advert ("Ad removed"), which can happen when the site shows you adverts. YouTube doesn't count videos that start by themselves as views, so one played this way may not count for its owner. Videos in the guides and reviews the script adds always start on the first click.

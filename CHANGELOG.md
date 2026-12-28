@@ -35,6 +35,7 @@
 - Added Show Walkthrough Information remembering a walkthrough's thread when you visit the walkthrough, so the thread shows it straight away,
 - Added Fit Menus To Window to Sticky Header, adding columns to the header's menus when they're too tall for the window, up to three, narrowing them to what their links need to fit more, and scrolling the menu when even that isn't enough,
 - Added a Controller tab to the emoji picker with the site's controller buttons, in place of the site's own controller button,
+- Added a choice of skin tones under More Emojis: the emoji picker shows the emojis of the tones you tick, yellow alone to start with, rather than every tone of each,
 - Updated the settings menu to use tabs instead of dropdown sections,
 - Added Remove Multiple Games to your game collection's Multi game view, removing the selected games you haven't started from your collection in one go, with a toast showing each game as it goes and then how many were removed, with any that couldn't be removed ticked again to retry,
 - Updated most settings, Sticky Header, Stick Page History To The Left, Move Buttons To The Left and Improved Image Selector included, to apply straight away, without reloading the page; turning one off puts the page back as it was,

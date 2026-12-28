@@ -6,6 +6,7 @@ import emojiJson from 'emoji.json';
 
 import { ensureDropdownButtonPanelToggle } from './dropdown-toggle';
 import { EmojiPicker, type EmojiGroup } from './EmojiPicker';
+import { skinTones } from './skin-tones';
 import styles from './styles';
 
 const { emojis: setting } = settings.allPages;
@@ -81,7 +82,8 @@ const addPickers = async (containers: HTMLElement[], pickers: (() => void)[], ab
 // stays once added: it only defines the site's own function where the page lacks it. Returns the stop
 export default (): (() => void) =>
   whileSetting(
-    [setting],
+    // The pickers follow the tones themselves
+    [setting, ...skinTones.map((tone) => tone.setting)],
     () => setting.value,
     async (aborted) => {
       // The boxes in the page's own markup, once it's parsed; from then on, the ones added later (e.g. a comment's

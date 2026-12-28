@@ -1,9 +1,11 @@
 import { settings } from '@ta-x-storage';
-import { CheckboxSetting } from '@ta-x-ui';
+import { ToggleGroup } from '@ta-x-ui';
 
-// The emoji picker's setting in the settings menu
-export const EmojisSettings = () => {
-  const allPages = settings.allPages;
+import { SkinTones } from '../SkinTones';
 
-  return <CheckboxSetting label="More Emojis" setting={allPages.emojis} />;
-};
+// The emoji picker's settings in the settings menu
+export const EmojisSettings = () => (
+  <ToggleGroup label="More Emojis" setting={settings.allPages.emojis}>
+    <SkinTones />
+  </ToggleGroup>
+);

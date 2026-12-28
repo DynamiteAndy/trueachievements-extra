@@ -1,6 +1,6 @@
 import { faFaceSmile } from '@fortawesome/free-regular-svg-icons/faFaceSmile';
 import { mutationObserver, pageScript } from '@ta-x-page';
-import { settings } from '@ta-x-storage';
+import { isAppliedLive, settings } from '@ta-x-storage';
 import {
   changeSettingLive,
   expectAppliesLive,
@@ -141,6 +141,20 @@ describe('emojis', () => {
 
       // On again is a new picker, with tab ids of its own
       await expectAppliesLive(settings.allPages.emojis, () => withoutUniqueIds(document.body.innerHTML));
+    });
+
+    test('should apply the skin tones live, in the picker already there', async () => {
+      setSettings({ 'allPages.emojis': true });
+      await run();
+      await addReplyBox();
+      const [picker] = pickers();
+      const { yellow, dark } = settings.allPages.emojiSkinTones;
+
+      expect([yellow, dark].map(isAppliedLive)).toEqual([true, true]);
+
+      await changeSettingLive(dark, true);
+
+      expect(pickers()).toEqual([picker]);
     });
 
     test('should take out the pickers of boxes added later too, and stop watching for new ones', async () => {
