@@ -1,7 +1,7 @@
-import { addClasses, moveInto } from '@ta-x-page';
+import { addClasses, moveInto, whenParsed } from '@ta-x-page';
 import { applyLive, settings } from '@ta-x-storage';
 import { createPortal } from 'preact';
-import { useLayoutEffect, useMemo, useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 
 import { useElement } from '../../shared';
 import { StickyPageHistory } from '../StickyPageHistory';
@@ -33,6 +33,7 @@ export const WalkthroughPage = ({ pageVersions }: WalkthroughPageProps) => {
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   // Set once the page history is in the container, which the sticky page history sticks within
   const [ready, setReady] = useState(false);
+  const [needsTeamButton, setNeedsTeamButton] = useState(false);
   const preview = useElement('#chWalkthroughPagePreview', document.documentElement);
   const historyButtons = useElement('.content .buttons', pageVersions);
   const previewButtons = useElement(editButtons, container, options.moveButtonsToLeft);
@@ -88,13 +89,13 @@ export const WalkthroughPage = ({ pageVersions }: WalkthroughPageProps) => {
     [lockNotice, options.highlightPageLocked]
   );
 
-  // The walkthrough's owner already gets the site's own Back to management button. Checked once, when the history's
-  // buttons are found, before ours renders there (ours has the same id, so checking again would find our own)
-  const siteHasTeamButton = useMemo(
-    () => historyButtons !== null && document.querySelector('#btnBackToWalkthrough') !== null,
-    [historyButtons]
-  );
-  const teamButtonTarget = options.walkthroughTeamButton && !siteHasTeamButton ? historyButtons : null;
+  // The walkthrough's owner already gets the site's own Back to management button. Checked once, when the page is parsed
+  // (the button can arrive after the row it's in), and ours renders only then: it has the same id, so checking again
+  // would find our own
+  useLayoutEffect(() => {
+    void whenParsed().then(() => setNeedsTeamButton(document.querySelector('#btnBackToWalkthrough') === null));
+  }, []);
+  const teamButtonTarget = options.walkthroughTeamButton && needsTeamButton ? historyButtons : null;
 
   return (
     <>

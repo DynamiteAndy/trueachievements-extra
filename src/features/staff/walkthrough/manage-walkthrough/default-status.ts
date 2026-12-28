@@ -1,4 +1,4 @@
-import { triggerEvent, waitForElement } from '@ta-x-page';
+import { triggerEvent, waitForElement, whenParsed } from '@ta-x-page';
 import { StaffRegex } from '@ta-x-site';
 import { settings } from '@ta-x-storage';
 
@@ -13,6 +13,8 @@ export const changeToDefaultStatus = async (): Promise<boolean> => {
     return false;
   }
 
+  // The option the site has selected can arrive after the filter itself
+  await whenParsed();
   const status = await waitForElement<HTMLSelectElement>('#ddlStatusFilter');
   if (!status) {
     return false;

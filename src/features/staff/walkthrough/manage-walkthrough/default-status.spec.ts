@@ -1,6 +1,6 @@
 import * as taxPage from '@ta-x-page';
 import { StaffRegex } from '@ta-x-site';
-import { find, required, setHtml, setSettings } from '@ta-x-test';
+import { find, required, setHtml, setSettings, stillParsing, tick } from '@ta-x-test';
 
 import type { MockInstance } from 'vitest';
 
@@ -41,6 +41,22 @@ describe('staff/walkthrough/manage-walkthrough/default-status', () => {
     await expect(changeToDefaultStatus()).resolves.toBe(false);
 
     expect(status().value).toBe('Published');
+    expect(trigger).not.toHaveBeenCalled();
+  });
+
+  test('should leave a status the site has selected whose option is parsed after the filter', async () => {
+    enable('In progress');
+    const selected = find('[value="Published"]', status());
+    selected.setAttribute('selected', '');
+    selected.remove();
+    const finishParsing = stillParsing();
+
+    const changing = changeToDefaultStatus();
+    await tick();
+    status().append(selected);
+    finishParsing();
+
+    await expect(changing).resolves.toBe(false);
     expect(trigger).not.toHaveBeenCalled();
   });
 

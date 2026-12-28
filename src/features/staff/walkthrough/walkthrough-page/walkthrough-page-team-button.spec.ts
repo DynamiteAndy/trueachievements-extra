@@ -8,6 +8,7 @@ import {
   required,
   setHtml,
   setSettings,
+  stillParsing,
   tick
 } from '@ta-x-test';
 
@@ -21,8 +22,8 @@ describe('staff/walkthrough/walkthrough-page team button', () => {
   const teamButton = (): HTMLAnchorElement | null =>
     document.querySelector('a[href="javascript:Postback(\'btnBackToWalkthrough_click\')"]');
 
-  // The button renders with the container, from the history's buttons as they are then (or once they turn up), so
-  // a tick after the container shows, it's there or it isn't
+  // On a parsed page the button renders with the container, from the history's buttons as they are then (or once they
+  // turn up), so a tick after the container shows, it's there or it isn't
   const run = async (enabled: boolean): Promise<void> => {
     setSettings({ 'staff.walkthrough.walkthroughPage.walkthroughTeamButton': enabled });
     vi.spyOn(StaffRegex.Walkthroughs.Test, 'walkthroughPageUrl').mockReturnValue(true);
@@ -74,6 +75,22 @@ describe('staff/walkthrough/walkthrough-page team button', () => {
       expect(teamButton()).toBeNull();
       expect(document.querySelectorAll('#btnBackToWalkthrough')).toHaveLength(1);
       expect([...historyButtons().children].map(({ id }) => id)).toEqual(['btnBackToWalkthrough']);
+    });
+
+    test("should not add the button when the site's own is parsed after the row it's in", async () => {
+      const row = historyButtons();
+      const siteButton = find('#btnBackToWalkthrough');
+      siteButton.remove();
+      const finishParsing = stillParsing();
+
+      await run(true);
+      await tick();
+      row.append(siteButton);
+      finishParsing();
+      await tick();
+
+      expect(teamButton()).toBeNull();
+      expect([...row.children]).toEqual([siteButton]);
     });
 
     test("should still leave it out turned on live, the site's own being there", async () => {
