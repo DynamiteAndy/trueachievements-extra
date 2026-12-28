@@ -5,6 +5,9 @@ import type { RefObject } from 'preact';
 
 import styles from '../styles';
 
+// A mouse this long without a move had stopped before it was let go, so the bar stays where it was put
+const stoppedMs = 50;
+
 // Lets a tab bar wider than its container be dragged sideways with the mouse, carrying on with a little momentum when
 // let go (the tabs CSS hides the bar's scrollbar)
 export const useDragScroll = (ref: RefObject<HTMLElement | null>): void => {
@@ -18,6 +21,7 @@ export const useDragScroll = (ref: RefObject<HTMLElement | null>): void => {
     let startX = 0;
     let scrollLeft = 0;
     let velocity = 0;
+    let movedAt = 0;
     let momentum = 0;
 
     const stopMomentum = () => cancelAnimationFrame(momentum);
@@ -37,24 +41,25 @@ export const useDragScroll = (ref: RefObject<HTMLElement | null>): void => {
       const previous = container.scrollLeft;
       container.scrollLeft = scrollLeft - (event.pageX - startX) * 3;
       velocity = container.scrollLeft - previous;
+      movedAt = event.timeStamp;
     };
 
     let giveScrollClassBack = (): void => undefined;
 
-    const release = (withMomentum: boolean) => () => {
+    const release = () => {
       giveScrollClassBack();
       container.removeEventListener('mousemove', move);
       container.removeEventListener('mouseup', onMouseUp);
-      container.removeEventListener('mouseleave', onMouseLeave);
-      container.removeEventListener('wheel', stopMomentum);
+      container.removeEventListener('mouseleave', release);
+    };
 
-      if (withMomentum) {
-        stopMomentum();
+    const onMouseUp = (event: MouseEvent) => {
+      release();
+
+      if (event.timeStamp - movedAt < stoppedMs) {
         momentum = requestAnimationFrame(glide);
       }
     };
-    const onMouseUp = release(true);
-    const onMouseLeave = release(false);
 
     const press = (event: MouseEvent) => {
       // The left button only: where a right press opens the context menu, the menu takes its release, which would
@@ -68,18 +73,22 @@ export const useDragScroll = (ref: RefObject<HTMLElement | null>): void => {
       startX = event.pageX;
       scrollLeft = container.scrollLeft;
       stopMomentum();
+      // The last drag's speed, or letting go without a move would set the bar off again
+      velocity = 0;
 
       container.addEventListener('mousemove', move);
       container.addEventListener('mouseup', onMouseUp);
-      container.addEventListener('mouseleave', onMouseLeave);
-      container.addEventListener('wheel', stopMomentum);
+      container.addEventListener('mouseleave', release);
     };
 
     container.addEventListener('mousedown', press);
+    // Not passive: the page would scroll the bar from under the pointer before the event reached it
+    container.addEventListener('wheel', stopMomentum);
 
     return () => {
       container.removeEventListener('mousedown', press);
-      onMouseLeave();
+      container.removeEventListener('wheel', stopMomentum);
+      release();
       stopMomentum();
     };
   }, [ref]);

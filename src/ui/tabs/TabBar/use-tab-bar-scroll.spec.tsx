@@ -1,4 +1,4 @@
-import { find, mountInPage, stubResizeObserver } from '@ta-x-test';
+import { find, mountInPage, stubResizeObserver, useFakeTimers } from '@ta-x-test';
 import { useRef } from 'preact/hooks';
 import { act } from 'preact/test-utils';
 
@@ -62,6 +62,83 @@ describe('useDragScroll', () => {
 
     expect(bar).toHaveExactClasses([styles.tabsLinkContainer]);
     expect(bar.scrollLeft).toBe(30);
+  });
+
+  describe('gliding on when let go', () => {
+    let bar: HTMLElement;
+    // Each event at the clock's time, as a real one: a mouse moves about once a frame
+    const mouse = (type: string, pageX: number): void => {
+      vi.advanceTimersToNextFrame();
+      bar.dispatchEvent(Object.assign(new MouseEvent(type, { bubbles: true, cancelable: true }), { pageX }));
+    };
+    const drag = (): void => {
+      mouse('mousedown', 100);
+      mouse('mousemove', 95);
+      mouse('mousemove', 90);
+    };
+    // How far the bar goes by itself in a while
+    const slide = (): number => {
+      const from = bar.scrollLeft;
+      vi.advanceTimersByTime(3000);
+      return bar.scrollLeft - from;
+    };
+
+    beforeEach(() => {
+      useFakeTimers({ toFake: ['setTimeout', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+      bar = find<HTMLElement>(`.${styles.tabsLinkContainer}`);
+    });
+
+    test('should slide on at the speed of the drag, slowing to a stop', () => {
+      drag();
+      mouse('mouseup', 90);
+      const steps = Array.from({ length: 3 }, () => {
+        const from = bar.scrollLeft;
+        vi.advanceTimersToNextFrame();
+        return bar.scrollLeft - from;
+      });
+
+      expect(steps.map((step) => step.toFixed(2))).toEqual(['15.00', '14.25', '13.54']);
+      expect(slide()).toBeGreaterThan(0);
+      expect(slide()).toBe(0);
+    });
+
+    test('should stay where it is when the mouse had stopped before it was let go', () => {
+      drag();
+      vi.advanceTimersByTime(200);
+      mouse('mouseup', 90);
+
+      expect(slide()).toBe(0);
+    });
+
+    test('should stop at a press, and stay when that is let go without a drag', () => {
+      drag();
+      mouse('mouseup', 90);
+      vi.advanceTimersToNextFrame();
+      mouse('mousedown', 90);
+      const pressedAt = bar.scrollLeft;
+      mouse('mouseup', 90);
+
+      expect(slide()).toBe(0);
+      expect(bar.scrollLeft).toBe(pressedAt);
+    });
+
+    test('should stop at the wheel', () => {
+      drag();
+      mouse('mouseup', 90);
+      vi.advanceTimersToNextFrame();
+      bar.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true }));
+
+      expect(slide()).toBe(0);
+    });
+
+    test('should stay when a tab is clicked just after a drag that left the bar', () => {
+      drag();
+      mouse('mouseleave', 90);
+      mouse('mousedown', 50);
+      mouse('mouseup', 50);
+
+      expect(slide()).toBe(0);
+    });
   });
 });
 

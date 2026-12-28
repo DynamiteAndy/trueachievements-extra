@@ -115,6 +115,7 @@
 - Fixed Auto Select First Walkthrough sometimes picking the first walkthrough of the whole list rather than of your Default Status's list,
 - Fixed Improved Image Selector staying open when you clicked an icon, such as the settings menu's wrench,
 - Fixed the tab bars (the settings menu, the emoji picker and Extra Guides) scrolling when dragged with the right or middle mouse button,
+- Fixed the emoji picker's tabs sliding on by themselves when you click them after a drag, or hold the mouse still before letting go, and not stopping when you turn the mouse wheel over them,
 - Fixed Show Walkthrough Information following a thread's link to another site,
 - Fixed the manage walkthrough page's side panels sitting below the others, and its extra buttons having no spacing,
 - Fixed secret achievements the site hides from you not showing their imported guide, and their guide section loading 10 seconds late,
