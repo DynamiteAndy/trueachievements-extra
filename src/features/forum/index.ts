@@ -7,7 +7,7 @@ import viewThread from './view-thread';
 
 // For the games forum, which filters its threads the same way and shows the same filter's settings
 export { filterThreadsWhileOn, ThreadFilterSettings } from './shared';
-export { carryOverOwnerProgressUrls, ownerProgressUrls } from './view-thread';
+export { ownerProgressUrls } from './view-thread';
 
 // Its tab in the settings menu (features/settings-tabs.tsx)
 export { ForumSettings } from './ForumSettings';

@@ -1,13 +1,10 @@
 // Upkeep of what the script stores, started with the features rather than after them (src/index.ts): the storage
 // migrations, the daily sweep of expired data and unlinked guide and review pages, refreshing the cached copy of the
-// page the user is on, the guides and reviews handed over from the guide sites, pages a background tab handed back to
-// a tab that had closed, and carrying the two lists once kept in Tampermonkey storage over to IndexedDB. Only the
-// refresh needs the page. Forgetting the last gamer's pages runs before the rest of start-up, and only when the
-// signed-in gamer has changed.
+// page the user is on, the guides and reviews handed over from the guide sites, and pages a background tab handed back
+// to a tab that had closed. Only the refresh needs the page. Forgetting the last gamer's pages runs before the rest of
+// start-up, and only when the signed-in gamer has changed.
 
 import {
-  carryOverOwnerProgressUrls,
-  carryOverPreviewPageWalkthroughs,
   forgetGiveawayTries,
   forgetUnlinkedGuidePages,
   forgetUnlinkedReviewPages,
@@ -128,8 +125,6 @@ export const maintenance = async (): Promise<void> => {
     { name: 'maintenance:refresh-visited-page', task: refreshVisitedPage },
     { name: 'maintenance:handed-over-guides', task: takeAllHandedOverGuides },
     { name: 'maintenance:handed-over-reviews', task: takeAllHandedOverReviews },
-    { name: 'maintenance:sweep-tab-fetches', task: sweepTabFetches },
-    { name: 'maintenance:carry-over-owner-progress-urls', task: carryOverOwnerProgressUrls },
-    { name: 'maintenance:carry-over-preview-pages', task: carryOverPreviewPageWalkthroughs }
+    { name: 'maintenance:sweep-tab-fetches', task: sweepTabFetches }
   ]);
 };

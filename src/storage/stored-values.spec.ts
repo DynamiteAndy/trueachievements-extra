@@ -39,17 +39,6 @@ const declared: { key: string; prefix?: true; owner: string; holds: string }[] =
     holds: "each game's sister site achievement pages (Related Achievements and Trophies) the user imported guides from"
   },
   {
-    key: 'walkthroughOwnerProgressUrl',
-    owner: 'features/forum/view-thread/show-owner-progress/owner-progress-urls.ts',
-    holds:
-      "each walkthrough thread's walkthrough page, as kept in Tampermonkey storage, until it's carried over to IndexedDB"
-  },
-  {
-    key: 'previewWalkthroughId',
-    owner: 'features/staff/walkthrough/walkthrough-preview/preview-page-walkthroughs.ts',
-    holds: "each walkthrough's page ids, as kept in Tampermonkey storage, until they're carried over to IndexedDB"
-  },
-  {
     key: 'giveawayAutoOptInTried',
     owner: 'features/all-pages/giveaway-auto-opt-in/index.tsx',
     holds: 'the giveaway last posted, so it is posted at most once'
@@ -85,27 +74,25 @@ const declared: { key: string; prefix?: true; owner: string; holds: string }[] =
   { key: storageVersionKey, owner: 'storage/migrations.ts', holds: 'the version of the last migration run' }
 ];
 
-// The Tampermonkey storage calls; any file making one must own a declared value (or be setting.ts, stored.ts,
-// carry-over.ts or handed-over-pages.ts, which setting(), stored(), carryOverToIndexedDb() and handedOverPages() calls
-// go through: the files calling those name their keys, which are checked below wherever they are)
+// The Tampermonkey storage calls; any file making one must own a declared value (or be setting.ts, stored.ts or
+// handed-over-pages.ts, which setting(), stored() and handedOverPages() calls go through: the files calling those name
+// their keys, which are checked below wherever they are)
 const storageCall = /\bGM_(?:getValue|setValue|deleteValue|listValues|addValueChangeListener)\b/;
-// A call that names a key for one of those to store under: stored('…'), a carry-over's legacyKey = '…', or a
-// handedOverPages({ prefix: '…' })
-const keyNamingCall = /\b(?:stored(?:<[^>]*>)?\(|legacyKey =|handedOverPages(?:<[^>]*>)?\()/;
+// A call that names a key for one of those to store under: stored('…') or handedOverPages({ prefix: '…' })
+const keyNamingCall = /\b(?:stored(?:<[^>]*>)?\(|handedOverPages(?:<[^>]*>)?\()/;
 const storageFiles = [
   'storage/setting.ts',
   'storage/stored.ts',
-  'storage/carry-over.ts',
   'features/game/shared/guide-sites/handed-over-pages.ts',
   ...new Set(declared.map(({ owner }) => owner))
 ];
 
-// Every string passed as a key, directly or through stored(), every legacy key a carry-over names, and every prefix a
-// hand-over stores under (only handedOverPages()'s: other options are named prefix too, such as hideRow's)
+// Every string passed as a key, directly or through stored(), and every prefix a hand-over stores under (only
+// handedOverPages()'s: other options are named prefix too, such as hideRow's)
 const literalKeys = (source: string): string[] =>
   [
     ...source.matchAll(
-      /\b(?:(?:GM_(?:getValue|setValue|deleteValue)|stored(?:<[^>]*>)?|legacyKey =)\s*\(?|handedOverPages(?:<[^>]*>)?\(\{\s*prefix:)\s*'([^']*)'/g
+      /\b(?:(?:GM_(?:getValue|setValue|deleteValue)|stored(?:<[^>]*>)?)\s*\(?|handedOverPages(?:<[^>]*>)?\(\{\s*prefix:)\s*'([^']*)'/g
     )
   ].map(([, key]) => key);
 
@@ -164,8 +151,8 @@ describe('stored values', () => {
   });
 
   // A key a file reads or writes without declaring it fails here: declare it above, or add a migration if it's old.
-  // Every file storing anything is read: those making the calls, and those naming a key for stored(), a carry-over or
-  // a hand-over to store under, wherever they are
+  // Every file storing anything is read: those making the calls, and those naming a key for stored() or a hand-over to
+  // store under, wherever they are
   test.each(keyFiles.filter((file) => file !== 'storage/migrations.ts'))('every key %s names is declared', (file) => {
     const keys = declared.map(({ key }) => key);
 
@@ -184,7 +171,6 @@ describe('stored values', () => {
   test.each([
     { source: "stored('walkthroughOwnerProgressUrl', {})", keys: ['walkthroughOwnerProgressUrl'] },
     { source: "stored<string[]>('a', [])", keys: ['a'] },
-    { source: "const legacyKey = 'b';", keys: ['b'] },
     { source: "GM_setValue('c', 1)", keys: ['c'] },
     { source: "handedOverPages<ImportedNews>({\n  prefix: 'importedNews:',\n  store: news", keys: ['importedNews:'] },
     // Another option named prefix, as hideRow's, stores nothing

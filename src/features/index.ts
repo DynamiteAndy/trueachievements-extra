@@ -15,5 +15,5 @@ export {
   takeAllHandedOverGuides,
   takeAllHandedOverReviews
 } from './game';
-export { carryOverOwnerProgressUrls, ownerProgressUrls } from './forum';
-export { carryOverPreviewPageWalkthroughs, previewPageWalkthroughs, updateAchievementsCopy } from './staff/walkthrough';
+export { ownerProgressUrls } from './forum';
+export { previewPageWalkthroughs, updateAchievementsCopy } from './staff/walkthrough';

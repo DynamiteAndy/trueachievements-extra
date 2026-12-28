@@ -4,8 +4,8 @@ import { ForumRegex, GamesRegex } from '@ta-x-site';
 import showOwnerProgress from './show-owner-progress';
 import rememberWalkthroughThread from './show-owner-progress/remember-walkthrough-thread';
 
-// For the maintenance task (src/maintenance.ts), which carries the list over and sweeps it
-export { carryOverOwnerProgressUrls, ownerProgressUrls } from './show-owner-progress/owner-progress-urls';
+// For the maintenance task (src/maintenance.ts), which sweeps the list
+export { ownerProgressUrls } from './show-owner-progress/owner-progress-urls';
 
 // On a forum thread, show owner progress checks it's in the walkthrough forum; on a game's walkthrough, it remembers
 // the walkthrough for its thread

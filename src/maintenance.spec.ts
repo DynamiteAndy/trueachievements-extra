@@ -26,7 +26,7 @@ describe('maintenance', () => {
 
     const running = maintenance();
 
-    expect(GM_getValue(storageVersionKey)).toBe(migrations.length);
+    expect(GM_getValue(storageVersionKey)).toBe(migrations.at(-1)?.version);
     expect(GM_listValues()).not.toContain('memoized');
 
     return running;
@@ -70,24 +70,6 @@ describe('maintenance', () => {
     await maintenance();
 
     expect(GM_getValue(handedBack)).toBeUndefined();
-  });
-
-  test('carries the two lists kept in Tampermonkey storage before over to IndexedDB', async () => {
-    GM_setValue('walkthroughOwnerProgressUrl', JSON.stringify([['387144', '/game/Mirrors-Edge/walkthrough']]));
-    GM_setValue('previewWalkthroughId', JSON.stringify([['3567', ['22622', '22623']]]));
-
-    await maintenance();
-
-    expect(
-      await Promise.all([
-        ownerProgressUrls.get('387144'),
-        previewPageWalkthroughs.get('22622'),
-        previewPageWalkthroughs.get('22623')
-      ])
-    ).toEqual(['/game/Mirrors-Edge/walkthrough', '3567', '3567']);
-    expect(
-      GM_listValues().filter((key) => ['walkthroughOwnerProgressUrl', 'previewWalkthroughId'].includes(key))
-    ).toEqual([]);
   });
 
   describe('sweepExpired', () => {

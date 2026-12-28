@@ -9,8 +9,8 @@ import { hideAside } from './hide-aside';
 import { populateAsideContent } from './populate-aside-content';
 import { changesWalkthrough, recordPostbackCommands, takePostbackCommand } from './postback-command';
 
-// For the maintenance task (src/maintenance.ts), which carries the list over and sweeps it
-export { carryOverPreviewPageWalkthroughs, previewPageWalkthroughs } from './preview-page-walkthroughs';
+// For the maintenance task (src/maintenance.ts), which sweeps the list
+export { previewPageWalkthroughs } from './preview-page-walkthroughs';
 
 const { walkthroughPreview } = settings.staff.walkthrough;
 

@@ -209,6 +209,7 @@ The stories and measurements taken out of comments and specs (2026-11-23 and 202
 
 - **`whileSetting` logs a failing `apply` rather than throwing,** as `allConcurrently` logged a failed feature before features applied live; thrown, a setting's write from another tab was left unsaved in this one.
 - **Stored values:** migration 1's keys were deleted on every page until migrations came (2026-11-20). Owner progress URLs moved from the Tampermonkey key `walkthroughOwnerProgressUrl` to IndexedDB on 2026-11-21; the two `stored-values.spec.ts` entries carried over that way stayed in Tampermonkey storage until then.
+- **4.0.0's clean slate** (2026-12-28, the maintainer: "keep the guide links, wipe everything else"): one migration, numbered 7 so a development copy already at 7 skips it, replaced the seven written since 3.1.2, none of which had reached a release. The seven carried settings over wrongly where a group's switch had been off (the switches are gone), and the carry-over of the two Tampermonkey lists went with them. No message tells upgraders (the maintainer's no): the release notes do.
 - **`sweptKey`** was `ta-x:fetch-cache-swept`, named from when the sweep covered only the fetch cache; the maintainer renamed it `ta-x:expired-data-swept` on 2026-11-24, costing each site one extra sweep. The old key is left in each site's localStorage (a timestamp, nothing reads it).
 
 ### `ui/`

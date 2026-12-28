@@ -8,8 +8,8 @@ import styles from './styles';
 import walkthroughPage from './walkthrough-page';
 import walkthroughPreview from './walkthrough-preview';
 
-// For the maintenance task (src/maintenance.ts): the list it carries over and sweeps, and the copy a visit updates
-export { carryOverPreviewPageWalkthroughs, previewPageWalkthroughs } from './walkthrough-preview';
+// For the maintenance task (src/maintenance.ts): the list it sweeps, and the copy a visit updates
+export { previewPageWalkthroughs } from './walkthrough-preview';
 export { updateAchievementsCopy } from './shared';
 
 // Its tab in the settings menu (features/settings-tabs.tsx)

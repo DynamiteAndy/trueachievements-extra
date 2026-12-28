@@ -6,4 +6,3 @@ export * from './stored';
 export * from './stored-json';
 export * from './migrations';
 export * from './indexed-db';
-export * from './carry-over';
