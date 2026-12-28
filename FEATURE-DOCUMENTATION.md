@@ -46,7 +46,7 @@ Gives My Threads its own Hide Threads By Keyword.
 
 ### Show Walkthrough Information
 
-Shows a walkthrough thread's walkthrough in the side column: the gamers involved and its thanks once published. If the walkthrough can't be found, or isn't published yet, it asks for its link (its full address or one starting `/game/…`).
+Shows a walkthrough thread's walkthrough in the side column: the gamers involved and its thanks once published. If the walkthrough can't be found, or isn't published yet, it asks for its link (to any of its pages, as its full address or one starting `/game/…`).
 
 A "Linked walkthrough" line shows which walkthrough it's linked to, with a pencil to change it. Visiting a walkthrough's own page also links its thread.
 

@@ -9,8 +9,9 @@ import type { OwnerProgress } from './ShowOwnerProgress';
 import type { WalkthroughEditorRow } from './WalkthroughEditors';
 
 // Walkthrough links are /game/<name>/walkthrough now, but older posts link to /<name>-walkthrough.htm, which redirects
-// there, so follow those to the walkthrough's current address. A typed link may be a path, read against the page, and
-// must lead into this site, as the checks read the path alone
+// there, so follow those to the walkthrough's current address. A link to one of its pages (/walkthrough/2) gives its hub,
+// the only one listing its gamers. A typed link may be a path, read against the page, and must lead into this site, as
+// the checks read the path alone
 export const resolveWalkthroughUrl = async (url: string): Promise<string | null> => {
   const { href, pathname } = new URL(url, window.location.href);
   if (!onThisSite(href)) {
@@ -18,7 +19,7 @@ export const resolveWalkthroughUrl = async (url: string): Promise<string | null>
   }
 
   if (GamesRegex.Test.walkthroughUrl(href)) {
-    return href;
+    return walkthroughHub(href);
   }
 
   if (!/-walkthrough\.htm$/i.test(pathname)) {
@@ -60,12 +61,7 @@ export const findThreadsOwnerProgress = async (): Promise<Found | null> => {
         continue;
       }
 
-      // A walkthrough's own link (a page of it too, /walkthrough/2) as it is; any other link into a game (its hub, its
-      // /achievements…) to that game's walkthrough
-      if (GamesRegex.Test.walkthroughUrl(anchor.href)) {
-        url = anchor.href;
-        break;
-      }
+      // Any link into a game (its hub, its /achievements, a page of its walkthrough…) to that game's walkthrough
       if (GamesRegex.Test.gameUrl(anchor.href) && GamesRegex.Extract.gameName(anchor.href)) {
         url = walkthroughHub(anchor.href);
         break;

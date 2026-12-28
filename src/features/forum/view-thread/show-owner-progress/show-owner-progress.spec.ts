@@ -139,12 +139,12 @@ describe('forum/view-thread/show-owner-progress', () => {
     expect(await ownerProgressUrls.get('1737325')).toBeNull();
   });
 
-  // The first post's game link as other pages of the game, or a page of its walkthrough (the real thread links the
-  // game's hub): a walkthrough link as it is, any other link into the game to its walkthrough
+  // The first post's game link as other pages of the game, or a page of its walkthrough, which lists no gamers (the real
+  // thread links the game's hub)
   test.each([
-    ['https://www.trueachievements.com/game/Tunic/achievements', '/game/Tunic/walkthrough'],
-    ['https://www.trueachievements.com/game/Tunic/walkthrough/2', '/game/Tunic/walkthrough/2']
-  ])('should look up the walkthrough of a post linking %s', async (link, expected) => {
+    'https://www.trueachievements.com/game/Tunic/achievements',
+    'https://www.trueachievements.com/game/Tunic/walkthrough/2'
+  ])("should look up the walkthrough's hub of a post linking %s", async (link) => {
     openThread('forum-thread/tunic-walkthrough.html', '1444278');
     find<HTMLAnchorElement>('a[href="https://www.trueachievements.com/game/Tunic"]').href = link;
     const memoizeFetch = vi
@@ -154,7 +154,7 @@ describe('forum/view-thread/show-owner-progress', () => {
     await run();
 
     await vi.waitFor(() => expect(memoizeFetch).toHaveBeenCalledOnce());
-    expect(memoizeFetch).toHaveBeenCalledExactlyOnceWith(`https://www.trueachievements.com${expected}`);
+    expect(memoizeFetch).toHaveBeenCalledExactlyOnceWith('https://www.trueachievements.com/game/Tunic/walkthrough');
   });
 
   test("should pass over a post's link to another site's game page, for the next post's walkthrough link", async () => {
@@ -322,10 +322,13 @@ describe('forum/view-thread/show-owner-progress', () => {
       expect(await ownerProgressUrls.get('286975')).toBe(walkthroughUrl);
     });
 
-    test("should accept a walkthrough's path typed into the ask panel, read against the page", async () => {
+    test.each([
+      ['a walkthrough', '/game/Gears-of-War/walkthrough'],
+      ['one of its pages', '/game/Gears-of-War/walkthrough/2']
+    ])('should accept the path of %s typed into the ask panel, read against the page', async (_, path) => {
       const memoizeFetch = await openAsking();
 
-      typeLink('/game/Gears-of-War/walkthrough');
+      typeLink(path);
 
       await vi.waitFor(() => expect(editorRows()).toHaveLength(4));
       expect(memoizeFetch).toHaveBeenCalledWith(walkthroughUrl);
