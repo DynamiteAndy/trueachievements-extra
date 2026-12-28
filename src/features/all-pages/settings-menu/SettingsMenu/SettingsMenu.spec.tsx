@@ -246,7 +246,8 @@ describe('SettingsMenu', () => {
     expect(
       [...footer.querySelectorAll<HTMLAnchorElement>('.list-links a')].map((link) => [link.textContent, link.href])
     ).toEqual([
-      ['Raise a Bug', 'https://github.com/dynamiteandy/trueachievements-extra/issues/new?template=bug_report.md'],
+      // Its address comes when the menu opens (BugReportLink.spec.tsx)
+      ['Raise a Bug', ''],
       [
         'Request a Feature',
         'https://github.com/dynamiteandy/trueachievements-extra/issues/new?template=feature_request.md'

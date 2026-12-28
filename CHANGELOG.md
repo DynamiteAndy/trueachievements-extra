@@ -139,6 +139,7 @@
 - Fixed gamer menu alignment on smaller screen sizes,
 - Fixed settings sections occasionally clipping the last option,
 - Fixed the settings menu's Raise a Bug and Request a Feature buttons being hard to read: they now use the navy of the site's own buttons,
+- Updated the settings menu's Raise a Bug button to open a form with your script version, browser, site theme and the settings you have on already filled in. You see it all before you post it, and can take anything out,
 - Added Load Blocked Pages In A Background Tab (on by default), in a new Fallbacks group in the General tab: when TrueAchievements' "Just a moment…" check stops a feature loading a page (the wishlist on a sale article), the page is asked for again, then loaded in a background tab that closes once it's read. Whatever the setting, a page that still can't be loaded now shows a message linking it until dismissed, instead of the feature showing nothing,
 - Added Fix Broken Trailers (on by default), in a new Price group in the Games tab: trailers on games' price pages play again where Microsoft has moved them and TrueAchievements still has the old address,
 - Added Play Videos With One Click, which plays the site's YouTube videos on the first click rather than the second, and stops the browser removing them as adverts,

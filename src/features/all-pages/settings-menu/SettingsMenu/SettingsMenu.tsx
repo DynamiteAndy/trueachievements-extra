@@ -8,11 +8,9 @@ import { useEffect, useRef } from 'preact/hooks';
 
 import type { ComponentType } from 'preact';
 
+import { BugReportLink } from '../BugReportLink';
 import { closeSettingsMenu, settingsMenuOpen } from '../settings-menu-open';
 import styles from '../styles';
-
-// A new issue on the project, from one of its templates (.github/ISSUE_TEMPLATE)
-const newIssueUrl = (template: string): string => `${bugs.url}/new?template=${template}`;
 
 // A feature group's tab: its id, its label in the tab bar and its settings panel
 export interface SettingsTab {
@@ -161,12 +159,10 @@ export const SettingsMenu = ({ version, settingsTabs }: SettingsMenuProps) => {
             <div class={classNames('t-settings open', styles.footer)}>
               <ul class="list-links buttons">
                 <li>
-                  <a href={newIssueUrl('bug_report.md')} target="_blank" rel="noopener noreferrer">
-                    Raise a Bug
-                  </a>
+                  <BugReportLink version={version} />
                 </li>
                 <li>
-                  <a href={newIssueUrl('feature_request.md')} target="_blank" rel="noopener noreferrer">
+                  <a href={`${bugs.url}/new?template=feature_request.md`} target="_blank" rel="noopener noreferrer">
                     Request a Feature
                   </a>
                 </li>
