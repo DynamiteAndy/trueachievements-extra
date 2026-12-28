@@ -1,7 +1,7 @@
 import { fetchOk } from '@ta-x-fetch';
 import { counted, logger } from '@ta-x-lib';
 import { getCookie, signedInGamerId } from '@ta-x-site';
-import { clickOnEnterOrSpace, hideToast, showToast } from '@ta-x-ui';
+import { clickOnEnterOrSpace, hideClass, hideToast, showToast } from '@ta-x-ui';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 import type { ToastMessage } from '@ta-x-ui';
@@ -254,11 +254,14 @@ export const RemoveGames = () => {
           Remove from collection
         </a>
       </div>
+      {/* Hidden by class, as the site's own rule for a link in this menu shows one with only `hidden` */}
       <a
         ref={refreshList}
-        hidden
+        class={hideClass}
         href="javascript:GameCollection.ClearSelectedMultiEdit();AJAXList.FilterList('oGameCollection',true)"
-      />
+      >
+        Reload the list
+      </a>
     </li>
   );
 };

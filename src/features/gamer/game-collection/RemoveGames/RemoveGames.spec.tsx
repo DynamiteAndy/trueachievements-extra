@@ -125,6 +125,17 @@ describe('gamer/game-collection/RemoveGames', () => {
     expect(toast()).toBeNull();
   });
 
+  // The site's menu lays out every link directly in an item, which would leave the reload link an unseen Tab stop
+  test('should show its button only, hiding the reload link from the keyboard too', () => {
+    setHtml('@ta-x-test-views/gamer-game-collection/story-games-multi-edit.html', { styles: true });
+    mountInMenu();
+
+    const shown = [...document.querySelectorAll<HTMLElement>(`.${styles.removeGames} a`)].filter(
+      (link) => getComputedStyle(link).display !== 'none'
+    );
+    expect(shown.map((link) => link.title)).toEqual(['Remove from collection']);
+  });
+
   test.each(['Enter', ' '])('should run on %j like a button', async (key) => {
     const { fetchOk } = answerSite();
     mountInMenu();
