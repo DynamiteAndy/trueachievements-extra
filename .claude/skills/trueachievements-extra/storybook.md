@@ -6,7 +6,7 @@ Every component shows in a story, in each of its states, in the work that adds o
 
 ## How it's put together
 
-- **Framework:** `storybook-preact-rsbuild` (Storybook's Preact renderer on the Rsbuild builder), with `@rsbuild/plugin-preact` for Preact's JSX and Prefresh, so a component keeps its state on save. On Storybook 11 (framework 4.0.2, from npm).
+- **Framework:** `storybook-preact-rsbuild` (Storybook's Preact renderer on the Rsbuild builder), with `@rsbuild/plugin-preact` for Preact's JSX and Prefresh, so a component keeps its state on save. On Storybook 11, from npm.
 - **`.storybook/main.ts`:** finds `src/**/*.stories.tsx`, reuses the userscript's loaders from `build/rspack.base.conf.ts` (SCSS as a string, markdown, the emoji list) and forwards the site's files (below). The `@ta-x-*` aliases come from `tsconfig.json`, which Rsbuild reads (a new alias needs a restart). Telemetry is off.
 - **`.storybook/tampermonkey.ts`:** Tampermonkey's API (`GM_getValue` and the rest, `GM_addStyle`) in memory, so settings change live in a story and reset on reload. It loads first, as the settings modules read it on load.
 - **`.storybook/preview.tsx`:** adds our stylesheet with `stylesheet()`, as the userscript does, swapping its text in place when our SCSS changes; wraps every story in its captured page's `div.page` (below, `sitePage`), with `data-theme` from the toolbar (`normal` is light: site-quirks.md → Themes); and mutes YouTube's player, which a story playing a video would otherwise start aloud. **No top-level `await` in it:** with one, Storybook silently drops the file's settings (the theme, the wrapper).
