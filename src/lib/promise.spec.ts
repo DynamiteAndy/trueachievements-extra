@@ -1,7 +1,7 @@
-import { outcome, tick, useFakeTimers } from '@ta-x-test-timers';
+import { tick } from '@ta-x-test-timers';
 
 import { logger, LogLevel } from './logger';
-import { allConcurrently, type TaskDefinition, until, yieldToPage } from './promise';
+import { allConcurrently, type TaskDefinition, yieldToPage } from './promise';
 
 describe('allConcurrently', () => {
   test.concurrent.each([
@@ -181,58 +181,5 @@ describe('yieldToPage', () => {
     order.push('after yielding');
 
     expect(order).toEqual(['queued task', 'after yielding']);
-  });
-});
-
-// On fake timers: each wait is advanced through rather than sat out
-describe('wait helpers', () => {
-  beforeEach(() => {
-    useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
-  });
-
-  describe('until', () => {
-    test('should resolve to true once the condition is met, checking on its interval', async () => {
-      let conditionMet = false;
-      const promise = until(() => conditionMet, 1000);
-
-      await vi.advanceTimersByTimeAsync(480);
-      expect(await outcome(promise)).toEqual({ settled: false });
-
-      conditionMet = true;
-      await vi.advanceTimersByTimeAsync(20);
-
-      expect(await outcome(promise)).toEqual({ settled: true, value: true });
-    });
-
-    test('should resolve to false when the condition is not met within the timeout', async () => {
-      const promise = until(() => false, 500);
-
-      await vi.advanceTimersByTimeAsync(480);
-      expect(await outcome(promise)).toEqual({ settled: false });
-
-      await vi.advanceTimersByTimeAsync(40);
-
-      expect(await outcome(promise)).toEqual({ settled: true, value: false });
-    });
-
-    test('should keep checking when the condition throws, logging each throw', async () => {
-      const logged = vi.spyOn(logger, 'debug').mockImplementation(() => {});
-      let calls = 0;
-      const promise = until(() => {
-        calls++;
-        if (calls < 3) {
-          throw new Error('not ready');
-        }
-        return true;
-      }, 1000);
-
-      await vi.advanceTimersByTimeAsync(40);
-
-      expect(await outcome(promise)).toEqual({ settled: true, value: true });
-      expect(logged.mock.calls).toEqual([
-        ['until', 'check threw', new Error('not ready')],
-        ['until', 'check threw', new Error('not ready')]
-      ]);
-    });
   });
 });

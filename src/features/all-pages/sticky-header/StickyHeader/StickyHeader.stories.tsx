@@ -1,8 +1,8 @@
-import { until } from '@ta-x-lib';
 import { settings } from '@ta-x-storage';
 import { choice, settingToggle, settingArgs, settingsOn, siteMarkup } from '@ta-x-storybook';
 import headerSignedIn from '@ta-x-test-views/home-page/signed-in-header.html?raw';
 import { useLayoutEffect } from 'preact/hooks';
+import { waitFor } from 'storybook/test';
 
 import type { Meta, StoryObj } from 'storybook-preact-rsbuild';
 
@@ -31,7 +31,12 @@ const scrolls = {
 type Scroll = keyof typeof scrolls;
 
 // The feature starts once it has found the header, which a scroll mustn't come before
-const started = (): Promise<boolean> => until(() => document.querySelector(`header.${styles.stickyHeader}`) !== null);
+const started = (): Promise<void> =>
+  waitFor(() => {
+    if (!document.querySelector(`header.${styles.stickyHeader}`)) {
+      throw new Error("The sticky header hasn't started yet");
+    }
+  });
 
 // A scroll the user makes (a wheel just before it), as the header slides only for those. Its scroll event is awaited,
 // so two scrolls in a row aren't seen as one

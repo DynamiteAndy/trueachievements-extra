@@ -43,7 +43,7 @@ One copy: in the area's `shared/` folder when both features are in one area, oth
 
 | Folder | Alias | Holds |
 |---|---|---|
-| `lib/` | `@ta-x-lib` | Pure, knows nothing of the site or the page: strings and `classNames`, promises (`allConcurrently`, `yieldToPage`, `until`), durations (`durationMs`, `fromNow`), `callAll` (run every undo in a list), `timed` (a dev-build performance measure around some work; live-site.md, "Timing a change live"), the logger |
+| `lib/` | `@ta-x-lib` | Pure, knows nothing of the site or the page: strings and `classNames`, promises (`allConcurrently`, `yieldToPage`), durations (`durationMs`, `fromNow`), `callAll` (run every undo in a list), `timed` (a dev-build performance measure around some work; live-site.md, "Timing a change live"), the logger |
 | `site/` | `@ta-x-site` | Facts about TrueAchievements and how to read it: URL checks (`urls.ts`), the postback parser, site images, cookies. It reads the page's address and cookies, so it isn't pure |
 | `storage/` | `@ta-x-storage` | What we keep: `setting()`, the settings tree (`settings-tree.ts`), effective settings, `stored()`, the migrations, IndexedDB |
 | `fetch/` | `@ta-x-fetch` | Getting pages (`fetchOk`, `fetchSignedOut`, `memoizeFetch`, the fetch store), parsing one (`parsePage`, so Chrome can free it after) and watching and changing the site's own requests (HTTP intercept: `onResponse`, `onRequest`, `modify()`) |

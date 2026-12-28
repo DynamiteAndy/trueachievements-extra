@@ -62,29 +62,3 @@ export const allConcurrently = async <T>(
 
   return results;
 };
-
-// Resolves true once `f` returns true (checked often), or false after `timeoutMs`
-export const until = async (f: () => boolean, timeoutMs = 10000): Promise<boolean> => {
-  return new Promise((resolve) => {
-    const start = Date.now();
-
-    const check = () => {
-      try {
-        if (f()) {
-          return resolve(true);
-        }
-      } catch (error) {
-        // Counts as not yet (the check may read what isn't there yet)
-        logger.debug('until', 'check threw', error);
-      }
-
-      if (Date.now() - start > timeoutMs) {
-        resolve(false);
-      } else {
-        setTimeout(check, 20);
-      }
-    };
-
-    check();
-  });
-};

@@ -10,12 +10,7 @@ export const siteGamerPanelSelector = `.nav-gamer:not(.${styles.jsFeature})`;
 // can fail (e.g. a 403), and then it never appears, so the wait gives up as soon as that request's response says it
 // failed rather than sitting out its full timeout. `signal` gives up too
 export const waitForSiteGamerPanel = async (signal?: AbortSignal): Promise<HTMLElement | null> => {
-  const giveUp = new AbortController();
-  const abort = (): void => giveUp.abort();
-  signal?.addEventListener('abort', abort, { once: true });
-  if (signal?.aborted) {
-    abort();
-  }
+  const failed = new AbortController();
 
   // There's only ever one gamerheader request, so `once: true` unregisters as soon as the listener stops returning
   // `false` (i.e. as soon as it's not some other request)
@@ -25,17 +20,18 @@ export const waitForSiteGamerPanel = async (signal?: AbortSignal): Promise<HTMLE
         return false;
       }
       if (!res.ok) {
-        abort();
+        failed.abort();
       }
     },
     { once: true }
   );
 
   try {
-    return await waitForElement(siteGamerPanelSelector, { signal: giveUp.signal });
+    return await waitForElement(siteGamerPanelSelector, {
+      signal: AbortSignal.any(signal ? [failed.signal, signal] : [failed.signal])
+    });
   } finally {
     // For a response that never arrives; unregistering twice is a harmless no-op
     stopWatchingForGamerHeaderResponse();
-    signal?.removeEventListener('abort', abort);
   }
 };

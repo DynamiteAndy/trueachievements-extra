@@ -42,12 +42,7 @@ const createRootFragment = (parent: Node, before: Node | null) => {
     get childNodes(): Node[] {
       return nodes();
     },
-    insertBefore,
-    appendChild: <T extends Node>(child: T): T => insertBefore(child, null),
-    removeChild: <T extends Node>(child: T): T => {
-      child.parentNode?.removeChild(child);
-      return child;
-    }
+    insertBefore
   };
 
   return { fragment: fragment as unknown as Element, nodes };

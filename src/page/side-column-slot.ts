@@ -21,11 +21,12 @@ export const waitForSideColumnSlot = async (signal?: AbortSignal): Promise<SideC
   }
 
   // A side column with only small panels has no full section to wait for once the page is parsed
-  const stop = new AbortController();
-  signal?.addEventListener('abort', () => stop.abort(), { once: true });
-  void whenParsed().then(() => stop.abort());
-  const found = await waitForElement(fullSection, { root: parent, signal: stop.signal });
-  stop.abort();
+  const parsed = new AbortController();
+  void whenParsed().then(() => parsed.abort());
+  const found = await waitForElement(fullSection, {
+    root: parent,
+    signal: AbortSignal.any(signal ? [parsed.signal, signal] : [parsed.signal])
+  });
 
   return signal?.aborted ? null : { parent, before: found ?? parent.querySelector<HTMLElement>(fullSection) };
 };
