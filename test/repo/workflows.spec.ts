@@ -175,6 +175,15 @@ describe('.github/workflows/ci.yml', () => {
     expect(step?.if).toBe("${{ github.event_name == 'pull_request' }}");
   });
 
+  // The size is there to be read, so a release that can't be fetched doesn't fail the pull request
+  test("shows the script's size beside the latest release's on pull requests only", () => {
+    const step = workflow('ci').jobs.build.steps.find(({ name }) => name?.startsWith("Show the script's size"));
+
+    expect(step?.if).toBe("${{ github.event_name == 'pull_request' }}");
+    expect(step?.run).toContain('if curl -fsSL --max-time 60 -o "$RUNNER_TEMP/released.js" "$RELEASED"; then');
+    expect(step?.run).toContain('"dist/local/$SCRIPT"');
+  });
+
   // Coverage and Test Analytics, each from its own file, and uploaded after failing tests too
   test('uploads coverage and test results to Codecov, each naming its file', () => {
     const uploads = workflow('ci').jobs.test.steps.filter(({ uses }) => uses?.startsWith('codecov/codecov-action@'));

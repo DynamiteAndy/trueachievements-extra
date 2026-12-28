@@ -176,6 +176,23 @@ jobs:
       if: ${{ github.event_name == 'pull_request' }}
       run: pnpm run build:dev
 
+    # In the run's summary, so growth shows before it ships. A release that can't be fetched only leaves its row out
+    - name: Show the script's size beside the released one
+      if: ${{ github.event_name == 'pull_request' }}
+      run: |
+        row() { echo "| $1 | $(wc -c < "$2") | $(gzip -c "$2" | wc -c) |"; }
+        {
+          echo "| Minified script | Bytes | Gzipped |"
+          echo "| --- | ---: | ---: |"
+          if curl -fsSL --max-time 60 -o "$RUNNER_TEMP/released.js" "$RELEASED"; then
+            row "Latest release" "$RUNNER_TEMP/released.js"
+          fi
+          row "This pull request" "dist/local/$SCRIPT"
+        } >> "$GITHUB_STEP_SUMMARY"
+      env:
+        SCRIPT: trueachievements-extras.min.user.js
+        RELEASED: ${{ github.server_url }}/${{ github.repository }}/releases/latest/download/trueachievements-extras.min.user.js
+
   # A pull request's runs pile up with every push, so a new one deletes the finished runs on its commits before the
   # previous one. The pull request's latest commit and its parent keep theirs: a dist commit's dispatched run checks
   # its parent's CI (dist-only, above), and the previous result stays to compare with. The latest commit is read from
