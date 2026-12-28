@@ -197,7 +197,7 @@ Sorts the sales page the way you choose.
 
 ### Hide Owned Items
 
-Hides what you already own. Your games are checked at least once a day.
+Hides what you already own. Other editions of a game you own (a Deluxe Edition, say) are hidden too, as there's no way to tell which edition you own. Your games are checked at least once a day.
 
 ### Hide Unobtainable Items
 
