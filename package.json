@@ -32,7 +32,8 @@
     "start": "rspack build --config ./build/rspack.dev.conf.ts --watch",
     "test:reports": "vitest --config vitest.reports.config.mts --ui",
     "test:github": "vitest run --coverage.enabled --coverage.reporter=lcov --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=dist/coverage/test-report.junit.xml",
-    "test:mutate": "node test/tools/mutate/prove.ts"
+    "test:mutate": "node test/tools/mutate/prove.ts",
+    "test:stories": "pnpm run storybook:build && node test/tools/browser/stories.ts"
   },
   "dependencies": {
     "@eastdesire/jscolor": "^2.5.2",
@@ -68,6 +69,7 @@
     "marked": "^18.4.4",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
+    "playwright-core": "^1.66.1",
     "preact-render-to-string": "^6.8.4",
     "rspack-merge": "^1.0.1",
     "sanitize-html": "^2.19.0",

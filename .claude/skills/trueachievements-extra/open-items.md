@@ -29,14 +29,7 @@ Everything carried over from finished sessions still to check or do, in one plac
 ### Storybook's Preact renderer fixes
 
 - **A control change remounts the story** ([storybookjs/storybook#38044](https://github.com/storybookjs/storybook/pull/38044), the maintainer's PR): the story's state and what its `play` did are lost, and a story of a feature on the site's markup can crash ("Cycle detected") on its second change, so SaleArticle's starts and stops its features just after the render. **Once released:** bump `@storybook/preact` (through `storybook-preact-rsbuild`), start and stop that story's feature in its effect again, and drop storybook.md's warning that a control change undoes `play`, with its rule on controls for stories of features on the site's markup (stop on unmount and a fresh page copy, or start and stop after the render).
-- **No teardown from `renderToCanvas`:** Preact's renderer returns nothing for Storybook to unmount a story with (React's and Vue's do). Storybook's UI clears the canvas on each switch, so it only matters for running stories as tests (below). Not in #38044 yet.
-
-### Running every story as a test (shelved)
-
-- **Shelved** (the maintainer's choice). It was built and worked: `pnpm test:storybook` ran all 180 stories and their `play` steps in headless Chromium, once per theme (360 runs, about a minute), through Storybook's Vitest addon (`@storybook/addon-vitest` with `@vitest/browser-playwright`). Taken out because the addon needs Storybook's Vite builder and our framework is Rsbuild's.
-- **Why not `@storybook/test-runner`:** it supports Storybook up to 10.6 only, with no open issue or PR for 11.
-- **What the Vitest route needed:** a Vite plugin supplying the virtual project-annotations module (`preview.tsx` and the addons' previews, from Storybook's presets), and an unmount after each story, for the missing teardown above (without it 5 stories failed). Vite, not Rsbuild, compiled its stories, so a story could pass one and break in the other.
-- **Revisit when:** storybook-rsbuild offers a story-testing route (an Rsbuild plugin over Storybook's portable stories, run in Rstest's browser mode; none exists, and no issue asks for one), or the maintainer wants the Vitest route back. Worth raising with storybook-rsbuild's maintainers now that our framework is merged there ([rstackjs/storybook-rsbuild#664](https://github.com/rstackjs/storybook-rsbuild/pull/664)).
+- **No teardown from `renderToCanvas`:** Preact's renderer returns nothing for Storybook to unmount a story with (React's and Vue's do). Storybook's UI clears the canvas on each switch, so it only matters for a check that draws several stories in one page (`pnpm test:stories` loads a fresh page for each). Not in #38044 yet.
 
 ## Needs a Mac
 

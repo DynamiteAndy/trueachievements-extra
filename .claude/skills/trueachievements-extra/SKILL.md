@@ -87,6 +87,7 @@ The full rule, with every exception, is [folders.md](folders.md): read it before
 | CI specs      | `pnpm run test:github`: what CI runs (`vitest run` with lcov coverage and a JUnit report in `dist/coverage/`, both uploaded to Codecov: build-and-ci.md) |
 | Capture a fixture | capture mode in a dev build (capture.md) |
 | Storybook | `pnpm storybook` (serves `http://localhost:6006`, reloads on save), `pnpm storybook:build` (into `dist/storybook`) ([storybook.md](storybook.md)) |
+| Story check | `pnpm test:stories [part of a story's id]`: draws every story in both themes and runs the accessibility check on our elements ([storybook.md](storybook.md)) |
 | Watch, Vitest UI, Rsdoctor | `pnpm start` (`build:dev` with `--watch`), `pnpm test:reports`, `pnpm run analyse` (`prod-min` with `--env analyse`; [build-and-ci.md](build-and-ci.md)): only when asked, below |
 
 - **Always use `pnpm run build:dev` for dev builds.** The dev script `@require`s that `debug.js` by a `file://` path (setup.md, section 0), so a reload runs your build, with source maps in the browser's dev tools. If the user has `pnpm start` (watch mode) running, it rebuilds on every save: don't build alongside it.

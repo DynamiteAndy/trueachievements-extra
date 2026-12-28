@@ -4,6 +4,15 @@ Storybook shows each of our Preact components in each state, in both site themes
 
 Every component shows in a story, in each of its states, in the work that adds or changes it (components.md): its own, or the story of what it's part of ("Writing a story"). `test/repo/stories.spec.ts` fails for a component no story draws, by following the stories' imports.
 
+## Checking every story: `pnpm test:stories`
+
+Builds Storybook, then draws each story in both themes in a hidden Chrome, play steps included, and lists the stories that fail and what the accessibility check finds in our elements ([test/tools/browser/stories.ts](../../../test/tools/browser/stories.ts)). It takes about a minute. Run it in a full review, and after a change to a shared component, to Storybook's own files or to its packages; add part of a story's id to check only those. It isn't part of CI.
+
+- **It uses the installed Chrome.** Elsewhere, give another Chromium's path with `--browser <path>` (`playwright-core` brings none of its own).
+- **Nothing leaves the machine:** every request but Storybook's own files is refused, so pictures and fonts from the site are missing, and the edit walkthrough page's story, which loads the site's editor, is left out.
+- **Most of what the check finds is the site's own markup,** so it only counts what's inside our elements, less a short list in the script of the site's faults there. A new entry needs a look at the element first: a fault in our own markup is ours to fix.
+- **It can't see** what only shows after a click no play step makes, nor a missing focus ring.
+
 ## How it's put together
 
 - **Framework:** `storybook-preact-rsbuild` (Storybook's Preact renderer on the Rsbuild builder), with `@rsbuild/plugin-preact` for Preact's JSX and Prefresh, so a component keeps its state on save. On Storybook 11, from npm.
