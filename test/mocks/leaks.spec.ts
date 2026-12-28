@@ -87,7 +87,8 @@ describe('test/mocks/leaks', () => {
 
     test.fails('should fail one that left a cookie and fake timers', () => {
       document.cookie = 'TaXLeaksCheck=left';
-      // One timer, so the database's clean-up between them can still finish: the test would fail for that instead
+      // One timer, so the database's clean-up between them can still finish: the test would fail for that instead.
+      // oxlint-disable-next-line vitest/no-restricted-vi-methods -- ours would put the timer back, leaving no leak
       vi.useFakeTimers({ toFake: ['performance'] });
 
       expect(document.cookie).toContain('TaXLeaksCheck');

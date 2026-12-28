@@ -40,6 +40,7 @@ const restricted = (files: string[], paths: RestrictedPath[], patterns: Restrict
 });
 
 const folderRule = (folder: string): OxlintOverride => {
+  const earlier = chain.slice(0, chain.indexOf(folder));
   const later = chain.slice(chain.indexOf(folder) + 1);
   const only = `src/${folder} may only import the folders before it`;
 
@@ -60,6 +61,10 @@ const folderRule = (folder: string): OxlintOverride => {
             }
           ]
         : []),
+      ...earlier.map((name) => ({
+        group: [`../**/${name}`, `../**/${name}/**`],
+        message: `Import from @ta-x-${name}, not past it into a file: specs spy on the alias (the project skill: folders.md, Imports go one way).`
+      })),
       storybookPath
     ]
   );

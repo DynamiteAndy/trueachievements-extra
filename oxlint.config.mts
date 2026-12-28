@@ -29,6 +29,7 @@ export default defineConfig({
     'oxc/no-accumulating-spread': 'error',
     'react/button-has-type': 'error',
     'react/jsx-key': 'error',
+    'react/no-danger': 'error',
     'react/rules-of-hooks': 'error',
     'react/exhaustive-deps': 'warn',
     'eslint/no-restricted-globals': [
@@ -100,6 +101,15 @@ export default defineConfig({
         ],
         'vitest/prefer-to-be': 'error',
         'vitest/no-standalone-expect': 'error',
+        'vitest/no-restricted-vi-methods': [
+          'error',
+          {
+            stubGlobal: 'Use stubPageGlobal from @ta-x-test, which puts the global back after the test.',
+            unstubAllGlobals: "It takes away the setup's Tampermonkey mocks too: use stubPageGlobal from @ta-x-test.",
+            useFakeTimers: 'Use useFakeTimers from @ta-x-test, which puts the real ones back after the test.',
+            useRealTimers: 'useFakeTimers from @ta-x-test puts the real ones back after the test.'
+          }
+        ],
         'vitest/no-focused-tests': 'error',
         'vitest/no-disabled-tests': 'error',
         'vitest/warn-todo': 'error',
@@ -126,6 +136,17 @@ export default defineConfig({
       }
     },
     ...importDirection,
+    // The two places that show markup as it is: another site's guide, once cleaned, and the changelog from the build
+    {
+      files: [
+        './src/features/game/shared/guide-sites/CopiedBody/CopiedBody.tsx',
+        './src/features/all-pages/settings-menu/SettingsMenu/SettingsMenu.tsx',
+        '**/*.stories.tsx'
+      ],
+      rules: {
+        'react/no-danger': 'off'
+      }
+    },
     {
       files: ['**/*.stories.tsx'],
       rules: {
