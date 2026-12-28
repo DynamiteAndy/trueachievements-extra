@@ -1,5 +1,14 @@
 import { settings } from '@ta-x-storage';
-import { changeSettingLive, find, mountForTest, pressKey, required, setHtml, visibleTabs } from '@ta-x-test';
+import {
+  changeSettingLive,
+  find,
+  mountForTest,
+  pressKey,
+  required,
+  setHtml,
+  setSettings,
+  visibleTabs
+} from '@ta-x-test';
 import { hideClass, TabsStyles } from '@ta-x-ui';
 import { act } from 'preact/test-utils';
 
@@ -195,5 +204,74 @@ describe('all-pages/emojis/EmojiPicker', () => {
     expect(item.getAttribute('aria-label') ?? item.querySelector('img')?.alt).toBeTruthy();
     expect(pressKey(item, key).defaultPrevented).toBe(true);
     expect(click).toHaveBeenCalledOnce();
+  });
+
+  describe("a panel's items as one Tab stop", () => {
+    const people = [
+      { char: '👍', name: 'thumbs up' },
+      { char: '👍🏻', name: 'thumbs up: light skin tone' },
+      { char: '👎', name: 'thumbs down' },
+      { char: '👎🏻', name: 'thumbs down: light skin tone' },
+      { char: '👪', name: 'family' }
+    ];
+
+    // The open People & Body panel, its items by their character
+    const openPeople = async () => {
+      setSettings({ 'allPages.emojiSkinTones.light': true });
+      const picker = mountForTest(
+        <EmojiPicker textareaId="txtQuickReply" groups={[{ group: 'People & Body', emojis: people }]} />,
+        document.body
+      ).element;
+      await act(() => find<HTMLElement>('[aria-controls$="-peoplebody"]', picker).click());
+      const items = () => [
+        ...required(panelOf(picker, 'peoplebody')).querySelectorAll<HTMLElement>(':scope > [role="button"]')
+      ];
+
+      return {
+        item: (char: string) => required(items().find(({ textContent }) => textContent === char)),
+        stops: () =>
+          items()
+            .filter(({ tabIndex }) => tabIndex === 0)
+            .map(({ textContent }) => textContent)
+      };
+    };
+
+    test.each([
+      { key: 'ArrowRight', from: '👍', to: '👍🏻' },
+      { key: 'ArrowRight', from: '👪', to: '👍' },
+      { key: 'ArrowLeft', from: '👎', to: '👍🏻' },
+      { key: 'ArrowLeft', from: '👍', to: '👪' },
+      { key: 'Home', from: '👎', to: '👍' },
+      { key: 'End', from: '👍🏻', to: '👪' }
+    ])('should move from $from to $to with $key, the stop with the focus', async ({ key, from, to }) => {
+      const { item, stops } = await openPeople();
+      expect(stops()).toEqual(['👍']);
+
+      expect(pressKey(item(from), key).defaultPrevented).toBe(true);
+
+      expect(document.activeElement).toBe(item(to));
+      expect(stops()).toEqual([to]);
+    });
+
+    test('should leave other keys to the browser', async () => {
+      const { item, stops } = await openPeople();
+
+      expect(['ArrowDown', 'Tab', 'a'].map((key) => pressKey(item('👍'), key).defaultPrevented)).toEqual([
+        false,
+        false,
+        false
+      ]);
+      expect(stops()).toEqual(['👍']);
+    });
+
+    test('should still have a stop when the skin tone of the one it was on goes', async () => {
+      const { item, stops } = await openPeople();
+      pressKey(item('👍'), 'ArrowRight');
+      expect(stops()).toEqual(['👍🏻']);
+
+      await changeSettingLive(settings.allPages.emojiSkinTones.light, false);
+
+      expect(stops()).toEqual(['👍']);
+    });
   });
 });

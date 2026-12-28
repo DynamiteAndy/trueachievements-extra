@@ -191,11 +191,11 @@ describe('emojis', () => {
       children: [...element.children].map(describeElement)
     });
     // The site's own smiley and controller items: a focusable span inserting its code, holding its image; ours are
-    // buttons to a screen reader too (role="button", taking Enter and Space)
-    const siteItem = (code: string, img: Record<string, string>) => ({
+    // buttons to a screen reader too (role="button", taking Enter and Space), only a panel's first a Tab stop
+    const siteItem = (code: string, img: Record<string, string>, tabindex = '0') => ({
       span: {
         onclick: `InsertAtCursor('txtQuickReply','${code}', '${styles.jsEmojiDropdown}'); return false;`,
-        tabindex: '0',
+        tabindex,
         role: 'button'
       },
       children: [{ img, children: [] }]
@@ -249,7 +249,7 @@ describe('emojis', () => {
 
       expect(smileys.slice(0, 2).map(describeElement)).toEqual([
         siteItem('[smile]', { src: '/images/smiley/smile.gif', alt: 'smile', width: '15', height: '15' }),
-        siteItem('[laugh]', { src: '/images/smiley/laugh.gif', alt: 'laugh', width: '15', height: '15' })
+        siteItem('[laugh]', { src: '/images/smiley/laugh.gif', alt: 'laugh', width: '15', height: '15' }, '-1')
       ]);
       expect(find('img', smileys.at(-1)).getAttribute('src')).toBe('/images/smiley/rock.gif');
     });

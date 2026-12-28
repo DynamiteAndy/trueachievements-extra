@@ -1,10 +1,10 @@
 import { callAll } from '@ta-x-lib';
 import { addClasses } from '@ta-x-page';
 import { controllerButtons, controllerButtonSize, controllerButtonSrc, smileys, smileySrc } from '@ta-x-site';
-import { hideClass, clickOnEnterOrSpace, Smile, TabBar, TabContent, useTabs } from '@ta-x-ui';
+import { hideClass, movedTo, pressesButton, Smile, TabBar, TabContent, useTabs } from '@ta-x-ui';
 import { useLayoutEffect, useMemo } from 'preact/hooks';
 
-import type { VNode } from 'preact';
+import type { KeyboardEventHandler, VNode } from 'preact';
 
 import { inTones, tickedTones } from '../skin-tones';
 import styles from '../styles';
@@ -25,9 +25,27 @@ interface EmojiPickerProps {
 
 // Opening the panel and inserting call the site's own DropdownButtonPanel_Toggle and InsertAtCursor, which our script
 // can't reach, so (like the site's own smiley and controller buttons) they're inline handlers that run in the page.
-// Set as attributes once rendered, since Preact turns an `onclick` prop into an event listener. An item takes Enter and
-// Space too: its click (clickOnEnterOrSpace) runs the inline handler in the page as a mouse click does.
+// Set as attributes once rendered, since Preact turns an `onclick` prop into an event listener.
 const inlineOnClick = (code: string) => (element: HTMLElement | null) => element?.setAttribute('onclick', code);
+
+// The keys of a panel's items, which are one Tab stop: the left and right arrow keys, Home and End move it through them
+// in order, and Enter and Space click the item, which runs its inline handler in the page as a mouse click does. The
+// stop is moved on the elements, as the items are rendered once
+const onItemKeyDown: KeyboardEventHandler<HTMLElement> = (event) => {
+  const items = [...event.currentTarget.children] as HTMLElement[];
+  const to = movedTo(event, items);
+
+  if (to !== null) {
+    event.preventDefault();
+    items.forEach((item, index) => (item.tabIndex = index === to ? 0 : -1));
+    items[to].focus();
+  } else if (pressesButton(event)) {
+    event.preventDefault();
+    (event.target as HTMLElement).click();
+  }
+};
+
+const tabStop = (index: number): number => (index === 0 ? 0 : -1);
 
 const getTabId = (group: string): string => group.replace(/[^A-Z0-9]/gi, '').toLowerCase();
 
@@ -48,7 +66,12 @@ export const EmojiPicker = ({ textareaId, groups, siteButtons = [] }: EmojiPicke
     ],
     [groups]
   );
-  const panel = (id: string) => ({ id, tabGroupId: tabs.tabGroupId, visible: tabs.selected === id });
+  const panel = (id: string) => ({
+    id,
+    tabGroupId: tabs.tabGroupId,
+    visible: tabs.selected === id,
+    onKeyDown: onItemKeyDown
+  });
 
   const tones = tickedTones.value;
 
@@ -60,29 +83,28 @@ export const EmojiPicker = ({ textareaId, groups, siteButtons = [] }: EmojiPicke
     const built = new Map<number, VNode[]>();
 
     return {
-      smileys: smileys.map(({ name, width, height }) => (
-        <span key={name} ref={insert(`[${name}]`)} tabIndex={0} role="button" onKeyDown={clickOnEnterOrSpace}>
+      smileys: smileys.map(({ name, width, height }, index) => (
+        <span key={name} ref={insert(`[${name}]`)} tabIndex={tabStop(index)} role="button">
           <img src={smileySrc(name)} alt={name} width={width} height={height} />
         </span>
       )),
-      controllerButtons: controllerButtons.map((name) => (
-        <span key={name} ref={insert(`[${name}]`)} tabIndex={0} role="button" onKeyDown={clickOnEnterOrSpace}>
+      controllerButtons: controllerButtons.map((name, index) => (
+        <span key={name} ref={insert(`[${name}]`)} tabIndex={tabStop(index)} role="button">
           <img src={controllerButtonSrc(name)} alt={name} width={controllerButtonSize} height={controllerButtonSize} />
         </span>
       )),
-      group: (index: number): VNode[] => {
-        if (!built.has(index)) {
+      group: (group: number): VNode[] => {
+        if (!built.has(group)) {
           built.set(
-            index,
-            inTones(groups[index].emojis, tones).map(({ char, name }) => (
+            group,
+            inTones(groups[group].emojis, tones).map(({ char, name }, index) => (
               <span
                 key={name}
                 ref={insert(char)}
                 title={name}
-                tabIndex={0}
+                tabIndex={tabStop(index)}
                 role="button"
                 aria-label={name}
-                onKeyDown={clickOnEnterOrSpace}
               >
                 {char}
               </span>
@@ -90,7 +112,7 @@ export const EmojiPicker = ({ textareaId, groups, siteButtons = [] }: EmojiPicke
           );
         }
 
-        return built.get(index) ?? [];
+        return built.get(group) ?? [];
       }
     };
   }, [textareaId, groups, tones]);
@@ -108,8 +130,9 @@ export const EmojiPicker = ({ textareaId, groups, siteButtons = [] }: EmojiPicke
           {() => items.controllerButtons}
         </TabContent>
         {groups.map(({ group }, index) => (
-          // Built when the tab is first opened: most people never open the emoji tabs, and their items are many
-          <TabContent key={group} {...panel(getTabId(group))} lazy>
+          // Built when the tab is first opened: most people never open the emoji tabs, and their items are many. Built
+          // afresh for other skin tones, or the item with the Tab stop could go
+          <TabContent key={`${group} ${JSON.stringify([...tones])}`} {...panel(getTabId(group))} lazy>
             {() => items.group(index)}
           </TabContent>
         ))}

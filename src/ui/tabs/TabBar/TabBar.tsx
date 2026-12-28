@@ -3,7 +3,7 @@ import { useRef } from 'preact/hooks';
 
 import type { ComponentChildren, KeyboardEventHandler } from 'preact';
 
-import { pressedWithModifier } from '../../click-on-enter-or-space';
+import { movedTo } from '../../arrow-keys';
 import styles from '../styles';
 import { TabLink } from '../TabLink';
 
@@ -27,14 +27,6 @@ interface TabBarProps {
   borderTop?: boolean;
 }
 
-// Where each key moves to from the tab at `from` of `count`, round from the last to the first and back
-const moves: Record<string, (from: number, count: number) => number> = {
-  ArrowRight: (from, count) => (from + 1) % count,
-  ArrowLeft: (from, count) => (from - 1 + count) % count,
-  Home: () => 0,
-  End: (_from, count) => count - 1
-};
-
 // A tab group's bar: a link per tab, scrolling (or dragged) sideways when they don't all fit, and keeping the selected
 // tab in view. The group keeps which is selected (useTabs) and shows the TabContent with the same id. The arrow keys
 // (and Home and End) select the next tab and move the focus to it, as a tab list does
@@ -48,17 +40,14 @@ export const TabBar = ({ tabs, selected, onSelect, tabGroupId, class: classes, b
   const tabStop = tabs.some(({ id }) => id === selected) ? selected : tabs.at(0)?.id;
 
   const onKeyDown: KeyboardEventHandler<HTMLUListElement> = (event) => {
-    const move = moves[event.key];
     const links = [...event.currentTarget.children] as HTMLElement[];
-    // Only from a tab itself (not something inside one, nor the bar)
-    const from = links.findIndex((link) => link === event.target);
+    const to = movedTo(event, links);
 
-    if (!move || from === -1 || pressedWithModifier(event)) {
+    if (to === null) {
       return;
     }
 
     event.preventDefault();
-    const to = move(from, links.length);
     onSelect(tabs[to].id);
     // Only the bar scrolls to it (useScrollToSelected), never the page
     links[to].focus({ preventScroll: true });

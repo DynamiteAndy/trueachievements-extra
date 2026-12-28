@@ -12,5 +12,6 @@ export * from './search-and-filter-button';
 export * from './editable-header';
 export * from './constants';
 export * from './click-on-enter-or-space';
+export * from './arrow-keys';
 export * from './use-unique-id';
 export * from './link-action';

@@ -1,7 +1,7 @@
 import { classNames } from '@ta-x-lib';
 import { useLayoutEffect, useState } from 'preact/hooks';
 
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, KeyboardEventHandler } from 'preact';
 
 import attributes from '../attributes';
 import styles from '../styles';
@@ -20,6 +20,8 @@ interface TabContentProps {
   class?: string;
   // For a view no tab shows (the settings menu's changelog): its name, as a region rather than a tab's panel
   label?: string;
+  // For keys that act on whichever of its children has the focus
+  onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
   children?: ComponentChildren | (() => ComponentChildren);
 }
 
@@ -30,6 +32,7 @@ export const TabContent = ({
   lazy = false,
   class: classes,
   label,
+  onKeyDown,
   children
 }: TabContentProps) => {
   // Shown before: kept once hidden again
@@ -49,6 +52,7 @@ export const TabContent = ({
         ? { role: 'region', 'aria-label': label }
         : { role: 'tabpanel', 'aria-labelledby': tabId(id, tabGroupId) })}
       {...{ [attributes.visibleTab]: visible ? '' : undefined }}
+      onKeyDown={onKeyDown}
     >
       {built && (typeof children === 'function' ? children() : children)}
     </div>
