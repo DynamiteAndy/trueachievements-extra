@@ -55,6 +55,7 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce page functions', () =>
 
   const makeEditor = () => {
     const added: Record<string, Record<string, unknown>> = {};
+    const commands: Record<string, (...args: string[]) => void> = {};
 
     return {
       added,
@@ -74,8 +75,11 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce page functions', () =>
         added[name] = settings;
         this.buttons[name] = { name };
       },
-      addCommand: vi.fn(),
-      execCommand: vi.fn(),
+      addCommand: vi.fn((name: string, command: (...args: string[]) => void) => {
+        commands[name] = command;
+      }),
+      // Runs our own commands, as TinyMCE does
+      execCommand: vi.fn((name: string, ...args: string[]) => commands[name]?.(...args)),
       insertContent: vi.fn(),
       undoManager: { transact: (action: () => void) => action() },
       formatter: { apply: vi.fn(), remove: vi.fn() },
@@ -358,16 +362,22 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce page functions', () =>
       expect(ours.appended).toEqual(['forecolor', 'backcolor']);
       expect(
         ['forecolor', 'backcolor'].map((name) => {
-          const panel = new DOMParser().parseFromString(
-            (editor.added[name].panel as { html: string }).html,
-            'text/html'
-          );
+          const { format, panel: settings } = editor.added[name] as {
+            format: string;
+            panel: { html: string; classes: string };
+          };
+          const panel = new DOMParser().parseFromString(settings.html, 'text/html');
           const input = find<HTMLInputElement>(`.${textColorClasses.picker} > .${textColorClasses.field}`, panel);
-          return [input.getAttribute('data-format'), input.getAttribute('aria-label'), input.readOnly];
+          return {
+            format,
+            // TinyMCE's own menus' class, for their look
+            classes: settings.classes,
+            field: [input.getAttribute('data-format'), input.getAttribute('aria-label'), input.readOnly]
+          };
         })
       ).toEqual([
-        ['forecolor', 'Text color', true],
-        ['hilitecolor', 'Background color', true]
+        { format: 'forecolor', classes: 'menu', field: ['forecolor', 'Text color', true] },
+        { format: 'hilitecolor', classes: 'menu', field: ['hilitecolor', 'Background color', true] }
       ]);
       expect(editor.addCommand.mock.calls.map(([name]) => name)).toEqual(['mceApplyTextcolor', 'mceRemoveTextcolor']);
     });
@@ -399,6 +409,7 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce page functions', () =>
       click(find('#no-color', panel));
 
       expect(editor.execCommand).toHaveBeenCalledExactlyOnceWith('mceRemoveTextcolor', 'hilitecolor');
+      expect(editor.formatter.remove).toHaveBeenCalledExactlyOnceWith('hilitecolor', { value: null }, null, true);
       expect(button.color).toHaveBeenCalledExactlyOnceWith('transparent');
       expect(button.hidePanel).toHaveBeenCalledOnce();
       expect(pickerClick).not.toHaveBeenCalled();
@@ -416,10 +427,11 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce page functions', () =>
 
     test('the button half should apply the colour last picked', () => {
       pickColor(openPanel(), '#FF0000');
-      vi.mocked(editor.execCommand).mockClear();
+      vi.mocked(editor.formatter.apply).mockClear();
       buttonClick({ control: button });
 
       expect(editor.execCommand).toHaveBeenCalledExactlyOnceWith('mceApplyTextcolor', 'hilitecolor', '#FF0000');
+      expect(editor.formatter.apply).toHaveBeenCalledExactlyOnceWith('hilitecolor', { value: '#FF0000' });
     });
 
     test.each([
