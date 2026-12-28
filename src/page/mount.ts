@@ -19,6 +19,8 @@ const createRootFragment = (parent: Node, before: Node | null) => {
     const anchor = ref?.parentNode === parent ? ref : before?.parentNode === parent ? before : null;
 
     parent.insertBefore(child, anchor);
+    // Preact takes a node off without telling the stand-in, so any it has are dropped here, or they'd stay in memory
+    inserted.forEach((node) => node.parentNode !== parent && inserted.delete(node));
     inserted.add(child);
 
     return child;

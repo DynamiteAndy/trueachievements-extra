@@ -85,6 +85,21 @@ describe('mount', () => {
     expect(ids(parent)).toEqual(['first', 'a', 'c', 'last']);
   });
 
+  test("should let go of a node Preact took off once the next is added, so it doesn't stay in memory", async () => {
+    const parent = setupParent();
+    const root = await mountToggle(<Toggle flip withLast />, parent);
+    await toggle();
+    const takenOff = find('#b', parent);
+
+    await toggle();
+    await toggle();
+
+    // Reading the root's nodes asks each one held where it is
+    const askedWhereItIs = vi.spyOn(takenOff, 'parentNode', 'get');
+    expect(root.nodes.map((node) => (node as Element).id)).toEqual(['a', 'b', 'c']);
+    expect(askedWhereItIs).not.toHaveBeenCalled();
+  });
+
   test('should re-render in place with new props', () => {
     const parent = setupParent();
     const Item = ({ text }: { text: string }) => <li id="mounted">{text}</li>;
