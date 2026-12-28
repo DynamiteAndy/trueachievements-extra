@@ -87,7 +87,8 @@ describe('test/mocks/leaks', () => {
 
     test.fails('should fail one that left a cookie and fake timers', () => {
       document.cookie = 'TaXLeaksCheck=left';
-      vi.useFakeTimers();
+      // One timer, so the database's clean-up between them can still finish: the test would fail for that instead
+      vi.useFakeTimers({ toFake: ['performance'] });
 
       expect(document.cookie).toContain('TaXLeaksCheck');
     });
