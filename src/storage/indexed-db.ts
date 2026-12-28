@@ -110,6 +110,10 @@ export class IndexedDbService<T = unknown> {
       database.close();
       this.db = null;
     };
+    // The browser closed it, as it does when the site's data is cleared with the page open: reopen on next use too
+    database.onclose = () => {
+      this.db = null;
+    };
 
     return database;
   }

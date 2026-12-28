@@ -1,4 +1,5 @@
-import { useFakeTimers } from '@ta-x-test';
+import { tick, useFakeTimers } from '@ta-x-test';
+import { forceCloseDatabase } from 'fake-indexeddb';
 
 import { IndexedDbService } from './indexed-db';
 
@@ -120,6 +121,18 @@ describe('IndexedDbService', () => {
     await expect(service.get('key')).rejects.toThrow('open failed');
 
     await service.set('key', 'value');
+    expect(await service.get('key')).toBe('value');
+  });
+
+  test('opens the database again once the browser has closed it, as when the site data is cleared', async () => {
+    const open = vi.spyOn(indexedDB, 'open');
+    await service.set('key', 'value');
+    const { result: connection } = open.mock.results[0].value as IDBOpenDBRequest;
+
+    // Its types ask for the class rather than a connection
+    forceCloseDatabase(connection as unknown as typeof IDBDatabase);
+    await tick();
+
     expect(await service.get('key')).toBe('value');
   });
 
