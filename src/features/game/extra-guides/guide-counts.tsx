@@ -92,9 +92,8 @@ const drawLink = (info: Element, page: string, title: string, added: number): ((
 };
 
 // Where a site has guides with the achievement's title that nothing says are its (several, or one that may be another
-// achievement's): a warning linking to the
-// achievement's page, whose guide site tab asks which is its (on that page, the warning alone, pointing to the tab), put
-// in parent before before. What it returns takes it away
+// achievement's): a warning linking to the achievement's page, whose guide site tab asks which is its (on that page, the
+// warning alone, pointing to the tab), put in `parent` before `before`. What it returns takes it away
 const drawChooseMark = (
   parent: Node,
   before: Node | null,

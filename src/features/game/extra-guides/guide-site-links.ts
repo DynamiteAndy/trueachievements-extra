@@ -26,23 +26,6 @@ export const getGameName = (): string => {
 // A linked guide page and its imported guides (null: not imported, or unread)
 export type LinkedPage = { url: string; guides: ImportedGuide[] | null };
 
-// The game's guide pages linked on a site, each with its imported guides read once (none without a game name). Unread
-// (an IndexedDB error) reads as not imported, so the section still shows
-const readLinkedGuides = async (site: GuideSite): Promise<LinkedPage[]> => {
-  const game = getGameName();
-
-  if (game === '') {
-    return [];
-  }
-
-  return Promise.all(
-    getGuideLinks(site.setting, game).map(async (url) => ({
-      url,
-      guides: await getImportedGuides(url).catch(() => null)
-    }))
-  );
-};
-
 const toGuideLinks = (read: LinkedPage[]): GuideLink[] =>
   read.map(({ url, guides }) => ({ url, guides: guides?.length ?? null, importing: false }));
 
@@ -121,15 +104,18 @@ export const shownGuides = (matches: PageMatch[]): ShownGuide[] =>
   );
 
 // A site's linked pages, each with its imported guides, read again when its links or their imports change. A page that
-// can't be read (an IndexedDB error) has none
+// can't be read (an IndexedDB error) has none, as if not imported, so the section still shows
 export const readPages = (links: GuideLink[]): Promise<LinkedPage[]> =>
   Promise.all(links.map(async ({ url }) => ({ url, guides: await getImportedGuides(url).catch(() => null) })));
 
 // A site's linked guide pages, with their guides, loaded before its tab shows (at page load, or when it's turned on), so
-// the tab, the achievement's solutions and the guide counts show complete
+// the tab, the achievement's solutions and the guide counts show complete. None without a game name
 export type LoadedGuideSite = { links: GuideLink[]; pages: LinkedPage[] };
 
 export const loadGuideSite = async (site: GuideSite): Promise<LoadedGuideSite> => {
-  const pages = await readLinkedGuides(site);
+  const game = getGameName();
+  const linked = game === '' ? [] : getGuideLinks(site.setting, game);
+  const pages = await readPages(linked.map((url) => ({ url, guides: null, importing: false })));
+
   return { links: toGuideLinks(pages), pages };
 };

@@ -2,11 +2,11 @@
 // fills its ring
 export type ReviewScore = { text: string; share: number };
 
-// One of a staff review's sub-scores (Audio, Visuals…), with what the review says about it; or one of a players'
-// ratings breakdown's rows (5 stars…), with no text
 // A site's members' rating of the game, and how many rated it
 export type CommunityRating = { score: ReviewScore; ratings: number };
 
+// One of a staff review's sub-scores (Audio, Visuals…), with what the review says about it; or one of a players'
+// ratings breakdown's rows (5 stars…), with no text
 export type ReviewSubScore = { label: string; score: ReviewScore; text?: string };
 
 // A staff review (XboxAchievements, PlaystationTrophies): its text as HTML, cleaned as guides are, and its score box.

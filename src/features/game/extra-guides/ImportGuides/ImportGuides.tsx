@@ -158,15 +158,15 @@ export const ImportGuides = ({
   );
 
   // The counts follow the shown sites' pages, not their links: a link changing (an import starting, a page linked
-  // before it's read) keeps the last sites while every site's pages are the same
-  const nextCounted = shown.map(({ id, guide }) => ({ name: guide.name, pages: read[id].pages }));
-  const [counted, setCounted] = useState<CountedSite[]>(nextCounted);
-  const sameCounted =
-    nextCounted.length === counted.length &&
-    nextCounted.every(({ name, pages }, index) => counted[index].name === name && counted[index].pages === pages);
-  if (!sameCounted) {
-    setCounted(nextCounted);
-  }
+  // before it's read) keeps the same sites. As ids, since `shown` is a new array each render
+  const shownIds = shown.map(({ id }) => id).join(' ');
+  const countedSites = useMemo<CountedSite[]>(
+    () =>
+      sites
+        .filter(({ id }) => shownIds.split(' ').includes(id))
+        .map(({ id, guide }) => ({ name: guide.name, pages: read[id].pages })),
+    [sites, read, shownIds]
+  );
 
   return (
     <SiteSection
@@ -197,7 +197,7 @@ export const ImportGuides = ({
       postsFor={(site) => shownGuides(matches[site.id]).map((guide) => shownGuidePost(site, guide))}
       noun="guide"
       placeList={() => solutionsList(achievement?.title ?? '')}
-      after={<GuideCounts sites={sameCounted ? counted : nextCounted} picks={picks} sharedTitles={sharedTitles} />}
+      after={<GuideCounts sites={countedSites} picks={picks} sharedTitles={sharedTitles} />}
       extraTabs={relatedTabs}
       tabOrder={guideTabOrder}
     />
