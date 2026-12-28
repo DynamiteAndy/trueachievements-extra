@@ -6,7 +6,7 @@ import packageJson from '../package.json' with { type: 'json' };
 const { author, url, description, version, bugs } = packageJson;
 
 // Tampermonkey reads the header from the installed script: after changing it, reinstall the dev script from
-// dist/trueachievements-extras.dev.user.js
+// dist/trueachievements-extras.dev.user.js (Firefox: dist/trueachievements-extras.dev.firefox.user.js)
 
 // Where the release scripts are served from, the latest GitHub Release's files: createMetadata adds the script's file
 // name for the update URLs
@@ -29,7 +29,17 @@ export interface UserscriptMetadata {
   require: string[];
 }
 
-type Variant = 'dev' | 'prod' | 'prod-min';
+type DevVariant = 'dev' | 'dev-firefox';
+type Variant = DevVariant | 'prod' | 'prod-min';
+
+export const debugFilename = 'trueachievements-extras.debug.js';
+
+export const devFilename = (variant: DevVariant): string =>
+  variant === 'dev-firefox' ? 'trueachievements-extras.dev.firefox.user.js' : 'trueachievements-extras.dev.user.js';
+
+// Firefox extensions can't read a file:// address, so its dev script loads the debug build from
+// test/tools/browser/serve-dev.ts
+export const devServerPort = 8788;
 
 export const scriptFilename = (variant: 'prod' | 'prod-min'): string =>
   variant === 'prod-min' ? 'trueachievements-extras.min.user.js' : 'trueachievements-extras.user.js';
@@ -80,12 +90,16 @@ const releaseMetadata = (): UserscriptMetadata => ({
 export const createMetadata = (variant: Variant): UserscriptMetadata => {
   const metadata = releaseMetadata();
 
-  if (variant === 'dev') {
+  if (variant === 'dev' || variant === 'dev-firefox') {
     metadata.name += ' - Development';
     // The Preact DevTools hook is on the page's window (src/dev/devtools-hook.ts); dev builds only
     metadata.grant.push('unsafeWindow');
-    // A proper file address on every platform (a `#` or `?` in the repo's path is escaped)
-    metadata.require.push(pathToFileURL(join(import.meta.dirname, '../dist/trueachievements-extras.debug.js')).href);
+    metadata.require.push(
+      variant === 'dev-firefox'
+        ? `http://localhost:${devServerPort}/${debugFilename}`
+        : // A proper file address on every platform (a `#` or `?` in the repo's path is escaped)
+          pathToFileURL(join(import.meta.dirname, '../dist', debugFilename)).href
+    );
   } else {
     metadata.updateURL = `${releaseFolderUrl}${scriptFilename(variant)}`;
     metadata.downloadURL = `${releaseFolderUrl}${scriptFilename(variant)}`;

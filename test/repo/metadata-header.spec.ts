@@ -50,11 +50,19 @@ describe('build/metadata header', () => {
     expect(downloadURL).toBe(expected);
   });
 
-  test('should give the dev script no update URLs', () => {
-    const { updateURL, downloadURL } = createMetadata('dev');
+  test.each(['dev', 'dev-firefox'] as const)('should give the %s script no update URLs', (variant) => {
+    const { updateURL, downloadURL } = createMetadata(variant);
 
     expect(updateURL).toBeUndefined();
     expect(downloadURL).toBeUndefined();
+  });
+
+  // Firefox extensions can't read a file:// address
+  test('should load the debug build from disk, and from the local server in Firefox', () => {
+    expect(createMetadata('dev').require).toEqual([
+      expect.stringMatching(/^file:\/\/\/.*\/dist\/trueachievements-extras\.debug\.js$/)
+    ]);
+    expect(createMetadata('dev-firefox').require).toEqual(['http://localhost:8788/trueachievements-extras.debug.js']);
   });
 
   test('should leave out undefined entries and empty lists', () => {

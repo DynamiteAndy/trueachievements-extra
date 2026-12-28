@@ -14,8 +14,12 @@ The project needs **Node 26.13.1** (`.nvmrc`, which CI reads; `engines.node` in 
    - install Preact DevTools with site access set to all sites (otherwise its hook never reaches the page, and component states can't be switched there).
 
    It then shows as a second browser in `list_connected_browsers`: note its device id in local.md.
-5. **ffmpeg** (optional, for recording an issue as real video: [live-site.md](live-site.md) → "Recording and capturing an issue"), anywhere on the PATH or noted in local.md.
-6. **local.md:** copy [local.example.md](local.example.md) to `local.md` (git-ignored) and fill in your account, site settings and machine; the agent offers to do this with you if it's missing.
+5. **Firefox** (optional; the user does these checks, an agent can't: live-site.md → "Checking in Firefox"). Its extensions can't read `file://` addresses, so the build is served from this machine instead. In the user's own Firefox, with Tampermonkey installed:
+   - run `node test/tools/browser/serve-dev.ts` and leave it running during the checks ([serve-dev.ts](../../../test/tools/browser/serve-dev.ts));
+   - install `dist/trueachievements-extras.dev.firefox.user.js`: paste it into a new Tampermonkey script, or open `http://localhost:8788/trueachievements-extras.dev.firefox.user.js`. The dev build writes it beside the Chrome one, with the server's address as its `@require`. Reinstall it whenever `build/metadata.ts` changes;
+   - in Tampermonkey's settings, set Config mode to Advanced and Externals → Update Interval to Always, otherwise it keeps running its saved copy of the build after a rebuild. The server prints a line each time the build is fetched: no line after a reload means the saved copy ran.
+6. **ffmpeg** (optional, for recording an issue as real video: [live-site.md](live-site.md) → "Recording and capturing an issue"), anywhere on the PATH or noted in local.md.
+7. **local.md:** copy [local.example.md](local.example.md) to `local.md` (git-ignored) and fill in your account, site settings and machine; the agent offers to do this with you if it's missing.
 
 ## 1. Node and pnpm
 

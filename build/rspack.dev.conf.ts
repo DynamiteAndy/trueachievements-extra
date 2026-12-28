@@ -3,20 +3,22 @@ import { merge } from 'rspack-merge';
 
 import type { Configuration, RspackPluginInstance } from '@rspack/core';
 
-import { createMetadata, header } from './metadata.ts';
+import { createMetadata, devFilename, header } from './metadata.ts';
 import { baseConfig, entryPath } from './rspack.base.conf.ts';
 
-// The script Tampermonkey installs is the header alone: its @require loads the debug build
+// The scripts Tampermonkey installs (Firefox has its own) are the header alone: its @require loads the debug build
 const devUserscriptPlugin: RspackPluginInstance = {
   apply(compiler) {
     compiler.hooks.thisCompilation.tap('DevUserscript', (compilation) => {
       compilation.hooks.processAssets.tap(
         { name: 'DevUserscript', stage: rspack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL },
         () => {
-          compilation.emitAsset(
-            'trueachievements-extras.dev.user.js',
-            new rspack.sources.RawSource(`${header(createMetadata('dev'))}\n`)
-          );
+          for (const variant of ['dev', 'dev-firefox'] as const) {
+            compilation.emitAsset(
+              devFilename(variant),
+              new rspack.sources.RawSource(`${header(createMetadata(variant))}\n`)
+            );
+          }
         }
       );
     });

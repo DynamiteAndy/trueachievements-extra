@@ -80,7 +80,7 @@ The full rule, with every exception, is [folders.md](folders.md): read it before
 | Benchmark     | `pnpm vitest bench <filter> --reporter=default` (`*.bench.ts` only, which `vitest run` ignores: [writing-specs.md](writing-specs.md) → "Measuring before and after") |
 | Full check | `pnpm check`, below |
 | Lint and type check | `pnpm run lint` (the pre-commit hook and CI run it): the oxfmt check, then oxlint, which type-checks too through `tsrs` (build-and-ci.md). No separate script and no `typescript` package; type errors alone: `pnpm exec tsrs -p tsconfig.json`. `pnpm run fix` formats, then fixes what oxlint can |
-| Dev build     | `pnpm run build:dev`, written to the untracked `dist/trueachievements-extras.debug.js` and `.dev.user.js` (inline source maps, `eval-cheap-module-source-map`) |
+| Dev build     | `pnpm run build:dev`, written to the untracked `dist/trueachievements-extras.debug.js`, `.dev.user.js` and Firefox's `.dev.firefox.user.js` (inline source maps, `eval-cheap-module-source-map`) |
 | Prod build    | `pnpm run build:prod` / `pnpm run build:prod-min` (`--config-name prod` / `prod-min`), `pnpm run build:prod-all` for both in one process, or `pnpm run build` for dev plus `build:prod-all`; written to the untracked `dist/local/` |
 | Mutation check | `pnpm test:mutate <experiments.json> [id]` ([shell.md](shell.md)) |
 | Fixtures out of date? | `node test/tools/compare-live/compare.ts [fixture or folder]` ([capture.md](capture.md)) |
@@ -92,7 +92,7 @@ The full rule, with every exception, is [folders.md](folders.md): read it before
 
 - **Always use `pnpm run build:dev` for dev builds.** The dev script `@require`s that `debug.js` by a `file://` path (setup.md, section 0), so a reload runs your build, with source maps in the browser's dev tools. If the user has `pnpm start` (watch mode) running, it rebuilds on every save: don't build alongside it.
 - **Never run `pnpm run build:release` locally:** it writes the tracked release scripts in `dist/`, which only CI commits (the release build, on the version bump's pull request); `git checkout -- dist` undoes it ([build-and-ci.md](build-and-ci.md)).
-- **A change to the userscript header** (`build/metadata.ts`: `@match`, `@grant`, any `@connect`) **needs the user to reinstall the dev script** from `dist/trueachievements-extras.dev.user.js`: Tampermonkey reads the header from the installed script. Ask them; don't change their Tampermonkey setup yourself.
+- **A change to the userscript header** (`build/metadata.ts`: `@match`, `@grant`, any `@connect`) **needs the user to reinstall the dev script** from `dist/trueachievements-extras.dev.user.js` (Firefox: `.dev.firefox.user.js`): Tampermonkey reads the header from the installed script. Ask them; don't change their Tampermonkey setup yourself.
 - **Don't run `pnpm start`, `pnpm test:reports` (the Vitest UI) or `pnpm run analyse` unless the user asks.** The Vitest UI needs the tokened "UI started at …?token=…" address it prints (the plain one answers 403), writes its report to `dist/html`, and runs in watch mode: stop its `node` process too when done.
 
 ## The full check: `pnpm check`
