@@ -4,7 +4,7 @@
     "typeAware": true,
     "typeCheck": true
   },
-  "plugins": ["import", "unicorn", "typescript", "react", "jsx-a11y"],
+  "plugins": ["import", "oxc", "unicorn", "typescript", "react", "jsx-a11y"],
   "rules": {
     "eslint/no-restricted-imports": [
       "error",
@@ -77,7 +77,7 @@
   },
   "overrides": [
     {
-      "plugins": ["import", "unicorn", "typescript", "vitest", "react", "jsx-a11y"],
+      "plugins": ["import", "oxc", "unicorn", "typescript", "vitest", "react", "jsx-a11y"],
       "files": [
         "./src/**/*.spec.ts",
         "./src/**/*.spec.tsx",
