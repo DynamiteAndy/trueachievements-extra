@@ -27,7 +27,7 @@ Install `trueachievements-extras.dev.user.js` from dist and add it to Tampermonk
 This requires Tampermonkey to be given the "Allow access to file URLs" permission on chrome. Only one copy of the script runs on a page: the first to start, in Tampermonkey's order. So put the dev script above the release one, or disable the release script; a dev build that starts second says so in a toast.
 
 ### Versioning
-To release, bump the version in package.json in your pull request, complying with [semver](http://semver.org/) (MAJOR.MINOR.PATCH). The release scripts in dist and the `v<version>` tag are automatic: CI builds dist and commits it to the pull request, and tags the version once it's merged into main. Don't build or commit dist yourself.
+To release, bump the version in package.json in your pull request, complying with [semver](http://semver.org/) (MAJOR.MINOR.PATCH). Add its `## <version>` section first in [CHANGELOG.md](CHANGELOG.md) too: its notes become the release's, and the pull request fails without them. The rest is automatic: CI builds the release scripts, and publishes them as a GitHub Release once the pull request is merged into main. Don't build or commit dist yourself.
 
 ```text
 Pull request bumps the version in package.json
@@ -45,17 +45,18 @@ Build Release Dist: publish job (write token, runs no project code)
  └─ commits them to the branch, starts CI on that commit
      │
      ▼
-CI passes, merged into main ─────────────────────► users get the update (Tampermonkey reads dist on main)
+CI passes, merged into main
  │
  ▼
-Tag Release: check job (read-only token)
+Release: check job (read-only token)
  ├─ version already tagged ──────────────────────► nothing to release
- ├─ dist doesn't match a fresh build:release ────► fails without tagging: bump again in a new pull request
- └─ dist matches
+ ├─ no CHANGELOG section for the version ────────► fails
+ ├─ dist claims this version, but not its build ─► fails: bump again in a new pull request
+ └─ pnpm run build:release, kept with the version's notes
      │
      ▼
-Tag Release: tag job (write token, checks out nothing)
- └─ tags the commit v<version>
+Release: release job (write token, runs no project code)
+ └─ publishes GitHub Release v<version>, tagged and marked Latest ──► users get the update
 ```
 
 Only the jobs that write hold a write token, and they run none of the project's code (no install or build), so nothing a dependency runs can push. On the dist commit, the pull request's own workflows show as waiting for approval: leave them, as CI has already been started there (a cleanup job deletes them).
