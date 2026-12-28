@@ -1,5 +1,5 @@
 import { fetchOk } from '@ta-x-fetch';
-import { yieldToPage } from '@ta-x-lib';
+import { oneLine, yieldToPage } from '@ta-x-lib';
 import { mountDetached } from '@ta-x-page';
 import { allAchievementsShown, GamesRegex, wonAchievementsShown } from '@ta-x-site';
 import { AccordionStyles } from '@ta-x-ui';
@@ -14,8 +14,7 @@ import {
 } from './achievement-groups';
 import { IndividualProgress, type AchievementGroup } from './IndividualProgress';
 
-const stat = (header: Element, selector: string): string =>
-  header.querySelector<HTMLElement>(selector)?.innerText ?? '';
+const stat = (header: Element, selector: string): string => oneLine(header.querySelector(selector));
 
 // The site's lists in a group's next element: the list itself, or the lists collapsible groups moved into its wrapper
 // (turned on live, individual progress can start after them, reading the page as they left it)

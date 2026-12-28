@@ -1,10 +1,8 @@
-import { counted } from '@ta-x-lib';
+import { counted, countIn, oneLine } from '@ta-x-lib';
 
 import { copiedHref, copiedHtml, withoutSessionId } from '../shared';
 
 import type { CommunityRating, ImportedReview, PlayerReview, ReviewScore, ReviewSubScore } from './imported-review';
-
-const text = (element: Element | null): string => element?.textContent.replace(/\s+/g, ' ').trim() ?? '';
 
 // Windows-1252's bytes 0x80 to 0x9f, by the character each stands for (the five it leaves undefined stand for the
 // control characters of the same number, as browsers decode them)
@@ -44,9 +42,6 @@ const withoutMisEncoding = (value: string): string =>
       return run;
     }
   });
-
-// A count as the site writes it (28), or 0 for none
-const count = (element: Element | null): number => Number.parseInt(text(element), 10) || 0;
 
 // A percentage as the Resero sites write it (100%)
 const percentScore = (value: string): ReviewScore | null => {
@@ -97,11 +92,11 @@ const reseroDate = (value: string): string => {
 // the game. None for a game nobody has rated
 const reseroCommunityRating = (reviewDocument: Document): CommunityRating | undefined => {
   const section = [...reviewDocument.querySelectorAll('.sidebar__section')].find(
-    (candidate) => text(candidate.querySelector('.sidebar__header h4')) === 'Community rating'
+    (candidate) => oneLine(candidate.querySelector('.sidebar__header h4')) === 'Community rating'
   );
   const stars = [...(section?.querySelectorAll('.star-rating-static svg') ?? [])];
   const filled = stars.filter((star) => star.classList.contains('icon-star')).length;
-  const ratings = Number.parseInt(text(section?.querySelector('.stat__descr') ?? null).replace(/\D/g, ''), 10) || 0;
+  const ratings = countIn(section?.querySelector('.stat__descr'));
 
   return stars.length && ratings
     ? { score: { text: `${filled} / ${stars.length}`, share: filled / stars.length }, ratings }
@@ -122,28 +117,28 @@ export const getReseroReview = (reviewDocument: Document, reviewUrl: string): Im
   const body = post.querySelector('.post__text .list__descr');
   // An old review has no score box: its score is only in the side column's header, linking to the review
   const score =
-    percentScore(text(post.querySelector('.widget__rating span'))) ??
-    percentScore(text(reviewDocument.querySelector('.screen__text a.link')));
+    percentScore(oneLine(post.querySelector('.widget__rating span'))) ??
+    percentScore(oneLine(reviewDocument.querySelector('.screen__text a.link')));
 
   const author = post.querySelector('.post__user a');
 
   return {
     kind: 'staff',
-    author: text(author),
+    author: oneLine(author),
     // The author's page on the site, or the review where it has none
     authorHref: copiedHref(author, reviewUrl, reviewUrl),
-    date: reseroDate(text(post.querySelector('.post__date'))),
-    verdict: text(post.querySelector('.widget__descr')),
+    date: reseroDate(oneLine(post.querySelector('.post__date'))),
+    verdict: oneLine(post.querySelector('.widget__descr')),
     score,
     community: reseroCommunityRating(reviewDocument),
     subScores: [...post.querySelectorAll('.progress-listing__item')].flatMap((item) => {
-      const itemScore = percentScore(text(item.querySelector('.progress-listing__val')));
+      const itemScore = percentScore(oneLine(item.querySelector('.progress-listing__val')));
       return itemScore
         ? [
             {
-              label: text(item.querySelector('.progress-listing__title')),
+              label: oneLine(item.querySelector('.progress-listing__title')),
               score: itemScore,
-              text: text(item.querySelector('.progress-listing__descr'))
+              text: oneLine(item.querySelector('.progress-listing__descr'))
             }
           ]
         : [];
@@ -215,14 +210,14 @@ export const getGamertagNationReviews = (reviewDocument: Document, reviewUrl: st
   );
   // Signed out, the vote buttons are turned off, asking the reader to sign in
   const dates = gamertagNationDates(
-    shown.map((review) => text(review.querySelector('.user-feed-date a'))),
+    shown.map((review) => oneLine(review.querySelector('.user-feed-date a'))),
     reviewDocument.querySelector('.review-actions-up.disabled') !== null
   );
 
   return {
     kind: 'players',
-    average: fiveStarScore(text(average)),
-    ratings: Number.parseInt(text(reviewDocument.querySelector('#game-rating-votes')), 10) || 0,
+    average: fiveStarScore(oneLine(average)),
+    ratings: countIn(reviewDocument.querySelector('#game-rating-votes')),
     // The breakdown beside the average: a row per star rating, 5 down to 1, each with its share of the ratings
     breakdown: [...reviewDocument.querySelectorAll('.content .row-ratings-overview table tr')].flatMap(
       (row): ReviewSubScore[] => {
@@ -237,20 +232,20 @@ export const getGamertagNationReviews = (reviewDocument: Document, reviewUrl: st
       const stars = review.querySelector('span.stars')?.className.match(/\bstars-(\d)\b/)?.[1];
 
       return {
-        author: text(author),
+        author: oneLine(author),
         // The player's profile on the site, or the review where it has none
         authorHref: withoutSessionId(copiedHref(author, baseUrl, reviewUrl)),
         date: dates[index],
         rating: stars ? fiveStarScore(stars) : null,
-        text: withoutMisEncoding(text(review.querySelector('.review-body'))),
+        text: withoutMisEncoding(oneLine(review.querySelector('.review-body'))),
         // The whole review
         href: withoutSessionId(copiedHref(link, baseUrl, reviewUrl)),
         // Its vote buttons, and its comments' link (after its date, only once it has comments)
         votes: review.querySelector('.review-actions')
           ? {
-              up: count(review.querySelector('.review-actions-up .count')),
-              down: count(review.querySelector('.review-actions-down .count')),
-              comments: count(review.querySelector('.user-feed-comment'))
+              up: countIn(review.querySelector('.review-actions-up .count')),
+              down: countIn(review.querySelector('.review-actions-down .count')),
+              comments: countIn(review.querySelector('.user-feed-comment'))
             }
           : undefined
       };

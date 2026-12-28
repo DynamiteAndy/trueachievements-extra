@@ -1,4 +1,5 @@
 import { fetchOk } from '@ta-x-fetch';
+import { countIn, oneLine } from '@ta-x-lib';
 import { onHost } from '@ta-x-site';
 import { type Setting, settings } from '@ta-x-storage';
 
@@ -68,11 +69,6 @@ export interface RelatedRow {
 // A solution from a version's page, with when it was posted, which orders guides of the same score
 export type RelatedGuide = ImportedGuide & { posted?: string };
 
-const oneLine = (element: Element | null | undefined): string => element?.textContent.replace(/\s+/g, ' ').trim() ?? '';
-
-const count = (element: Element | null): number =>
-  Number.parseInt(element?.textContent.replace(/[^0-9]/g, '') ?? '', 10) || 0;
-
 // The Related side section's heading names the sister sites its rows are on
 const relatedHeading = /^Related (Achievements and Trophies|Achievements|Trophies)$/;
 
@@ -88,7 +84,7 @@ export const readRelatedRows = (root: ParentNode, baseUrl: string): RelatedRow[]
   [...(relatedSection(root)?.querySelectorAll('tr') ?? [])].flatMap((row) => {
     const link = row.querySelector('a[href]');
     const cell = row.querySelector('td.ri');
-    const guides = cell?.querySelector('.fa-book') ? count(cell) : 0;
+    const guides = cell?.querySelector('.fa-book') ? countIn(cell) : 0;
 
     if (!link || guides === 0) {
       return [];
@@ -133,8 +129,8 @@ export const readRelatedGuides = (page: Document, pageUrl: string): RelatedGuide
       ...(author
         ? { author: oneLine(author), authorHref: new URL(author.getAttribute('href') ?? '', pageUrl).href }
         : {}),
-      votes: { up: count(info?.querySelector('.pos') ?? null), down: count(info?.querySelector('.neg') ?? null) },
-      comments: count(info?.querySelector('a.cmt') ?? null),
+      votes: { up: countIn(info?.querySelector('.pos')), down: countIn(info?.querySelector('.neg')) },
+      comments: countIn(info?.querySelector('a.cmt')),
       ...(posted ? { posted } : {})
     };
   });

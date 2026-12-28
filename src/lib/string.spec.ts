@@ -1,4 +1,4 @@
-import { counted, plural, toInt } from './string';
+import { counted, countIn, oneLine, plural, toInt } from './string';
 
 describe('counted', () => {
   test.concurrent.each([
@@ -20,6 +20,34 @@ describe('plural', () => {
     { count: 5, expected: 'ratings' }
   ])('should give $expected for $count', ({ count, expected }) => {
     expect(plural(count, 'rating')).toBe(expected);
+  });
+});
+
+describe('oneLine', () => {
+  test.concurrent.each([
+    { text: '\n    Gears of War:\n    Judgment  walkthrough\u00a0', expected: 'Gears of War: Judgment walkthrough' },
+    { text: '  ', expected: '' }
+  ])('should give $text as "$expected"', ({ text, expected }) => {
+    expect(oneLine({ textContent: text })).toBe(expected);
+  });
+
+  test('should give no text for no element', () => {
+    expect([oneLine(null), oneLine(undefined)]).toEqual(['', '']);
+  });
+});
+
+describe('countIn', () => {
+  test.concurrent.each([
+    { text: ' 28 ', expected: 28 },
+    { text: '(17)', expected: 17 },
+    { text: '1,204 ratings', expected: 1204 },
+    { text: 'Add a guide', expected: 0 }
+  ])('should read $text as $expected', ({ text, expected }) => {
+    expect(countIn({ textContent: text })).toBe(expected);
+  });
+
+  test('should read no element as 0', () => {
+    expect([countIn(null), countIn(undefined)]).toEqual([0, 0]);
   });
 });
 

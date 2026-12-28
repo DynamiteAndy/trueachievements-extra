@@ -1,16 +1,8 @@
-import { toInt } from '@ta-x-lib';
+import { countIn, oneLine, toInt } from '@ta-x-lib';
 
 import { copiedHref, copiedHtml, withoutSessionId } from '../shared';
 
 import type { ImportedGuide } from './imported-guide';
-
-// A number as the sites write a count (28, or (17)), or 0 for none
-const count = (element: Element | null): number =>
-  Number.parseInt(element?.textContent.replace(/[^0-9]/g, '') ?? '', 10) || 0;
-
-// An element's text as one line, or undefined for none
-const text = (element: Element | null | undefined): string | undefined =>
-  element?.textContent.replace(/\s+/g, ' ').trim() || undefined;
 
 // Every achievement's guide on a Resero Network (XboxAchievements, PlaystationTrophies) game guide page, each with the
 // page's author (its Author section, which names them without a link) and its comment count (a link to the
@@ -23,7 +15,7 @@ export const getReseroGuides = (guideDocument: Document, guideUrl: string): Impo
 
   return [...guideDocument.querySelectorAll('.achilist .achilist__guide')].map((item) => {
     const link = item.querySelector('.achilist__header a');
-    const description = text(item.querySelector('.achilist__data > p'));
+    const description = oneLine(item.querySelector('.achilist__data > p'));
     // A picture of the trophy's type on PlaystationTrophies
     const gamerscore = toInt(item.querySelector('.achilist__value-numb')?.textContent);
 
@@ -36,7 +28,7 @@ export const getReseroGuides = (guideDocument: Document, guideUrl: string): Impo
       ...(author ? { author } : {}),
       // Where the guide shows its comments' icon: the count beside it, a link once there are any
       ...(item.querySelector('.achilist__icons .icon-comments')
-        ? { comments: count(item.querySelector('.achilist__icons a.c_site')) }
+        ? { comments: countIn(item.querySelector('.achilist__icons a.c_site')) }
         : {})
     };
   });
@@ -63,7 +55,7 @@ export const getPsnProfilesGuides = (guideDocument: Document, guideUrl: string):
     // The trophy's description follows its name, in the same cell
     const cell = link.parentElement?.cloneNode(true) as Element | undefined;
     cell?.querySelector('a.title')?.remove();
-    const description = text(cell);
+    const description = oneLine(cell);
 
     return {
       title: link.textContent.trim(),
@@ -116,8 +108,8 @@ export const getGamertagNationGuides = (guideDocument: Document, guideUrl: strin
       ...(actions
         ? {
             votes: {
-              up: count(actions.querySelector('.comment-actions-up .count')),
-              down: count(actions.querySelector('.comment-actions-down .count'))
+              up: countIn(actions.querySelector('.comment-actions-up .count')),
+              down: countIn(actions.querySelector('.comment-actions-down .count'))
             }
           }
         : {})

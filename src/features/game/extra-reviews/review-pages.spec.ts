@@ -1,4 +1,4 @@
-import { readFixtureDocument, required, useFakeTimers } from '@ta-x-test';
+import { find, readFixtureDocument, required, useFakeTimers } from '@ta-x-test';
 
 import { getGamertagNationReviews, getReseroReview } from './review-pages';
 
@@ -280,6 +280,17 @@ describe('game/extra-reviews/review-pages', () => {
         reviews: [],
         readAt: now.getTime()
       });
+    });
+
+    // The most any captured page has is 204, so the comma is put in as the site would write a thousand
+    test('should read counts of a thousand or more, written with a comma', () => {
+      const page = readFixtureDocument('@ta-x-test-views/gamertag-nation-reviews/gears-of-war.html');
+      find('#game-rating-votes', page).textContent = '1,204 ratings';
+      find('.review-actions-up .count', page).textContent = '1,028';
+
+      const read = getGamertagNationReviews(page, 'https://www.gamertagnation.com/game/gears-of-war/reviews');
+
+      expect(read).toMatchObject({ ratings: 1204, reviews: [{ votes: { up: 1028 } }, {}, {}] });
     });
 
     test('should read a new game nobody has rated, whose page has no average at all, as players with no ratings', () => {

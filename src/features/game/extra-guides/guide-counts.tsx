@@ -1,4 +1,4 @@
-import { counted } from '@ta-x-lib';
+import { counted, oneLine } from '@ta-x-lib';
 import { mount } from '@ta-x-page';
 import { Warning } from '@ta-x-ui';
 import { useLayoutEffect } from 'preact/hooks';
@@ -25,7 +25,7 @@ const achievementPage = (title: Element): string | undefined => {
 
 // The site's count in a guide link: 0 for "Add a guide"; undefined for any other text, left alone
 const siteCount = (link: Element): number | undefined => {
-  const text = link.textContent.replace(/\s+/g, ' ').trim();
+  const text = oneLine(link);
   const count = text.match(/^(\d+) guides?$/)?.[1];
 
   if (text === 'Add a guide') {

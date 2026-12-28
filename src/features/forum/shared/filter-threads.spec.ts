@@ -18,6 +18,15 @@ describe('forum/shared/filter-threads', () => {
       expect(hiddenThreads()).toEqual(hidden);
     });
 
+    test('should match a title the site wrote with several spaces or a line break between words, as it shows with one', async () => {
+      const title = find('main li:not(.header) .desc p a');
+      title.textContent = `\n ${title.textContent.replaceAll(' ', '  \n')}`;
+
+      await applyThreadFilters(['free content']);
+
+      expect(hiddenThreads()).toEqual(['true', 'shown']);
+    });
+
     test('should name the first filter the title has, when it has several', async () => {
       await applyThreadFilters(['content', 'free content']);
 

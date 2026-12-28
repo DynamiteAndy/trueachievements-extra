@@ -1,3 +1,4 @@
+import { oneLine } from '@ta-x-lib';
 import { clickOnEnterOrSpace, Warning } from '@ta-x-ui';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 
@@ -28,7 +29,7 @@ const excerpt = (guide: ImportedGuide): ComponentChildren => {
 
   const template = document.createElement('template');
   template.innerHTML = guide.guide;
-  const text = template.content.textContent.replace(/\s+/g, ' ').trim();
+  const text = oneLine(template.content);
   if (text.length === 0) {
     return <em>{template.content.querySelector('.lazyYT') ? 'Video only' : 'Pictures only'}</em>;
   }

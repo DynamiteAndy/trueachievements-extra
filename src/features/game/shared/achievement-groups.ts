@@ -1,3 +1,4 @@
+import { oneLine } from '@ta-x-lib';
 import { settingsFrom, whileSetting, type EffectiveSetting, type Setting } from '@ta-x-storage';
 
 // The site's group headers on a game's achievements, DLC and challenges pages: the base game's, then each DLC's. Read
@@ -15,7 +16,7 @@ export const groupStats = {
   achievements: '[title="Maximum achievements"], [title="Maximum Achievements"]'
 } as const;
 
-export const groupTitle = (header: Element): string => header.querySelector<HTMLElement>('h2 a')?.innerText ?? '';
+export const groupTitle = (header: Element): string => oneLine(header.querySelector('h2 a'));
 
 // The base game's header, unless the page has only the Overall DLC Stats (a DLC page's summary)
 export const getBaseGroupHeader = (root: ParentNode): HTMLElement | null => {

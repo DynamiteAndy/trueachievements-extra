@@ -39,33 +39,30 @@ const showProgress = (header: Element, selector: string, total: string, won: str
   };
 };
 
-// Every title is read before any header is written: groupTitle reads innerText, which would lay the page out again
-// after each write
 const setGroupProgress = (headers: HTMLElement[], groups: AchievementGroup[]): (() => void)[] =>
-  headers
-    .map((header) => [header, groupTitle(header).toLowerCase()] as const)
-    .flatMap(([header, title]) => {
-      const group = groups.find((candidate) => candidate.title.toLowerCase() === title);
+  headers.flatMap((header) => {
+    const title = groupTitle(header).toLowerCase();
+    const group = groups.find((candidate) => candidate.title.toLowerCase() === title);
 
-      if (!group) {
-        return [];
-      }
+    if (!group) {
+      return [];
+    }
 
-      const won = group.achievements.filter((achievement) => achievement.classList.contains('w'));
-      // All won: the totals as they are
-      const allWon = won.length === toInt(group.maxAchievements);
+    const won = group.achievements.filter((achievement) => achievement.classList.contains('w'));
+    // All won: the totals as they are
+    const allWon = won.length === toInt(group.maxAchievements);
 
-      return [
-        showProgress(header, groupStats.taScore, group.maxTAScore, allWon ? group.maxTAScore : sumOf(won, 'data-af')),
-        showProgress(
-          header,
-          groupStats.gamerscore,
-          group.maxGamerScore,
-          allWon ? group.maxGamerScore : sumOf(won, 'data-bf')
-        ),
-        showProgress(header, groupStats.achievements, group.maxAchievements, won.length)
-      ];
-    });
+    return [
+      showProgress(header, groupStats.taScore, group.maxTAScore, allWon ? group.maxTAScore : sumOf(won, 'data-af')),
+      showProgress(
+        header,
+        groupStats.gamerscore,
+        group.maxGamerScore,
+        allWon ? group.maxGamerScore : sumOf(won, 'data-bf')
+      ),
+      showProgress(header, groupStats.achievements, group.maxAchievements, won.length)
+    ];
+  });
 
 interface IndividualProgressProps {
   // The site's group headers on the page, whose stats it rewrites

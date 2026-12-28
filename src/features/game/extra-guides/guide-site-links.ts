@@ -1,4 +1,4 @@
-import { toInt } from '@ta-x-lib';
+import { oneLine, toInt } from '@ta-x-lib';
 import { waitForElement, whenParsed } from '@ta-x-page';
 import { AchievementsRegex, GamesRegex } from '@ta-x-site';
 
@@ -63,9 +63,6 @@ export const linkGuidePage = (site: GuideSite, url: string): void =>
 export const unlinkGuidePage = (site: GuideSite, url: string): void =>
   changeGuideLinks(site, (links) => links.filter((link) => link !== url));
 
-// An element's text as one line, as written (the site hides a secret achievement's title, which innerText would miss)
-const oneLine = (element: Element | null): string => element?.textContent.replace(/\s+/g, ' ').trim() ?? '';
-
 // On an achievement page, the achievement (what imported guides are matched to); null on other pages. Read also when
 // the site hides the achievement from the viewer (`data-secret`, its title under a "SECRET" overlay), so its guide still
 // shows
@@ -75,8 +72,8 @@ export const getAchievement = async (): Promise<GuideAchievement | null> => {
   }
 
   // Read once the page is parsed: the script starts before it is, and finds the title's element before its text. Its
-  // text as written, not as shown (innerText): the site hides the title while the page loads, when innerText is empty
-  // (oneLine)
+  // text as written (oneLine), not as shown (innerText): the site hides the title while the page loads, and a secret
+  // achievement's after that
   const title = await waitForElement<HTMLSpanElement>('.ach-panel .title');
   await whenParsed();
 

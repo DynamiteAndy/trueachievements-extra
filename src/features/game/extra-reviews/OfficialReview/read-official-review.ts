@@ -1,3 +1,5 @@
+import { oneLine } from '@ta-x-lib';
+
 import type { ReviewScore } from '../imported-review';
 
 // The site's official review where it shows it in full in the main column (article.newsitem in the reviews' holder),
@@ -22,11 +24,7 @@ const isClosingExtra = (node: Node): boolean =>
 const inline = new Set(['A', 'B', 'EM', 'I', 'SPAN', 'STRONG', 'U']);
 
 const flatText = (nodes: Node[]): string =>
-  nodes
-    .map((node) => node.textContent ?? '')
-    .join('')
-    .replace(/\s+/g, ' ')
-    .trim();
+  oneLine({ textContent: nodes.map((node) => node.textContent ?? '').join('') });
 
 // A newer review's Summary (the text between its h2 and its ring); an older one's closing paragraph, the last before
 // its reviewer's note, standing in for it as it has none

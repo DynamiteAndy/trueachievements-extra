@@ -1,3 +1,4 @@
+import { oneLine } from '@ta-x-lib';
 import { mountDetached, type DetachedRoot } from '@ta-x-page';
 
 import { HideableRow } from './HideableRow';
@@ -22,7 +23,7 @@ const getParts = ({ element, method }: HideRowOptions, row: HTMLElement, toggleT
   toggleTarget,
   filterTarget: method === 'forum' ? element.closest('div') : row.querySelector('td'),
   // The thread's title, or the sale's game (its first cell), read before our filter text goes in
-  name: (method === 'forum' ? element : row.querySelector('td'))?.textContent.trim().replace(/\s+/g, ' ') ?? ''
+  name: oneLine(method === 'forum' ? element : row.querySelector('td'))
 });
 
 // A table row's toggle goes in a wrapper with whatever the site has in its last cell (a sale's unobtainable flag), so

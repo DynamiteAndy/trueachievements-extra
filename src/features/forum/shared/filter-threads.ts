@@ -1,4 +1,4 @@
-import { callAll, timed } from '@ta-x-lib';
+import { callAll, oneLine, timed } from '@ta-x-lib';
 import { whenParsed } from '@ta-x-page';
 import { settingsFrom, whileSetting } from '@ta-x-storage';
 import { hideRow } from '@ta-x-ui';
@@ -24,29 +24,16 @@ export const applyThreadFilters = async (filters: string[], aborted?: AbortSigna
   }
 
   timed('Thread filter', () => {
-    // Every title is read before any thread is hidden: reading one after a hide makes the browser lay the page out again
-    const matches = [...board.querySelectorAll<HTMLElement>('li:not(.header)')].flatMap((thread) => {
+    for (const thread of board.querySelectorAll('li:not(.header)')) {
       // The first link in the thread's text: in .topic on a board, a plain div on My Threads, and in a plain <p> while
       // the thread has unread posts (p.read once read)
       const threadTitleAnchor = thread.querySelector<HTMLAnchorElement>('.desc > div:not(.stack) > p:first-child > a');
-      if (!threadTitleAnchor) {
-        return [];
-      }
-
-      const title = threadTitleAnchor.innerText.trim().toLowerCase();
+      const title = oneLine(threadTitleAnchor).toLowerCase();
       const activeFilter = filters.find((filter) => title.includes(filter.toLowerCase()));
 
-      return activeFilter ? [{ threadTitleAnchor, activeFilter }] : [];
-    });
-
-    for (const { threadTitleAnchor, activeFilter } of matches) {
-      giveBacks.push(
-        hideRow({
-          element: threadTitleAnchor,
-          method: 'forum',
-          hiddenBy: `filter "${activeFilter}"`
-        })
-      );
+      if (threadTitleAnchor && activeFilter) {
+        giveBacks.push(hideRow({ element: threadTitleAnchor, method: 'forum', hiddenBy: `filter "${activeFilter}"` }));
+      }
     }
   });
 
