@@ -78,15 +78,20 @@ describe('all-pages/emojis/EmojiPicker', () => {
     expect(links.map((link) => link.getAttribute('aria-selected'))).toEqual(['false', 'false', 'false', 'true']);
   });
 
-  test("builds an emoji tab's items the first time it's opened, and keeps them", async () => {
+  test("builds any later tab's items the first time it's opened, and keeps them", async () => {
     const picker = render();
     const links = [...required(picker).querySelectorAll<HTMLElement>(`.${TabsStyles.tabsLink}`)];
     const items = (id: string) => required(panelOf(picker, id)).querySelectorAll(':scope > span');
 
-    // The site's smileys and controller buttons straight away, no emoji group yet
+    // The site's smileys straight away, no other tab's yet
     expect(items('trueachievements')).toHaveLength(20);
-    expect(items('controller')).toHaveLength(40);
+    expect(items('controller')).toHaveLength(0);
     expect(items('smileysemotion')).toHaveLength(0);
+    expect(items('flags')).toHaveLength(0);
+
+    await act(() => links[1].click());
+
+    expect(items('controller')).toHaveLength(40);
     expect(items('flags')).toHaveLength(0);
 
     await act(() => links[3].click());

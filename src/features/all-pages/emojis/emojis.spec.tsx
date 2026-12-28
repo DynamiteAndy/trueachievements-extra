@@ -242,6 +242,7 @@ describe('emojis', () => {
 
     test("should fill the Controller tab with the site's controller buttons, in the site's markup", async () => {
       const picker = await openQuickReply();
+      await act(() => find<HTMLElement>('[aria-controls$="-controller"]', picker).click());
       const buttons = [...picker.querySelectorAll('[role="tabpanel"][id$="-controller"] > span')];
 
       expect(describeElement(buttons[0])).toEqual(
