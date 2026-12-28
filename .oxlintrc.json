@@ -102,6 +102,8 @@
         "vitest/no-conditional-tests": "error",
         "vitest/valid-title": "error",
         "vitest/hoisted-apis-on-top": "error",
+        "vitest/prefer-spy-on": "error",
+        "vitest/require-to-throw-message": "error",
         "vitest/valid-expect": "off",
         "eslint/no-console": "off"
       }

@@ -261,7 +261,7 @@ describe('IndexedDbService', () => {
       return request;
     });
 
-    await expect(run(service)).rejects.toThrow();
+    await expect(run(service)).rejects.toThrow(/abort/);
     expect(await service.get('key')).toBe('before');
   });
 
