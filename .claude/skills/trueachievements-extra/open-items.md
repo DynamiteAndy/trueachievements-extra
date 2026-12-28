@@ -58,7 +58,48 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 - **Waiting on this check:** whether the status check should take those two statuses too (the maintainer's call: In progress only for now).
 - **What it needs:** team access to a walkthrough in Ready for review or Ready for publish. Capture its manage page with no page open and, if the site allows, with a page open (script off), then compare the rows with an In progress one's.
 
+## Needs the live site (the maintainer's Chrome, Tampermonkey and sign-in)
+
+### Is it a real problem?
+
+- **Two buttons that work once per page:** on a gamer's achievements list (Group achievements by game) and on a games list (Highlight games not in collection), press the button, then change page. If the list changes without the whole page loading, pressing it again does nothing, and both need fixing: `GroupByGameButton.tsx` and `HighlightGamesNotInCollectionButton.tsx` only ever set their state to true. If the whole page loads, there's no bug.
+- **Old settings after the Back button:** change a setting on a second page, then press Back. If the first page's menu shows the old value, a list saved there would undo the change: `reloadSettings()` on `pageshow` when `persisted` is set.
+- **Large counts on the guide sites:** do they write them with a comma ("rated by 1,204 people")? Our reader takes both ways; none of the captured pages has one that large.
+- **A walkthrough with no achievements yet:** does its manage page show "Total records: 0"? If not, Add Missing Buttons never lists its missing ones.
+
+### Do the latest fixes work there?
+
+- **Raise a Bug:** GitHub only uses a form once it's on `main`. Does the settings menu's button then open it with the version, browser, theme and settings filled in?
+- **The sticky header on a touch screen:** does it still move properly on a long flick?
+- **The tab bars:** with a mouse and with a touchpad, do the emoji panel's tabs drag, slide and stop as they should, stopping while the pointer is held still?
+- **The emoji panel:** one Tab reaches an emoji and one more leaves; the arrow keys move between them. Do the skin tone boxes change the picker while it's open?
+- **Remove Multiple Games:** does the list still reload after a removal, and do the keyboard's focus rings show on our links drawn as buttons ("Choose again" and "Link this guide" weren't seen in Storybook)?
+- **The staff editor:** does Toggle Theme work with Enter and Space, do the colour pickers sit right in Table, Cell and Row properties (and does Ok on an untouched cell leave its colours unset), and does "Autosave failed." show at the next autosave with the connection off?
+- **The staff pages on a slow connection:** does the manage page still get its side column, and the walkthrough page one Back to management?
+- **Giveaways while Cloudflare blocks them:** one tab or warning in a quarter of an hour, not one a page.
+- **Firefox:** dismiss the blocked-page toast with its button, then trigger another: does it leave by itself?
+- **The rest that shows:** each at least once in both themes.
+- **On Windows:** does `pnpm test:stories` drive the installed Chrome, does the lint step run when Claude finishes a reply, and does Windows' emoji font draw every emoji left in the panel?
+
+## Waiting on the maintainer
+
+### htmlnano
+
+- The only package `pnpm audit` complains about, through an old `posthtml`; no danger here, as it only reads this repo's markdown. Taking it out would add about 130 bytes gzipped. Put off for later.
+
+### The built script on a saved page
+
+- A second check beside `pnpm test:stories`, agreed but not in yet: it runs the finished, minified script on a page from `test/html` with no network, which neither the specs nor Storybook do. It has to load the built file, and that carries the author's email address in its header, which a privacy check in Claude's cloud session refuses. It can be built in a session on the maintainer's own computer, or with that check's go-ahead.
+
 ## Seen, not fixed (each needs the maintainer's call)
+
+### "This one" sounds the same on every row
+
+- When an imported page has several guides, each row's button is just "This one" to a screen reader (`GuideChoices`). Naming the guide in a label would tell them apart.
+
+### Table properties sets white by itself (the staff editor)
+
+- Our colour picker fills an empty Border color and Background color with white as the dialog opens, and Ok then sets both, even when nothing was changed. Cell and Row properties leave them empty. Passing `required: false` for all three in `append-color-picker.ts` would end it.
 
 ### A script's write to FEATURE-DOCUMENTATION.md refused
 

@@ -7,7 +7,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 
 ## Every lane
 
-- **The emoji list and compress-json:** stay. Never raise them.
+- **The emoji list and compress-json:** stay. Never raise them. The build drops every second copy of an emoji (entries that differ only by the invisible U+FE0F, keeping the fullest), at the maintainer's request; which skin tones show is the user's own setting, applied in the picker and never by the build.
 - **Font Awesome icons:** stay in their npm packages, `free-regular-svg-icons` included for one icon. Never inline a Font Awesome icon's definition. The maintainer keeps control of the versions.
 - **Shared files with one user:** stay shared: folders.md's "These stay shared with one user" list (the folder rule's listed exceptions).
 - **The tab bars' per-position selected-tab colours:** intended, not a leftover.
@@ -42,11 +42,15 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **The "…WithId" URL checks accepting an empty id:** nothing goes wrong; it would only tighten them. *(verification)*
 - **`callAll` stopping at the first undo that throws:** none of the undos can realistically throw (`moveInto` guards a moved reference, the effects catch their own errors). *(verification)*
 - **`waitForSideColumnSlot` waiting out its 10 s on a page with no side column:** no feature calls it there. *(verification)*
+- **A tab bar's slide after a drag stays,** and a pointer held still before it lets go starts none. The maintainer's call.
 - **Releasing a drag over a tab selects it:** it doesn't; the click goes to the tab bar. *(verification)*
 - **Capture's site CSS keeping every `@font-face` and `@keyframes`, whatever the fixture uses:** stays, comment included; trimming unused animations is more code for fixture bytes nobody has asked about (the maintainer kept it).
 - **Capture's server-read sheets treating alternate, print or `<noscript>` sheets as screen CSS, and dropping `@import` without a word:** stays; none of the test/html fixtures has one. Raise it again only if a page's `<head>` or sheets gain one (the maintainer kept it).
 - **Capture's "attributes kept as written" with `href` keeping every link's full query string:** stays; it's opt-in, the developer picks it, and the fixture header records it (the maintainer kept it).
 - **The capture panel's focus going to `<body>` on Close, no Escape, and its status region appearing with its first message:** stay; dev-only panel, and every result also goes to the console and `data-ta-x-capture` (the maintainer kept them).
+- **`httpIntercept` reading all the page's traffic to learn one request's status** (`site-gamer-panel.ts`, `auto-save-notification.ts`): not an issue (the maintainer).
+- **Two features asking for one page at the same moment both fetch it** (`memoize-fetch.ts`): left. No page does it today, and sharing the request would hand a staff page read before a save to a reader after it. *(verification)*
+- **`parsePage` for every fetched site page, bar the giveaway's and `image-handler.ts`'s:** Chrome never frees a parsed page holding a `<source media>`, which `parsePage` takes out, and those two pages have none. *(verification)*
 
 ## Features
 
@@ -68,9 +72,11 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **The settings menu footer's line under Raise a Bug / Request a Feature:** stays black in dark theme (our `border-color: #000`).
 - **The settings menu's lines:** the gamer menu's rule, drawn by the stylesheet from a row's place and checked by `settings-menu-lines.spec.tsx` (components.md). Helper text stays 12px in its own colour; the tabs and the footer stay as they are.
 - **The ➤ marker on the settings menu's markdown lists:** stays centred on its item, also on long ones (the maintainer, over moving it to the first line).
+- **The ➤ marker in the built markdown, not drawn by CSS:** stays (the maintainer): it would save 0.4 kB gzipped.
 - **The Credits heading's yellow lines** (none on Changelog's): stay. They part Credits from the changelog above it; on Changelog they'd sit right under the tab bar.
 - **The keyword lists' row** (Keywords): its label's 5px gap above the field and its 13px items (the site's own panel `li` rule) stay; the items are values, not helper text.
 - **jscolor:** stays, with the site's 39 colours as swatches, and it also drives Text color / Background color. It was compared against Coloris, Pickr, vanilla-colorful, iro.js and a picker of our own; size (about 13 kB gzipped) and its GPL licence were known.
+- **An empty colour in Cell and Row properties stays empty** (`append-color-picker.ts`): with Table properties' white to start with, changing only a cell's size would colour it too.
 - **`AskForm`'s own click handler:** stays. `linkAction(send)` trips lint's `react(refs)`, because its callbacks read a ref (components.md).
 - **Remove Multiple Games' Started check:** stays beside the 0-achievements check, although the maintainer says a started game always has an achievement won (not seen otherwise live). It matches the site's own rule and costs no requests.
 - **The YouTube player's `title="YouTube video player"`:** stays ours. The site's lazyYT iframe has none (site-looks.md).
@@ -83,7 +89,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **The settings menu's 350px minimum height:** stays, although a window under about 382px then runs its footer's version line past the bottom. It follows TA's own gamer menu (the maintainer).
 - **The walkthrough editor's Controller Buttons and Insert Xbox captures fallbacks:** stay, although the site's toolbar has both today: there was a time when it didn't.
 - **The giveaway forgetting what it tried when the same gamer signs out and back in:** fine. At most one extra post, and usually none, as the fresh page already shows the giveaway entered.
-- **The settings menu footer's Raise a Bug / Request a Feature buttons:** navy `#0a558c` in both themes, the site's `.base-button.navy` (the homepage's "More news"), chosen by the maintainer after the site's dark grey vanished into the footer and its light blue gave white text 3.05:1; white on navy is 7.8:1. Their white `:focus-visible` ring needs `!important`, as the site sets `a { outline: 0 !important }`.
+- **The settings menu's Raise a Bug, Request a Feature, Add Keyword and full changelog buttons:** navy `#0a558c` in both themes, the site's `.base-button.navy` (the homepage's "More news"), chosen by the maintainer after the site's dark grey vanished into the footer and its light blue gave white text 3.05:1; white on navy is 7.8:1. Their white `:focus-visible` ring needs `!important`, as the site sets `a { outline: 0 !important }`.
 - **A staff review's sub-score text sits behind its bar's name, a button that opens it** (`ScoreBars`), rather than shown under every bar: the maintainer's pick, keeping the side panel short; the text reaches the keyboard and screen readers, and there's no `title` tooltip.
 - **Gamertag Nation reviews' titles aren't read or shown:** the maintainer's call (many are "(untitled review)").
 - **Gamertag Nation guides show a 0 comments button,** though the site has no comments on guides: as the site's own solutions show one, the maintainer's call.
@@ -123,6 +129,14 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **Focus after a successful Delete in the image selector:** moves to the next image's Delete image, else the previous one, else Add images; left alone if the focus moved elsewhere during the delete. The maintainer's pick, for deleting several in a row.
 - **The image selector reads the upload window on its first opening** (`readDeletableImages`), not on every edit page load, since the read fetches and parses the game's whole upload window; Delete buttons so appear a moment after the first opening. The maintainer's call.
 - **Retrying a thumbnail that failed to load** (`retry-thumbnails.ts`): the same address, up to 5 times 2 seconds apart, with no cache-busting and not the site's Reload image (a server action). The maintainer's call; the site writes an upload's thumbnail a moment after the upload.
+- **4.0.0 starts afresh:** every setting and stored value but the linked XboxAchievements guides is wiped on its first run, rather than carried over (the maintainer: it's a new major version). No message tells users so; the CHANGELOG does.
+- **Hide Owned Items hides a game's other editions too** (a Deluxe edition when the base game is owned): the sale rows link to the base game, and nothing says which edition a user owns. FEATURE-DOCUMENTATION.md says so.
+- **The Individual Progress panel's score names, 22px apart:** stay, 2px short of the accessibility guideline's 24px. The maintainer keeps the panel short.
+- **A copied picture reaching other TrueAchievements addresses through an encoded slash** (`copied-html.ts`): left. The same author can use a picture of their own that redirects there, so closing it protects nobody. *(verification)*
+- **`copied-html.ts` listing the elements it removes, not those it keeps:** stays, as nothing harmful gets through and a list to keep could drop real content. The browser's own `setHTML` isn't in Safari. *(verification)*
+- **The two thread filters' one-task `index.ts` files** (My Threads, View Board): stay. Folding them in loses a check `pages.spec.ts` makes, for 19 lines. *(verification)*
+- **Small repeats in the staff features** (the game id's pattern in `insert-xbox-images.ts`, the first-row-per-name lists): left, no real saving. *(verification)*
+- **jscolor keeping each Table properties picker it made until the page is left:** left, about 0.6 kB each time the dialog opens. *(verification)*
 
 ## Build, CI and packages
 
@@ -143,6 +157,8 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **The dev-watch task's ts-loader problem matcher:** its background patterns match rspack's output, which Debug Chrome's wait needs. *(verification)*
 - **VS Code's template comments in `.vscode` files:** the comments rule covers `src` and specs. *(verification)*
 - **`build/link-editor-tsdk.ts` linking macOS and Linux to a missing folder:** tsrs ships `tsdk/`. *(verification)*
+- **CI doesn't build Storybook** (the maintainer): it's only for developers, and `pnpm test:stories` builds it when it's checked.
+- **No workflow scanners (zizmor, actionlint) in CI, nor a Dependabot cooldown of our own:** the scanners found nothing real, and Dependabot waits three days by default. *(verification)*
 
 ## Tests and stories
 
@@ -167,6 +183,10 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **Older commits keep the real text and names the scrubs have since removed from the fixtures:** the maintainer judged rewriting git history not worth it; only the current files have to be clean.
 - **`siteViolations` with no user of its own:** handled; import-reviews.spec.tsx's Comments-label spec uses it. *(verification)*
 - **A spec for the walkthrough preview keeping its page previews across a post back:** a break costs one extra request nobody sees, and the page shows the same (the maintainer agreed). *(verification)*
+- **Page functions counting as uncovered:** stay in the coverage report. Leaving them out would hide real gaps in the same files. *(verification)*
+- **An automatic tool that breaks every line:** no. About 400 lines and a parser of our own, and most of what it lists isn't worth a test. A review that wants one can build it in its scratchpad. *(verification)*
+- **happy-dom keeping named elements of earlier pages in memory between spec files:** left. Clearing them saves about an eighth of the memory and no time, through a name internal to happy-dom. *(verification)*
+- **Vitest's "environment" share in its summary, about half of a run:** not real. With `isolate: false` each worker builds the page once, but Vitest adds that time to every file it runs. Nothing to win there.
 
 ## Skills and docs
 
