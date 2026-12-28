@@ -26,6 +26,7 @@
     "build:prod-all": "rspack build --config ./build/rspack.prod.conf.ts",
     "lint": "oxfmt --check \"src/**/*.{ts,tsx,scss}\" \"test/**/*.{ts,tsx}\" \"build/**/*.ts\" \".storybook/**/*.{ts,tsx}\" \"*.mts\" && oxlint --deny-warnings",
     "fix": "oxfmt --write \"src/**/*.{ts,tsx,scss}\" \"test/**/*.{ts,tsx}\" \"build/**/*.ts\" \".storybook/**/*.{ts,tsx}\" \"*.mts\" && oxlint --fix",
+    "check": "pnpm run lint && vitest run --reporter=agent && pnpm run build:dev",
     "storybook": "storybook dev --port 6006",
     "storybook:build": "storybook build --output-dir dist/storybook",
     "start": "rspack build --config ./build/rspack.dev.conf.ts --watch",

@@ -78,6 +78,7 @@ The full rule, with every exception, is [folders.md](folders.md): read it before
 | Tests (all)   | `pnpm vitest run` (`isolate: false`, test-helpers.md) |
 | Tests (group) | `pnpm vitest run --project pure` (`lib` and `site` in plain Node), `--project page` (everything with the page and Tampermonkey mocks), `--project repo` (`test/repo`: the repo checks) |
 | Benchmark     | `pnpm vitest bench <filter> --reporter=default` (`*.bench.ts` only, which `vitest run` ignores: [writing-specs.md](writing-specs.md) → "Measuring before and after") |
+| Full check | `pnpm check`, below |
 | Lint and type check | `pnpm run lint` (the pre-commit hook and CI run it): the oxfmt check, then oxlint, which type-checks too through `tsrs` (build-and-ci.md). No separate script and no `typescript` package; type errors alone: `pnpm exec tsrs -p tsconfig.json`. `pnpm run fix` formats, then fixes what oxlint can |
 | Dev build     | `pnpm run build:dev`, written to the untracked `dist/trueachievements-extras.debug.js` and `.dev.user.js` (inline source maps, `eval-cheap-module-source-map`) |
 | Prod build    | `pnpm run build:prod` / `pnpm run build:prod-min` (`--config-name prod` / `prod-min`), `pnpm run build:prod-all` for both in one process, or `pnpm run build` for dev plus `build:prod-all`; written to the untracked `dist/local/` |
@@ -93,19 +94,11 @@ The full rule, with every exception, is [folders.md](folders.md): read it before
 - **A change to the userscript header** (`build/metadata.ts`: `@match`, `@grant`, any `@connect`) **needs the user to reinstall the dev script** from `dist/trueachievements-extras.dev.user.js`: Tampermonkey reads the header from the installed script. Ask them; don't change their Tampermonkey setup yourself.
 - **Don't run `pnpm start`, `pnpm test:reports` (the Vitest UI) or `pnpm run analyse` unless the user asks.** The Vitest UI needs the tokened "UI started at …?token=…" address it prints (the plain one answers 403), writes its report to `dist/html`, and runs in watch mode: stop its `node` process too when done.
 
-## Full check in one command (Bash)
+## The full check: `pnpm check`
 
-```bash
-cd <repo> && {
-  node -v
-  echo "== vitest"; pnpm vitest run 2>&1 | grep -E "FAIL|Test Files|Tests " | sort -u
-  echo "== lint"; pnpm run lint 2>&1 | grep -iE "warning|error|format issues|exit code [1-9]"
-  echo "== build"; pnpm run build:dev 2>&1 | tail -2
-}
-```
+Lint (with the type check), then every spec, then the dev build. It stops at the first failure and exits with an error, so a finished run means all three passed: don't pipe it through `grep` or `tail`, which hide that. Specs print only the failures and the totals.
 
-- The braces keep every step behind the `cd`, so a failed `cd` runs none; inside, the `;`s let lint and the build run after a failing spec.
-- Colour output is off in agent shells (`FORCE_COLOR=0` / `NO_COLOR=1` in `.claude/settings.json` `env`). Tick/cross symbols come out mangled on Windows, so grep for `Test Files|Tests |FAIL`.
+- Colour output is off in agent shells (`FORCE_COLOR=0` / `NO_COLOR=1` in `.claude/settings.json` `env`).
 - **Formatting is enforced:** a badly formatted file fails `pnpm run lint` and the pre-commit hook. `pnpm run fix` (or `pnpm exec oxfmt --write <files>`) reformats. The `test/html` fixtures are excluded (`.oxfmtrc.json` `ignorePatterns`): they keep the site's own markup.
 
 ## Shell habits
