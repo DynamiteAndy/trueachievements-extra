@@ -6,6 +6,7 @@
     "target": "ES2024",
     "allowJs": false,
     "allowUnreachableCode": false,
+    "noFallthroughCasesInSwitch": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "isolatedModules": true,
