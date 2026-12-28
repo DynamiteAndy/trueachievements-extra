@@ -7,6 +7,7 @@ import {
   find,
   openTab,
   outcome,
+  readFixture,
   readFixtureDocument,
   required,
   setHtml,
@@ -44,7 +45,7 @@ describe('game/extra-guides/shared-titles', () => {
   const gtnUrl = 'https://www.gamertagnation.com/game/age-of-empires-ii-definitive-edition/guides';
   const psnUrl = 'https://psnprofiles.com/guide/23032-age-of-empires-ii-trophy-guide';
 
-  const listResponse = (): Response => new Response(readFixtureDocument(list).documentElement.outerHTML);
+  const listResponse = (): Response => new Response(readFixture(list));
   // The achievements page asked for signed out and signed in, giving each request as it's made
   const answerList = ({ signedOut = listResponse, signedIn = listResponse } = {}): string[] => {
     const asked: string[] = [];

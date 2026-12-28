@@ -161,11 +161,14 @@ describe('staff/walkthrough/shared/game-achievements', () => {
       change(page, required(page.querySelector('li.nw')));
       return page;
     };
-    const upToDate = (): GameAchievement[] => readGameAchievements(signedOut());
+    // Read once, as most tests want it unchanged and it's a large page
+    const unchanged = signedOut();
+    const achievements = readGameAchievements(unchanged);
+    const upToDate = (): GameAchievement[] => achievements;
 
     // A staff page asked for it before the visit. What the fetch is called with afterwards is what the visit cost
     const keepCopy = async (change?: Change) => {
-      const pageFetch = answerWith(signedOut(change).documentElement.outerHTML);
+      const pageFetch = answerWith((change ? signedOut(change) : unchanged).documentElement.outerHTML);
       await getGamePage(gameUrl);
       return pageFetch;
     };
