@@ -339,7 +339,7 @@ describe('sticky-header', () => {
     expect(follows(header())).toBe(true);
     expect(document.documentElement.style.getPropertyValue(stickyHeaderHeight)).not.toBe('');
     expect(adding.mock.calls.map(([type]) => type)).toEqual(
-      expect.arrayContaining(['wheel', 'touchmove', 'keydown', 'pointerdown', 'pointerup', 'scroll'])
+      expect.arrayContaining(['wheel', 'touchmove', 'keydown', 'pointerdown', 'pointerup', 'pointercancel', 'scroll'])
     );
 
     await act(unmount);
@@ -862,6 +862,27 @@ describe('sticky-header', () => {
 
       expect(animations()).toEqual([yShow]);
     });
+
+    test.each([
+      ['lifted', 'pointerup'],
+      ['taken over by the browser (a link dragged)', 'pointercancel']
+    ])(
+      "should not count the browser's own scrolling as the user's once the pointer held down is %s",
+      async (_, end) => {
+        useFakeTimers({ toFake: ['performance'] });
+        await scrollTo(300);
+        await scrollTo(600);
+        await act(() => {
+          window.dispatchEvent(new Event('pointerdown'));
+          window.dispatchEvent(new Event(end));
+        });
+        vi.advanceTimersByTime(USER_SCROLL_MS + 1);
+
+        await browserScrollsTo(400);
+
+        expect(animations()).toEqual([yHide]);
+      }
+    );
 
     test.each([
       {

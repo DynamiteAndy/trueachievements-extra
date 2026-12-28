@@ -199,6 +199,7 @@ export const StickyHeader = ({ header }: StickyHeaderProps) => {
       pointerDown = true;
       onInput();
     };
+    // Or cancelled: a press the browser takes over (a link dragged, a swipe it scrolls with) ends with no pointerup
     const onPointerUp = (): void => {
       pointerDown = false;
       onInput();
@@ -259,6 +260,7 @@ export const StickyHeader = ({ header }: StickyHeaderProps) => {
     inputs.forEach((type) => window.addEventListener(type, onInput, { capture: true, passive: true }));
     window.addEventListener('pointerdown', onPointerDown, { capture: true, passive: true });
     window.addEventListener('pointerup', onPointerUp, { capture: true, passive: true });
+    window.addEventListener('pointercancel', onPointerUp, { capture: true, passive: true });
     window.addEventListener('scroll', onScroll);
     // Focus going into the header (Shift+Tab up from the page) while it's slid away: it comes into view, as it would on
     // a scroll up, so the focused link can be seen. The browser doesn't scroll for it, as the header is fixed
@@ -277,6 +279,7 @@ export const StickyHeader = ({ header }: StickyHeaderProps) => {
       inputs.forEach((type) => window.removeEventListener(type, onInput, { capture: true }));
       window.removeEventListener('pointerdown', onPointerDown, { capture: true });
       window.removeEventListener('pointerup', onPointerUp, { capture: true });
+      window.removeEventListener('pointercancel', onPointerUp, { capture: true });
       window.removeEventListener('scroll', onScroll);
       header.removeEventListener('focusin', onFocusIn);
       stopWatchingSiteMenu();
