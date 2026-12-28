@@ -1,10 +1,8 @@
-interface TrueSteamAchievementsIconProps {
-  class?: string;
-}
+import type { IconProps } from '@ta-x-ui';
 
 // TrueSteamAchievements' logo: T, S and A in three linked white circles on a black one, traced from the site's image
-export const TrueSteamAchievementsIcon = ({ class: classes }: TrueSteamAchievementsIconProps) => (
-  <svg class={classes} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+export const TrueSteamAchievementsIcon = (props: IconProps) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
     <circle cx="256" cy="256" r="256" fill="#090909" />
     <path
       fill="#FFFFFF"

@@ -1,11 +1,9 @@
-interface TrueAchievementsIconProps {
-  class?: string;
-}
+import type { IconProps } from '@ta-x-ui';
 
 // TrueAchievements' logo: a black disc holding a ring cut into quarters, the top left one lime, around "ta" drawn as rounded strokes.
 // The disc and its margin match the site's own emblem (ring 20.5 of 23.9), so it reads on both themes
-export const TrueAchievementsIcon = ({ class: classes }: TrueAchievementsIconProps) => (
-  <svg class={classes} xmlns="http://www.w3.org/2000/svg" viewBox="-37.1 -37.1 521.2 521.2" aria-hidden="true">
+export const TrueAchievementsIcon = (props: IconProps) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="-37.1 -37.1 521.2 521.2" aria-hidden="true">
     <circle cx="223.5" cy="223.5" r="260.6" fill="#000" />
     <path fill="#C1F800" d="M1.7 196A223.5 223.5 0 0 1 196 1.7v30.8A193 193 0 0 0 32.5 196z" />
     <path

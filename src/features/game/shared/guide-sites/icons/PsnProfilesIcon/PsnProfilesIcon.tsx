@@ -1,11 +1,9 @@
-interface PsnProfilesIconProps {
-  class?: string;
-}
+import type { IconProps } from '@ta-x-ui';
 
 // PSNProfiles' logo (its white trophy in a white ring, on blue), traced from its 500px icon and set in a circle like
 // the other guide sites'
-export const PsnProfilesIcon = ({ class: classes }: PsnProfilesIconProps) => (
-  <svg class={classes} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" aria-hidden="true">
+export const PsnProfilesIcon = (props: IconProps) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" aria-hidden="true">
     <circle cx="250" cy="250" r="250" fill="#33628F" />
     <circle cx="250" cy="250" r="202.5" fill="none" stroke="#FFFFFF" stroke-width="35" />
     <path

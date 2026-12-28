@@ -3,7 +3,7 @@ import { useRef, useState } from 'preact/hooks';
 
 import type { ComponentChildren } from 'preact';
 
-import { ChevronDown } from '../../icons/ChevronDown';
+import { ChevronDown } from '../../icons';
 import { useUniqueId } from '../../use-unique-id';
 import styles from '../styles';
 import { useCollapse } from '../use-collapse';

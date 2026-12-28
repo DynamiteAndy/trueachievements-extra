@@ -1,16 +1,14 @@
 import { useUniqueId } from '@ta-x-ui';
 
-interface XboxAchievementsIconProps {
-  class?: string;
-}
+import type { IconProps } from '@ta-x-ui';
 
 // XboxAchievements' logo, on its guides imported into an achievement's solutions
-export const XboxAchievementsIcon = ({ class: classes }: XboxAchievementsIconProps) => {
+export const XboxAchievementsIcon = (props: IconProps) => {
   // Its gradient's id, unique on the page, which can show the logo more than once
   const gradient = useUniqueId('xbox-achievements-svg');
 
   return (
-    <svg class={classes} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" aria-hidden="true">
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" aria-hidden="true">
       <defs>
         <linearGradient id={gradient} x1="50%" x2="50%" y1="0%" y2="100%">
           <stop offset="0%" stop-color="#03BF2D" />

@@ -1,10 +1,8 @@
-interface GamertagNationIconProps {
-  class?: string;
-}
+import type { IconProps } from '@ta-x-ui';
 
 // Gamertag Nation's logo (its green flag and GTN), traced from its icon and set in a circle like the other guide sites'
-export const GamertagNationIcon = ({ class: classes }: GamertagNationIconProps) => (
-  <svg class={classes} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 225" aria-hidden="true">
+export const GamertagNationIcon = (props: IconProps) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 225" aria-hidden="true">
     <circle cx="112.5" cy="112.5" r="112.5" fill="#363B40" />
     <g transform="translate(112.5 112.5) scale(0.85) translate(-112.5 -112.5)">
       <line x1="33" y1="61" x2="68" y2="193" stroke="#32C580" stroke-width="15" stroke-linecap="round" />

@@ -2,7 +2,7 @@ import { classNames } from '@ta-x-lib';
 import { useState } from 'preact/hooks';
 
 import { clickOnEnterOrSpace } from '../../click-on-enter-or-space';
-import { ChevronDown } from '../../icons/ChevronDown';
+import { ChevronDown } from '../../icons';
 import styles from '../styles';
 import { useCollapse } from '../use-collapse';
 

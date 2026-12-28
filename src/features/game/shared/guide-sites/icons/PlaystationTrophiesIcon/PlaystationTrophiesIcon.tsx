@@ -1,16 +1,14 @@
 import { useUniqueId } from '@ta-x-ui';
 
-interface PlaystationTrophiesIconProps {
-  class?: string;
-}
+import type { IconProps } from '@ta-x-ui';
 
 // PlaystationTrophies' logo, on its guides imported into an achievement's solutions
-export const PlaystationTrophiesIcon = ({ class: classes }: PlaystationTrophiesIconProps) => {
+export const PlaystationTrophiesIcon = (props: IconProps) => {
   // Its gradient's id, unique on the page, which can show the logo more than once
   const gradient = useUniqueId('playstation-trophies-svg');
 
   return (
-    <svg class={classes} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" aria-hidden="true">
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" aria-hidden="true">
       <defs>
         <linearGradient id={gradient} x1="50%" x2="50%" y1="100%" y2="0%">
           <stop offset="0%" stop-color="#09489B" />

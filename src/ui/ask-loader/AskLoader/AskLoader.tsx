@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 
 import type { ComponentChildren } from 'preact';
 
-import { Loader } from '../../icons/Loader';
+import { Loader } from '../../icons';
 import { AskForm, type AskFormProps } from '../AskForm';
 import attributes from '../attributes';
 import styles from '../styles';

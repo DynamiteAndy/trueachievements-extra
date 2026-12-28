@@ -53,7 +53,7 @@ One copy: in the area's `shared/` folder when both features are in one area, oth
 
 **Code only one feature uses** lives in that feature, and moves to a shared folder when a second feature needs it. A single-feature rule, variable or helper in `site/`, `page/` or `scss/` belongs in its feature. **These stay shared with one user** (the maintainer's rulings):
 - pure helpers in `lib/`;
-- the icons in `ui/icons`: every Font Awesome wrapper lives there, even one only one feature uses. Hand-drawn icons, the guide sites' logos, and icons copied from a project we don't install (TinyMCE 6's select-all icon) stay in their feature; the logos and copied icons are credited in CREDITS.md. Never copy an icon's definition into the code to drop a package (the maintainer keeps control of their versions);
+- the icons in `ui/icons`: every Font Awesome wrapper lives there, even one only one feature uses, as a line in `icons.tsx` rather than a folder each. Every icon, the guide sites' logos included, takes `IconProps` and passes them on. Hand-drawn icons, the guide sites' logos, and icons copied from a project we don't install (TinyMCE 6's select-all icon) stay in their feature; the logos and copied icons are credited in CREDITS.md. Never copy an icon's definition into the code to drop a package (the maintainer keeps control of their versions);
 - `ListSetting` and `ListSettingItem` in `ui/settings`;
 - every URL check, in `site/urls.ts`;
 - `site/sentences.ts`;

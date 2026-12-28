@@ -1,17 +1,15 @@
 import { useUniqueId } from '@ta-x-ui';
 
-interface TrueTrophiesIconProps {
-  class?: string;
-}
+import type { IconProps } from '@ta-x-ui';
 
 // TrueTrophies' logo: a blue disc with its two white, blue-edged "TT" bars
-export const TrueTrophiesIcon = ({ class: classes }: TrueTrophiesIconProps) => {
+export const TrueTrophiesIcon = (props: IconProps) => {
   // Its gradients' ids, unique on the page, which can show the logo more than once
   const glow = useUniqueId('true-trophies-glow-svg');
   const shine = useUniqueId('true-trophies-shine-svg');
 
   return (
-    <svg class={classes} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" aria-hidden="true">
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" aria-hidden="true">
       <defs>
         <radialGradient id={glow} cx="279.696" cy="272.896" r="273.083" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#4EC6F2" />

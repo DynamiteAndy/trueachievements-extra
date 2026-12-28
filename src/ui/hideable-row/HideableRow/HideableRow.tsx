@@ -2,8 +2,7 @@ import { createPortal } from 'preact';
 import { useLayoutEffect, useState } from 'preact/hooks';
 
 import { clickOnEnterOrSpace } from '../../click-on-enter-or-space';
-import { Hide } from '../../icons/Hide';
-import { Show } from '../../icons/Show';
+import { Hide, Show } from '../../icons';
 import { linkAction } from '../../link-action';
 import attributes from '../attributes';
 import styles from '../styles';

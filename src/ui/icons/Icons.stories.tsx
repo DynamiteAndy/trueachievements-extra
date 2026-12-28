@@ -6,21 +6,23 @@ import type { Meta, StoryObj } from 'storybook-preact-rsbuild';
 
 import { Section } from '../section/Section';
 
-import { ChevronDown } from './ChevronDown';
-import { Close } from './Close';
-import { Code } from './Code';
 import { FontAwesomeIcon } from './FontAwesomeIcon';
-import { Hide } from './Hide';
-import { Loader } from './Loader';
-import { Moon } from './Moon';
-import { Pencil } from './Pencil';
-import { Plus } from './Plus';
-import { Show } from './Show';
-import { Smile } from './Smile';
-import { Sun } from './Sun';
-import { Trophy } from './Trophy';
-import { Warning } from './Warning';
-import { Wrench } from './Wrench';
+import {
+  ChevronDown,
+  Close,
+  Code,
+  Hide,
+  Loader,
+  Moon,
+  Pencil,
+  Plus,
+  Show,
+  Smile,
+  Sun,
+  Trophy,
+  Warning,
+  Wrench
+} from './icons';
 
 // Every icon, with what shows it
 const icons: { name: string; Icon: ComponentType<{ class?: string }>; usedBy: string }[] = [

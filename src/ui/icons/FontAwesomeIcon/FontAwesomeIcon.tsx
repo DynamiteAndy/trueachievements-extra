@@ -1,8 +1,12 @@
 import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
-interface FontAwesomeIconProps {
-  icon: IconDefinition;
+// What every icon takes
+export interface IconProps {
   class?: string;
+}
+
+interface FontAwesomeIconProps extends IconProps {
+  icon: IconDefinition;
 }
 
 // Draws a Font Awesome Free icon definition as an inline currentColor svg
