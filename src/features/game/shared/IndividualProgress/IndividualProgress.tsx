@@ -3,25 +3,14 @@ import { useLayoutEffect } from 'preact/hooks';
 
 import { groupStats, groupTitle } from '../achievement-groups';
 
-// A group's totals as its header gives them, and its achievements in the full list
+// A group's totals as its header gives them, and what's won of each in the full list
 export interface AchievementGroup {
   title: string;
   maxTAScore: string;
   maxGamerScore: string;
   maxAchievements: string;
-  achievements: HTMLElement[];
+  won: Record<keyof typeof groupStats, number>;
 }
-
-// The total of an attribute the site puts on each won achievement (data-af its TrueAchievement score, data-bf its
-// gamerscore)
-const sumOf = (achievements: HTMLElement[], attribute: string): string =>
-  achievements
-    .reduce(
-      (total, achievement) =>
-        total + (toInt(achievement.querySelector(`[${attribute}]`)?.getAttribute(attribute)) ?? 0),
-      0
-    )
-    .toString();
 
 // Shows a header stat (its number, in the span beside its icon) as won/total, e.g. 3,819/3,819; returns what puts the
 // site's own text back
@@ -48,26 +37,21 @@ const setGroupProgress = (headers: HTMLElement[], groups: AchievementGroup[]): (
       return [];
     }
 
-    const won = group.achievements.filter((achievement) => achievement.classList.contains('w'));
+    const { won } = group;
     // All won: the totals as they are
-    const allWon = won.length === toInt(group.maxAchievements);
+    const allWon = won.achievements === toInt(group.maxAchievements);
 
     return [
-      showProgress(header, groupStats.taScore, group.maxTAScore, allWon ? group.maxTAScore : sumOf(won, 'data-af')),
-      showProgress(
-        header,
-        groupStats.gamerscore,
-        group.maxGamerScore,
-        allWon ? group.maxGamerScore : sumOf(won, 'data-bf')
-      ),
-      showProgress(header, groupStats.achievements, group.maxAchievements, won.length)
+      showProgress(header, groupStats.taScore, group.maxTAScore, allWon ? group.maxTAScore : won.taScore),
+      showProgress(header, groupStats.gamerscore, group.maxGamerScore, allWon ? group.maxGamerScore : won.gamerscore),
+      showProgress(header, groupStats.achievements, group.maxAchievements, won.achievements)
     ];
   });
 
 interface IndividualProgressProps {
   // The site's group headers on the page, whose stats it rewrites
   headers: HTMLElement[];
-  // Each group's totals and achievements, read from the full list
+  // Each group's totals and what's won of them, read from the full list
   groups: AchievementGroup[];
 }
 

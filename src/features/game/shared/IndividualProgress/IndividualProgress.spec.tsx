@@ -16,7 +16,7 @@ describe('IndividualProgress', () => {
       maxTAScore: progress.trueAchievement,
       maxGamerScore: progress.gamerscore,
       maxAchievements: progress.achievements,
-      achievements: []
+      won: { achievements: 0, taScore: 0, gamerscore: 0 }
     };
   };
 

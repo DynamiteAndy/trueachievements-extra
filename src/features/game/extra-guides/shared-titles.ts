@@ -1,4 +1,4 @@
-import { fetchOk, fetchSignedOut, MemoizeFetch, type MemoizedFetchOptions } from '@ta-x-fetch';
+import { fetchOk, fetchSignedOut, MemoizeFetch, parsePage, type MemoizedFetchOptions } from '@ta-x-fetch';
 import { logger } from '@ta-x-lib';
 import { whenParsed } from '@ta-x-page';
 import { allAchievementsShown, GamesRegex, pageParam, siteUrl } from '@ta-x-site';
@@ -20,7 +20,7 @@ export const readSharedTitles = (page: Document): GuideAchievement[] | null => {
 };
 
 const readResponse = async (response: Response): Promise<GuideAchievement[] | null> =>
-  readSharedTitles(new DOMParser().parseFromString(await response.text(), 'text/html'));
+  readSharedTitles(parsePage(await response.text()));
 
 // Only those are kept, not the whole page. It's asked for signed out, as the server applies the DLC choice saved to the
 // account before it sends the page, and signed in only when that's no use: refused, or listing nothing. A page that

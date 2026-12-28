@@ -1,4 +1,4 @@
-import { fetchOk } from '@ta-x-fetch';
+import { fetchOk, parsePage } from '@ta-x-fetch';
 import { countIn, oneLine } from '@ta-x-lib';
 import { onHost } from '@ta-x-site';
 import { type Setting, settings } from '@ta-x-storage';
@@ -179,7 +179,7 @@ export const importRelatedGuides = async (game: string, url: string, signal?: Ab
 
   if (relatedSiteFor(new URL(url).hostname)?.id === 'trueachievements') {
     const response = await fetchOk(url, { signal });
-    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const page = parsePage(await response.text());
     await importedGuides.set(pageKey(url), readRelatedGuides(page, url));
     return;
   }

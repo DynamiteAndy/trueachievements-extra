@@ -2,6 +2,7 @@ import { type Duration, fromNow } from '@ta-x-lib';
 import { IndexedDbService } from '@ta-x-storage';
 
 import { fetchOk } from './fetch-ok';
+import { parsePage } from './parse-page';
 
 export type MemoizedFetchOptions = {
   deleteAfter?: Duration;
@@ -48,8 +49,7 @@ export class MemoizeFetch {
     url: string,
     fetchOpts: RequestInit = {},
     memoizeOptions?: MemoizedFetchOptions
-  ): Promise<Document> =>
-    new DOMParser().parseFromString(await this.memoizeFetch(url, fetchOpts, memoizeOptions), 'text/html');
+  ): Promise<Document> => parsePage(await this.memoizeFetch(url, fetchOpts, memoizeOptions));
 
   // Features call these without waiting, so a cache failure is ignored rather than left unhandled
   updateMemoizedFetch = async (url: string, body: string, memoizeOptions?: MemoizedFetchOptions): Promise<void> => {
@@ -79,7 +79,7 @@ export const memoizeFetchExtract = <T>(
   suffix: string
 ): MemoizedExtract<T> => {
   const extracting = new MemoizeFetch(async (url, options) => {
-    const page = new DOMParser().parseFromString(await (await fetch(url, options)).text(), 'text/html');
+    const page = parsePage(await (await fetch(url, options)).text());
     return new Response(JSON.stringify(read(page)));
   });
   extracts.push({ suffix, read });

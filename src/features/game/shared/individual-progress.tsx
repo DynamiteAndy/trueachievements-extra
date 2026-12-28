@@ -1,5 +1,5 @@
-import { fetchOk } from '@ta-x-fetch';
-import { oneLine, yieldToPage } from '@ta-x-lib';
+import { fetchOk, parsePage } from '@ta-x-fetch';
+import { oneLine, toInt, yieldToPage } from '@ta-x-lib';
 import { mountDetached } from '@ta-x-page';
 import { allAchievementsShown, GamesRegex, wonAchievementsShown } from '@ta-x-site';
 import { AccordionStyles } from '@ta-x-ui';
@@ -28,9 +28,18 @@ const listsIn = (child: HTMLElement): HTMLElement[] => {
     : [];
 };
 
-// A group's totals from its header, and the achievements in the lists from `first` on, up to a header `stop` matches
+// The total of an attribute the site puts on each won achievement (data-af its TrueAchievement score, data-bf its
+// gamerscore)
+const sumOf = (achievements: HTMLElement[], attribute: string): number =>
+  achievements.reduce(
+    (total, achievement) => total + (toInt(achievement.querySelector(`[${attribute}]`)?.getAttribute(attribute)) ?? 0),
+    0
+  );
+
+// A group's totals from its header, and what's won of the achievements in the lists from `first` on, up to a header
+// `stop` matches. What's won is added up here, as keeping the rows for later would keep the whole fetched page in memory
 const createAchievementGroup = (header: HTMLElement, first: ChildNode | null, stop: string): AchievementGroup => {
-  const achievements: HTMLElement[] = [];
+  const won: HTMLElement[] = [];
 
   for (let child = first; child; child = child.nextSibling) {
     if (!(child instanceof HTMLElement)) {
@@ -40,7 +49,7 @@ const createAchievementGroup = (header: HTMLElement, first: ChildNode | null, st
       break;
     }
     for (const list of listsIn(child)) {
-      achievements.push(...list.querySelectorAll<HTMLElement>('li'));
+      won.push(...list.querySelectorAll<HTMLElement>('li.w'));
     }
   }
 
@@ -49,7 +58,7 @@ const createAchievementGroup = (header: HTMLElement, first: ChildNode | null, st
     maxTAScore: stat(header, groupStats.taScore),
     maxGamerScore: stat(header, groupStats.gamerscore),
     maxAchievements: stat(header, groupStats.achievements),
-    achievements
+    won: { achievements: won.length, taScore: sumOf(won, 'data-af'), gamerscore: sumOf(won, 'data-bf') }
   };
 };
 
@@ -86,7 +95,7 @@ export const applyIndividualProgress = async (aborted?: AbortSignal): Promise<((
       : window.location.href;
     const page = await (await fetchOk(url)).text();
 
-    mainElement = new DOMParser().parseFromString(page, 'text/html').querySelector('main');
+    mainElement = parsePage(page).querySelector('main');
   }
 
   if (!mainElement || aborted?.aborted) {

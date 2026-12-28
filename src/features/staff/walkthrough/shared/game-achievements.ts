@@ -1,4 +1,11 @@
-import { fetchSignedOut, MemoizeFetch, memoizedFetches, memoizeFetchDocument, refreshMemoizedFetch } from '@ta-x-fetch';
+import {
+  fetchSignedOut,
+  MemoizeFetch,
+  memoizedFetches,
+  memoizeFetchDocument,
+  parsePage,
+  refreshMemoizedFetch
+} from '@ta-x-fetch';
 import { toInt } from '@ta-x-lib';
 import { GamesRegex, siteUrl } from '@ta-x-site';
 
@@ -75,7 +82,7 @@ const readGamePage = (gameDocument: Document): GamePage => ({
 // the page, so a visit to the page can bring it up to date (updateAchievementsCopy). A page that lists none isn't kept,
 // so the next read asks again
 const signedOutPages = new MemoizeFetch(async (url) => {
-  const page = readGamePage(new DOMParser().parseFromString(await (await fetchSignedOut(url)).text(), 'text/html'));
+  const page = readGamePage(parsePage(await (await fetchSignedOut(url)).text()));
   if (page.achievements.length === 0) {
     throw new Error('the achievements page lists none signed out');
   }
