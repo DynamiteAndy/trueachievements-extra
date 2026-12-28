@@ -56,14 +56,14 @@ body {
                 flex: 1;
               }
 
-              // In the menu's blue button look, as tall as the field beside it
+              // In the navy of the menu's footer buttons, as tall as the field beside it
               &[type='submit'] {
                 align-self: stretch;
                 margin-left: 1rem;
                 padding: 0 1rem;
                 border: 0;
                 border-radius: 3px;
-                background: #4299e1;
+                background: #0a558c;
                 // The site's own button text colour (#bbb) wins otherwise, as for the footer's buttons
                 color: #fff !important;
                 font-size: 1.3rem;

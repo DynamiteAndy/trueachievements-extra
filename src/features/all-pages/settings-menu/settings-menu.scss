@@ -206,6 +206,12 @@ body {
         ul {
           margin-bottom: 0.5rem;
         }
+
+        // The site's rule for a link in its panel draws it as a button, in a blue too pale for its white text: in the
+        // navy of the footer's buttons
+        .ta-x-settings-menu-changelog-link {
+          background: #0a558c;
+        }
       }
 
       .ta-x-markdown-marker {

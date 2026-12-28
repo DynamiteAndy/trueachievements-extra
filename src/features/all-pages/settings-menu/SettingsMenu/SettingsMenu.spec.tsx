@@ -129,6 +129,23 @@ describe('SettingsMenu', () => {
     expect(find('.ta-x-settings-menu-documentation-wrapper', documentation).textContent).not.toBe('');
   });
 
+  // The site's light blue is too pale for their white text
+  test.each(['normal', 'dark'])('should draw the full changelog link and Add buttons in navy (%s theme)', (theme) => {
+    setHtml('@ta-x-test-views/home-page/signed-in-header.html', { styles: true });
+    const page = find('.page');
+    page.dataset.theme = theme;
+    setEveryToggle(true);
+    const menu = mountMenu();
+    page.append(menu);
+    showEveryTab(menu);
+
+    const buttons = [
+      ...menu.querySelectorAll('.ta-x-settings-menu-changelog-link, .ta-x-listbox input[type="submit"]')
+    ];
+    expect(buttons.length).toBeGreaterThan(1);
+    expect([...new Set(buttons.map((button) => getComputedStyle(button).backgroundColor))]).toEqual(['#0a558c']);
+  });
+
   test('should show the credits, then the libraries in a closed accordion', () => {
     const menu = mountMenu();
     showEveryTab(menu);
