@@ -2,5 +2,18 @@
   "env": {
     "FORCE_COLOR": "0",
     "NO_COLOR": "1"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/build/lint-when-done.ts\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }

@@ -139,7 +139,7 @@ The stories and details behind rules in [SKILL.md](SKILL.md) and the other skill
 
 ## live-site.md
 
-- **Never `pnpm` in a build copy** (2026-11-24): during the review's fixes, `pnpm run build:dev` in a scratchpad copy whose `node_modules` was a junction to the repo's printed an install summary, then failed; the repo's `node_modules` had lost every top-level package link, and pnpm's workspace state named the copy. Why pnpm installed is unknown. `pnpm install --frozen-lockfile --offline` in the repo restored it.
+- **Never `pnpm` in a build copy** (2026-11-24): during the review's fixes, `pnpm run build:dev` in a scratchpad copy whose `node_modules` was a junction to the repo's printed an install summary, then failed; the repo's `node_modules` had lost every top-level package link, and pnpm's workspace state named the copy. pnpm installs by itself before a `pnpm run` when it finds `node_modules` out of date, which a copy's always is. `pnpm install --frozen-lockfile --offline` in the repo restored it.
 
 - The tab group landing in the last-focused window: 2026-11-15. Extension pages: 2026-11-21. A guessed `.js-ta-x-show-owner-progress` found nothing (2026-11-21); the real class is `js-ta-x-forum-improvements-walkthroughs-show-owner-progress`. Counts read 4 s after load gave 4 collapse buttons where Gears of War 4's DLC page has 6.
 - "When an element a check expects isn't there" came from the maintainer on 2026-11-23, after a walkthrough page with no preview.
