@@ -41,9 +41,6 @@ const walkthroughUrl = /^\/game\/.*\/walkthrough(?:\/\d+)?$/i;
 const reviewsUrl = /^\/game\/[^/]+\/reviews$/i;
 const priceUrl = /^\/game\/[^/]+\/price$/i;
 const gameForumUrl = /^\/game\/.*\/forum$/i;
-const gameForumUrlWithAll = /^\/game\/.*\/forum\?type=all/i;
-const gameForumUrlWithCommunity = /^\/game\/.*\/forum\?type=community/i;
-const gameForumUrlWithGameInfo = /^\/game\/.*\/forum\?type=gameinfo/i;
 const productUrl = /^\/products\/[0-9]*\/.*$/i;
 const gamesUrl = /^\/games\.aspx/i;
 const gameUrl = /^\/game\/.*$/i;
@@ -109,11 +106,8 @@ export const GamesRegex = {
     dlc: (str: string = window.location.href): boolean => testPath(dlcUrl)(str) || testPath(individualDlcUrl)(str),
     dlcWithGamerId: (str: string = window.location.href): boolean =>
       testPathAndSearch(dlcUrlWithGamerId)(str) || testPathAndSearch(individualDlcUrlWithGamerId)(str),
-    forum: (str: string = window.location.href): boolean =>
-      testPath(gameForumUrl)(str) ||
-      testPathAndSearch(gameForumUrlWithAll)(str) ||
-      testPathAndSearch(gameForumUrlWithCommunity)(str) ||
-      testPathAndSearch(gameForumUrlWithGameInfo)(str),
+    // A game's forum, whichever tab the query names (`?type=…`)
+    forum: testPath(gameForumUrl),
 
     achievementsUrl: testPath(achievementsUrl),
     achievementsUrlWithGamerId: testPathAndSearch(achievementsUrlWithGamerId),
@@ -121,7 +115,7 @@ export const GamesRegex = {
     challengesUrl: testPath(challengesUrl),
     challengesUrlWithGamerId: testPathAndSearch(challengesUrlWithGamerId),
     individualDlcUrl: testPath(individualDlcUrl),
-    // A game's forum without a tab named (/game/<name>/forum)
+    // The same: default thread links reads the tab from the query itself
     forumUrl: testPath(gameForumUrl),
     gameUrl: testPath(gameUrl),
     gamesUrl: testPath(gamesUrl),

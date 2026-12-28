@@ -72,7 +72,7 @@ export const StickyHeader = ({ header }: StickyHeaderProps) => {
   const fitMenus = stickyHeader.fitMenus.value;
   // Whether the page is at its top: from the spacer once it's watched, worked out once the header is fixed until then
   const atTopRef = useRef(true);
-  const previousScrollTopRef = useRef<number>(undefined);
+  const previousScrollTopRef = useRef(0);
   const siteMenuOpenRef = useRef(false);
   // How much the header last changed height by, until the next scroll: the browser scrolls the page by as much to keep
   // what's in view still, which isn't the user's scroll even within `USER_SCROLL_MS` of their wheel
@@ -220,8 +220,7 @@ export const StickyHeader = ({ header }: StickyHeaderProps) => {
       const heightChange = heightChangeRef.current;
       heightChangeRef.current = 0;
       const previous = previousScrollTopRef.current;
-      const keptStill =
-        heightChange !== 0 && previous !== undefined && Math.abs(currentScrollTop - previous - heightChange) < 1;
+      const keptStill = heightChange !== 0 && Math.abs(currentScrollTop - previous - heightChange) < 1;
 
       if (keptStill || !byUser()) {
         // Placed where the page now is, without sliding: out of view past the top, and back in its place at the very top
@@ -242,10 +241,9 @@ export const StickyHeader = ({ header }: StickyHeaderProps) => {
         next = current === 'shown' ? 'shown' : 'static';
         // While a menu is open the header stays where it is
       } else if (!siteMenuOpenRef.current && !settingsMenuOpen.peek() && !navMenuShown()) {
-        const previousScrollTop = previousScrollTopRef.current ?? currentScrollTop;
-        if (previousScrollTop > currentScrollTop) {
+        if (previous > currentScrollTop) {
           next = 'shown';
-        } else if (previousScrollTop < currentScrollTop) {
+        } else if (previous < currentScrollTop) {
           next = 'hidden';
         }
       }

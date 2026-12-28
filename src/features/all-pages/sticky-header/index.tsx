@@ -15,7 +15,7 @@ export default (): (() => void) =>
     async (signal) => {
       const header = await waitForElement('header', { signal });
 
-      if (signal.aborted || !header?.parentNode) {
+      if (!header?.parentNode) {
         return undefined;
       }
 
