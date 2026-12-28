@@ -463,7 +463,8 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce page functions', () =>
 
     onclick({ target: button });
     expect(button.getAttribute(attributes.tinymceTheme)).toBe('');
-    onclick({ target: button });
+    // From the keyboard TinyMCE's event is on the element around the button, which has the focus
+    onclick({ target: find('[aria-label="Toggle Theme"]') });
     expect(button.getAttribute(attributes.tinymceTheme)).toBe('dark');
   });
 });

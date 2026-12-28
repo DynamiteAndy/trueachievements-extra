@@ -42,17 +42,21 @@ export const addToggleTheme = (
   theme: string,
   buttonClasses: string[]
 ): void => {
+  // Looked up by its label rather than taken from the event, whose target is the element around it when it's pressed
+  // from the keyboard
+  const findButton = (): Element | null => document.querySelector(`[aria-label="${label}"] button`);
+
   editor.addButton('toggleTheme', {
     tooltip: label,
-    onclick: (event) => {
-      const { target } = event;
-      target.setAttribute(themeAttribute, target.getAttribute(themeAttribute) === 'dark' ? '' : 'dark');
+    onclick: () => {
+      const button = findButton();
+      button?.setAttribute(themeAttribute, button.getAttribute(themeAttribute) === 'dark' ? '' : 'dark');
     }
   });
 
   append(editor, { name: groupName }, ['toggleTheme']);
 
-  const button = document.querySelector(`[aria-label="${label}"] button`);
+  const button = findButton();
   if (!button) {
     return;
   }

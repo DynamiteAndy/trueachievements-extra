@@ -68,6 +68,7 @@
 - Updated the walkthrough editor's table colour pickers to offer the same colours as swatches, and to look like the editor's menus in the light and dark editor,
 - Fixed the walkthrough editor's menus sometimes opening far below its toolbar when the editor finished loading before its toolbar was laid out,
 - Fixed the walkthrough editor's Paragraph menu keeping the old theme's colours on its options after switching theme, until the page was reloaded,
+- Fixed the walkthrough editor's Toggle Theme button not changing the theme when pressed from the keyboard,
 - Fixed the walkthrough editor's Select all button having no icon,
 - Fixed the walkthrough editor briefly showing white as the edit page loads in the dark theme,
 - Updated the walkthrough editor's table colour pickers to close with the Table properties dialog: closing it with Escape left an open picker on screen,
