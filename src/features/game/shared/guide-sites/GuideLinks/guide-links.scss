@@ -4,15 +4,9 @@ body {
   &.trueachievement-extras {
     // A guide site's linked pages, shown in place of the ask; its field (behind +) is the ask form
     .ta-x-guide-links {
-      flex-basis: 100%;
-
-      // The add, change and remove icons, at the text's size; not the import's loader, which is the ask loader's
-      svg {
+      // The add, change and remove icons, at the text's size
+      [role='button'] svg {
         @include variables.icon-at-text-size;
-      }
-
-      > .ta-x-guide-links-status > .ta-x-article-loader svg {
-        height: auto;
       }
 
       .ta-x-guide-links-list {

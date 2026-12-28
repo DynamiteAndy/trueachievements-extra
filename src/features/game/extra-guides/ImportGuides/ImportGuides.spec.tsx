@@ -11,7 +11,7 @@ import {
   setSettings,
   tick
 } from '@ta-x-test';
-import { AskLoaderStyles, TabsStyles } from '@ta-x-ui';
+import { TabsStyles } from '@ta-x-ui';
 import { act } from 'preact/test-utils';
 
 import { getGuideLinks, guideSitesStyles, setGuideLinks, TabbedSectionStyles as SectionStyles } from '../../shared';
@@ -91,7 +91,7 @@ describe('game/extra-guides/ImportGuides', () => {
     ]);
   });
 
-  test('gives each site a loaded ask loader, holding its linked pages (asking for one when it has none)', () => {
+  test('gives each site a tab holding its linked pages (asking for one when it has none)', () => {
     const section = renderElement(<ImportGuides {...props()} />);
     const contents = [...section.querySelectorAll(`:scope > article > .${TabsStyles.tabsContent}`)];
 
@@ -101,21 +101,8 @@ describe('game/extra-guides/ImportGuides', () => {
       [panelId('playstation-trophies'), false],
       [panelId('psnprofiles'), false]
     ]);
-    const panels = contents.map((content) => content.firstElementChild);
-    panels.forEach((panel) => expect(required(panel)).toHaveExactClasses([AskLoaderStyles.askLoaderContainer]));
-    expect(panels.map((panel) => required(panel).getAttribute('data-ta-x-loaded'))).toEqual([
-      'true',
-      'true',
-      'true',
-      'true'
-    ]);
     expect(
-      panels.map(
-        (panel) =>
-          required(panel).querySelector(
-            `:scope > .${ImportGuidesStyles.importGuidesPanel} > .${guideSitesStyles.guideLinks} label`
-          )?.textContent
-      )
+      contents.map((content) => content.querySelector(`:scope > .${guideSitesStyles.guideLinks} label`)?.textContent)
     ).toEqual(['XboxAchievements Url', 'GamertagNation Url', 'PlaystationTrophies Url', 'PSNProfiles Url']);
   });
 

@@ -5,7 +5,7 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { counted } from '@ta-x-lib';
 import sheet from '@ta-x-scss/index.scss';
 import { click, elementOf, find, mountForTest, pressKey, required } from '@ta-x-test';
-import { AskLoaderStyles, EditableHeaderStyles, toastMessage } from '@ta-x-ui';
+import { AskLoaderStyles, EditableHeaderStyles, rootClass, toastMessage } from '@ta-x-ui';
 import { useState } from 'preact/hooks';
 import { act } from 'preact/test-utils';
 
@@ -117,6 +117,19 @@ describe('game/shared/guide-sites/GuideLinks', () => {
         "it doesn't finish, switch to that tab: Playstation Trophies may want you to confirm you're not a bot."
     );
     expect(panel.textContent).not.toContain('This game');
+  });
+
+  // The list shows with an ask loader round it or without one (a sister site's tab)
+  test('spins the loader at its own size, not the width of the tab', () => {
+    const style = document.createElement('style');
+    style.textContent = sheet;
+    document.head.append(style);
+    document.body.classList.add(rootClass);
+
+    const panel = render({ links: [{ url: mgs2, guides: null, importing: true }] });
+    const { width, animationName } = getComputedStyle(find('svg', find(guideLinkSelectors.importing, panel)));
+
+    expect({ width, animationName }).toEqual({ width: '80px', animationName: 'ta-x-spin' });
   });
 
   // The import running is the slow one; another of the site's waits its turn

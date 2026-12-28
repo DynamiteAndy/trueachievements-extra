@@ -11,7 +11,6 @@ import {
   tick,
   useFakeTimers
 } from '@ta-x-test';
-import { AskLoaderStyles } from '@ta-x-ui';
 
 import { importGuides, getReseroGuides, handOverImportedGuides, importedGuides } from '../extra-guides';
 import { guideSitePanel, stubSharedTitles } from '../extra-guides/guide-site-panel.spec-helpers';
@@ -84,7 +83,6 @@ describe('game/achievement import guides: XboxAchievements', () => {
     expect(find('.body', solution.closest('li')).innerHTML).toBe(required(combatVeteran()).guide);
     expect(tab.close).toHaveBeenCalledOnce();
     expect(find('span', rows()[0]).textContent).toBe(`${guidePageGuides().length} guides`);
-    expect(required(panel())).toHaveExactClasses([AskLoaderStyles.askLoaderContainer]);
     // Moved out of Tampermonkey storage into IndexedDB
     expect(GM_getValue(`importedGuides:${guideUrl}`)).toBeUndefined();
     expect(await importedGuides.get(guideUrl)).toHaveLength(guidePageGuides().length);

@@ -20,8 +20,8 @@ export const guideSiteTabPanel = (siteId: string): string => `[id^="ta-x-tabs-"]
 // Guides section, the site given by its id
 export const guideSitePanel = (siteId: string) => {
   const tabPanel = guideSiteTabPanel(siteId);
-  // What the site's tab shows (its loader's box). Null where a test checks it isn't there
-  const panel = (): HTMLElement | null => document.querySelector<HTMLElement>(`${tabPanel} > *`);
+  // The site's tab panel. Null where a test checks it isn't there
+  const panel = (): HTMLElement | null => document.querySelector<HTMLElement>(tabPanel);
   // Its list of guide pages, and the form that adds one
   const links = (): HTMLElement => find(`.${guideSitesStyles.guideLinks}`, panel());
 

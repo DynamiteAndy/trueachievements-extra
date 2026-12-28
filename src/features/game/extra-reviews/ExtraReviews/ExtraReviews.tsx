@@ -88,10 +88,10 @@ export const ExtraReviews = ({ sites, initialLinks, holder, officialReview }: Ex
         const read = copiedEntries(links[site.id]).at(page)?.link ?? links[site.id].find(({ review }) => review);
 
         return (
-          <div class={styles.extraReviewsPanel}>
+          <>
             {read && <ReviewVerdict site={site} link={read} />}
             {list}
-          </div>
+          </>
         );
       }}
       postsFor={(site) =>

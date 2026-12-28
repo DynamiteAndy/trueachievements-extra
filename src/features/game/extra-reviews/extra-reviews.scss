@@ -64,12 +64,6 @@ body {
       white-space: nowrap;
     }
 
-    // A site's tab: its verdict, then its linked pages, stacked across the tab's width
-    .ta-x-extra-reviews-panel {
-      flex-basis: 100%;
-      min-width: 0;
-    }
-
     // A site's verdict, above its linked pages in the Extra Reviews section
     .ta-x-extra-reviews-verdict {
       margin-bottom: 0.9rem;

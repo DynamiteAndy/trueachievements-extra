@@ -1,4 +1,3 @@
-import { AskLoader } from '@ta-x-ui';
 import { useMemo } from 'preact/hooks';
 
 import type { ComponentChildren } from 'preact';
@@ -108,11 +107,8 @@ export const SiteSection = <Site extends SectionSite, Link extends SiteLink>({
         tabs={tabs.shown.map((site, index) => ({
           id: site.id,
           label: site.label,
-          content: !isLinkSite(site) ? (
-            extraTabs?.content(site)
-          ) : (
-            <AskLoader status="loaded">
-              {panel(
+          content: isLinkSite(site)
+            ? panel(
                 site,
                 <GuideLinks
                   {...linksList(site)}
@@ -123,9 +119,8 @@ export const SiteSection = <Site extends SectionSite, Link extends SiteLink>({
                   onImport={(url) => siteLinks.importLink(site, url)}
                 />,
                 shownPosts.pageOf(site.id, posts[index].posts.length)
-              )}
-            </AskLoader>
-          )
+              )
+            : extraTabs?.content(site)
         }))}
       />
       <SitePosts sites={posts} noun={noun} placeList={placeList} shownPosts={shownPosts} />

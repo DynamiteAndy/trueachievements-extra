@@ -183,7 +183,7 @@ export const ImportGuides = ({
         askLabel: site.askLabel
       })}
       panel={(site, list) => (
-        <div class={styles.importGuidesPanel}>
+        <>
           {list}
           {achievement && (
             <GuideChoices
@@ -194,7 +194,7 @@ export const ImportGuides = ({
               onUnpick={(url) => unpickGuide(url, achievement.title, achievement.id)}
             />
           )}
-        </div>
+        </>
       )}
       postsFor={(site) => shownGuides(matches[site.id]).map((guide) => shownGuidePost(site, guide))}
       noun="guide"
