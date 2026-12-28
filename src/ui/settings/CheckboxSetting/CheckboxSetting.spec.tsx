@@ -116,6 +116,7 @@ describe('CheckboxSetting', () => {
 
     expect(rule(toggle)).toContain('display:block');
     expect(rule(toggle)).toContain('opacity:0');
-    expect(rule(`${toggle}:focus-visible+label:before`)).toContain('outline:2px solid #fff');
+    // No colour named, so the text's own, which shows on the panel in both themes
+    expect(rule(`${toggle}:focus-visible+label:before`)).toBe('outline-offset:2px;outline:2px solid');
   });
 });
