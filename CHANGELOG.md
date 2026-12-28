@@ -102,6 +102,7 @@
 - Removed background requests to external sites,
 - Fixed the empty "How to unlock" heading staying on an achievement page after its last imported guide was turned off,
 - Fixed the emoji button's smiley looking thinner than the site's own,
+- Fixed the emoji picker listing some emojis more than once, some of the copies as black symbols,
 - Fixed XboxAchievements guide importing,
 - Fixed imported XboxAchievements guides being added to the page without being cleaned first,
 - Fixed Remain Stuck staying on after being turned off,
