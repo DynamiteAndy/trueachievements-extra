@@ -19,6 +19,15 @@ describe('game/shared/guide-sites/guide-links', () => {
     expect(getGuideLinks(site, 'Metal-Gear-Solid-HD-Collection')).toEqual([mgs2]);
   });
 
+  test('should read an address saved by itself, as a tab still running an older version does', () => {
+    GM_setValue(site, JSON.stringify([['Mass-Effect', massEffect]]));
+
+    expect(getGuideLinks(site, 'Mass-Effect')).toEqual([massEffect]);
+
+    setGuideLinks(site, 'Mass-Effect', [...getGuideLinks(site, 'Mass-Effect'), mgs2]);
+    expect(GM_getValue(site)).toBe(JSON.stringify([['Mass-Effect', [massEffect, mgs2]]]));
+  });
+
   test("should forget the game once its last link is removed, and keep other games'", () => {
     setGuideLinks(site, 'Metal-Gear-Solid-HD-Collection', [mgs2]);
     setGuideLinks(site, 'Mass-Effect', [massEffect]);

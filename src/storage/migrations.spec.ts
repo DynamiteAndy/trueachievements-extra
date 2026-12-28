@@ -188,6 +188,15 @@ describe('storage/migrations', () => {
       ]);
     });
 
+    test('leaves a game linked since, as a list, as it is', () => {
+      const since: [string, string[]] = ['Gears-of-War', ['https://www.xboxachievements.com/game/gears-of-war/guide/']];
+      GM_setValue(guideLinks, JSON.stringify([['Mass-Effect', 'not a link'], since]));
+
+      startAfresh.run();
+
+      expect(JSON.parse(GM_getValue(guideLinks, '') as string)).toEqual([['Mass-Effect', ['not a link']], since]);
+    });
+
     // Tabs starting together can each run it, the second after a new link was saved in the first
     test('changes nothing when run again', () => {
       GM_setValue('stickyHeader-enabled', true);

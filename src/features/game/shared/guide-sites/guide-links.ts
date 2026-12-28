@@ -24,9 +24,10 @@ const guideLinks = {
   gameAchievementsRelatedGuideUrl: stored<[string, string[]][]>('gameAchievementsRelatedGuideUrl', [])
 };
 
-// A game's linked guide pages on a guide site
+// A game's linked guide pages on a guide site. A tab opened before 4.0.0 arrived can still save a game's one
+// XboxAchievements address by itself, as it did, once the links have been moved to lists
 export const getGuideLinks = (site: GuideLinkSetting, game: string): string[] =>
-  new Map(guideLinks[site].get()).get(game) ?? [];
+  [new Map(guideLinks[site].get()).get(game) ?? []].flat();
 
 // Whether any game links a guide page on a site (games can share one: a collection's games, or the same game twice)
 export const isGuidePageLinked = (site: GuideLinkSetting, url: string): boolean =>
