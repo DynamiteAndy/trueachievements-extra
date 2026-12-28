@@ -130,6 +130,7 @@
 - Fixed Show Walkthrough Information refusing a walkthrough link without the site's address (e.g. `/game/<name>/walkthrough`), and accepting a link to another site,
 - Fixed Show Walkthrough Information asking for a link on old threads whose walkthrough's link is written out as its address,
 - Fixed Show Walkthrough Information finding nobody when it was given a link to one of a walkthrough's pages (e.g. `/game/<name>/walkthrough/3`) rather than to its main page,
+- Fixed Show Walkthrough Information not saying when no published walkthrough was found at the link you gave it,
 - Fixed the settings button being missing from a page opened in a background tab and looked at more than a few seconds later,
 - Fixed gamer menu alignment on smaller screen sizes,
 - Fixed settings sections occasionally clipping the last option,

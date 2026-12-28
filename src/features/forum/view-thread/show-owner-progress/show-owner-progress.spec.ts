@@ -19,7 +19,7 @@ import {
   tick,
   withoutUniqueIds
 } from '@ta-x-test';
-import { hideClass, AskLoaderStyles, EditableHeaderStyles } from '@ta-x-ui';
+import { hideClass, AskLoaderStyles, EditableHeaderStyles, toastMessage } from '@ta-x-ui';
 
 import { ownerProgressUrls } from './owner-progress-urls';
 import styles from './styles';
@@ -39,6 +39,8 @@ describe('forum/view-thread/show-owner-progress', () => {
   ];
 
   const typeLink = (url: string): void => void submitAsk(section(), url);
+  // What a typed link with no walkthrough to show says
+  const notFoundToast = { text: 'No published walkthrough was found at that link', type: 'warning' };
 
   // A walkthrough forum thread, at its own address
   const openThread = (fixture: string, threadId: string): void => {
@@ -101,26 +103,32 @@ describe('forum/view-thread/show-owner-progress', () => {
     });
 
     test.each([
-      '',
-      'invalid-url',
+      ['', null],
+      ['invalid-url', notFoundToast],
+      // One `new URL` can't read
+      ['https://', notFoundToast],
       // The checks read the path alone, so another site's link is refused before anything is fetched
-      'https://www.example.com/game/Gears-of-War/walkthrough',
-      'https://www.example.com/gears-of-war-walkthrough.htm'
-    ])('should keep asking, fetching nothing, when "%s" is typed in', async (typed) => {
-      const memoizeFetch = vi.spyOn(taxFetch, 'memoizeFetch').mockResolvedValue('');
-      openThread('forum-thread/track-and-field-walkthrough-not-published.html', '65446');
-      await run();
-      // Typed once the thread's own lookup has found nothing (the panel is there, hidden, while that lookup runs)
-      await vi.waitFor(() => expect(askShown()).toBe(true));
-      const head = vi.spyOn(taxFetch, 'fetchOk');
+      ['https://www.example.com/game/Gears-of-War/walkthrough', notFoundToast],
+      ['https://www.example.com/gears-of-war-walkthrough.htm', notFoundToast]
+    ])(
+      'should keep asking, fetching nothing, when "%s" is typed in, saying why unless it is empty',
+      async (typed, toast) => {
+        const memoizeFetch = vi.spyOn(taxFetch, 'memoizeFetch').mockResolvedValue('');
+        openThread('forum-thread/track-and-field-walkthrough-not-published.html', '65446');
+        await run();
+        // Typed once the thread's own lookup has found nothing (the panel is there, hidden, while that lookup runs)
+        await vi.waitFor(() => expect(askShown()).toBe(true));
+        const head = vi.spyOn(taxFetch, 'fetchOk');
 
-      typeLink(typed);
-      await tick();
+        typeLink(typed);
+        await tick();
 
-      expect(askShown()).toBe(true);
-      expect(memoizeFetch).not.toHaveBeenCalled();
-      expect(head).not.toHaveBeenCalled();
-    });
+        expect(askShown()).toBe(true);
+        expect(memoizeFetch).not.toHaveBeenCalled();
+        expect(head).not.toHaveBeenCalled();
+        expect(toastMessage.value).toEqual(toast);
+      }
+    );
   });
 
   // Grand Theft Auto VI's is still in development: its page says so, and lists no gamers yet
@@ -333,19 +341,39 @@ describe('forum/view-thread/show-owner-progress', () => {
       await vi.waitFor(() => expect(editorRows()).toHaveLength(4));
       expect(memoizeFetch).toHaveBeenCalledWith(walkthroughUrl);
       expect(await ownerProgressUrls.get('286975')).toBe(walkthroughUrl);
+      expect(toastMessage.value).toBeNull();
     });
 
-    test("should ask again when a link typed into the ask panel doesn't load", async () => {
+    test("should ask again, saying why, when a link typed into the ask panel doesn't load", async () => {
       const memoizeFetch = await openAsking();
 
       typeLink(mistypedUrl);
 
       await vi.waitFor(() => expect(memoizeFetch).toHaveBeenCalledExactlyOnceWith(mistypedUrl));
       await vi.waitFor(() => expect(askShown()).toBe(true));
+      expect(toastMessage.value).toEqual(notFoundToast);
       expect(await ownerProgressUrls.get('286975')).toBeNull();
     });
 
-    test("should ask when a typed link's page has no gamers involved, fetching only that page", async () => {
+    // all-pages' fallbacks says so, with a link to open the page: it mustn't be replaced
+    test("should leave it to the blocked page's own message when Cloudflare's check blocks the typed link's page", async () => {
+      onTestFinished(() => {
+        taxFetch.blockedFetch.value = null;
+      });
+      const memoizeFetch = await openAsking();
+      memoizeFetch.mockImplementation((url: string) => {
+        taxFetch.blockedFetch.value = { url, triedTab: true };
+        return Promise.reject(new Response('', { status: 403, headers: { 'cf-mitigated': 'challenge' } }));
+      });
+
+      typeLink(walkthroughUrl);
+
+      await vi.waitFor(() => expect(memoizeFetch).toHaveBeenCalledOnce());
+      await vi.waitFor(() => expect(askShown()).toBe(true));
+      expect(toastMessage.value).toBeNull();
+    });
+
+    test("should ask, saying why, when a typed link's page has no gamers involved, fetching only that page", async () => {
       const memoizeFetch = await openAsking();
 
       typeLink(unpublishedUrl);
@@ -353,6 +381,7 @@ describe('forum/view-thread/show-owner-progress', () => {
       await vi.waitFor(() => expect(memoizeFetch).toHaveBeenCalledWith(unpublishedUrl));
       await vi.waitFor(() => expect(askShown()).toBe(true));
       expect(memoizeFetch.mock.calls.map(([url]) => url)).toEqual([unpublishedUrl]);
+      expect(toastMessage.value).toEqual(notFoundToast);
       expect(await ownerProgressUrls.get('286975')).toBeNull();
     });
 
