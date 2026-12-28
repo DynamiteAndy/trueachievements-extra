@@ -1,6 +1,7 @@
 import { AchievementsRegex } from '@ta-x-site';
 import { settings } from '@ta-x-storage';
 import {
+  changeSettingLive,
   click,
   expectAppliesLive,
   find,
@@ -58,7 +59,7 @@ describe('game/achievement import guides: related guides', () => {
 
   // A Friendship Resurrected, an achievement in Grand Theft Auto V, with its late side column (and so its Related
   // section) already added, or (lateSideColumn false) not yet
-  const openAchievement = async (on: Record<string, boolean>, { lateSideColumn = true } = {}): Promise<void> => {
+  const openAchievement = async (on: Record<string, boolean>, { lateSideColumn = true } = {}): Promise<() => void> => {
     setHtml('@ta-x-test-views/achievement-page/a-friendship-resurrected.html', { url: pageUrl });
     if (!lateSideColumn) {
       required(relatedSection(document)).remove();
@@ -66,7 +67,15 @@ describe('game/achievement import guides: related guides', () => {
     setSettings(on);
     vi.spyOn(AchievementsRegex.Test, 'achievementUrl').mockReturnValue(true);
 
-    onTestFinished(await importGuides());
+    const stop = await importGuides();
+    onTestFinished(stop);
+    return stop;
+  };
+
+  // Long enough for the script to have read what it asked for of the versions' stored guides
+  const storedGuidesRead = async (): Promise<void> => {
+    await Promise.all(readRelatedRows(document, location.href).map(({ href }) => getRelatedGuides(href)));
+    await tick();
   };
 
   const allOn = {
@@ -136,13 +145,9 @@ describe('game/achievement import guides: related guides', () => {
     stubSite();
     await openAchievement({});
     const page = (): string => withoutUniqueIds(document.body.innerHTML);
-    // The tab lists its versions once their stored guides are read, as turning the site on reads them
-    const settled = async (): Promise<void> => {
-      await Promise.all(readRelatedRows(document, location.href).map(({ href }) => getRelatedGuides(href)));
-      await tick();
-    };
 
-    await expectAppliesLive(settings.game.extraGuides.showRelatedTrueAchievementsGuides, page, settled);
+    // The tab lists its versions once their stored guides are read, as turning the site on reads them
+    await expectAppliesLive(settings.game.extraGuides.showRelatedTrueAchievementsGuides, page, storedGuidesRead);
 
     expect(versions('trueachievements')).toHaveLength(3);
   });
@@ -379,24 +384,68 @@ describe('game/achievement import guides: related guides', () => {
     expect(solutions()).toHaveLength(0);
   });
 
-  test("should import a site's versions one at a time, the next one waiting its turn", async () => {
-    stubSite();
-    const firstTab = openTab();
-    openTab();
-    await openAchievement({ 'game.extraGuides.showRelatedTrueSteamAchievementsGuides': true });
-    await vi.waitFor(() => expect(versions('truesteamachievements')).toHaveLength(2));
-    const [first, second] = versions('truesteamachievements').map(([name]) => name);
+  describe("importing both of a site's versions", () => {
+    const steamStatuses = (): string[] => versions('truesteamachievements').map(([, status]) => status);
 
-    importVersion('truesteamachievements', first);
-    importVersion('truesteamachievements', second);
+    // The first importing in its tab, the second waiting its turn. Its turn comes as the user closes the first's tab
+    // before it hands anything over
+    const importBoth = async (): Promise<{ stop: () => void; closeFirstTab: () => void }> => {
+      stubSite();
+      const firstTab = openTab();
+      openTab();
+      const stop = await openAchievement({ 'game.extraGuides.showRelatedTrueSteamAchievementsGuides': true });
+      await vi.waitFor(() => expect(versions('truesteamachievements')).toHaveLength(2));
+      versions('truesteamachievements').forEach(([name]) => importVersion('truesteamachievements', name));
 
-    await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledOnce());
-    expect(versions('truesteamachievements').map(([, status]) => status)).toEqual(['Importing…', 'Waiting…']);
+      await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledOnce());
+      expect(steamStatuses()).toEqual(['Importing…', 'Waiting…']);
 
-    // The user closes the first tab before it hands anything over, so the next version's turn comes
-    required(firstTab.onclose)();
+      return { stop, closeFirstTab: () => required(firstTab.onclose)() };
+    };
 
-    await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledTimes(2));
-    expect(versions('truesteamachievements').map(([, status]) => status)).toEqual(['Import', 'Importing…']);
+    test('should import one at a time, the next one waiting its turn', async () => {
+      const { closeFirstTab } = await importBoth();
+
+      closeFirstTab();
+
+      await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledTimes(2));
+      expect(steamStatuses()).toEqual(['Import', 'Importing…']);
+    });
+
+    test('should not import the one waiting once its site is turned off, and offer Import again when it is back on', async () => {
+      const { closeFirstTab } = await importBoth();
+
+      await changeSettingLive(settings.game.extraGuides.showRelatedTrueSteamAchievementsGuides, false);
+      await changeSettingLive(settings.game.extraGuides.showRelatedTrueSteamAchievementsGuides, true);
+      expect(steamStatuses()).toEqual(['Importing…', 'Import']);
+      closeFirstTab();
+
+      await vi.waitFor(() => expect(steamStatuses()).toEqual(['Import', 'Import']));
+      await storedGuidesRead();
+      expect(GM_openInTab).toHaveBeenCalledOnce();
+    });
+
+    test("should keep the one waiting as another site's turned off", async () => {
+      const { closeFirstTab } = await importBoth();
+
+      await changeSettingLive(settings.game.extraGuides.showRelatedTrueTrophiesGuides, true);
+      await changeSettingLive(settings.game.extraGuides.showRelatedTrueTrophiesGuides, false);
+      expect(steamStatuses()).toEqual(['Importing…', 'Waiting…']);
+      closeFirstTab();
+
+      await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledTimes(2));
+    });
+
+    test('should not import the one waiting once the section is gone', async () => {
+      const { stop, closeFirstTab } = await importBoth();
+
+      stop();
+      closeFirstTab();
+
+      // The first's read as it ends, then the read its turn would bring
+      await storedGuidesRead();
+      await storedGuidesRead();
+      expect(GM_openInTab).toHaveBeenCalledOnce();
+    });
   });
 });

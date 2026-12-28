@@ -18,6 +18,7 @@ import {
   getRelatedGuides,
   importRelatedGuides,
   removeRelatedGuides,
+  relatedSiteFor,
   relatedSites,
   type RelatedGuide,
   type RelatedRow,
@@ -69,7 +70,7 @@ const importQueue = (site: RelatedSiteId): string => `related-guides:${site}`;
 
 // The sister sites' tabs, on an achievement page only (its Related Achievements and Trophies rows are the achievement's
 // own): the rows are read once a site is turned on, and each version's guides when the user imports them. Imports take
-// turns and give up as a guide site's do; the tabs gone, none waiting its turn is imported
+// turns and give up as a guide site's do; a site turned off or the tabs gone, none waiting its turn is imported
 export const useRelatedTabs = (
   achievement: GuideAchievement | null,
   loadRows: () => Promise<RelatedRow[]>
@@ -116,6 +117,25 @@ export const useRelatedTabs = (
       live = false;
     };
   }, [achievement, anyOn, rows, unread, loadRows]);
+
+  // A site turned off: its versions waiting their turn show as not imported, as useSiteLinks' pages do
+  const sitesOff = relatedSites
+    .filter(({ enabled }) => !enabled.value)
+    .map(({ id }) => id)
+    .join(' ');
+  useLayoutEffect(() => {
+    const isOff = ({ id }: RelatedSite): boolean => sitesOff.split(' ').includes(id);
+
+    relatedSites.filter(isOff).forEach(({ id }) => cancelWaitingImports(importQueue(id)));
+    setLinks((current) =>
+      Object.fromEntries(
+        Object.entries(current).map(([url, link]) => {
+          const site = link.waiting && relatedSiteFor(new URL(url).hostname);
+          return [url, site && isOff(site) ? { ...link, importing: false, waiting: false } : link];
+        })
+      )
+    );
+  }, [sitesOff]);
 
   useLayoutEffect(() => () => relatedSites.forEach(({ id }) => cancelWaitingImports(importQueue(id))), []);
 
