@@ -1,8 +1,8 @@
 // Loose expectations that keep coming back, which the lint rules can't see: an optional chain or a `?? []`, `?? ''`,
 // `?? 0` or `?? false` fallback inside expect() under a matcher that also passes when the thing is missing (so a lookup
 // that found nothing passes), and `.not.toBeNull()`, `.toBeTruthy()` or `.toBeDefined()` on find() or required(), which
-// throw before it's reached. Whole files are scanned, so an expect() wrapped over several lines is caught too, in specs
-// and their spec helpers
+// throw before it's reached, and an expect() with no matcher at all. Whole files are scanned, so an expect() wrapped
+// over several lines is caught too, in specs and their spec helpers
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -43,6 +43,11 @@ const looseChecks: { name: string; pattern: RegExp; examples: string[] }[] = [
       "expect(find('#ta-x-giveaway-opt-in')).toBeTruthy();",
       'expect(required(row.querySelector("a"))).toBeDefined();'
     ]
+  },
+  {
+    name: 'an expect() with no matcher, which checks nothing',
+    pattern: /^( *)expect\((?!.*\)\.(?:not|to|resolves|rejects))(?:[^\n;]*|\n(?:\1 .*\n)*\1)\);$/gm,
+    examples: ['expect(value);', "  expect(\n    find('p', row)\n  );"]
   }
 ];
 

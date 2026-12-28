@@ -97,6 +97,11 @@
         "vitest/prefer-to-be": "error",
         "vitest/no-standalone-expect": "error",
         "vitest/no-focused-tests": "error",
+        "vitest/no-disabled-tests": "error",
+        "vitest/warn-todo": "error",
+        "vitest/no-conditional-tests": "error",
+        "vitest/valid-title": "error",
+        "vitest/hoisted-apis-on-top": "error",
         "vitest/valid-expect": "off",
         "eslint/no-console": "off"
       }
