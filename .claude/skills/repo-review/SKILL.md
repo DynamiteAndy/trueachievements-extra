@@ -79,6 +79,8 @@ Before any lane starts, the coordinating session brings every package up to date
 
 ## 3. Start the lanes
 
+**Without `start_session` (a cloud session, a plain terminal):** run each lane session and verifier as a subagent (the `Agent` tool) in this checkout, never as a new cloud session, whose fresh clone has neither the uncommitted work nor the review's folder. The briefs, groups and findings files stay the same; pass the model lanes.md gives where the tool takes one. A follow-up goes to the same agent (`SendMessage`). There's nothing to delete afterwards, and `tracking.md` needs no session id.
+
 Start the lane sessions (`start_session`, `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: false`), all at once, without asking: one for a small change, one per verification group otherwise (the bullets below). Use the model and effort [lanes.md](lanes.md) gives each lane ("Models") unless the maintainer asks otherwise; a session covering several lanes takes the highest of theirs. A session can't start one above its own model or effort (`start_session` ignores a higher model and caps effort at its own). If a lane's is higher, start it with a holding prompt, raise it with `set_session_model` and/or `set_session_effort` (the app may ask the maintainer), then send the brief. Give each lane its findings file, `dist/refactoring-lanes/<review>/<lane>.md`. The brief, each mode's scope and the lanes are in [lanes.md](lanes.md). Split or merge lanes if the repo has changed shape: every source folder must be in exactly one area lane's area, apart from `test/` (the tests lane's).
 
 - **Full review:** give each lane the last full review's commit ([last-full-review.md](last-full-review.md)).
