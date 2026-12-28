@@ -13,6 +13,7 @@ import {
   importGuidesFrom,
   takeAllHandedOverGuides
 } from './imported-guides';
+import { pickedGuides, pickGuide } from './picked-guides';
 
 describe('game/extra-guides/imported-guides', () => {
   const guideUrl = 'https://www.xboxachievements.com/game/mass-effect/guide/';
@@ -171,7 +172,7 @@ describe('game/extra-guides/imported-guides', () => {
     expect(await importedGuides.get(otherUrl)).toEqual(guides);
   });
 
-  test("should forget the guides of a page no game links, on any site, and keep the linked pages'", async () => {
+  test("should forget the guides and picks of a page no game links, on any site, and keep the linked pages'", async () => {
     const mgs3 = 'https://www.playstationtrophies.org/game/metal-gear-solid-3-snake-eater-hd/guide/';
     const massEffect = 'https://www.playstationtrophies.org/game/mass-effect/guide/';
     setGuideLinks('gameAchievementsPlaystationTrophiesGuideUrl', 'Metal-Gear-Solid-HD-Collection', [mgs3]);
@@ -179,9 +180,22 @@ describe('game/extra-guides/imported-guides', () => {
     await importedGuides.set(mgs3, guides);
     await importedGuides.set(guideUrl, guides);
     await importedGuides.set(massEffect, guides);
+    pickGuide(mgs3, 'Problem Solved', '1', 1);
+    pickGuide(massEffect, 'Completionist', '2', 1);
 
     await forgetUnlinkedGuidePages();
 
     expect((await importedGuides.keys()).sort()).toEqual([mgs3, guideUrl].sort());
+    expect(pickedGuides.value).toEqual({ [mgs3]: { 'Problem Solved': { 1: 1 } } });
+  });
+
+  test('should keep the guides of a page linked while the stored ones are listed', async () => {
+    await importedGuides.set(guideUrl, guides);
+
+    const forgetting = forgetUnlinkedGuidePages();
+    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Mass-Effect', [guideUrl]);
+    await forgetting;
+
+    expect(await importedGuides.keys()).toEqual([guideUrl]);
   });
 });

@@ -2,6 +2,8 @@ import { IndexedDbService } from '@ta-x-storage';
 
 import { handedOverPages, linkedGuidePages, pageKey } from '../shared';
 
+import { forgetPickedGuides } from './picked-guides';
+
 import type { ImportedGuide } from './imported-guide';
 
 // Guides read from a guide site's own page (sites that block background requests, e.g. XboxAchievements' Cloudflare
@@ -35,11 +37,14 @@ export const importGuidesFrom = guides.importFrom;
 // Forgets one guide page's stored guides, however its address was written
 export const forgetImportedGuides = guides.forget;
 
-// Forgets the stored guides of every guide page no game links: a guide page's guides are kept whenever the user visits
-// it, linked or not
+// Forgets the stored guides and the picks of every guide page no game links: a guide page's guides are kept whenever the
+// user visits it, linked or not, and a page unlinked on the Reviews tab keeps both. The links are read last, so a page
+// linked meanwhile keeps its guides
 export const forgetUnlinkedGuidePages = async (): Promise<void> => {
+  const stored = await importedGuides.keys();
   const linked = linkedGuidePages();
-  const unlinked = (await importedGuides.keys()).filter((key) => !linked.has(key));
+  const unlinked = stored.filter((key) => !linked.has(key));
 
+  unlinked.forEach(forgetPickedGuides);
   await Promise.all(unlinked.map((key) => importedGuides.delete(key)));
 };
