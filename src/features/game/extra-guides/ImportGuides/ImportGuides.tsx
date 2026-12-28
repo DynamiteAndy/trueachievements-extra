@@ -11,7 +11,7 @@ import {
 } from '../../shared';
 import { GuideCounts, type CountedSite } from '../guide-counts';
 import { shownGuidePost, solutionsList } from '../guide-posts';
-import { matchPages, readPages, saveGuideLinks, shownGuides } from '../guide-site-links';
+import { linkGuidePage, matchPages, readPages, shownGuides, unlinkGuidePage } from '../guide-site-links';
 import { guideTabOrder } from '../guide-site-list';
 import { GuideChoices } from '../GuideChoices';
 import { forgetImportedGuides, getImportedGuides, importedGuidesKey, importGuidesFrom } from '../imported-guides';
@@ -80,19 +80,17 @@ export const ImportGuides = ({
     noun: 'guides',
     newLink: (url) => ({ url, guides: null, importing: false }),
     // Any of the site's pages gives the game's guide page, the one link its guides and its review share
-    link: (site, value, links) => {
+    link: (site, value) => {
       const guidePage = guidePageFor(site.id, value);
       if (!guidePage) {
         return null;
       }
 
       const url = importedGuidesKey(guidePage);
-      if (!links.some((link) => link.url === url)) {
-        saveGuideLinks(site, [...(site.multiple ? links : []), { url, guides: null, importing: false }]);
-      }
+      linkGuidePage(site, url);
       return url;
     },
-    unlink: (site, _url, links) => saveGuideLinks(site, links),
+    unlink: unlinkGuidePage,
     // Its guides and picks, once no game links it (checked after this game's links were saved)
     forget: (site, url) => {
       if (!isGuidePageLinked(site.setting, url)) {

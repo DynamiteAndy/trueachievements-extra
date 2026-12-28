@@ -243,6 +243,35 @@ describe('game/extra-guides/ImportGuides', () => {
       expect(GM_openInTab).not.toHaveBeenCalled();
     });
 
+    // The page keeps the links it opened with: another tab's change isn't shown here, nor undone
+    describe("another tab having changed the game's links since", () => {
+      const mgs = 'https://www.playstationtrophies.org/game/metal-gear-solid/guide/';
+      const mgs3 = 'https://www.playstationtrophies.org/game/metal-gear-solid-3-snake-eater-hd/guide/';
+
+      test('should keep the guide page linked there when linking one here', async () => {
+        openTab();
+        setGuideLinks(setting, 'GForce', [gforce]);
+        await openSection();
+        setGuideLinks(setting, 'GForce', [gforce, mgs]);
+
+        click(find(guideLinkSelectors.addLink));
+        await vi.waitFor(() => expect(button().value).toBe('Add'));
+        submit(mgs3);
+
+        expect(getGuideLinks(setting, 'GForce')).toEqual([gforce, mgs, mgs3]);
+      });
+
+      test('should keep the guide page linked there when removing one here', async () => {
+        setGuideLinks(setting, 'GForce', [gforce]);
+        await openSection();
+        setGuideLinks(setting, 'GForce', [gforce, mgs]);
+
+        click(find(guideLinkSelectors.removeLink, rows()[0]));
+
+        expect(getGuideLinks(setting, 'GForce')).toEqual([mgs]);
+      });
+    });
+
     test("should add the site's solutions heading for the achievement on a page without solutions, taking it away with the last guide", async () => {
       setGuideLinks(setting, 'GForce', [gforce]);
       await openSection('@ta-x-test-views/achievement-page/savior-of-asgard.html', {

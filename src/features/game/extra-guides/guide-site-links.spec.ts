@@ -4,7 +4,7 @@ import { find, readFixtureDocument, required, setHtml, stillParsing, tick } from
 import { getGuideLinks, setGuideLinks } from '../shared';
 
 import { getGamertagNationGuides } from './guide-pages';
-import { getAchievement, loadGuideSite, matchPages, saveGuideLinks, shownGuides } from './guide-site-links';
+import { getAchievement, linkGuidePage, loadGuideSite, matchPages, shownGuides } from './guide-site-links';
 import { guideSites } from './guide-sites';
 
 describe('game/extra-guides/guide-site-links', () => {
@@ -24,7 +24,7 @@ describe('game/extra-guides/guide-site-links', () => {
   });
 
   test("should save no links when the game's link has no game name", () => {
-    saveGuideLinks(site, [{ url: guideUrl, guides: null, importing: false }]);
+    linkGuidePage(site, guideUrl);
 
     expect(getGuideLinks(site.setting, '')).toEqual([]);
   });
@@ -42,7 +42,7 @@ describe('game/extra-guides/guide-site-links', () => {
     });
 
     test('should save no links', () => {
-      saveGuideLinks(site, [{ url: guideUrl, guides: null, importing: false }]);
+      linkGuidePage(site, guideUrl);
 
       expect(getGuideLinks(site.setting, '')).toEqual([]);
     });
@@ -136,7 +136,7 @@ describe('game/extra-guides/guide-site-links', () => {
     });
 
     test("should save links under the game's name", () => {
-      saveGuideLinks(site, [{ url: guideUrl, guides: null, importing: false }]);
+      linkGuidePage(site, guideUrl);
 
       expect(getGuideLinks(site.setting, 'Gears-of-War-Judgment')).toEqual([guideUrl]);
     });

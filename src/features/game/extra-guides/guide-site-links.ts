@@ -46,20 +46,22 @@ const readLinkedGuides = async (site: GuideSite): Promise<LinkedPage[]> => {
 const toGuideLinks = (read: LinkedPage[]): GuideLink[] =>
   read.map(({ url, guides }) => ({ url, guides: guides?.length ?? null, importing: false }));
 
-// Saves the game's guide pages linked on a site (nothing without a game name, or they'd be kept under '')
-export const saveGuideLinks = (site: GuideSite, links: GuideLink[]): void => {
+// Changes the game's guide pages linked on a site, as they're stored now rather than as this page read them: another tab
+// may have changed them since. Nothing without a game name, or they'd be kept under ''
+const changeGuideLinks = (site: GuideSite, changed: (links: string[]) => string[]): void => {
   const game = getGameName();
 
-  if (game === '') {
-    return;
+  if (game !== '') {
+    setGuideLinks(site.setting, game, changed(getGuideLinks(site.setting, game)));
   }
-
-  setGuideLinks(
-    site.setting,
-    game,
-    links.map(({ url }) => url)
-  );
 };
+
+// Links a guide page, after the site's others or in place of the one a site takes
+export const linkGuidePage = (site: GuideSite, url: string): void =>
+  changeGuideLinks(site, (links) => (links.includes(url) ? links : [...(site.multiple ? links : []), url]));
+
+export const unlinkGuidePage = (site: GuideSite, url: string): void =>
+  changeGuideLinks(site, (links) => links.filter((link) => link !== url));
 
 // An element's text as one line, as written (the site hides a secret achievement's title, which innerText would miss)
 const oneLine = (element: Element | null): string => element?.textContent.replace(/\s+/g, ' ').trim() ?? '';

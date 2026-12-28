@@ -56,8 +56,8 @@ export const ExtraReviews = ({ sites, initialLinks, holder, officialReview }: Ex
     logArea: 'import-reviews',
     noun: 'review',
     newLink: (url) => ({ url, review: null, importing: false }),
-    link: (site, value) => linkReviewPage(site, value),
-    unlink: (site, url) => unlinkReviewPage(site, url),
+    link: linkReviewPage,
+    unlink: unlinkReviewPage,
     // Unless another game links it, so adding it again imports it afresh
     forget: (site, url) => {
       forgetImportedReview(site, url).catch(() => undefined);

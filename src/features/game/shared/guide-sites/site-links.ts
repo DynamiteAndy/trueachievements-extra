@@ -27,11 +27,11 @@ interface SiteLinksOptions<Site extends SectionSite, Link extends SiteLink, Read
   noun: string;
   // A new link's row, before its page is read
   newLink: (url: string) => Link;
-  // Links the page typed for the game and saves it, after the site's other links or in their place (`links`, as they
-  // are): the page's address, or null if it isn't one of the site's pages for a game
-  link: (site: Site, value: string, links: Link[]) => string | null;
-  // Saves the game's links without the page (`links`, as they are after it)
-  unlink: (site: Site, url: string, links: Link[]) => void;
+  // Links the page typed for the game and saves it, after the site's other stored links or in their place: the page's
+  // address, or null if it isn't one of the site's pages for a game
+  link: (site: Site, value: string) => string | null;
+  // Takes the page out of the game's stored links
+  unlink: (site: Site, url: string) => void;
   // Drops what was read from a page, once no game links it
   forget: (site: Site, url: string) => void;
 }
@@ -92,13 +92,13 @@ export const useSiteLinks = <Site extends SectionSite, Link extends SiteLink, Re
   };
 
   const add = (site: Site, value: string): boolean => {
-    const current = links[site.id as Id];
-    const url = link(site, value, current);
+    const url = link(site, value);
 
     if (!url) {
       return false;
     }
 
+    const current = links[site.id as Id];
     if (current.some((row) => row.url === url)) {
       return true;
     }
@@ -115,11 +115,7 @@ export const useSiteLinks = <Site extends SectionSite, Link extends SiteLink, Re
   };
 
   const remove = (site: Site, url: string): void => {
-    unlink(
-      site,
-      url,
-      links[site.id as Id].filter((row) => row.url !== url)
-    );
+    unlink(site, url);
     forget(site, url);
     change(site.id, (current) => current.filter((row) => row.url !== url));
   };
