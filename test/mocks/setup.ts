@@ -14,6 +14,16 @@ vi.mock('@ta-x-lib', async () => await vi.importActual('@ta-x-lib'));
 vi.mock('@ta-x-fetch', async () => await vi.importActual('@ta-x-fetch'));
 vi.mock('@ta-x-page', async () => await vi.importActual('@ta-x-page'));
 
+// What specs wait for is there almost at once, but Vitest leaves a longer pause between looks. Fake timers move on by the
+// interval at each look, so there it stays. Once per worker, as the files in one share this vi
+const { waitFor } = vi;
+if (waitFor.name !== 'waitForSoon') {
+  vi.waitFor = function waitForSoon(callback, options) {
+    const given = typeof options === 'number' ? { timeout: options } : options;
+    return waitFor(callback, vi.isFakeTimers() ? given : { interval: 5, ...given });
+  };
+}
+
 // Each test starts as a new tab would: nothing in its session storage
 beforeEach(() => {
   sessionStorage.clear();
