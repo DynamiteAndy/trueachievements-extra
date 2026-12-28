@@ -3,32 +3,16 @@ import { callAll } from '@ta-x-lib';
 
 import { parseStoredJson } from './stored-json';
 
-// How a setting is stored: a list is kept as a JSON string
-type SettingType = 'boolean' | 'string' | 'list' | 'nullable';
-
-type StoredValue<T extends SettingType> = T extends 'boolean'
-  ? boolean
-  : T extends 'string'
-    ? string
-    : T extends 'list'
-      ? string[]
-      : string | null;
-
 // One setting: a signal holding its value, saved to Tampermonkey storage under its key when set, and following
 // changes made in other tabs. Read .value in components (they re-render on change) and .peek() elsewhere.
 export type Setting<T = unknown> = Signal<T> & {
   readonly key: string;
   readonly defaultValue: T;
-  readonly storedAs: SettingType;
 };
 
-const read = (key: string, defaultValue: unknown, type: SettingType): unknown => {
-  if (type !== 'list') {
-    return GM_getValue(key, defaultValue);
-  }
-
-  return decodeList(key, GM_getValue(key, ''), defaultValue);
-};
+// A setting whose default is a list is stored as a JSON string
+const read = (key: string, defaultValue: unknown): unknown =>
+  Array.isArray(defaultValue) ? decodeList(key, GM_getValue(key, ''), defaultValue) : GM_getValue(key, defaultValue);
 
 // A stored list, or the default when it isn't stored or isn't a list of strings
 const decodeList = (key: string, stored: unknown, defaultValue: unknown): unknown => {
@@ -43,13 +27,9 @@ const same = (a: unknown, b: unknown): boolean => a === b || JSON.stringify(a) =
 // between tests)
 const reloads: (() => void)[] = [];
 
-export const setting = <T extends SettingType>(
-  key: string,
-  defaultValue: StoredValue<T>,
-  type: T
-): Setting<StoredValue<T>> => {
+export const setting = <T>(key: string, defaultValue: T): Setting<T> => {
   // Named by its key, so a dev build's signal log (src/dev/signals-debug.ts) says which setting changed
-  const value = signal(read(key, defaultValue, type), { name: key }) as Signal<StoredValue<T>>;
+  const value = signal(read(key, defaultValue), { name: key }) as Signal<T>;
   let listener: number | undefined;
   // While the value comes from storage (another tab, a reload), it isn't written back
   let fromStorage = true;
@@ -62,7 +42,7 @@ export const setting = <T extends SettingType>(
     // Reset even when an effect throws, or every later change would go unsaved
     fromStorage = true;
     try {
-      value.value = next as StoredValue<T>;
+      value.value = next as T;
     } finally {
       fromStorage = false;
     }
@@ -74,21 +54,21 @@ export const setting = <T extends SettingType>(
     }
 
     listener = GM_addValueChangeListener(key, (_name, _oldValue, newValue) =>
-      setFromStorage(type === 'list' ? decodeList(key, newValue, defaultValue) : (newValue ?? defaultValue))
+      setFromStorage(Array.isArray(defaultValue) ? decodeList(key, newValue, defaultValue) : (newValue ?? defaultValue))
     );
   };
 
   value.subscribe((next) => {
     if (!fromStorage) {
-      GM_setValue(key, type === 'list' ? JSON.stringify(next) : next);
+      GM_setValue(key, Array.isArray(next) ? JSON.stringify(next) : (next as Tampermonkey.StorageValue));
     }
   });
   fromStorage = false;
   listen();
 
-  const result = Object.assign(value, { key, defaultValue, storedAs: type }) as Setting<StoredValue<T>>;
+  const result = Object.assign(value, { key, defaultValue }) as Setting<T>;
   reloads.push(() => {
-    setFromStorage(read(key, defaultValue, type));
+    setFromStorage(read(key, defaultValue));
     listen();
   });
 

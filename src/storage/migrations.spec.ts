@@ -146,7 +146,7 @@ describe('storage/migrations', () => {
     });
 
     test('has the settings read storage again once a migration ran, as they read it before', () => {
-      const renamed = setting('ta-x-spec-migrated-setting', 'default', 'string');
+      const renamed = setting('ta-x-spec-migrated-setting', 'default');
 
       runMigrations([renamingInto(renamed.key)]);
 
@@ -154,7 +154,7 @@ describe('storage/migrations', () => {
     });
 
     test('leaves the settings as they are when no migration ran', () => {
-      const kept = setting('ta-x-spec-migrated-setting', 'default', 'string');
+      const kept = setting('ta-x-spec-migrated-setting', 'default');
       GM_setValue(storageVersionKey, 1);
 
       runMigrations([renamingInto(kept.key)]);

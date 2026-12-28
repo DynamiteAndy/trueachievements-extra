@@ -167,7 +167,7 @@ describe('SettingsMenu', () => {
     setSettings(
       Object.fromEntries(
         settingsList()
-          .filter(({ setting }) => setting.storedAs === 'boolean')
+          .filter(({ setting }) => typeof setting.defaultValue === 'boolean')
           .map(({ path }) => [path, true])
       )
     );

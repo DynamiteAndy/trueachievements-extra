@@ -12,20 +12,20 @@ describe('storage/setting', () => {
     const stored = key();
     GM_setValue(stored, true);
 
-    expect(setting(stored, false, 'boolean').value).toBe(true);
-    expect(setting(key(), false, 'boolean').value).toBe(false);
-    expect(setting(key(), 'asc', 'string').value).toBe('asc');
-    expect(setting(key(), null, 'nullable').value).toBeNull();
+    expect(setting(stored, false).value).toBe(true);
+    expect(setting(key(), false).value).toBe(false);
+    expect(setting(key(), 'asc').value).toBe('asc');
+    expect(setting(key(), null).value).toBeNull();
   });
 
   test('keeps a list as a JSON string', () => {
     const list = key();
     GM_setValue(list, '["game","product"]');
 
-    expect(setting(list, ['product'], 'list').value).toEqual(['game', 'product']);
-    expect(setting(key(), ['product', 'game'], 'list').value).toEqual(['product', 'game']);
+    expect(setting(list, ['product']).value).toEqual(['game', 'product']);
+    expect(setting(key(), ['product', 'game']).value).toEqual(['product', 'game']);
 
-    const saved = setting(key(), [], 'list');
+    const saved = setting(key(), [] as string[]);
     saved.value = ['a', 'b'];
     expect(GM_getValue(saved.key)).toBe('["a","b"]');
   });
@@ -39,13 +39,13 @@ describe('storage/setting', () => {
     const list = key();
     GM_setValue(list, stored);
 
-    expect(setting(list, ['product'], 'list').value).toEqual(['product']);
+    expect(setting(list, ['product']).value).toEqual(['product']);
     expect(warn).toHaveBeenCalledTimes(warns);
   });
 
   test('follows a bad list from another tab as its default', () => {
     vi.spyOn(logger, 'warn').mockImplementation(() => {});
-    const list = setting(key(), ['product'], 'list');
+    const list = setting(key(), ['product']);
     list.value = ['game'];
 
     GM_setValue(list.key, 'not json');
@@ -54,7 +54,7 @@ describe('storage/setting', () => {
   });
 
   test('saves a new value under its key', () => {
-    const saved = setting(key(), false, 'boolean');
+    const saved = setting(key(), false);
 
     saved.value = true;
 
@@ -64,7 +64,7 @@ describe('storage/setting', () => {
   test("doesn't write when it's created or read", () => {
     const write = vi.spyOn(globalThis, 'GM_setValue');
 
-    const read = setting(key(), 'Gamer', 'string');
+    const read = setting(key(), 'Gamer');
     expect(read.value).toBe('Gamer');
     expect(read.peek()).toBe('Gamer');
 
@@ -72,8 +72,8 @@ describe('storage/setting', () => {
   });
 
   test('follows a change made elsewhere (another tab), without writing it back', () => {
-    const followed = setting(key(), false, 'boolean');
-    const list = setting(key(), [], 'list');
+    const followed = setting(key(), false);
+    const list = setting(key(), [] as string[]);
 
     GM_setValue(followed.key, true);
     GM_setValue(list.key, '["keyword"]');
@@ -88,7 +88,7 @@ describe('storage/setting', () => {
   });
 
   test('still saves its later changes after an effect threw on a change made elsewhere', () => {
-    const followed = setting(key(), false, 'boolean');
+    const followed = setting(key(), false);
     onTestFinished(
       effect(() => {
         if (followed.value) {
@@ -104,7 +104,7 @@ describe('storage/setting', () => {
   });
 
   test('goes back to its default when its stored value is cleared elsewhere', () => {
-    const removed = setting(key(), 'all', 'string');
+    const removed = setting(key(), 'all');
     removed.value = 'mine';
 
     GM_setValue(removed.key, null);
@@ -113,7 +113,7 @@ describe('storage/setting', () => {
   });
 
   test('reads its stored value again, and listens again, when reloaded (tests clear storage between tests)', () => {
-    const reloaded = setting(key(), false, 'boolean');
+    const reloaded = setting(key(), false);
     localStorage.setItem(reloaded.key, 'true');
     expect(reloaded.value).toBe(false);
 
