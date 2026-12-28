@@ -9,6 +9,8 @@ export const EditWalkthroughSettings = () => {
       <CheckboxSetting label="Improved Image Selector" setting={editWalkthroughPage.improvedImageSelector} />
 
       <CheckboxSetting label="Show Autosave Notifications" setting={editWalkthroughPage.autoSaveNotification} />
+
+      <CheckboxSetting label="Leave Table Colours Empty" setting={editWalkthroughPage.leaveTableColorsEmpty} />
     </Accordion>
   );
 };

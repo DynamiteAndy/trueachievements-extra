@@ -74,7 +74,7 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 - **The tab bars:** with a mouse and with a touchpad, do the emoji panel's tabs drag, slide and stop as they should, stopping while the pointer is held still?
 - **The emoji panel:** one Tab reaches an emoji and one more leaves; the arrow keys move between them. Do the skin tone boxes change the picker while it's open?
 - **Remove Multiple Games:** does the list still reload after a removal, and do the keyboard's focus rings show on our links drawn as buttons ("Choose again" and "Link this guide" weren't seen in Storybook)?
-- **The staff editor:** does Toggle Theme work with Enter and Space, do the colour pickers sit right in Table, Cell and Row properties (and does Ok on an untouched cell leave its colours unset), and does "Autosave failed." show at the next autosave with the connection off?
+- **The staff editor:** does Toggle Theme work with Enter and Space, do the colour pickers sit right in Table, Cell and Row properties (and does Ok leave the colours unset on an untouched cell, and on an untouched table with Leave Table Colours Empty on), and does "Autosave failed." show at the next autosave with the connection off?
 - **The staff pages on a slow connection:** does the manage page still get its side column, and the walkthrough page one Back to management?
 - **Giveaways while Cloudflare blocks them:** one tab or warning in a quarter of an hour, not one a page.
 - **Firefox:** dismiss the blocked-page toast with its button, then trigger another: does it leave by itself?
@@ -96,10 +96,6 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 ### "This one" sounds the same on every row
 
 - When an imported page has several guides, each row's button is just "This one" to a screen reader (`GuideChoices`). Naming the guide in a label would tell them apart.
-
-### Table properties sets white by itself (the staff editor)
-
-- Our colour picker fills an empty Border color and Background color with white as the dialog opens, and Ok then sets both, even when nothing was changed. Cell and Row properties leave them empty. Passing `required: false` for all three in `append-color-picker.ts` would end it.
 
 ### A script's write to FEATURE-DOCUMENTATION.md refused
 

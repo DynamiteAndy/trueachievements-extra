@@ -1,5 +1,6 @@
 import JsColor from '@eastdesire/jscolor';
-import { find, pressKey, readFixture, readFixtureDocument, required, tick } from '@ta-x-test';
+import { isAppliedLive, settings } from '@ta-x-storage';
+import { find, pressKey, readFixture, readFixtureDocument, required, setSettings, tick } from '@ta-x-test';
 
 import { appendColorPicker } from './append-color-picker';
 import { namedTextColors, textColorClasses, textColors } from './text-color-buttons';
@@ -52,6 +53,27 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/append-color-picker', 
     // Moved from 237px to make room for the picker's swatch
     expect(required(input('mceu_83').parentElement).style.left).toBe('201px');
     expect(required(input('mceu_84').parentElement).style.left).toBe('201px');
+  });
+
+  test("should leave a table's empty colours empty with Leave Table Colours Empty on, switched live", async () => {
+    const { leaveTableColorsEmpty } = settings.staff.walkthrough.editWalkthroughPage;
+    const requiredOf = (): (boolean | undefined)[] =>
+      vi.mocked(JsColor).mock.calls.map(([, options]) => options?.required);
+    setSettings({ 'staff.walkthrough.editWalkthroughPage.leaveTableColorsEmpty': true });
+    await appendColorPicker(editor);
+
+    const element = openDialog();
+    await observed();
+    expect(requiredOf()).toEqual([false, false]);
+
+    element.remove();
+    vi.mocked(JsColor).mockClear();
+    leaveTableColorsEmpty.value = false;
+    openDialog();
+    await observed();
+    expect(requiredOf()).toEqual([true, true]);
+    // So the settings menu asks for no reload
+    expect(isAppliedLive(leaveTableColorsEmpty)).toBe(true);
   });
 
   test.each([

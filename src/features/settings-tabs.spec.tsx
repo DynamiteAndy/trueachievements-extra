@@ -116,7 +116,8 @@ const menu: Record<string, Record<string, string[]>> = {
   staff: {
     'Edit Walkthrough': [
       'staff.walkthrough.editWalkthroughPage.improvedImageSelector',
-      'staff.walkthrough.editWalkthroughPage.autoSaveNotification'
+      'staff.walkthrough.editWalkthroughPage.autoSaveNotification',
+      'staff.walkthrough.editWalkthroughPage.leaveTableColorsEmpty'
     ],
     'Manage Walkthrough': [
       'staff.walkthrough.manageWalkthrough.clickableTableLinks',

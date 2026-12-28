@@ -1,4 +1,5 @@
 import { mutationObserver } from '@ta-x-page';
+import { applyLive, settings } from '@ta-x-storage';
 
 import type JsColor from '@eastdesire/jscolor';
 import type { JsColorOptions } from '@eastdesire/jscolor';
@@ -6,6 +7,8 @@ import type { JsColorOptions } from '@eastdesire/jscolor';
 import { namedTextColors, textColorClasses, textColors } from './text-color-buttons';
 
 import type { Editor } from './editor-loaded';
+
+const { leaveTableColorsEmpty } = settings.staff.walkthrough.editWalkthroughPage;
 
 // The text colour grid's colours, as swatches in the same rows as the grid
 const palette = textColors;
@@ -31,9 +34,9 @@ const addColorPickers = (Picker: typeof JsColor, dialog: HTMLElement): void => {
       format: label?.innerText === 'Border color' ? 'hexa' : 'auto',
       palette,
       paletteCols: 8,
-      // A table's empty field starts at white, which Ok then sets. A cell's or row's stays empty, or changing only its
-      // size or alignment would colour it too
-      required: dialog.getAttribute('aria-label') === 'Table properties'
+      // A table's empty field starts at white, which Ok then sets, unless the setting is on. A cell's or row's always
+      // stays empty, or changing only its size or alignment would colour it too
+      required: dialog.getAttribute('aria-label') === 'Table properties' && !leaveTableColorsEmpty.value
     };
 
     new Picker(el, colorPickerOpts);
@@ -132,7 +135,9 @@ export const appendColorPicker = async (editor: Editor | null): Promise<(() => v
     ),
     mutationObserver.onElementAdded(`.${textColorClasses.field}`, (field) =>
       addTextColorPicker(Picker, field as HTMLInputElement)
-    )
+    ),
+    // Read as each dialog opens
+    applyLive(leaveTableColorsEmpty)
   ];
 
   return () => stops.forEach((stop) => stop());

@@ -76,7 +76,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **The Credits heading's yellow lines** (none on Changelog's): stay. They part Credits from the changelog above it; on Changelog they'd sit right under the tab bar.
 - **The keyword lists' row** (Keywords): its label's 5px gap above the field and its 13px items (the site's own panel `li` rule) stay; the items are values, not helper text.
 - **jscolor:** stays, with the site's 39 colours as swatches, and it also drives Text color / Background color. It was compared against Coloris, Pickr, vanilla-colorful, iro.js and a picker of our own; size (about 13 kB gzipped) and its GPL licence were known.
-- **An empty colour in Cell and Row properties stays empty** (`append-color-picker.ts`): with Table properties' white to start with, changing only a cell's size would colour it too.
+- **An empty colour in Cell and Row properties stays empty** (`append-color-picker.ts`): with Table properties' white to start with, changing only a cell's size would colour it too. Table properties' own white is ended by a setting, off to start with (Leave Table Colours Empty), at the maintainer's word.
 - **`AskForm`'s own click handler:** stays. `linkAction(send)` trips lint's `react(refs)`, because its callbacks read a ref (components.md).
 - **Remove Multiple Games' Started check:** stays beside the 0-achievements check, although the maintainer says a started game always has an achievement won (not seen otherwise live). It matches the site's own rule and costs no requests.
 - **The YouTube player's `title="YouTube video player"`:** stays ours. The site's lazyYT iframe has none (site-looks.md).

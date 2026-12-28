@@ -55,6 +55,7 @@ export const settings = settingsOf({
       editWalkthroughPage: {
         improvedImageSelector: false,
         autoSaveNotification: false,
+        leaveTableColorsEmpty: false,
         tinymceTheme: null as string | null
       },
       manageWalkthrough: {

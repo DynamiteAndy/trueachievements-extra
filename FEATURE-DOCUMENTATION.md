@@ -235,6 +235,10 @@ Each image shows its name under it and, in its top right corner as the site's up
 
 Shows a notification each time the walkthrough autosaves, saying whether it worked.
 
+### Leave Table Colours Empty
+
+Starts Table properties with no Border color or Background color when the table has none, so Ok sets only what you pick. Without it, both start at white, and Ok sets them even if you change nothing. Cell and Row properties always leave an empty colour empty.
+
 ### Editor Tweaks (no setting)
 
 - The editor's toolbar stays under the header as you scroll.

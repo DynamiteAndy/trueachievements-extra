@@ -25,8 +25,8 @@ import { tinymce } from './tinymce';
 import skin from './tinymce/charcoal/skin.scss';
 import { savedEditorTheme } from './tinymce/editor-theme';
 
-const { improvedImageSelector, tinymceTheme } = settings.staff.walkthrough.editWalkthroughPage;
-const fromArgs = settingArgs({ improvedSelector: improvedImageSelector });
+const { improvedImageSelector, leaveTableColorsEmpty, tinymceTheme } = settings.staff.walkthrough.editWalkthroughPage;
+const fromArgs = settingArgs({ improvedSelector: improvedImageSelector, leaveTableColors: leaveTableColorsEmpty });
 
 // The captured edit page (Asdivine Dios's), its text in the text box the site's editor starts on. The image selector's
 // thumbnails are the placeholder at the size the site makes them (142 by 80)
@@ -239,6 +239,8 @@ interface StoryArgs {
   ownImages?: boolean;
   // The setting: off shows the site's own selector, to compare
   improvedSelector: boolean;
+  // The setting, shown while Table properties is open, where it's seen
+  leaveTableColors?: boolean;
   themeButton: keyof typeof themeButtons;
   scrolled: keyof typeof scrolls;
   action: keyof typeof actions;
@@ -251,12 +253,12 @@ const labelsOf = (options: Record<string, { label: string }>): Record<string, st
 // toolbar, our dark theme, our Select all and Add Achievement icons, colour pickers in its table dialog, the toolbar kept
 // in view) and the image selector Add Image opens. It's the site's own editor, so the site's buttons work too, bar the
 // few that need the site (helpers/site-editor.ts). The page is drawn again when Toggle Theme's control changes, as the
-// saved theme is read as it starts
+// saved theme is read as it starts, and when the table colours' does, as Table properties reads it as it opens
 const meta = {
   title: 'Staff/Walkthrough/Edit Walkthrough Page/EditWalkthroughPage',
-  render: ({ ownImages, improvedSelector, themeButton, scrolled, action }) => (
+  render: ({ ownImages, improvedSelector, leaveTableColors, themeButton, scrolled, action }) => (
     <EditPage
-      key={`${themeButton} ${ownImages}`}
+      key={`${themeButton} ${ownImages} ${leaveTableColors}`}
       improvedSelector={improvedSelector}
       scrolled={scrolled}
       action={action}
@@ -265,6 +267,7 @@ const meta = {
   args: {
     ownImages: true,
     improvedSelector: true,
+    leaveTableColors: false,
     themeButton: 'followsSite',
     scrolled: 'none',
     action: 'nothing'
@@ -275,6 +278,7 @@ const meta = {
       neq: 'deleting'
     }),
     improvedSelector: settingToggle('Improved Image Selector'),
+    leaveTableColors: settingToggle('Leave Table Colours Empty', { arg: 'action', eq: 'tableColors' }),
     themeButton: choice('State', 'Toggle Theme button', labelsOf(themeButtons)),
     scrolled: choice('State', 'Scrolled', labelsOf(scrolls)),
     action: choice('State', whatsDone, actions)
