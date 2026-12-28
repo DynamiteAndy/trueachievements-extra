@@ -51,6 +51,9 @@ const panelStyle = (open: boolean): CSSProperties => ({
   boxShadow: '0 2px 12px rgba(0, 0, 0, 0.5)'
 });
 
+// In the panel's own text colour: the site's dark grey for a label can't be read on it
+const labelStyle = { display: 'block', color: 'inherit' } satisfies CSSProperties;
+
 const fieldStyle: CSSProperties = {
   display: 'block',
   width: '100%',
@@ -90,7 +93,7 @@ export const CapturePanel = ({ onCapture, onRecord, onSaveRecording }: CapturePa
   return (
     <div class="ta-x-capture" style={panelStyle(true)} role="dialog" aria-label="Capture page">
       {fieldLabels.map(([key, label, placeholder]) => (
-        <label key={key} style={{ display: 'block' }}>
+        <label key={key} style={labelStyle}>
           {label}
           {key === 'name' || key === 'server' ? (
             <input
@@ -118,7 +121,7 @@ export const CapturePanel = ({ onCapture, onRecord, onSaveRecording }: CapturePa
       </button>
       <fieldset style={{ margin: '0.75rem 0 0', border: '1px solid #555' }}>
         <legend>Record the site's answers</legend>
-        <label style={{ display: 'block' }}>
+        <label style={labelStyle}>
           Addresses containing (all of the site's if empty, signed out only)
           <input
             style={fieldStyle}
@@ -130,7 +133,7 @@ export const CapturePanel = ({ onCapture, onRecord, onSaveRecording }: CapturePa
         <button type="button" onClick={() => void onRecord(match).then(setSaid)}>
           Start recording
         </button>
-        <label style={{ display: 'block', marginTop: '0.5rem' }}>
+        <label style={{ ...labelStyle, marginTop: '0.5rem' }}>
           File name (no .json)
           <input style={fieldStyle} value={recordName} onInput={(event) => setRecordName(event.currentTarget.value)} />
         </label>

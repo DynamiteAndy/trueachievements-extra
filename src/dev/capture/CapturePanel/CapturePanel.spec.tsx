@@ -71,6 +71,16 @@ describe('CapturePanel', () => {
     await vi.waitFor(() => expect(find('[role="status"]').textContent).toBe('saved answers.json'));
   });
 
+  // Over the site's own colour for a label, which can't be read on the panel
+  test("should show every label in the panel's text colour", async () => {
+    mountForTest(panel, document.body);
+    await act(() => press('Capture page'));
+
+    const labels = [...find('.ta-x-capture').querySelectorAll('label')];
+    expect(labels.length).toBeGreaterThan(0);
+    expect(labels.filter((label) => label.style.color !== 'inherit')).toEqual([]);
+  });
+
   test('should close back to its button', async () => {
     mountForTest(panel, document.body);
     press('Capture page');
