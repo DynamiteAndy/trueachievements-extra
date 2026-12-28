@@ -116,6 +116,34 @@ describe('Toast', () => {
     expect(toast()).toBeNull();
   });
 
+  // happy-dom fires no focusout for a focused element that's removed, as Firefox doesn't
+  test('should let the next message leave when the last was dismissed by its focused button', async () => {
+    await show({ text: 'Kept', type: 'warning', untilDismissed: true });
+    const button = find<HTMLButtonElement>('button', required(root.element));
+    await act(() => button.focus());
+    await act(() => button.click());
+    await advance(FADE_MS);
+    expect(toast()).toBeNull();
+
+    await show({ text: 'Next', type: 'success' });
+    await advance(DEFAULT_TIMEOUT_MS);
+    await advance(FADE_MS);
+
+    expect(toast()).toBeNull();
+  });
+
+  test('should let a message leave that took the place of one whose link had the focus', async () => {
+    await show({ text: <a href="/game/x">Game</a>, type: 'warning', untilDismissed: true });
+    await act(() => find('a', required(root.element)).focus());
+
+    await show({ text: 'Next', type: 'success' });
+    expect(required(toast()).textContent).toBe('Next');
+    await advance(DEFAULT_TIMEOUT_MS);
+    await advance(FADE_MS);
+
+    expect(toast()).toBeNull();
+  });
+
   test('should come back when held while fading out', async () => {
     await show({ text: 'Message', type: 'success' });
     await advance(DEFAULT_TIMEOUT_MS);

@@ -42,6 +42,7 @@ export const Toast = () => {
   const held = hovered || focused;
   // The message on show, for the effect below to tell a progress update from a new message
   const showingRef = useRef<ToastMessage | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   // Before the effect below, which then reads the message of the last render
   useEffect(() => {
@@ -79,6 +80,12 @@ export const Toast = () => {
     return () => cancelAnimationFrame(frame);
   }, [latest]);
 
+  // Firefox fires no focusout when what has the focus is removed, as the last message's button or link is, so a new
+  // message would seem to hold it still, and never leave
+  useEffect(() => {
+    setFocused(wrapRef.current?.contains(document.activeElement) ?? false);
+  }, [message]);
+
   // The message leaves after its time, unless held; held while fading out, it comes back, unless it was taken away
   useEffect(() => {
     if (!message || message.progress !== undefined || message.untilDismissed) {
@@ -105,6 +112,7 @@ export const Toast = () => {
 
   return (
     <div
+      ref={wrapRef}
       class={`jq-toast-wrap bottom-right ${styles.toast}`}
       role="status"
       aria-live="polite"
