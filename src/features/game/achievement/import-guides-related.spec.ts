@@ -315,7 +315,7 @@ describe('game/achievement import guides: related guides', () => {
 
     await vi.advanceTimersByTimeAsync(slowImportAfter);
     expect(statusText('truetrophies')).toBe(
-      "This is taking a while: check the achievement's tab, or open its page yourself and close that tab."
+      "This is taking a while: check the achievement's tab, or open the achievement's page yourself and close that tab."
     );
     expect(versions('truetrophies')).toEqual([['Grand Theft Auto V (PS4)', 'Importing…']]);
 
@@ -326,7 +326,7 @@ describe('game/achievement import guides: related guides', () => {
     });
     expect(tab.close).toHaveBeenCalledOnce();
     expect(statusText('truetrophies')).toBe(
-      "Nothing was read from the achievement's page. Import tries again, or open its page yourself, then reload this page."
+      "Nothing was read from the achievement's page. Import tries again, or open the achievement's page yourself, then reload this page."
     );
   });
 

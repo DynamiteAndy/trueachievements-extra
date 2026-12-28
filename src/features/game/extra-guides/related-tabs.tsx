@@ -127,9 +127,9 @@ export const useRelatedTabs = (
   const update = (url: string, changes: Partial<RelatedLink>): void =>
     setLinks((current) => ({ ...current, [url]: { ...current[url], ...changes } }));
 
-  const imports = (row: RelatedRow) =>
+  const imports = (site: RelatedSiteId) =>
     linkImports<RelatedGuide[], RelatedLink>({
-      queue: importQueue(row.site),
+      queue: importQueue(site),
       read: getRelatedGuides,
       importFrom: (url, signal) => importRelatedGuides(getGameName(), url, signal),
       toChanges: (read) => (read ? { read } : {}),
@@ -138,13 +138,11 @@ export const useRelatedTabs = (
       noun: 'related guides'
     });
 
-  const importRow = (row: RelatedRow): void => void imports(row).importLink(row.href);
-
   // As a guide link's Remove: its import too, if it's waiting its turn, and its guides once no game links its page
-  const removeRow = (row: RelatedRow): void => {
-    imports(row).cancel(row.href);
-    update(row.href, { read: null, importing: false, waiting: false, slow: false, failed: false });
-    removeRelatedGuides(getGameName(), row.href).catch((error: unknown) =>
+  const removeRow = (site: RelatedSiteId, url: string): void => {
+    imports(site).cancel(url);
+    update(url, { read: null, importing: false, waiting: false, slow: false, failed: false });
+    removeRelatedGuides(getGameName(), url).catch((error: unknown) =>
       logger.warn('related-guides', "a version's guides couldn't be forgotten", error)
     );
   };
@@ -162,8 +160,8 @@ export const useRelatedTabs = (
           rows={siteRows(site.id)}
           unread={unread}
           links={links}
-          onImport={importRow}
-          onRemove={removeRow}
+          onImport={(url) => void imports(site.id).importLink(url)}
+          onRemove={(url) => removeRow(site.id, url)}
         />
       );
     },

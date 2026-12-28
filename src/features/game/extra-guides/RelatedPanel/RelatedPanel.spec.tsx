@@ -90,7 +90,7 @@ describe('game/extra-guides/RelatedPanel', () => {
       pressKey(importLink, 'Enter');
     }
 
-    expect(onImport).toHaveBeenCalledExactlyOnceWith(ps4);
+    expect(onImport).toHaveBeenCalledExactlyOnceWith(ps4.href);
     expect(document.activeElement).toBe(status(panel));
   });
 
@@ -113,7 +113,7 @@ describe('game/extra-guides/RelatedPanel', () => {
 
     expect(remove.getAttribute('aria-label')).toBe('Remove Grand Theft Auto V (PS4)');
     click(remove);
-    expect(onRemove).toHaveBeenCalledExactlyOnceWith(ps4);
+    expect(onRemove).toHaveBeenCalledExactlyOnceWith(ps4.href);
     expect(document.activeElement).toBe(status(panel));
   });
 
@@ -135,7 +135,7 @@ describe('game/extra-guides/RelatedPanel', () => {
     expect(message(importing)).toContain("TrueTrophies doesn't let me fetch its guides");
 
     expect(message(render({ links: link(ps4, { importing: true, slow: true }) }))).toBe(
-      "This is taking a while: check the achievement's tab, or open its page yourself and close that tab."
+      "This is taking a while: check the achievement's tab, or open the achievement's page yourself and close that tab."
     );
   });
 
@@ -154,7 +154,7 @@ describe('game/extra-guides/RelatedPanel', () => {
     {
       id: 'truetrophies' as const,
       row: ps4,
-      text: "Nothing was read from the achievement's page. Import tries again, or open its page yourself, then reload this page."
+      text: "Nothing was read from the achievement's page. Import tries again, or open the achievement's page yourself, then reload this page."
     },
     {
       id: 'trueachievements' as const,

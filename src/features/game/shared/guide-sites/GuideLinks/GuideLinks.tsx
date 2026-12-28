@@ -50,15 +50,25 @@ export interface GuideLinksProps<Link extends SiteLink> {
   // A page's status once it's been read (e.g. 46 guides), or null if it hasn't been, which offers Import
   status: (link: Link) => ComponentChildren;
   wording?: SiteLinksWording;
+  // What the rows are, e.g. "Linked guide pages"
+  heading?: string;
+  // A row's link text, its page's path unless given, and what its Import says to a screen reader
+  name?: (link: Link) => string;
+  importLabel?: (link: Link) => string;
+  // Its pages are fetched rather than read in a tab, so there's no tab to look in
+  fetched?: boolean;
+  // Shown in the rows' place while a list without a form has none
+  empty?: ComponentChildren;
   // Whether a game can link several pages (a collection split across games); otherwise adding replaces the link
-  multiple: boolean;
+  multiple?: boolean;
   // What the tab is for, shown above the linked pages
   summary?: ComponentChildren;
-  askInformation: ComponentChildren;
+  askInformation?: ComponentChildren;
   // The field's label
-  askLabel: string;
-  // Called with what was typed; false if it isn't one of the site's pages for a game
-  onAdd: (url: string) => boolean;
+  askLabel?: string;
+  // Called with what was typed; false if it isn't one of the site's pages for a game. Left out, the site's page lists
+  // the rows: there's no form, and a removed one stays, offering Import again
+  onAdd?: (url: string) => boolean;
   onRemove: (url: string) => void;
   onImport: (url: string) => void;
 }
@@ -66,22 +76,28 @@ export interface GuideLinksProps<Link extends SiteLink> {
 // The page's path on the guide site, e.g. metal-gear-solid-2-hd/guide/
 const shortUrl = (url: string): string => new URL(url).pathname.replace(/^\/game\//, '');
 
-// A guide site's linked pages for this game, each with its status, and a field (behind +) to add another
+// A site's pages for this game, each with its status and Import: a guide site's linked ones, with a field (behind +)
+// to add another, or a sister site's versions of the achievement, which its page lists
 export const GuideLinks = <Link extends SiteLink>({
   site,
   links,
   status,
   wording = guideWording,
-  multiple,
+  heading = `Linked ${wording.page}s`,
+  name = ({ url }) => shortUrl(url),
+  importLabel,
+  fetched = false,
+  empty,
+  multiple = false,
   summary,
   askInformation,
-  askLabel,
+  askLabel = '',
   onAdd,
   onRemove,
   onImport
 }: GuideLinksProps<Link>) => {
   const [adding, setAdding] = useState(false);
-  const showForm = links.length === 0 || adding;
+  const showForm = onAdd !== undefined && (links.length === 0 || adding);
   const panelRef = useRef<HTMLDivElement>(null);
   // The row just removed, so the focus can go to what's there now (it went with the row's ×)
   const removedAtRef = useRef<number | null>(null);
@@ -109,7 +125,7 @@ export const GuideLinks = <Link extends SiteLink>({
 
   // The form clears its field once a page is added (true)
   const add = (url: string): boolean => {
-    if (url === '') {
+    if (url === '' || !onAdd) {
       return false;
     }
 
@@ -129,17 +145,18 @@ export const GuideLinks = <Link extends SiteLink>({
 
   const importing = links.filter((link) => link.importing);
   const failed = importing.length === 0 && links.some((link) => link.failed);
+  const inTab = importing.length !== 0 && !fetched;
 
   return (
     <div ref={panelRef} class={styles.guideLinks}>
-      {links.length !== 0 && (
+      {(links.length !== 0 || !onAdd) && (
         <>
           {/* While a page imports, the loader and where it's being read take the summary's place, and where to look
               once it runs on; then what happened, when nothing was read. Read out as they change: the region is there
               before its text, as one added with its text isn't announced. The summary is outside it, so it isn't read
               out each time an import ends */}
           <div class={styles.guideLinksStatus} aria-live="polite">
-            {importing.length !== 0 ? (
+            {inTab ? (
               <div class={AskLoaderStyles.articleLoader}>
                 <Loader />
                 <p class="small">
@@ -151,75 +168,86 @@ export const GuideLinks = <Link extends SiteLink>({
             ) : (
               failed && (
                 <p class="small">
-                  Nothing was read from the {wording.page}. Import tries again, or open the {wording.page} yourself,
-                  then reload this page.
+                  Nothing was read from the {wording.page}. Import tries again
+                  {!fetched && `, or open the ${wording.page} yourself, then reload this page`}.
                 </p>
               )
             )}
           </div>
-          {importing.length === 0 && !failed && summary && <p>{summary}</p>}
+          {!inTab && !failed && summary && <p>{summary}</p>}
           <EditableHeader
-            label={`Linked ${wording.page}s`}
+            label={heading}
             icon={multiple ? <Plus /> : <Pencil />}
             actionTitle={multiple ? `Add a ${site} ${wording.page}` : `Change the ${site} ${wording.page}`}
-            onAction={showForm ? undefined : () => setAdding(true)}
+            onAction={showForm || !onAdd ? undefined : () => setAdding(true)}
           />
-          <ul class={styles.guideLinksList}>
-            {links.map((link, index) => {
-              const { url } = link;
-              const read = link.importing ? null : status(link);
+          {links.length === 0 ? (
+            <p class="small">{empty}</p>
+          ) : (
+            <ul class={styles.guideLinksList}>
+              {links.map((link, index) => {
+                const { url } = link;
+                const read = link.importing ? null : status(link);
 
-              return (
-                <li key={url}>
-                  <a href={url} target="_blank" rel="noopener noreferrer">
-                    {shortUrl(url)}
-                  </a>
-                  {/* Read out as it changes (Importing…, then its status), and focused once Import goes from under it */}
-                  <span aria-live="polite" tabIndex={-1}>
-                    {link.importing ? (
-                      link.waiting ? (
-                        'Waiting…'
+                return (
+                  <li key={url}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {name(link)}
+                    </a>
+                    {/* Read out as it changes (Importing…, then its status), and focused once Import goes from under it */}
+                    <span aria-live="polite" tabIndex={-1}>
+                      {link.importing ? (
+                        link.waiting ? (
+                          'Waiting…'
+                        ) : (
+                          'Importing…'
+                        )
+                      ) : read === null ? (
+                        <a
+                          href="#"
+                          role="button"
+                          aria-label={importLabel?.(link)}
+                          onClick={(event) => {
+                            const statusText = event.currentTarget.parentElement;
+                            linkAction(() => onImport(url))(event);
+                            statusText?.focus();
+                          }}
+                          onKeyDown={clickOnEnterOrSpace}
+                        >
+                          Import
+                        </a>
                       ) : (
-                        'Importing…'
-                      )
-                    ) : read === null ? (
+                        read
+                      )}
+                    </span>
+                    {(onAdd || read !== null) && (
                       <a
                         href="#"
                         role="button"
+                        title="Remove"
+                        aria-label={`Remove ${name(link)}`}
+                        data-remove=""
+                        // Its own handler, not linkAction: a callback passed to it that sets a ref trips lint's react(refs)
                         onClick={(event) => {
-                          const statusText = event.currentTarget.parentElement;
-                          linkAction(() => onImport(url))(event);
-                          statusText?.focus();
+                          event.preventDefault();
+                          event.stopPropagation();
+                          if (onAdd) {
+                            removedAtRef.current = index;
+                          } else {
+                            (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
+                          }
+                          onRemove(url);
                         }}
                         onKeyDown={clickOnEnterOrSpace}
                       >
-                        Import
+                        <Close />
                       </a>
-                    ) : (
-                      read
                     )}
-                  </span>
-                  <a
-                    href="#"
-                    role="button"
-                    title="Remove"
-                    aria-label={`Remove ${shortUrl(url)}`}
-                    data-remove=""
-                    // Its own handler, not linkAction: a callback passed to it that sets a ref trips lint's react(refs)
-                    onClick={(event) => {
-                      event.preventDefault();
-                      event.stopPropagation();
-                      removedAtRef.current = index;
-                      onRemove(url);
-                    }}
-                    onKeyDown={clickOnEnterOrSpace}
-                  >
-                    <Close />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </>
       )}
       {showForm && (
