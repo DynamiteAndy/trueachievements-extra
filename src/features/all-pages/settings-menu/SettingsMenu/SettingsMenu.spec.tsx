@@ -11,6 +11,7 @@ import {
   renderElement,
   required,
   setEveryToggle,
+  setHtml,
   setSettings,
   visibleTabs
 } from '@ta-x-test';
@@ -252,6 +253,23 @@ describe('SettingsMenu', () => {
         'Request a Feature',
         'https://github.com/dynamiteandy/trueachievements-extra/issues/new?template=feature_request.md'
       ]
+    ]);
+  });
+
+  // Outside them, the ring would run into the line above
+  test("should ring the footer's links from the keyboard inside their edge", () => {
+    setHtml('@ta-x-test-views/home-page/signed-in-header.html', { styles: true });
+    const links = [...mountMenu().querySelectorAll<HTMLElement>('.ta-x-settings-menu-bottom .title a[role="button"]')];
+
+    expect(
+      links.map((link) => {
+        link.focus();
+        const { outlineStyle, outlineOffset } = getComputedStyle(link);
+        return [link.textContent, outlineStyle, outlineOffset];
+      })
+    ).toEqual([
+      ['Version 3.2.0', 'solid', '-2px'],
+      ['Feature Documentation', 'solid', '-2px']
     ]);
   });
 

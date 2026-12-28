@@ -40,13 +40,6 @@ body {
         }
       }
 
-      // Import, each ×, and the + / pencil are links acting as buttons: from the keyboard, a ring in the text's colour
-      // (both themes); important, as the site's a { outline: 0 } is
-      [role='button']:focus-visible {
-        outline: 2px solid currentColor !important;
-        outline-offset: 2px;
-      }
-
       .ta-x-ask-loader-ask {
         margin-top: 0.9rem;
 

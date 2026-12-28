@@ -32,6 +32,16 @@ describe('all-pages/emojis/EmojiPicker', () => {
     expect(find<HTMLElement>(`.${styles.jsEmojiDropdown}`, picker).style.display).toBe('none');
   });
 
+  // The site takes the browser's ring off its links, and the text box below would cover the edge of one outside it
+  test("rings its toggle button from the keyboard, inside its edge, over the site's own rule for links", () => {
+    setHtml('@ta-x-test-views/forum-thread/gta-vi-walkthrough-not-published.html', { styles: true });
+    const toggle = find<HTMLElement>('a', render());
+    toggle.focus();
+
+    const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(toggle);
+    expect([outlineStyle, outlineWidth, outlineOffset]).toEqual(['solid', '2px', '-2px']);
+  });
+
   test("puts the site's smileys and controller buttons first, then each emoji group", () => {
     const picker = render();
 

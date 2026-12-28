@@ -6,6 +6,22 @@ body {
       display: none !important;
     }
 
+    // Our links drawn as buttons, and the emoji button: from the keyboard, a ring in the text's colour (both themes);
+    // important, as the site's a { outline: 0 } is. Inside the edge of one in the site's button look, whose text and
+    // ring are white on a page that can be
+    [class*='ta-x-'] a[role='button'],
+    a[role='button'][class*='ta-x-'],
+    .ta-x-emojis > a {
+      &:focus-visible {
+        outline: 2px solid currentColor !important;
+        outline-offset: 2px;
+      }
+
+      &.button:focus-visible {
+        outline-offset: -4px;
+      }
+    }
+
     // Below 1,200px the site opens its gamer menu at the window's left edge; this puts it, and our settings menu (also
     // `nav-gamer open`), at the right, under the avatar and the wrench
     @media (max-width: 1199px) {

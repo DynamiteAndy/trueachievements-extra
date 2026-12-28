@@ -3,6 +3,11 @@
 body {
   &.trueachievement-extras {
     .ta-x-emojis {
+      // Its focus ring (base.scss) inside it, or the text box under the toolbar covers the ring's bottom edge
+      > a:focus-visible {
+        outline-offset: -2px;
+      }
+
       // The toolbar button, in the size of the site's fa-smile-o glyph it replaces. Font Awesome 7's outline smile is
       // drawn thinner than the site's FA4 glyph, so its line is thickened to match (the stroke is in the icon's
       // 512-unit viewBox)

@@ -418,13 +418,4 @@ describe('game/shared/guide-sites/GuideLinks', () => {
 
     expect(required(form(panel)).querySelector('input[value="Cancel"]')).toBeNull();
   });
-  // The site's a { outline: 0 !important } takes the browser's ring off these link-buttons: ours puts one back, keyboard only
-  test("has a keyboard focus ring on Import, each × and the + / pencil, over the site's", () => {
-    // As lightningcss writes it, compared without spaces
-    const css = sheet.replace(/\s+/g, '');
-
-    expect(css).toContain(
-      'body.trueachievement-extras.ta-x-guide-links[role=button]:focus-visible{outline-offset:2px;outline:2pxsolid!important}'
-    );
-  });
 });

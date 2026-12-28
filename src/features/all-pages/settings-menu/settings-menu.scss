@@ -232,6 +232,11 @@ body {
             &:hover {
               text-decoration: underline;
             }
+
+            // Its focus ring (base.scss) inside it, or it runs into the line above
+            &:focus-visible {
+              outline-offset: -2px;
+            }
           }
         }
 
