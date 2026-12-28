@@ -1,15 +1,12 @@
-import { classNames } from '@ta-x-lib';
 import { saveSetting, type Setting } from '@ta-x-storage';
 
 import { settingId } from '../setting-id';
 import styles from '../styles';
 
-interface CheckboxSettingProps {
+export interface CheckboxSettingProps {
   label: string;
   // The setting the toggle shows and saves
   setting: Setting<boolean>;
-  // Extra classes on the row (settingRowClasses)
-  containerClasses?: string;
   // Shown under the toggle; leave it out when it shouldn't show. Text about the toggle's own state goes in the
   // two below
   helperText?: string;
@@ -24,7 +21,6 @@ interface CheckboxSettingProps {
 export const CheckboxSetting = ({
   label,
   setting,
-  containerClasses,
   helperText,
   helperTextWhenChecked,
   helperTextWhenUnchecked
@@ -34,7 +30,7 @@ export const CheckboxSetting = ({
   const shownHelperText = helperText ?? (setting.value ? helperTextWhenChecked : helperTextWhenUnchecked);
 
   return (
-    <div class={classNames(styles.checkbox, containerClasses)}>
+    <div class={styles.checkbox}>
       <label for={id}>{label}</label>
 
       <div class="frm-grp frm-tgl">

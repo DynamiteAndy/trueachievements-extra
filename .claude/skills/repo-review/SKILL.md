@@ -26,7 +26,6 @@ All three use the same lanes ([lanes.md](lanes.md)); they differ in what each la
 | `src/lib`, `src/site`, `src/storage`, `src/fetch` | core |
 | `src/page`, `src/ui`, `src/scss`, `src/dev`, `src/resources`, the files at `src/` and `src/features/` top level | page-ui |
 | A feature folder | that feature's lane: games, other-features or staff |
-| A `*Settings.tsx` panel in any group | other-features too, for the `settingRowClasses` check only (lanes.md, the other-features row), as the panels are compared with each other |
 | Anything in the build lane's area (lanes.md) | build |
 | The skills or the docs (the skills lane's area) | skills |
 | Any code or spec in `src/`, `build/`, `test/` or `.storybook/` | perf, tests and security, every time |

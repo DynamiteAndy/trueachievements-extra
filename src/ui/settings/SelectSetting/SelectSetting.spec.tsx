@@ -17,15 +17,11 @@ describe('SelectSetting', () => {
 
   test('should render a site dropdown with its style class', () => {
     const row = renderElement(
-      <SelectSetting
-        setting={settings.news.sales.autoSortByOrder}
-        containerClasses="ta-x-hide-padding-top"
-        options={sortOrderOptions}
-      />
+      <SelectSetting setting={settings.news.sales.autoSortByOrder} options={sortOrderOptions} />
     );
     const select = find('select', row);
 
-    expect([...row.classList]).toEqual(['frm-grp', 'frm-sel', 'ta-x-hide-padding-top', 'ta-x-select']);
+    expect([...row.classList]).toEqual(['frm-grp', 'frm-sel', 'ta-x-select']);
     expect([...select.classList]).toEqual(['dropdown']);
     expect([select.id, select.name]).toEqual([
       'ta-x-news-sales-auto-sort-by-order',

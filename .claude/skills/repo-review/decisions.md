@@ -50,7 +50,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 
 ## Features
 
-- **A toggle with sub-settings:** the toggle is `noBorderWhenChecked`, the rows it reveals `underToggle` (Remain Stuck and the "Override … Settings" toggles included: "it's a grouping").
+- **A toggle with sub-settings:** the toggle and the rows it reveals are one `ToggleGroup`, with no line between them (Remain Stuck and the "Override … Settings" toggles included: "it's a grouping").
 - **Load Blocked Pages In A Background Tab (General, Fallbacks) is on by default:** the maintainer's choice, although fetchOk's retry catches most Cloudflare blocks on its own; the tab is the last resort before the blocked-page toast.
 - **The Games tab's Forums group keeps its name** beside the Forums tab: the maintainer chose to have the shared override hint name "the Forums tab" rather than rename the group.
 - **The official review's Comments label hidden with Extra Reviews off** (`extra-reviews.scss`): always on, as it fixes the site's own button (its label spills out of the round icon on a Reviews tab). The maintainer's call.

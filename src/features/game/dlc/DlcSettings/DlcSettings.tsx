@@ -1,5 +1,5 @@
 import { settings } from '@ta-x-storage';
-import { Accordion, CheckboxSetting, SelectSetting, settingRowClasses } from '@ta-x-ui';
+import { Accordion, CheckboxSetting, SelectSetting, ToggleGroup } from '@ta-x-ui';
 
 import { defaultStatusOptions } from '../../shared';
 
@@ -10,43 +10,23 @@ export const DlcSettings = () => {
 
   return (
     <Accordion title="DLC" contentClasses="t-settings">
-      <CheckboxSetting
+      <ToggleGroup
         label="Override Achievement Settings"
         setting={dlc.overrideAchievementsPageSettings}
         helperTextWhenUnchecked="Some settings will be inherited from Achievements."
-        containerClasses={settingRowClasses.noBorderWhenChecked}
-      />
+      >
+        <CheckboxSetting label="Show Progress As XX/XX" setting={dlc.individualProgress} />
 
-      {dlc.overrideAchievementsPageSettings.value && (
-        <>
-          <CheckboxSetting
-            label="Show Progress As XX/XX"
-            setting={dlc.individualProgress}
-            containerClasses={settingRowClasses.underToggleNoBorder}
+        <CheckboxSetting label="Collapsible Groups" setting={dlc.collapsibleGroups} />
+
+        <ToggleGroup label="Default Status" setting={dlc.defaultStatus}>
+          <SelectSetting
+            ariaLabel="Default Status value"
+            setting={dlc.defaultStatusValue}
+            options={defaultStatusOptions}
           />
-
-          <CheckboxSetting
-            label="Collapsible Groups"
-            setting={dlc.collapsibleGroups}
-            containerClasses={settingRowClasses.underToggleNoBorder}
-          />
-
-          <CheckboxSetting
-            label="Default Status"
-            setting={dlc.defaultStatus}
-            containerClasses={settingRowClasses.underToggleNoBorderWhenChecked}
-          />
-        </>
-      )}
-
-      {dlc.overrideAchievementsPageSettings.value && dlc.defaultStatus.value && (
-        <SelectSetting
-          ariaLabel="Default Status value"
-          setting={dlc.defaultStatusValue}
-          containerClasses={settingRowClasses.underToggle}
-          options={defaultStatusOptions}
-        />
-      )}
+        </ToggleGroup>
+      </ToggleGroup>
     </Accordion>
   );
 };

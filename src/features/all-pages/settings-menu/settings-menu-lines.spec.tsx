@@ -7,27 +7,22 @@ import { settingsTabs } from '../../settings-tabs';
 import { showEveryTab } from './settings-menu.spec-helpers';
 import { SettingsMenu } from './SettingsMenu';
 
-// The lines between the settings rows, as the site's gamer menu draws them (_settings.scss): one under every row, none
-// inside a toggle's group (a row followed by one it reveals, marked underToggle), none under a group's note (it belongs
-// with the rows below it) and none under a tab's last row. Every
-// panel, with every setting on (each toggle's rows shown) and every setting off, in both themes
+// The lines between the settings rows, as the site's gamer menu draws them (_settings.scss): one under every row, a
+// toggle and the rows it shows (ToggleGroup) counting as one, none under a group's note (it belongs with the rows below
+// it) and none under a tab's last row. Every panel, with every setting on (each toggle's rows shown) and every setting
+// off, in both themes
 describe('the settings menu lines', () => {
-  const revealed = 'ta-x-hide-padding-top';
+  const inToggleGroup = `.${SettingsStyles.toggleGroup} > *`;
 
   // A tab's rows in order: each group's header is a sibling of its rows' container
-  const rowsOf = (tab: Element): { row: HTMLElement; beforeHeader: boolean }[] => {
-    const parts = [...tab.children];
-    return parts.flatMap((part, index) => {
+  const rowsOf = (tab: Element): Element[] =>
+    [...tab.children].flatMap((part) => {
       if (part.matches('.ta-x-accordion')) {
         return [];
       }
-      const rows = part.matches('.ta-x-accordion-content') ? [...part.children] : [part];
-      return rows.map((row, at) => ({
-        row: row as HTMLElement,
-        beforeHeader: at === rows.length - 1 && Boolean(parts[index + 1]?.matches('.ta-x-accordion'))
-      }));
+
+      return part.matches('.ta-x-accordion-content') ? [...part.children] : [part];
     });
-  };
 
   // The settings tabs' panels (the menu's Changelog and Feature Documentation are tabs too)
   const settingsPanels = (): Element[] =>
@@ -39,14 +34,17 @@ describe('the settings menu lines', () => {
   const misdrawn = (): string[] =>
     settingsPanels().flatMap((tab) => {
       const rows = rowsOf(tab);
-      return rows.flatMap(({ row, beforeHeader }, index) => {
-        const next = rows[index + 1]?.row;
-        const expected =
-          !row.classList.contains(SettingsStyles.settingsNote) &&
-          (beforeHeader || (next !== undefined && !next.classList.contains(revealed)));
+      const expected = [
+        ...rows.map((row, index) => ({
+          row,
+          line: index < rows.length - 1 && !row.classList.contains(SettingsStyles.settingsNote)
+        })),
+        ...[...tab.querySelectorAll(inToggleGroup)].map((row) => ({ row, line: false }))
+      ];
+      return expected.flatMap(({ row, line }) => {
         const drawn = parseFloat(getComputedStyle(row).borderBottomWidth) > 0;
         const name = row.querySelector('label')?.textContent.trim() ?? row.className;
-        return drawn === expected ? [] : [`${tab.id} | ${name} | ${drawn ? 'a line' : 'no line'}`];
+        return drawn === line ? [] : [`${tab.id} | ${name} | ${drawn ? 'a line' : 'no line'}`];
       });
     });
 
@@ -66,15 +64,12 @@ describe('the settings menu lines', () => {
     return page;
   };
 
-  // Each row's control id (its checkbox, dropdown or list), and whether the row is marked as revealed
-  const markedRows = (): Map<string, boolean> =>
+  // Each checkbox, dropdown and list, by its id
+  const controls = (): Map<string, Element> =>
     new Map(
       settingsPanels()
-        .flatMap(rowsOf)
-        .flatMap(({ row }) => {
-          const id = row.querySelector('input, select, ul')?.id;
-          return id ? [[id, row.classList.contains(revealed)] as const] : [];
-        })
+        .flatMap((tab) => [...tab.querySelectorAll('input[type="checkbox"], select, ul')])
+        .map((control) => [control.id, control])
     );
 
   test.each([
@@ -95,20 +90,23 @@ describe('the settings menu lines', () => {
     }
   );
 
-  // The lines above trust each row's own mark, so a revealed row left unmarked would pass them. The rows only a
-  // toggle being on shows are the revealed ones, and each must say so
-  test('should mark as revealed every row that only shows while a toggle is on', () => {
+  // The lines above take a group's word for what belongs together, so a panel showing a row by hand would pass them
+  test("should have every row that only shows while a toggle is on in that toggle's group, with no gap above it", () => {
     setEveryToggle(false);
     const off = openMenu('dark');
-    const shownWhenOff = new Set(markedRows().keys());
+    const shownWhenOff = new Set(controls().keys());
     off.remove();
 
     setEveryToggle(true);
     openMenu('dark');
-    const onlyWhenOn = [...markedRows()].filter(([id]) => !shownWhenOff.has(id));
+    const rows = [...controls()]
+      .filter(([id]) => !shownWhenOff.has(id))
+      .map(([id, control]) => ({ id, row: control.closest(inToggleGroup) }));
 
     // Toggles to check, not a menu with none
-    expect(onlyWhenOn.length).toBeGreaterThan(10);
-    expect(onlyWhenOn.filter(([, marked]) => !marked).map(([id]) => id)).toEqual([]);
+    expect(rows.length).toBeGreaterThan(10);
+    expect(
+      rows.filter(({ row }) => !row || parseFloat(getComputedStyle(row).paddingTop) > 0).map(({ id }) => id)
+    ).toEqual([]);
   });
 });

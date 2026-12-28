@@ -132,52 +132,38 @@ body {
           margin: 0rem 1rem 1rem;
         }
 
-        .ta-x-hide-border {
-          border-bottom: 0;
+        // A toggle and the rows it shows while it's on (ToggleGroup), as one row: the line under it is the group's, so
+        // its own rows have none between them, and those under its toggle no gap above (a group inside it included,
+        // whose own toggle is its first row)
+        .ta-x-toggle-group {
+          display: block;
+          padding: 0;
 
-          &-when-checked {
-            &:has(input:checked) {
-              border-bottom: 0;
-            }
+          > * {
+            border-bottom: 0;
           }
-        }
 
-        // After the rows' own padding, which it overrides
-        .ta-x-hide-padding-top {
-          padding-top: 0;
+          > :not(:first-child),
+          > .ta-x-toggle-group > :first-child {
+            padding-top: 0;
+          }
         }
       }
 
-      // The lines between rows, as the site's gamer menu draws them: one under every row and group header, a group's
-      // last row and the row above a header included, none inside a toggle's group (its classes) and none under a
-      // tab's last row. Set here by where a row sits, over its classes, so no panel has to say it. A tab's groups are
-      // its children: each header (.ta-x-accordion) followed by its rows (.ta-x-accordion-content)
+      // The site's own rule (settings-menu.scss) draws a line under every row, but its gamer menu has none under a tab's
+      // last. A tab's groups are its children: each header (.ta-x-accordion) followed by its rows
+      // (.ta-x-accordion-content)
       .ta-x-tabs-content {
-        > .ta-x-accordion-content:not(:last-child) > :last-child,
-        > :not(.ta-x-accordion, .ta-x-accordion-content):has(+ .ta-x-accordion) {
-          // The site's row line (settings-menu.scss), which a row's own classes may have taken away
-          border-bottom: 1px solid #e6e6e6 !important;
-        }
-
         > :last-child:not(.ta-x-accordion, .ta-x-accordion-content),
         > .ta-x-accordion-content:last-child > :last-child {
-          border-bottom: 0 !important;
+          border-bottom: 0;
         }
       }
     }
 
-    .page[data-theme='dark'] .ta-x-settings-menu {
-      .ta-x-tabs-content {
-        > .ta-x-accordion-content:not(:last-child) > :last-child,
-        > :not(.ta-x-accordion, .ta-x-accordion-content):has(+ .ta-x-accordion) {
-          border-bottom-color: #616161 !important;
-        }
-      }
-
-      // The tabs' inactive grey
-      .t-settings .ta-x-select-label {
-        color: #9c9c9c;
-      }
+    // The tabs' inactive grey
+    .page[data-theme='dark'] .ta-x-settings-menu .t-settings .ta-x-select-label {
+      color: #9c9c9c;
     }
   }
 }

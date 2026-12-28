@@ -24,16 +24,11 @@ describe('ListSetting', () => {
 
   test('should render the site list with its field, add button and list', () => {
     const row = renderElement(
-      <ListSetting
-        setting={settings.forum.threadFilterKeywords}
-        label="Keywords"
-        buttonText="Add Keyword"
-        containerClasses="ta-x-hide-border"
-      />
+      <ListSetting setting={settings.forum.threadFilterKeywords} label="Keywords" buttonText="Add Keyword" />
     );
     const field = find<HTMLInputElement>('.frm-grp.frm-lst input.textbox.cs-n', row);
 
-    expect([...row.classList]).toEqual(['ta-x-listbox', 'ta-x-hide-border']);
+    expect([...row.classList]).toEqual(['ta-x-listbox']);
     expect(find('label', row).htmlFor).toBe(`${listId}-input`);
     expect([field.type, field.id, field.name]).toEqual(['text', `${listId}-input`, `${listId}-input`]);
     expect(find<HTMLInputElement>('input[type="submit"]', row).value).toBe('Add Keyword');

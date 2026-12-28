@@ -1,5 +1,5 @@
 import { settings } from '@ta-x-storage';
-import { Accordion, CheckboxSetting, SelectSetting, type SelectSettingOption, settingRowClasses } from '@ta-x-ui';
+import { Accordion, SelectSetting, type SelectSettingOption, ToggleGroup } from '@ta-x-ui';
 
 import { ThreadFilterSettings } from '../../../forum';
 
@@ -23,20 +23,13 @@ export const GameForumSettings = () => {
         keywords={forum.threadFilterKeywords}
       />
 
-      <CheckboxSetting
-        label="Default Thread Type"
-        setting={forum.defaultThread}
-        containerClasses={settingRowClasses.noBorderWhenChecked}
-      />
-
-      {forum.defaultThread.value && (
+      <ToggleGroup label="Default Thread Type" setting={forum.defaultThread}>
         <SelectSetting
           ariaLabel="Default Thread Type value"
           setting={forum.defaultThreadValue}
-          containerClasses={settingRowClasses.underToggle}
           options={defaultThreadOptions}
         />
-      )}
+      </ToggleGroup>
     </Accordion>
   );
 };

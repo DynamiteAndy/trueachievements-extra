@@ -1,5 +1,5 @@
 import { settings } from '@ta-x-storage';
-import { Accordion, CheckboxSetting, SelectSetting, type SelectSettingOption, settingRowClasses } from '@ta-x-ui';
+import { Accordion, CheckboxSetting, SelectSetting, type SelectSettingOption, ToggleGroup } from '@ta-x-ui';
 
 // The manage walkthrough page's status filter
 export const statusOptions: SelectSettingOption[] = [
@@ -31,20 +31,13 @@ export const ManageWalkthroughSettings = () => {
         }
       />
 
-      <CheckboxSetting
-        label="Default Status"
-        setting={manageWalkthrough.defaultStatus}
-        containerClasses={settingRowClasses.noBorderWhenChecked}
-      />
-
-      {manageWalkthrough.defaultStatus.value && (
+      <ToggleGroup label="Default Status" setting={manageWalkthrough.defaultStatus}>
         <SelectSetting
           ariaLabel="Default Status value"
           setting={manageWalkthrough.defaultStatusValue}
-          containerClasses={settingRowClasses.underToggle}
           options={statusOptions}
         />
-      )}
+      </ToggleGroup>
     </Accordion>
   );
 };

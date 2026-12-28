@@ -1,5 +1,5 @@
 import { settings } from '@ta-x-storage';
-import { Accordion, CheckboxSetting, SelectSetting, type SelectSettingOption, settingRowClasses } from '@ta-x-ui';
+import { Accordion, SelectSetting, type SelectSettingOption, ToggleGroup } from '@ta-x-ui';
 
 // The site's clip filter options
 const recordedByOptions: SelectSettingOption[] = [
@@ -35,44 +35,16 @@ export const ClipsSettings = () => {
 
   return (
     <Accordion title="Clips" contentClasses="t-settings">
-      <CheckboxSetting
+      <ToggleGroup
         label="Default Filters"
         setting={clips.defaultStatus}
         helperTextWhenChecked="Arriving at a game's clips page reloads it once, to apply these defaults."
-        containerClasses={settingRowClasses.noBorderWhenChecked}
-      />
-
-      {clips.defaultStatus.value && (
-        <>
-          <SelectSetting
-            label="Recorded by"
-            setting={clips.defaultRecordedByValue}
-            containerClasses={settingRowClasses.underToggleNoBorder}
-            options={recordedByOptions}
-          />
-
-          <SelectSetting
-            label="Saved by"
-            setting={clips.defaultSavedByValue}
-            containerClasses={settingRowClasses.underToggleNoBorder}
-            options={savedByOptions}
-          />
-
-          <SelectSetting
-            label="Recorded"
-            setting={clips.defaultRecordedValue}
-            containerClasses={settingRowClasses.underToggleNoBorder}
-            options={recordedTimeOptions}
-          />
-
-          <SelectSetting
-            label="Sort by"
-            setting={clips.defaultSortByValue}
-            containerClasses={settingRowClasses.underToggle}
-            options={sortByOptions}
-          />
-        </>
-      )}
+      >
+        <SelectSetting label="Recorded by" setting={clips.defaultRecordedByValue} options={recordedByOptions} />
+        <SelectSetting label="Saved by" setting={clips.defaultSavedByValue} options={savedByOptions} />
+        <SelectSetting label="Recorded" setting={clips.defaultRecordedValue} options={recordedTimeOptions} />
+        <SelectSetting label="Sort by" setting={clips.defaultSortByValue} options={sortByOptions} />
+      </ToggleGroup>
     </Accordion>
   );
 };

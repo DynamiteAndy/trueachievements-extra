@@ -1,5 +1,5 @@
 import { settings } from '@ta-x-storage';
-import { Accordion, CheckboxSetting, SelectSetting, settingRowClasses } from '@ta-x-ui';
+import { Accordion, CheckboxSetting, SelectSetting, ToggleGroup } from '@ta-x-ui';
 
 import { defaultStatusOptions } from '../../shared';
 
@@ -13,20 +13,13 @@ export const AchievementsSettings = () => {
 
       <CheckboxSetting label="Collapsible Groups" setting={achievements.collapsibleGroups} />
 
-      <CheckboxSetting
-        label="Default Status"
-        setting={achievements.defaultStatus}
-        containerClasses={settingRowClasses.noBorderWhenChecked}
-      />
-
-      {achievements.defaultStatus.value && (
+      <ToggleGroup label="Default Status" setting={achievements.defaultStatus}>
         <SelectSetting
           ariaLabel="Default Status value"
           setting={achievements.defaultStatusValue}
-          containerClasses={settingRowClasses.underToggle}
           options={defaultStatusOptions}
         />
-      )}
+      </ToggleGroup>
     </Accordion>
   );
 };

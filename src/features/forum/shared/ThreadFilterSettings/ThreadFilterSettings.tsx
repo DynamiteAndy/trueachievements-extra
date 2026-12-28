@@ -1,4 +1,4 @@
-import { CheckboxSetting, ListSetting, settingRowClasses } from '@ta-x-ui';
+import { ListSetting, ToggleGroup } from '@ta-x-ui';
 
 import type { Setting } from '@ta-x-storage';
 
@@ -12,37 +12,21 @@ export interface ThreadFilterSettingsProps {
 // The thread filter's settings rows, for the forums, My Threads and a game's forum: the override reveals the filter,
 // which reveals its keywords
 export const ThreadFilterSettings = ({ override, threadFilter, keywords }: ThreadFilterSettingsProps) => {
-  const shown = !override || override.value;
+  const filter = (
+    <ToggleGroup label="Hide Threads By Keyword" setting={threadFilter}>
+      <ListSetting setting={keywords} label="Keywords" buttonText="Add Keyword" />
+    </ToggleGroup>
+  );
 
-  return (
-    <>
-      {override && (
-        <CheckboxSetting
-          label="Override Forum Settings"
-          setting={override}
-          helperTextWhenUnchecked="Some settings will be inherited from the Forums tab."
-          containerClasses={settingRowClasses.noBorderWhenChecked}
-        />
-      )}
-
-      {shown && (
-        <CheckboxSetting
-          label="Hide Threads By Keyword"
-          setting={threadFilter}
-          containerClasses={
-            override ? settingRowClasses.underToggleNoBorderWhenChecked : settingRowClasses.noBorderWhenChecked
-          }
-        />
-      )}
-
-      {shown && threadFilter.value && (
-        <ListSetting
-          setting={keywords}
-          label="Keywords"
-          buttonText="Add Keyword"
-          containerClasses={settingRowClasses.underToggle}
-        />
-      )}
-    </>
+  return override ? (
+    <ToggleGroup
+      label="Override Forum Settings"
+      setting={override}
+      helperTextWhenUnchecked="Some settings will be inherited from the Forums tab."
+    >
+      {filter}
+    </ToggleGroup>
+  ) : (
+    filter
   );
 };

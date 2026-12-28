@@ -1,4 +1,3 @@
-import { classNames } from '@ta-x-lib';
 import { saveSetting, type Setting } from '@ta-x-storage';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 
@@ -13,13 +12,11 @@ interface ListSettingProps {
   buttonText: string;
   // The setting (a list of strings) the list shows and saves
   setting: Setting<string[]>;
-  // Extra classes on the row (settingRowClasses)
-  containerClasses?: string;
 }
 
 // A settings menu list: a field, an add button and the values added, each with a Remove link. Saved to its setting on
 // every change
-export const ListSetting = ({ label, buttonText, setting, containerClasses }: ListSettingProps) => {
+export const ListSetting = ({ label, buttonText, setting }: ListSettingProps) => {
   // The list's id; the field is `${id}-input`
   const id = settingId(setting);
   const inputId = `${id}-input`;
@@ -75,7 +72,7 @@ export const ListSetting = ({ label, buttonText, setting, containerClasses }: Li
   };
 
   return (
-    <div class={classNames(styles.listbox, containerClasses)}>
+    <div class={styles.listbox}>
       <label for={inputId}>{label}</label>
 
       <div class="frm-grp frm-lst">

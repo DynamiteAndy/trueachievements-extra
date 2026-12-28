@@ -18,14 +18,6 @@ describe('CheckboxSetting', () => {
     expect(row.querySelector('p')).toBeNull();
   });
 
-  test('should add its row classes', () => {
-    const row = renderElement(
-      <CheckboxSetting label="Emojis" setting={settings.allPages.emojis} containerClasses="ta-x-hide-border" />
-    );
-
-    expect([...row.classList]).toEqual(['ta-x-checkbox', 'ta-x-hide-border']);
-  });
-
   test.each([true, false])('should show the saved value (%s)', (saved) => {
     setSettings({ 'allPages.emojis': saved });
 

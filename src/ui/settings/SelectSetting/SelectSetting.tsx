@@ -14,8 +14,6 @@ interface SelectSettingProps {
   // (e.g. 'product,game')
   setting: Setting<string> | Setting<string[]>;
   options: SelectSettingOption[];
-  // Extra classes on the row around the select (settingRowClasses)
-  containerClasses?: string;
   // What the dropdown sets, beside it: for a dropdown with no option row of its own above it to name it
   label?: string;
   // The dropdown's name for a screen reader when it has no label beside it (the toggle above names its checkbox only)
@@ -25,14 +23,7 @@ interface SelectSettingProps {
 }
 
 // A settings menu dropdown (the site's frm-sel), bound to a setting
-export const SelectSetting = ({
-  setting,
-  options,
-  containerClasses,
-  label,
-  ariaLabel,
-  helperText
-}: SelectSettingProps) => {
+export const SelectSetting = ({ setting, options, label, ariaLabel, helperText }: SelectSettingProps) => {
   const id = settingId(setting);
 
   const value = setting.value;
@@ -40,7 +31,7 @@ export const SelectSetting = ({
 
   return (
     <>
-      <div class={classNames('frm-grp frm-sel', containerClasses, styles.select)}>
+      <div class={classNames('frm-grp frm-sel', styles.select)}>
         {label && (
           <label for={id} class={styles.selectLabel}>
             {label}
