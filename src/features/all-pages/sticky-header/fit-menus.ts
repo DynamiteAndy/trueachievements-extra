@@ -23,19 +23,6 @@ export const narrowestColumn = (linkWidths: number[], gap: number): number => {
   return fitting.length > 0 ? Math.ceil(2 * Math.max(...fitting) + gap) : COLUMN_WIDTH;
 };
 
-// The width of each of `columns` columns: what the widest group needs, so no room is left over, if that many fit
-// across the room there is; null when they don't
-const columnWidth = (
-  columns: number,
-  across: number,
-  gap: number,
-  padding: number,
-  narrowest: number
-): number | null => {
-  const room = Math.floor((across - padding - (columns - 1) * gap) / columns);
-  return room >= narrowest ? narrowest : null;
-};
-
 // The box of ours that holds a fitted menu's groups in their columns, so the menu around it can scroll (a box laid out
 // in columns spills sideways rather than down), and in it a box of ours for each heading with its links, kept whole
 const columnsBox = (menu: Element): HTMLElement | null =>
@@ -154,28 +141,26 @@ const fitMenu = (item: HTMLElement): void => {
   // Centred under the menu bar, moved along as far as it takes to stay in the window. Its left is from the bar's, which
   // the stylesheet places it by
   const bar = (item.parentElement ?? item).getBoundingClientRect();
-  const placeUnderBar = (columns: number, width: number, scrollbar = 0): void => {
-    const menuWidth = columns * width + (columns - 1) * gap + padding + scrollbar;
-    const left = Math.min(Math.max(bar.left + (bar.width - menuWidth) / 2, 0), across - menuWidth);
+  // Its columns are each only as wide as two of its longest links need, so no room is left over
+  const menuWidth = (columns: number, scrollbar = 0): number =>
+    columns * narrowest + (columns - 1) * gap + padding + scrollbar;
+  const placeUnderBar = (columns: number, scrollbar = 0): void => {
+    const width = menuWidth(columns, scrollbar);
+    const left = Math.min(Math.max(bar.left + (bar.width - width) / 2, 0), across - width);
     item.style.setProperty(styles.variables.menuLeft, `${Math.round(left - bar.left)}px`);
   };
-  let fitted: { columns: number; width: number } | null = null;
-  for (let columns = 2; columns <= MOST_COLUMNS; columns++) {
-    const width = columnWidth(columns, across, gap, padding, narrowest);
-    if (width === null) {
-      break;
-    }
-
-    fitted = { columns, width };
-    setColumns(item, menu, columns, width);
-    placeUnderBar(columns, width);
+  let fitted = 1;
+  while (fitted < MOST_COLUMNS && menuWidth(fitted + 1) <= across) {
+    fitted++;
+    setColumns(item, menu, fitted, narrowest);
+    placeUnderBar(fitted);
     if (!tooTall()) {
       return;
     }
   }
 
   // Not even two columns fit across: the site's own menu, as it was
-  if (!fitted) {
+  if (fitted === 1) {
     setColumns(item, menu, 1);
     return;
   }
@@ -192,14 +177,11 @@ const fitMenu = (item: HTMLElement): void => {
       ? menu.offsetWidth - menu.clientWidth - px(style.borderLeftWidth) - px(style.borderRightWidth)
       : 0;
   item.style.setProperty(styles.variables.menuScrollbar, `${scrollbar}px`);
-  let { columns } = fitted;
-  while (columns > 2 && columns * fitted.width + (columns - 1) * gap + padding + scrollbar > across) {
-    columns--;
+  while (fitted > 2 && menuWidth(fitted, scrollbar) > across) {
+    fitted--;
+    setColumns(item, menu, fitted, narrowest);
   }
-  if (columns !== fitted.columns) {
-    setColumns(item, menu, columns, fitted.width);
-  }
-  placeUnderBar(columns, fitted.width, scrollbar);
+  placeUnderBar(fitted, scrollbar);
 };
 
 // Puts an item's menu back as the site has it
