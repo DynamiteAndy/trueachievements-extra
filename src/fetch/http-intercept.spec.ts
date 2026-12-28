@@ -23,6 +23,19 @@ describe('HttpInterceptService', () => {
     expect(res.status).toBe(200);
   });
 
+  test('should tell listeners about a request that failed, and still give the page its error', async () => {
+    const dropped = new TypeError('Failed to fetch');
+    siteFetch.mockRejectedValue(dropped);
+    const seen: [string, string, number][] = [];
+    httpIntercept.onResponse(({ req, res }) => {
+      seen.push([req.url, res.type, res.status]);
+    });
+
+    await expect(fetch('https://example.com/api')).rejects.toBe(dropped);
+
+    expect(seen).toEqual([['https://example.com/api', 'error', 0]]);
+  });
+
   test('should only intercept while something listens, leaving the page its own fetch otherwise', async () => {
     expect(httpIntercept.intercepting).toBe(false);
     expect(globalThis.fetch).toBe(siteFetch);

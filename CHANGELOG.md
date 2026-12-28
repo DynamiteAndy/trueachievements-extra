@@ -75,6 +75,7 @@
 - Updated the dark walkthrough editor's buttons and fields to lighter text,
 - Updated the walkthrough editor's Add Achievement button to draw its trophy as the toolbar's other icons are, as the site's picture barely showed in the dark editor,
 - Fixed the walkthrough editor's image selector mixing light and dark colours, which could hide the images' names, when the editor's theme was set opposite to the site's,
+- Fixed Show Autosave Notifications staying silent when an autosave failed because the connection dropped,
 - Updated the walkthrough page's Back to management button to show its tooltip over its text too, as the site's own does,
 - Updated Sticky Header to slide into view when the keyboard moves into it, and to keep a focused control or an anchor's target from landing under it,
 - Updated toasts to stay while your pointer or the keyboard is on them,

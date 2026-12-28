@@ -53,6 +53,15 @@ describe('staff/walkthrough/edit-walkthrough-page/auto-save-notification', () =>
     expect(toastMessage.value).toEqual(message);
   });
 
+  test('should say so when an autosave fails because the connection dropped', async () => {
+    stubPageFetch(async () => Promise.reject(new TypeError('Failed to fetch')));
+
+    run();
+    await expect(fetch(autoSaveUrl, { method: 'POST' })).rejects.toThrow('Failed to fetch');
+
+    expect(toastMessage.value).toEqual({ text: 'Autosave failed.', type: 'danger' });
+  });
+
   test('should ignore other requests', async () => {
     respondWith(200);
 

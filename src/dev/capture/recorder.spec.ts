@@ -127,6 +127,17 @@ describe('dev/capture/recorder', () => {
     expect(JSON.parse(await recording.stop())[0].url).toBe('https://www.psnprofiles.com/guide/1');
   });
 
+  test('should leave out a request that failed without an answer', async () => {
+    const recording = startRecording(document, '/ajaxfunctions');
+
+    await httpIntercept.applyResponseListeners(
+      new Request('https://www.trueachievements.com/ajaxfunctions.aspx/AutoSave'),
+      Response.error()
+    );
+
+    expect(recording.count()).toBe(0);
+  });
+
   test('should refuse to record every request while signed in', () => {
     expect(() => startRecording(document, '')).toThrow('signed in, give the addresses to record');
   });

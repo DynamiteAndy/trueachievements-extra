@@ -14,7 +14,9 @@ export interface HttpRequestEvent {
 
 /**
  * What a response listener is given. `res` is a Fetch-style Response for both `fetch()` and `XMLHttpRequest` traffic,
- * as earlier listeners left it; `modify()` replaces it, as for requests.
+ * as earlier listeners left it; `modify()` replaces it, as for requests. A request that failed without an answer (a
+ * dropped connection) comes as `Response.error()`, whose status is 0, and the page is given its error whatever
+ * `modify()` does.
  */
 export interface HttpResponseEvent {
   readonly req: Request;
@@ -130,7 +132,12 @@ class HttpInterceptServiceImpl {
     this.vista = new Vista([interceptFetch, interceptXHR]).use(async (context, next) => {
       context.req = await this.applyRequestListeners(context.req);
 
-      await next();
+      try {
+        await next();
+      } catch (error) {
+        await this.applyResponseListeners(context.req, Response.error());
+        throw error;
+      }
 
       context.res = await this.applyResponseListeners(context.req, context.res);
     });

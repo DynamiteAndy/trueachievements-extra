@@ -142,7 +142,8 @@ export const startRecording = (page: Document, match: string): Recording => {
   });
   const stopResponses = httpIntercept.onResponse(({ req, res }) => {
     const url = wanted(req);
-    if (!url) {
+    // A request that failed has no answer to save
+    if (!url || res.type === 'error') {
       return;
     }
     // Copies, read in the background, so the page gets its answer as it would

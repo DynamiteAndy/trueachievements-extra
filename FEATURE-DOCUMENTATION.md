@@ -231,7 +231,7 @@ Each image shows its name under it and, in its top right corner as the site's up
 
 ### Show Autosave Notifications
 
-Shows a notification when the walkthrough autosaves.
+Shows a notification each time the walkthrough autosaves, saying whether it worked.
 
 ### Editor Tweaks (no setting)
 
