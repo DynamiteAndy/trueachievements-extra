@@ -1,5 +1,6 @@
 # Debugging a failing spec
 
+- **Rerun only what an edit touched:** `pnpm vitest run --sinceLastRun` runs the specs whose own files or imports changed since the last run made with that flag, and those that failed in it. **It misses edits to a fixture (`test/html`), a stylesheet, and anything a `test/repo` spec reads as text,** and says "No changed files found" as if all were well: name the specs yourself after one of those. It's for while you work, never in place of the full check.
 - **To see what a spec does, `console.log` it and run that file with `--reporter=verbose`:** the default reporter shows no console output in agent shells; the verbose one does. Prefix your logs to grep them, and remove them afterwards:
 
   ```bash
