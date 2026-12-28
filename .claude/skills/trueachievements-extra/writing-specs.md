@@ -80,7 +80,7 @@ A helper some test expects to find nothing returns `X | null` (`(): HTMLElement 
 
 ## Stand-ins happy-dom needs
 
-- **An editor iframe's document:** happy-dom doesn't load iframes (and logs an error for one added to the page): give a detached `iframe` a document with `Object.defineProperty(iframe, 'contentDocument', { value: document.implementation.createHTMLDocument('') })`, plus `contentWindow` if the code posts to it (toggle-theme-button.spec).
+- **An editor iframe's document:** happy-dom doesn't load iframes: give a detached `iframe` a document with `Object.defineProperty(iframe, 'contentDocument', { value: document.implementation.createHTMLDocument('') })`, plus `contentWindow` if the code posts to it (toggle-theme-button.spec).
 - **`XMLHttpRequest`:** happy-dom's would go to the network. Stub the global with a small `EventTarget` class before a listener starts the interceptor (Vista wraps whichever is global then). Its `status`, `responseText` and so on must be getters: Vista reads `super.status`, which an own field doesn't answer (answer other than 200, e.g. 201, to see it's read). See http-intercept.spec.
 - **A `<link>` looked for only by its address:** leave off `rel="stylesheet"`, or happy-dom tries to load it.
 - **An event's path:** a browser keeps the `composedPath()` an event started with, where happy-dom works it out again each time, from where the element is by then. For code reading it after the site has taken the pressed element away, the site's stand-in keeps it first: `const path = event.composedPath(); event.composedPath = () => path;` (one-click-videos.spec).

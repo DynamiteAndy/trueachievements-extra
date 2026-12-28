@@ -1,3 +1,5 @@
+import nodeConsole from 'node:console';
+
 import './leaks';
 import './tampermonkey';
 import './settings';
@@ -23,6 +25,17 @@ if (waitFor.name !== 'waitForSoon') {
     return waitFor(callback, vi.isFakeTimers() ? given : { interval: 5, ...given });
   };
 }
+
+// happy-dom reports each iframe and stylesheet it's told not to load (vitest.config.mts), on Node's own console rather
+// than Vitest's
+beforeEach(() => {
+  const error = nodeConsole.error.bind(nodeConsole);
+  vi.spyOn(nodeConsole, 'error').mockImplementation((...args) => {
+    if (!String(args[0]).includes('loading is disabled')) {
+      error(...args);
+    }
+  });
+});
 
 // Each test starts as a new tab would: nothing in its session storage
 beforeEach(() => {
