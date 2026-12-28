@@ -14,17 +14,17 @@ import {
   useFakeTimers,
   visibleTabs
 } from '@ta-x-test';
+import { toastMessage } from '@ta-x-ui';
 import { act } from 'preact/test-utils';
 
-import { settingsAppliedOnArrival } from '../../game';
-import { settingsTabs } from '../../settings-tabs';
+import { settingsMenu } from '../../settings-tabs';
 
+import { arrivalNotice } from './reload-notice';
 import { showEveryTab } from './settings-menu.spec-helpers';
 import { siteGamerPanelSelector } from './site-gamer-panel';
 import styles from './styles';
 
-import settingsMenu from '.';
-
+// Started as the script starts it, with every area's tab and the settings that apply only on arrival
 describe('settings-menu', () => {
   const getMenu = () => document.querySelector<HTMLElement>(`.${styles.menu}`);
   const getWrench = () => document.querySelector<HTMLElement>(`.${styles.wrench}`);
@@ -43,7 +43,7 @@ describe('settings-menu', () => {
 
   test('should add the settings menu after the site gamer panel, and the wrench after the gamer toggle', async () => {
     await act(async () => {
-      await settingsMenu(settingsTabs, settingsAppliedOnArrival);
+      await settingsMenu();
     });
 
     expect(document.querySelectorAll(`.${styles.menu}`)).toHaveLength(1);
@@ -56,7 +56,7 @@ describe('settings-menu', () => {
     setHtml('@ta-x-test-views/home-page/header-signed-out.html');
 
     await act(async () => {
-      await settingsMenu(settingsTabs, settingsAppliedOnArrival);
+      await settingsMenu();
     });
 
     expect(document.querySelectorAll(`.${styles.menu}`)).toHaveLength(1);
@@ -87,7 +87,7 @@ describe('settings-menu', () => {
       }
 
       await act(async () => {
-        const adding = settingsMenu(settingsTabs, settingsAppliedOnArrival);
+        const adding = settingsMenu();
         await wait();
         // The site's script: the login box out, the signed-in header's toggle and gamer page link in, the panel added
         find('.login-full').replaceWith(...signedIn.querySelectorAll(':scope > .gamer, :scope > .gamer-page'));
@@ -104,7 +104,7 @@ describe('settings-menu', () => {
   // menu signal starts shut while this one stays open
   test('should be shut once its test ends, leaving Escape to the page', async () => {
     await act(async () => {
-      await settingsMenu(settingsTabs, settingsAppliedOnArrival);
+      await settingsMenu();
     });
     click(required(getWrench()));
     expect(isOpen()).toBe(true);
@@ -117,7 +117,7 @@ describe('settings-menu', () => {
   test('should show the saved settings and save a change, showing and hiding the settings that depend on it', async () => {
     setSettings({ 'allPages.stickyHeader.enabled': false });
     await act(async () => {
-      await settingsMenu(settingsTabs, settingsAppliedOnArrival);
+      await settingsMenu();
     });
     showEveryTab(required(getMenu()));
     const remainStuck = () => required(getMenu()).querySelector('#ta-x-all-pages-sticky-header-remain-stuck');
@@ -134,7 +134,7 @@ describe('settings-menu', () => {
 
   test('should show a change made in another tab straight away', async () => {
     await act(async () => {
-      await settingsMenu(settingsTabs, settingsAppliedOnArrival);
+      await settingsMenu();
     });
     showEveryTab(required(getMenu()));
     expect(find<HTMLInputElement>('#ta-x-all-pages-sticky-header-enabled', getMenu()).checked).toBe(false);
@@ -152,7 +152,7 @@ describe('settings-menu', () => {
   // The footer's changelog and documentation links are SettingsMenu.spec's
   test('should switch feature tabs, keeping the one chosen selected', async () => {
     await act(async () => {
-      await settingsMenu(settingsTabs, settingsAppliedOnArrival);
+      await settingsMenu();
     });
     const link = (id: string) => find<HTMLElement>(`[aria-controls="ta-x-tabs-${id}"]`, getMenu());
 
@@ -169,6 +169,18 @@ describe('settings-menu', () => {
 
     click(link('forums'));
     expect(visibleTabs(getMenu())).toEqual(['ta-x-tabs-forums']);
+  });
+
+  test('should say on closing that a changed default filter applies the next time a page is opened', async () => {
+    await act(async () => {
+      await settingsMenu();
+    });
+    click(required(getWrench()));
+
+    setSettings({ 'game.achievements.defaultStatus': true });
+    click(required(getWrench()));
+
+    expect(toastMessage.value?.text).toBe(arrivalNotice);
   });
 
   // Each missing element is a timed-out wait (or, for the page, a lookup that finds nothing)
@@ -189,7 +201,7 @@ describe('settings-menu', () => {
 
     test('should add neither the wrench nor the menu, without throwing', async () => {
       await act(async () => {
-        await expect(settingsMenu(settingsTabs, settingsAppliedOnArrival)).resolves.toBeUndefined();
+        await expect(settingsMenu()).resolves.toBeUndefined();
       });
 
       expect(getWrench()).toBeNull();
@@ -202,7 +214,7 @@ describe('settings-menu', () => {
     neverFinds(siteGamerPanelSelector);
 
     await act(async () => {
-      await expect(settingsMenu(settingsTabs, settingsAppliedOnArrival)).resolves.toBeUndefined();
+      await expect(settingsMenu()).resolves.toBeUndefined();
     });
 
     expect(find('[data-tgl="nav-gamer"]').nextElementSibling).toBe(getWrench());
@@ -229,7 +241,7 @@ describe('settings-menu', () => {
 
     test("should give up on it as soon as the site's request for it fails, and put the menu at the end of the page", async () => {
       await act(async () => {
-        const adding = settingsMenu(settingsTabs, settingsAppliedOnArrival);
+        const adding = settingsMenu();
         await vi.advanceTimersByTimeAsync(0);
         await fetch(gamerHeader);
         await adding;
@@ -241,7 +253,7 @@ describe('settings-menu', () => {
 
     test('should keep waiting for it when only another request fails, and put the menu after it once it shows', async () => {
       await act(async () => {
-        const adding = settingsMenu(settingsTabs, settingsAppliedOnArrival);
+        const adding = settingsMenu();
         await vi.advanceTimersByTimeAsync(0);
         await fetch('https://www.trueachievements.com/true-api/livehtml/other');
         await vi.advanceTimersByTimeAsync(9000);
