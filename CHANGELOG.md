@@ -107,6 +107,7 @@
 - Fixed Clickable Table Links on the manage walkthrough page using the games and editors from before a change made there,
 - Fixed Clickable Table Links and the walkthrough preview's side column missing a game's DLC achievements when you'd saved Owned or None as the DLC view on TrueAchievements,
 - Fixed the manage walkthrough page's Add page, View public page, Preview, View and edit content and Clear Cache going missing when the page was slow to load: the site's Action menu now stays until they're in the buttons row,
+- Fixed the manage walkthrough page's side column never appearing when the page took over a second to load, and Add Missing Buttons always taking a second to add its buttons,
 - Fixed the manage walkthrough page sometimes leaving an achievement guided on several pages listed more than once on a long walkthrough, with the list's total not corrected,
 - Fixed Auto Select First Walkthrough sometimes picking the first walkthrough of the whole list rather than of your Default Status's list,
 - Fixed Improved Image Selector staying open when you clicked an icon, such as the settings menu's wrench,

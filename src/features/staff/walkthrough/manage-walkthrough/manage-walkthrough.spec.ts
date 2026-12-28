@@ -1,7 +1,7 @@
 import * as taxLib from '@ta-x-lib';
 import sheet from '@ta-x-scss/index.scss';
 import { StaffRegex } from '@ta-x-site';
-import { find, ids, neverFinds, outcome, required, setHtml, useFakeTimers } from '@ta-x-test';
+import { find, ids, neverFinds, outcome, required, setHtml, stillParsing, tick, useFakeTimers } from '@ta-x-test';
 import { rootClass } from '@ta-x-ui';
 
 import { addMissingButtons } from './add-missing-buttons';
@@ -154,13 +154,54 @@ describe('staff/walkthrough/manage-walkthrough', () => {
     ]);
   });
 
-  // The page's panels aren't there (no walkthrough selected yet) or the site hasn't drawn them: no controller, but the
-  // batch still starts, as add missing buttons checks the page for itself
+  // The site sends the panels with the page, which can stall before them
+  test('should wait for the panels for as long as the page is loading', async () => {
+    useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    onPage(true);
+    stubBatch();
+    const holder = find('#divWalkthroughHolder');
+    const panels = [...holder.children].slice(2);
+    expect(panels).toHaveLength(4);
+    panels.forEach((panel) => panel.remove());
+    const finishParsing = stillParsing();
+
+    const running = run();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(container()).toBeNull();
+
+    holder.append(...panels);
+    finishParsing();
+    await running;
+    // Preact runs the controller's effects on a timer, which must fire before the test ends
+    await vi.runOnlyPendingTimersAsync();
+
+    expect(container()).not.toBeNull();
+  });
+
+  test('should start its batch as soon as the page is parsed when an open page leaves it without panels', async () => {
+    setHtml('@ta-x-test-views/staff-manage-walkthrough/page-selected.html');
+    onPage(true);
+    const batch = stubBatch();
+    const finishParsing = stillParsing();
+
+    const running = run();
+    await tick();
+    expect(batch).not.toHaveBeenCalled();
+
+    finishParsing();
+    await tick();
+    expect(batch).toHaveBeenCalledExactlyOnceWith('Manage Walkthrough', batchTasks);
+    await running;
+
+    expect(container()).toBeNull();
+  });
+
+  // Without the page's panels (no walkthrough selected yet) there's no controller, but the batch still starts, as add
+  // missing buttons checks the page for itself
   describe('without the panels to hold', () => {
     test.each([
       ['no walkthrough holder', () => neverFinds('#divWalkthroughHolder')],
-      ['no walkthrough details', () => neverFinds('#chEditWalkthrough')],
-      ['the site not drawing its panels', () => vi.spyOn(taxLib, 'until').mockResolvedValueOnce(false)]
+      ['no walkthrough details', () => neverFinds('#chEditWalkthrough')]
     ])('should mount nothing with %s, and still start the rest of the batch', async (_, arrange) => {
       onPage(true);
       const batch = stubBatch();
@@ -193,7 +234,7 @@ describe('staff/walkthrough/manage-walkthrough', () => {
     });
 
     test("should stay when the controller doesn't mount", async () => {
-      vi.spyOn(taxLib, 'until').mockResolvedValueOnce(false);
+      neverFinds('#chEditWalkthrough');
 
       await run();
 
