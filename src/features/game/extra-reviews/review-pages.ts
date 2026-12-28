@@ -12,32 +12,19 @@ const windows1252 = new Map(
     .map((character, index) => [character, 0x80 + index])
 );
 
-// A character's Windows-1252 byte, or null for one that has none
-const windows1252Byte = (character: string): number | null => {
-  const code = character.charCodeAt(0);
-  return windows1252.get(character) ?? (code >= 0xa0 && code <= 0xff ? code : null);
-};
-
-// A character's UTF-8 sequence, read as Windows-1252: its first byte (0xc2 to 0xf4), then the 1 to 3 bytes after it
-// (0x80 to 0xbf), as â€™ for ’
-const misEncoded = /[Â-ô][\u0080-¿€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]{1,3}/g;
+// A character's UTF-8 sequence, read as Windows-1252: its first byte, then the 1 to 3 more that byte says it has (0x80
+// to 0xbf), as â€™ for ’
+const nextByte = '[\u0080-¿€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]';
+const misEncoded = new RegExp(`[Â-ß]${nextByte}|[à-ï]${nextByte}{2}|[ð-ô]${nextByte}{3}`, 'g');
 
 // Text the site stored as UTF-8 and serves read as Windows-1252 (its older reviews: it’s shows as itâ€™s), back as
 // it was written. A run is put back only when its bytes are one whole UTF-8 character, so text that's right is left
 const withoutMisEncoding = (value: string): string =>
   value.replace(misEncoded, (run) => {
-    // Every character in a run is one UTF-16 unit
-    const bytes = run.split('').map(windows1252Byte);
-    const length = bytes[0] === null ? 0 : bytes[0] >= 0xf0 ? 4 : bytes[0] >= 0xe0 ? 3 : 2;
-    if (bytes.length < length || bytes.includes(null)) {
-      return run;
-    }
-
     try {
-      const decoded = new TextDecoder('utf-8', { fatal: true }).decode(
-        new Uint8Array(bytes.slice(0, length) as number[])
+      return new TextDecoder('utf-8', { fatal: true }).decode(
+        Uint8Array.from(run, (character) => windows1252.get(character) ?? character.charCodeAt(0))
       );
-      return decoded + run.slice(length);
     } catch {
       return run;
     }
