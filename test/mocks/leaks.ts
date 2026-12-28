@@ -66,12 +66,10 @@ const cookies = (): string[] => document.cookie.split('; ').filter(Boolean);
 // function or class is noted by what its getter returns; other values, such as the scroll position, change by themselves
 const globals = (): Map<string, unknown> =>
   new Map(
-    Object.entries(Object.getOwnPropertyDescriptors(globalThis)).map(([name, descriptor]) => {
-      if (!descriptor.get) {
-        return [name, descriptor.value];
-      }
+    Object.getOwnPropertyNames(globalThis).map((name) => {
       const value: unknown = Reflect.get(globalThis, name);
-      return [name, typeof value === 'function' ? value : undefined];
+      const steady = typeof value === 'function' || !Object.getOwnPropertyDescriptor(globalThis, name)?.get;
+      return [name, steady ? value : undefined];
     })
   );
 
