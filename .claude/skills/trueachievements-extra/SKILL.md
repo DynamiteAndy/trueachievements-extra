@@ -107,7 +107,7 @@ The essentials (scripts, refused writes, the mutation check and moving files: [s
 
 - **Start every Bash command with `cd <repo> &&`** (the repo's Git Bash path, in local.md) or use absolute paths.
 - **Chain dependent steps with `&&`**, so a failed step doesn't run the next against the wrong files.
-- **Never `git stash`**, not even one path; `git mv` / `git rm` stage their changes; commit only when the user says to (asked after each change review or verification pass: shell.md).
+- **Never `git stash`**, not even one path (`.claude/settings.json` refuses it, and `build:release`, though not `git -C <folder> stash`); `git mv` / `git rm` stage their changes; commit only when the user says to (asked after each change review or verification pass: shell.md).
 - **Scripts with quotes, template literals, regexes, backslashes or Markdown backticks** go in a scratchpad file (`node <file>`), never `node -e` or a heredoc.
 - **Back up `src` and `test` to the scratchpad** before a script edits many files: much of the work is untracked.
 - **Every scripted write goes through a helper that catches a refusal:** local.md's write-or-catch helper, where it names one (it retries and reads back); a refused write: shell.md.

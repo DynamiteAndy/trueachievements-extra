@@ -3,6 +3,16 @@
     "FORCE_COLOR": "0",
     "NO_COLOR": "1"
   },
+  "permissions": {
+    "deny": [
+      "Bash(git stash *)",
+      "PowerShell(git stash *)",
+      "Bash(pnpm run build:release *)",
+      "PowerShell(pnpm run build:release *)",
+      "Bash(pnpm build:release *)",
+      "PowerShell(pnpm build:release *)"
+    ]
+  },
   "hooks": {
     "Stop": [
       {
