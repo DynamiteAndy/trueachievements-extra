@@ -74,6 +74,7 @@
 - Fixed the walkthrough editor's Toggle Theme button not changing the theme when pressed from the keyboard,
 - Fixed the walkthrough editor's Select all button having no icon,
 - Fixed the walkthrough editor briefly showing white as the edit page loads in the dark theme,
+- Fixed Table properties in the walkthrough editor turning a colour written by its name (e.g. red) white,
 - Updated the walkthrough editor's table colour pickers to close with the Table properties dialog: closing it with Escape left an open picker on screen,
 - Updated the walkthrough editor to follow a theme picked in another tab's editor,
 - Updated the dark walkthrough editor's buttons and fields to lighter text,

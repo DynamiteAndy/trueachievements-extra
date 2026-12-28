@@ -98,6 +98,77 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/append-color-picker', 
     }
   );
 
+  describe('with a colour given by its name, which the picker would lose', () => {
+    let read: string[];
+
+    beforeEach(() => {
+      // As a browser's canvas reads a colour, which happy-dom has none of
+      let fillStyle = '#000000';
+      const codes: Record<string, string> = {
+        white: '#ffffff',
+        black: '#000000',
+        red: '#ff0000',
+        transparent: 'rgba(0, 0, 0, 0)'
+      };
+      vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+        get fillStyle() {
+          return fillStyle;
+        },
+        set fillStyle(color: string) {
+          fillStyle = codes[color] ?? fillStyle;
+        }
+      } as CanvasRenderingContext2D);
+
+      // The picker reads its field as it's made, then on each change and Enter
+      read = [];
+      vi.mocked(JsColor).mockImplementation(function picker(target) {
+        const note = (): number => read.push(target.value);
+        note();
+        target.addEventListener('change', note);
+        target.addEventListener('keydown', note);
+        return { show: vi.fn() };
+      });
+    });
+
+    test.each([
+      { given: 'red', code: '#ff0000' },
+      { given: 'white', code: '#ffffff' },
+      { given: 'transparent', code: 'rgba(0, 0, 0, 0)' },
+      { given: 'inherit', code: 'inherit' },
+      { given: '#cc0000', code: '#cc0000' },
+      { given: '', code: '' }
+    ])("should hand it '$given' as '$code' when the dialog opens with it", async ({ given, code }) => {
+      await appendColorPicker(editor);
+      openDialog('Cell properties');
+      input('mceu_83').value = given;
+
+      await observed();
+
+      expect(read[0]).toBe(code);
+    });
+
+    test.each([
+      { typed: 'red', code: '#ff0000' },
+      { typed: 'transparent', code: 'transparent' },
+      { typed: 'inherit', code: 'inherit' },
+      { typed: '#cc0000', code: '#cc0000' },
+      { typed: '', code: '' }
+    ])("should hand it '$typed' as '$code' when it's typed in, then left or entered", async ({ typed, code }) => {
+      await appendColorPicker(editor);
+      openDialog('Cell properties');
+      await observed();
+      const field = input('mceu_83');
+
+      read = [];
+      field.value = typed;
+      field.dispatchEvent(new Event('change', { bubbles: true }));
+      field.value = typed;
+      pressKey(field, 'Enter');
+
+      expect(read).toEqual([code, code]);
+    });
+  });
+
   test('should hide an open picker once the dialog closes, as Escape clicks nothing that would', async () => {
     await appendColorPicker(editor);
     const element = openDialog();

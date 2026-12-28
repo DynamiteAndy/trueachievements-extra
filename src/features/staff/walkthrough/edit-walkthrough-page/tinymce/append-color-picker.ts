@@ -19,6 +19,25 @@ const colorDialogs = ['Table properties', 'Cell properties', 'Row properties'];
 // How much wider the picker's swatch makes a field
 const swatchWidth = 36;
 
+// jscolor doesn't know a colour by its name (red), and makes it white or puts the old colour back: the browser gives its
+// code. Set a word that names no colour (inherit), the browser keeps the colour it had, so that comes back as it was
+const toCode = (color: string): string => {
+  const pen = /^[a-z]+$/i.test(color) ? document.createElement('canvas').getContext('2d') : null;
+  if (!pen) {
+    return color;
+  }
+
+  const after = (start: string): string => {
+    pen.fillStyle = start;
+    pen.fillStyle = color;
+
+    return pen.fillStyle;
+  };
+  const code = after('white');
+
+  return code === after('black') ? code : color;
+};
+
 // Gives one of those dialogs a colour picker for its Border color (with alpha) and Background color inputs
 const addColorPickers = (Picker: typeof JsColor, dialog: HTMLElement): void => {
   [...dialog.querySelectorAll<HTMLInputElement>('.mce-colorbox input:not([data-current-color])')].forEach((el) => {
@@ -39,6 +58,16 @@ const addColorPickers = (Picker: typeof JsColor, dialog: HTMLElement): void => {
       required: dialog.getAttribute('aria-label') === 'Table properties' && !leaveTableColorsEmpty.value
     };
 
+    el.value = toCode(el.value);
+    // A name typed in, before jscolor's own listeners read it. Not a clear colour, which it would take for black
+    const readName = (): void => {
+      const code = toCode(el.value);
+      if (code.startsWith('#')) {
+        el.value = code;
+      }
+    };
+    el.addEventListener('change', readName);
+    el.addEventListener('keydown', ({ key }) => key === 'Enter' && readName());
     new Picker(el, colorPickerOpts);
   });
 
