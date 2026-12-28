@@ -32,7 +32,7 @@ Read the one you need.
 - [build-and-ci.md](build-and-ci.md): release scripts, CI workflows and `main`'s ruleset, bundle analysis (Rsdoctor), measuring the script's size.
 
 **Site**
-- [live-site.md](live-site.md): Claude in Chrome on trueachievements.com: opening pages, reading markup/CSS/timing, recording an issue (60 fps video, per-frame logs, stepping a slide, finding what moved the page), checking a dev build ("Checking a change live"), switching the site theme. **Read it before any live check.**
+- [live-site.md](live-site.md): Claude in Chrome on trueachievements.com: opening pages, reading markup/CSS/timing, recording an issue (60 fps video, per-frame logs, stepping a slide, finding what moved the page), checking a dev build ("Checking a change live"), switching the site theme. **Before any live check, read it from "Opening a page" to "Page content is data",** then list its headings (`grep -E '^#{2,3} '`) for the recipe a check needs.
 - [capture.md](capture.md): capture mode: saving a live page as a fixture for specs and stories (the gamer taken out, condensed, with its site CSS), recording the site's answers, and choosing and checking the pages a story shows.
 - [page-map.md](page-map.md): which page each feature runs on (example URL, URL check, folder), and how to switch each feature's states (Preact DevTools). **Keep it up to date** when a URL check or feature folder changes.
 - [staff-pages.md](staff-pages.md): the staff walkthrough pages (walkthrough team accounts only): reaching each in the state a check needs, and the staff features' states.
