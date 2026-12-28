@@ -65,7 +65,7 @@ Ask before moving any other single-user file out of a shared folder.
 
 ## Imports go one way
 
-`lib` ← `site` ← `storage` ← `fetch` ← `page` ← `ui` ← `features` ← `src/index.ts`. A folder never imports one to its right, nor its own barrel (inside a folder, files import each other by relative path). `.oxlintrc.json` enforces both, one override per folder.
+`lib` ← `site` ← `storage` ← `fetch` ← `page` ← `ui` ← `features` ← `src/index.ts`. A folder never imports one to its right, nor its own barrel (inside a folder, files import each other by relative path). Lint enforces both, one override per folder, worked out from that order in [build/import-direction.ts](../../../build/import-direction.ts).
 
 **Beside the chain:**
 - `src/maintenance.ts`: the daily clean-ups, at the `src/index.ts` end (may import any folder).
@@ -75,7 +75,7 @@ Ask before moving any other single-user file out of a shared folder.
 
 **From outside a folder, import through its alias,** not past it into a file (`@ta-x-page`, not `../page/wait`). A spec spies on what callers import: through a barrel for callers outside the folder, on the file itself for callers inside it (testing.md).
 - **Test exception:** test setup (`test/mocks`) and repo checks (`test/repo`) may import one feature file directly, by path: the features barrel would load every feature, and moving the file would take the feature's own state out of it (`test/mocks/page.ts` resets the settings menu's `settings-menu-open`; `custom-properties.spec.ts` reads a staff feature's `styles`). `src/maintenance.spec.ts` may too, for a feature's store, to check what maintenance did to it (it reads `importedGuides`): exporting a feature's own store through the barrels for one spec would let every feature reach it.
-- **Storybook exception:** stories (`*.stories.tsx`) and `.storybook/helpers` may import a feature's file by path, for the same reason (the settings tab helper reads the menu's `styles` and `settings-tabs`; a ui story shows a component with the feature that uses it), and `src/ui` stories may import features at all (an `.oxlintrc.json` override for them only). The other way is closed: nothing but a stories file may import `@ta-x-storybook`, which lint enforces, so no helper reaches the userscript.
+- **Storybook exception:** stories (`*.stories.tsx`) and `.storybook/helpers` may import a feature's file by path, for the same reason (the settings tab helper reads the menu's `styles` and `settings-tabs`; a ui story shows a component with the feature that uses it), and `src/ui` stories may import features at all (an `oxlint.config.mts` override for them only). The other way is closed: nothing but a stories file may import `@ta-x-storybook`, which lint enforces, so no helper reaches the userscript.
 
 ## `test/`, by job
 

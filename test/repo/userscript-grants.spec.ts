@@ -1,6 +1,6 @@
 import { createMetadata } from '../../build/metadata.ts';
 
-// unsafeWindow is banned (lint stops it in code: no-restricted-globals / no-restricted-properties in .oxlintrc.json).
+// unsafeWindow is banned (lint stops it in code: no-restricted-globals / no-restricted-properties in oxlint.config.mts).
 // The one exception is the Preact DevTools hook in dev builds, whose metadata adds the grant itself. The release
 // metadata must never grant it.
 describe('userscript grants', () => {

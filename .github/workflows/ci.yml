@@ -61,7 +61,7 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
 
-  # Lint type-checks too (.oxlintrc.json's typeAware and typeCheck, through tsrs), so there's no type-check job
+  # Lint type-checks too (oxlint.config.mts's typeAware and typeCheck, through tsrs), so there's no type-check job
   lint:
     needs: dist-only
     if: ${{ needs.dist-only.outputs.passed != 'true' }}

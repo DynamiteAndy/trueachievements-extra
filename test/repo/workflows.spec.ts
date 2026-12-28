@@ -3,6 +3,8 @@ import path from 'node:path';
 
 import { parse } from 'yaml';
 
+import lintConfig from '../../oxlint.config.mts';
+
 interface Step {
   name?: string;
   if?: string;
@@ -212,11 +214,7 @@ describe('.github/workflows/ci.yml', () => {
 
   // CI has no type-check job of its own, so without these it would stop type-checking without a word
   test("keeps lint's type check on", () => {
-    const { options } = JSON.parse(fs.readFileSync(path.join(root, '.oxlintrc.json'), 'utf8')) as {
-      options?: { typeAware?: boolean; typeCheck?: boolean };
-    };
-
-    expect(options).toMatchObject({ typeAware: true, typeCheck: true });
+    expect(lintConfig.options).toMatchObject({ typeAware: true, typeCheck: true });
   });
 });
 

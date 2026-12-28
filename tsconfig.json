@@ -32,6 +32,6 @@
       "@ta-x-storybook": ["./.storybook/helpers/index"]
     }
   },
-  "include": ["src/**/*", ".storybook/**/*", "test/**/*", "build/**/*", "vitest.*.mts", "package.json"],
+  "include": ["src/**/*", ".storybook/**/*", "test/**/*", "build/**/*", "*.mts", "package.json"],
   "exclude": ["dist", "node_modules"]
 }
