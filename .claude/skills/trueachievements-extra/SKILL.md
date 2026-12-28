@@ -44,7 +44,7 @@ Read the one you need.
 
 ## Where new findings go
 
-Keep each file to its job. State a rule plainly where it applies; its story or date goes in history.md. **No dates in any other shared file**, not even when a site fact was seen or since when an item has been open.
+Keep each file to its job. State a rule plainly where it applies; its story or date goes in history.md. **No dates in any other shared file**, not even when a site fact was seen or since when an item has been open. `test/repo/skill-docs.spec.ts` fails for one, and for a link, repo path, heading or script these files name that doesn't exist.
 
 | Finding | File |
 |---|---|
