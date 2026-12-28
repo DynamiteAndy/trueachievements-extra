@@ -363,7 +363,8 @@ const cleanCopied = (guide: Element): void => {
   guide
     .querySelectorAll('iframe')
     .forEach((player) => swapInVideo(player, player.getAttribute('data-src') || player.getAttribute('src')));
-  guide.querySelectorAll(unsafeElements).forEach((element) => element.remove());
+  // Not element.remove(): a form with a field named "remove" has that instead of the method
+  guide.querySelectorAll(unsafeElements).forEach((element) => Element.prototype.remove.call(element));
   // So do bare links, as some Gamertag Nation guides are nothing else: last, so nothing just removed counts as words
   // after one
   videoLinks(guide).forEach((link) => swapInVideo(link, link.getAttribute('href')));

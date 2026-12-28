@@ -181,6 +181,26 @@ describe('game/shared/guide-sites/copied-html', () => {
     ]);
   });
 
+  test('should drop a form with a field named remove', () => {
+    // As a browser reads a form's field of that name, before the method (happy-dom gives the method)
+    Object.defineProperty(HTMLFormElement.prototype, 'remove', {
+      configurable: true,
+      get(this: HTMLFormElement) {
+        return this.querySelector('[name="remove"]');
+      }
+    });
+    onTestFinished(() => {
+      Reflect.deleteProperty(HTMLFormElement.prototype, 'remove');
+    });
+
+    expect(
+      cleanCopiedHtml(
+        '<p>Press A.</p><form><input name="remove"></form>',
+        'https://www.gamertagnation.com/game/minecraft/guides/'
+      )
+    ).toBe('<p>Press A.</p>');
+  });
+
   // Copied text is shown on TrueAchievements, where a relative address would be requested from TrueAchievements, with
   // the gamer's cookies: only addresses on the guide site or the web stay
   test.each([
