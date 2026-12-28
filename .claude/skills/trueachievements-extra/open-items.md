@@ -17,6 +17,13 @@ Everything carried over from finished sessions still to check or do, in one plac
 - **What it needs:** a release.
 - Record the answer in build-and-ci.md → "`main` has a ruleset".
 
+### Retiring `dist/`
+
+- **Why:** installs from before 4.0.0 update from `dist/` on `main`, and 4.0.0 from GitHub Releases. So `dist/` needs one last release, 4.0.0, to move them over, and nothing after it.
+- **Inside the 4.0.0 pull request, once the bot has committed 4.0.0's scripts to `dist/`** (it does when the pull request stops being a draft), and not before, or those installs never move: take out `release-dist.yml`, `ci.yml`'s release parts (its `workflow_dispatch` trigger, the `dist-only` job, and what waits for it in `lint`, `test`, `build` and `ci`), their checks in `workflows.spec.ts` and the README's Build Release Dist steps, and make lint's dist check refuse any change to `dist/*.js`.
+- **Six months after v4.0.0 is out:** delete the two scripts from `dist/`, the pre-commit hook's dist part, and `auto-release.yml`'s dist check.
+- **What it needs:** the 4.0.0 release. Then put build-and-ci.md → "Releasing" in the past tense.
+
 ## Needs a package release
 
 ### Storybook's Preact renderer fixes
