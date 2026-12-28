@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import css from '@ta-x-scss/index.scss';
+
 const src = path.resolve(import.meta.dirname, '../../src');
 
 // Each styles.ts, with the class names, js- hooks and custom properties it defines (one per key, in order)
@@ -32,6 +34,19 @@ describe('class names', () => {
         names.filter((name, index) => names.indexOf(name) !== index).map((name) => `${file}: ${name}`)
       )
     ).toEqual([]);
+  });
+
+  test('in the stylesheet are each named in our code', () => {
+    const code = (fs.readdirSync(src, { recursive: true }) as string[])
+      .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|stories)\.tsx?$/.test(file))
+      // Writes the markup of the settings menu's documents
+      .concat('../build/helpers/markdown.ts')
+      .map((file) => fs.readFileSync(path.join(src, file), 'utf8'))
+      .join('\n');
+    const named = new Set([...code.matchAll(/ta-x-[a-z0-9-]+/g)].map(([name]) => name));
+    const styled = new Set([...css.matchAll(/\.(?:js-|mce-)?(ta-x-[a-z0-9-]+)/g)].map(([, name]) => name));
+
+    expect([...styled].filter((name) => !named.has(name))).toEqual([]);
   });
 
   test('finds the styles.ts files and their names', () => {
