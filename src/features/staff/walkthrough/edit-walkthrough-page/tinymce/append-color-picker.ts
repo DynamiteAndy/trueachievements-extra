@@ -10,12 +10,19 @@ import type { Editor } from './editor-loaded';
 // The text colour grid's colours, as swatches in the same rows as the grid
 const palette = textColors;
 
-// Gives TinyMCE's Table properties dialog a colour picker for its Border color (with alpha) and Background color inputs
+// TinyMCE's dialogs with Border color and Background color fields
+const colorDialogs = ['Table properties', 'Cell properties', 'Row properties'];
+
+// How much wider the picker's swatch makes a field
+const swatchWidth = 36;
+
+// Gives one of those dialogs a colour picker for its Border color (with alpha) and Background color inputs
 const addColorPickers = (Picker: typeof JsColor, dialog: HTMLElement): void => {
   [...dialog.querySelectorAll<HTMLInputElement>('.mce-colorbox input:not([data-current-color])')].forEach((el) => {
-    // Moved to make room for the picker's swatch
+    // Moved left to make room for the picker's swatch, so the field still ends where TinyMCE had it, which differs from
+    // dialog to dialog
     if (el.parentElement) {
-      el.parentElement.style.left = '201px';
+      el.parentElement.style.left = `${parseInt(el.parentElement.style.left) - swatchWidth}px`;
     }
 
     const label = el.closest('.mce-container-body')?.querySelector('label');
@@ -23,7 +30,10 @@ const addColorPickers = (Picker: typeof JsColor, dialog: HTMLElement): void => {
       zIndex: 65536,
       format: label?.innerText === 'Border color' ? 'hexa' : 'auto',
       palette,
-      paletteCols: 8
+      paletteCols: 8,
+      // A table's empty field starts at white, which Ok then sets. A cell's or row's stays empty, or changing only its
+      // size or alignment would colour it too
+      required: dialog.getAttribute('aria-label') === 'Table properties'
     };
 
     new Picker(el, colorPickerOpts);
@@ -105,8 +115,8 @@ const addTextColorPicker = (Picker: typeof JsColor, field: HTMLInputElement): vo
   mutationObserver.onAttributeChange(panel, ['style'], show);
 };
 
-// The table properties dialog and the colour buttons' panels open only once the editor has loaded. The function returned
-// stops giving them their pickers
+// The table, cell and row dialogs and the colour buttons' panels open only once the editor has loaded. The function
+// returned stops giving them their pickers
 export const appendColorPicker = async (editor: Editor | null): Promise<(() => void) | undefined> => {
   if (!editor) {
     return undefined;
@@ -117,7 +127,9 @@ export const appendColorPicker = async (editor: Editor | null): Promise<(() => v
   const { default: Picker } = await import('@eastdesire/jscolor');
   // Through the shared observer, for as long as the page is open (the dialog is made anew each time it opens)
   const stops = [
-    mutationObserver.onElementAdded('[aria-label="Table properties"]', (dialog) => addColorPickers(Picker, dialog)),
+    mutationObserver.onElementAdded(colorDialogs.map((name) => `[aria-label="${name}"]`).join(', '), (dialog) =>
+      addColorPickers(Picker, dialog)
+    ),
     mutationObserver.onElementAdded(`.${textColorClasses.field}`, (field) =>
       addTextColorPicker(Picker, field as HTMLInputElement)
     )

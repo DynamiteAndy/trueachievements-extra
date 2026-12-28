@@ -66,6 +66,7 @@
 - Updated the walkthrough editor's text colour buttons to work like TinyMCE's own: picking a colour closes the panel, and the button re-applies the last colour picked,
 - Updated the walkthrough editor's Text color and Background color menus to a colour picker, keeping the site's colours as swatches, named and pickable from the keyboard, and No color as their last box, opened under the toolbar when it's stuck,
 - Updated the walkthrough editor's table colour pickers to offer the same colours as swatches, and to look like the editor's menus in the light and dark editor,
+- Added the walkthrough editor's table colour pickers to Cell properties and Row properties too; a colour left empty there stays unset,
 - Fixed the walkthrough editor's menus sometimes opening far below its toolbar when the editor finished loading before its toolbar was laid out,
 - Fixed the walkthrough editor's Paragraph menu keeping the old theme's colours on its options after switching theme, until the page was reloaded,
 - Fixed the walkthrough editor's Toggle Theme button not changing the theme when pressed from the keyboard,

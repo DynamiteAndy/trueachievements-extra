@@ -13,11 +13,15 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/append-color-picker', 
     'body > .mce-window',
     readFixtureDocument('@ta-x-test-views/staff-edit-walkthrough-page/tinymce-table-properties.html')
   ).outerHTML;
-  // The dialog as TinyMCE adds it to the page
-  const openDialog = (): HTMLElement => {
+  // The dialog as TinyMCE adds it to the page. Cell and Row properties have the same two fields, at the place given
+  const openDialog = (name = 'Table properties', left?: string): HTMLElement => {
     const template = document.createElement('template');
     template.innerHTML = dialog;
     const element = template.content.firstElementChild as HTMLElement;
+    element.setAttribute('aria-label', name);
+    if (left) {
+      element.querySelectorAll<HTMLElement>('.mce-colorbox').forEach((field) => (field.style.left = left));
+    }
     document.body.append(element);
     return element;
   };
@@ -41,14 +45,36 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/append-color-picker', 
     const swatches = { palette: textColors, paletteCols: 8 };
     expect(vi.mocked(JsColor).mock.calls).toEqual([
       // The border colour takes alpha
-      [input('mceu_83'), { zIndex: 65536, format: 'hexa', ...swatches }],
-      [input('mceu_84'), { zIndex: 65536, format: 'auto', ...swatches }]
+      [input('mceu_83'), { zIndex: 65536, format: 'hexa', required: true, ...swatches }],
+      [input('mceu_84'), { zIndex: 65536, format: 'auto', required: true, ...swatches }]
     ]);
     expect(swatches.palette).toHaveLength(39);
-    // Moved to make room for the picker's swatch
+    // Moved from 237px to make room for the picker's swatch
     expect(required(input('mceu_83').parentElement).style.left).toBe('201px');
     expect(required(input('mceu_84').parentElement).style.left).toBe('201px');
   });
+
+  test.each([
+    { name: 'Cell properties', left: '257px', moved: '221px' },
+    { name: 'Row properties', left: '214px', moved: '178px' }
+  ])(
+    'should give $name the same pickers, an empty colour left empty so Ok sets none',
+    async ({ name, left, moved }) => {
+      await appendColorPicker(editor);
+
+      openDialog(name, left);
+      await observed();
+
+      expect(
+        vi.mocked(JsColor).mock.calls.map(([target, options]) => [target, options?.format, options?.required])
+      ).toEqual([
+        [input('mceu_83'), 'hexa', false],
+        [input('mceu_84'), 'auto', false]
+      ]);
+      expect(required(input('mceu_83').parentElement).style.left).toBe(moved);
+      expect(required(input('mceu_84').parentElement).style.left).toBe(moved);
+    }
+  );
 
   test('should hide an open picker once the dialog closes, as Escape clicks nothing that would', async () => {
     await appendColorPicker(editor);

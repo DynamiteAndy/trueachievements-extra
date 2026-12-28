@@ -240,7 +240,7 @@ Shows a notification each time the walkthrough autosaves, saying whether it work
 - An icon for the toolbar's Select all button, which the site's editor leaves blank, and a trophy for Add Achievement that shows in the dark theme too.
 - Text color and Background color pick from the site's colours, or any colour from the picker.
 - A Controller Buttons menu, an Insert Xbox captures button and a Source Code button.
-- A colour picker for Table properties' Border and Background colours.
+- A colour picker for Table, Cell and Row properties' Border and Background colours.
 
 ## Manage Walkthrough
 
