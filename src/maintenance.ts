@@ -24,6 +24,24 @@ import { runMigrations } from '@ta-x-storage';
 // the stores are the site's IndexedDB, which the dev and release scripts share
 export const cacheGamerKey = 'ta-x:cache-gamer';
 
+// localStorage throws when the browser blocks the site's data, and a write also throws when it's full. Forgetting the
+// last gamer comes before every feature, so neither may stop it: a gamer that can't be read or kept counts as unknown
+const cacheGamer = (): string => {
+  try {
+    return localStorage.getItem(cacheGamerKey) ?? '';
+  } catch {
+    return '';
+  }
+};
+
+const setCacheGamer = (gamer: string): void => {
+  try {
+    localStorage.setItem(cacheGamerKey, gamer);
+  } catch {
+    // Forgotten again on the next page, which is safe
+  }
+};
+
 // Pages are cached by address, and some show the signed-in gamer's own state (the staff pages, the giveaway page): on
 // a shared computer, the next account would read the last one's. So when the gamer signed in isn't the one the cache was
 // filled for (signing out counts), the cache is emptied and what the giveaway tried forgotten. Null when it's the same
@@ -31,14 +49,14 @@ export const cacheGamerKey = 'ta-x:cache-gamer';
 export const forgetLastGamer = (): Promise<void> | null => {
   const gamer = signedInGamerId() ?? '';
 
-  if (gamer === (localStorage.getItem(cacheGamerKey) ?? '')) {
+  if (gamer === cacheGamer()) {
     return null;
   }
 
   return (async () => {
     await memoizedFetches.clear().catch(() => undefined);
     forgetGiveawayTries();
-    localStorage.setItem(cacheGamerKey, gamer);
+    setCacheGamer(gamer);
   })();
 };
 

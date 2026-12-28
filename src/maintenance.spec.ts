@@ -172,6 +172,38 @@ describe('maintenance', () => {
         expect(forgetLastGamer()).toBeNull();
       }
     );
+
+    // A failure here would stop every feature from starting, or go unhandled
+    test.each([
+      { name: "the browser blocks the site's data", readable: false, error: 'SecurityError' },
+      { name: 'localStorage is full', readable: true, error: 'QuotaExceededError' }
+    ])('should still empty the cache, without failing, when $name', async ({ readable, error }) => {
+      const getItem = localStorage.getItem.bind(localStorage);
+      const setItem = localStorage.setItem.bind(localStorage);
+      // Every other key works, as the Tampermonkey mock keeps its values there too
+      const refuse = (key: string): void => {
+        if (key === cacheGamerKey) {
+          throw new DOMException(error, error);
+        }
+      };
+      const read = vi.spyOn(localStorage, 'getItem').mockImplementation((key) => {
+        if (!readable) {
+          refuse(key);
+        }
+        return getItem(key);
+      });
+      const written = vi.spyOn(localStorage, 'setItem').mockImplementation((key, value) => {
+        refuse(key);
+        setItem(key, value);
+      });
+      signedIn('52877');
+
+      await forgetLastGamer();
+
+      expect(read).toHaveBeenCalledWith(cacheGamerKey);
+      expect(written).toHaveBeenCalledWith(cacheGamerKey, '52877');
+      expect(await memoizedFetches.get(page)).toBeNull();
+    });
   });
 
   describe('refreshVisitedPage', () => {
