@@ -1,7 +1,9 @@
 import { effect } from '@preact/signals';
 import { logger } from '@ta-x-lib';
+import { useFakeTimers } from '@ta-x-test';
 
-import { reloadSettings, setting } from './setting';
+import { followChangesOnReturn, reloadIfLeftWaiting, reloadOnReturn, reloadSettings, setting } from './setting';
+import { stored } from './stored';
 
 describe('storage/setting', () => {
   // Each test's settings get their own keys, so they don't meet the app's settings
@@ -122,5 +124,163 @@ describe('storage/setting', () => {
 
     GM_setValue(reloaded.key, false);
     expect(reloaded.value).toBe(false);
+  });
+
+  describe('on a page Back shows as it was left', () => {
+    // As Tampermonkey treats such a page: it hears of no change, and reads its old values
+    const deafSetting = <T>(name: string, defaultValue: T) => {
+      vi.spyOn(globalThis, 'GM_addValueChangeListener').mockReturnValueOnce(0);
+      return setting(name, defaultValue);
+    };
+    const show = (persisted: boolean): boolean =>
+      window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted }));
+    const leave = (): boolean => window.dispatchEvent(new Event('pagehide'));
+
+    beforeEach(() => {
+      const add = vi.spyOn(window, 'addEventListener');
+      followChangesOnReturn();
+      const added = add.mock.calls as unknown as [string, EventListener][];
+      onTestFinished(() => added.forEach(([type, listener]) => window.removeEventListener(type, listener)));
+    });
+
+    test('takes up what other pages saved meanwhile, so saving a list keeps their entries', () => {
+      const name = key();
+      const flag = key();
+      const otherList = setting(name, [] as string[]);
+      const otherToggle = setting(flag, false);
+      const list = deafSetting(name, [] as string[]);
+      const toggle = deafSetting(flag, false);
+      leave();
+      otherList.value = ['other page'];
+      otherToggle.value = true;
+      expect(list.value).toEqual([]);
+
+      show(false);
+      expect(list.value).toEqual([]);
+
+      show(true);
+      expect(list.value).toEqual(['other page']);
+      expect(toggle.value).toBe(true);
+
+      list.value = [...list.value, 'this page'];
+      expect(GM_getValue(name)).toBe('["other page","this page"]');
+    });
+
+    test('leaves a setting nobody changed since as it is', () => {
+      useFakeTimers({ toFake: ['Date'] });
+      const name = key();
+      const other = setting(name, [] as string[]);
+      const list = deafSetting(name, [] as string[]);
+      other.value = ['an older note'];
+      vi.advanceTimersByTime(1000);
+      leave();
+
+      show(true);
+
+      expect(list.value).toEqual([]);
+    });
+
+    test("takes up nothing saved by another copy of the script (dev and release share the site's storage)", () => {
+      const name = key();
+      const other = setting(name, false);
+      const toggle = deafSetting(name, false);
+      const ownName = GM_info.script.name;
+      onTestFinished(() => {
+        GM_info.script.name = ownName;
+      });
+      leave();
+      GM_info.script.name = 'Another copy';
+      other.value = true;
+      GM_info.script.name = ownName;
+
+      show(true);
+
+      expect(toggle.value).toBe(false);
+    });
+
+    describe('with a stored value the page changes', () => {
+      const links = stored<string[]>('test-stored-links', []);
+      const picks = stored<string[]>('test-stored-picks', []);
+      let replace: ReturnType<typeof vi.spyOn>;
+
+      beforeEach(() => {
+        useFakeTimers({ toFake: ['Date'] });
+        window.history.replaceState(null, '', '/a1/achievement?gamerid=1#comments');
+        replace = vi.spyOn(window.location, 'replace').mockImplementation(() => {});
+        reloadOnReturn([links.key]);
+      });
+
+      afterEach(() => {
+        document.querySelector('meta[name=referrer]')?.remove();
+      });
+
+      test('loads the page again, without its #, when another page changed it since', () => {
+        leave();
+        links.set(['other page']);
+
+        show(false);
+        expect(replace).not.toHaveBeenCalled();
+
+        show(true);
+        expect(replace).toHaveBeenCalledExactlyOnceWith('/a1/achievement?gamerid=1');
+      });
+
+      test('loads the page again when it was left waiting for another tab, and not once that had ended', () => {
+        const stopWaiting = reloadIfLeftWaiting();
+        leave();
+        // Ending before the page hears it was returned to changes nothing: what it read by then is old
+        stopWaiting();
+        show(true);
+        expect(replace).toHaveBeenCalledOnce();
+
+        leave();
+        show(true);
+        expect(replace).toHaveBeenCalledOnce();
+      });
+
+      test('sends no referrer, so the page counts as a fresh arrival and takes its default status', () => {
+        const referrerPolicy = (): string | undefined =>
+          document.querySelector<HTMLMetaElement>('meta[name=referrer]')?.content;
+        let policyWhenLoading: string | undefined;
+        replace.mockImplementation(() => {
+          policyWhenLoading = referrerPolicy();
+        });
+        leave();
+        links.set(['other page']);
+
+        expect(referrerPolicy()).toBeUndefined();
+        show(true);
+
+        expect(policyWhenLoading).toBe('no-referrer');
+      });
+
+      test("doesn't when it was changed before the page was left, or only another value was since", () => {
+        links.set(['this page']);
+        vi.advanceTimersByTime(1000);
+        leave();
+        picks.set(['other page']);
+
+        show(true);
+
+        expect(replace).not.toHaveBeenCalled();
+      });
+    });
+
+    test("saves as usual when the browser blocks the site's data", () => {
+      const saved = setting(key(), false);
+      // The stand-in for Tampermonkey's storage is kept in it too
+      const save = vi.spyOn(globalThis, 'GM_setValue').mockImplementation(() => {});
+      const blocked = vi.spyOn(globalThis, 'localStorage', 'get').mockImplementation(() => {
+        throw new Error('blocked');
+      });
+
+      saved.value = true;
+      leave();
+      show(true);
+
+      expect(save).toHaveBeenCalledExactlyOnceWith(saved.key, true);
+      expect(saved.value).toBe(true);
+      expect(blocked).toHaveBeenCalled();
+    });
   });
 });

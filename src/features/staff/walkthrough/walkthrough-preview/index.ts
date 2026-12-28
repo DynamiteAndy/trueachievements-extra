@@ -1,17 +1,13 @@
 import { whenParsed } from '@ta-x-page';
 import { pageParam, StaffRegex } from '@ta-x-site';
-import { settings } from '@ta-x-storage';
 
 import { recordPostbackCommands, selectedWalkthroughId, walkthroughMayHaveChanged } from '../shared';
 
 import { forgetWalkthroughCopies } from './aside-content';
-import { hideAside } from './hide-aside';
 import { populateAsideContent } from './populate-aside-content';
 
 // For the maintenance task (src/maintenance.ts), which sweeps the list
 export { previewPageWalkthroughs } from './preview-page-walkthroughs';
-
-const { walkthroughPreview } = settings.staff.walkthrough;
 
 // The walkthroughs whose manage page and preview should be read afresh: the one in the address, and on the manage page
 // the one its list has selected, as picking a walkthrough there posts back to the address the page was on
@@ -27,8 +23,8 @@ const visitedWalkthroughs = async (): Promise<string[]> => {
 };
 
 // A walkthrough preview's side column: filled with the walkthrough's pages, thanks and achievements when "Fill In Side
-// Column" is on (which hides it itself when there's nothing to show), hidden when it's off. Filled, it hands
-// back the filled column's unmount, as the other staff entries hand back theirs. On a walkthrough's manage page or
+// Column" is on, hidden when it's off or there's nothing to show. It hands back what puts the side column back, as the
+// other staff entries hand back theirs. On a walkthrough's manage page or
 // walkthrough page it only drops the cached copies of that walkthrough's manage page, preview and public page, after a
 // post back there that may have changed it, handing back what stops it listening for the next
 export default async (): Promise<(() => void) | undefined> => {
@@ -50,14 +46,5 @@ export default async (): Promise<(() => void) | undefined> => {
     return stopRecording;
   }
 
-  if (!StaffRegex.Walkthroughs.Test.preview()) {
-    return undefined;
-  }
-
-  if (walkthroughPreview.populateAsideContent.peek()) {
-    return populateAsideContent();
-  }
-
-  await hideAside();
-  return undefined;
+  return StaffRegex.Walkthroughs.Test.preview() ? populateAsideContent() : undefined;
 };

@@ -104,6 +104,81 @@ describe('ui/tabs/TabBar', () => {
       expect(links.map((link) => link.getAttribute('tabindex'))).toEqual(['-1', '0', '-1']);
     });
 
+    describe('focus reaching a tab', () => {
+      // The bar scrolled past the start of its first tab, which is 100px wide
+      const scrolledGroup = (bar = mountGroup().bar) => {
+        const links = [...bar.children] as HTMLElement[];
+        Object.defineProperty(bar, 'clientWidth', { value: 300 });
+        Object.defineProperty(bar, 'scrollWidth', { value: 600 });
+        bar.scrollLeft = 80;
+        bar.getBoundingClientRect = () => ({ left: 0, width: 300 }) as DOMRect;
+        links[0].getBoundingClientRect = () => ({ left: -80, width: 100 }) as DOMRect;
+        const scrollTo = vi.fn<(options: ScrollToOptions) => void>();
+        bar.scrollTo = scrollTo as HTMLElement['scrollTo'];
+
+        return { bar, links, scrollTo };
+      };
+
+      // Whether the browser would show the focus ring, which it doesn't for a mouse press
+      const showFocusRing = (link: HTMLElement, shown: boolean) => {
+        vi.spyOn(link, 'matches').mockImplementation((selector) => selector === ':focus-visible' && shown);
+      };
+
+      test('scrolls it into view at once when it comes from outside the bar', () => {
+        const { links, scrollTo } = scrolledGroup();
+        showFocusRing(links[0], true);
+
+        links[0].focus();
+
+        expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ left: 0, behavior: 'auto' });
+      });
+
+      // E.g. the settings menu's changelog, where the tab Tab reaches isn't the selected one
+      test('scrolls to the tab it reached when none is selected', () => {
+        const shown = mountInPage(<TabBar tabs={threeTabs} selected="changelog" onSelect={() => undefined} />);
+        const { links, scrollTo } = scrolledGroup(required(shown.root.element) as HTMLUListElement);
+        showFocusRing(links[0], true);
+
+        links[0].focus();
+
+        expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ left: 0, behavior: 'auto' });
+      });
+
+      test.each([
+        { from: 'the bar itself', source: (bar: HTMLElement) => bar },
+        { from: "another bar's tab", source: () => mountGroup().links[0] }
+      ])('scrolls it into view when it comes from $from', ({ source }) => {
+        const { bar, links, scrollTo } = scrolledGroup();
+        bar.tabIndex = -1;
+        source(bar).focus();
+        showFocusRing(links[0], true);
+
+        links[0].focus();
+
+        expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ left: 0, behavior: 'auto' });
+      });
+
+      test('leaves the bar where it is for a mouse press', () => {
+        const { links, scrollTo } = scrolledGroup();
+        showFocusRing(links[0], false);
+
+        links[0].focus();
+
+        expect(scrollTo).not.toHaveBeenCalled();
+      });
+
+      test('leaves focus moving between tabs to the selection, which scrolls smoothly', () => {
+        const { links, scrollTo } = scrolledGroup();
+        links[1].focus();
+        scrollTo.mockClear();
+        showFocusRing(links[0], true);
+
+        links[0].focus();
+
+        expect(scrollTo).not.toHaveBeenCalled();
+      });
+    });
+
     test('leaves other keys alone', () => {
       const { links, selected } = mountGroup();
 
@@ -162,6 +237,7 @@ describe('ui/tabs/TabBar', () => {
     const bar = root.element;
     // A 100px bar showing only the first tab; the second runs from 120 to 220
     Object.defineProperty(bar, 'clientWidth', { value: 100 });
+    Object.defineProperty(bar, 'scrollWidth', { value: 220 });
     required(bar).getBoundingClientRect = () => ({ left: 0, width: 100 }) as DOMRect;
     const [, controller] = [...required(bar).children] as HTMLElement[];
     controller.getBoundingClientRect = () => ({ left: 120, width: 100 }) as DOMRect;
@@ -170,5 +246,18 @@ describe('ui/tabs/TabBar', () => {
     await render('controller');
 
     expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ left: 120, behavior: 'smooth' });
+  });
+
+  test('marks an edge with more tabs past it, for the CSS to fade', async () => {
+    mountInPage(<TabBar tabs={tabs} selected="controller" onSelect={() => undefined} />);
+    const bar = find('ul');
+
+    expect([bar.hasAttribute('data-more-before'), bar.hasAttribute('data-more-after')]).toEqual([false, false]);
+    Object.defineProperty(bar, 'clientWidth', { value: 100 });
+    Object.defineProperty(bar, 'scrollWidth', { value: 220 });
+
+    await act(() => void bar.dispatchEvent(new Event('scroll')));
+
+    expect([bar.hasAttribute('data-more-before'), bar.hasAttribute('data-more-after')]).toEqual([false, true]);
   });
 });

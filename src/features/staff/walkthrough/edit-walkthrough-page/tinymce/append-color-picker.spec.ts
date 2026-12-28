@@ -33,6 +33,8 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/append-color-picker', 
   let editor: Editor;
 
   beforeEach(() => {
+    // restoreMocks leaves a stand-in picker given in a test's group in place for the tests after it
+    vi.mocked(JsColor).mockReset();
     editor = { iframe: document.createElement('iframe'), loaded: Promise.resolve() };
   });
 

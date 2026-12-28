@@ -52,6 +52,11 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 - **What it needs:** team access to a walkthrough covering two games whose achievements differ (e.g. a game and a separately listed DLC, or a different game), ideally with one name in both. Neither a walkthrough listing several games whose achievements are all the first game's, nor a game stack, can show it.
 - **Game stacks don't show it** (checked live on Viva Piñata, 616): a stack's versions carry the main version's achievements under their own ids with the same names (Viva Piñata (GFWL) has the Xbox 360 game's 50 names), and the manage page's table lists each name once (the server's 50). The preview's Walkthrough Achievements listed all 50, and the table links linked all 50 to the main version with a `(GFWL)` link after each (before the version links change, to the main version only): right for a stack.
 
+### Back to management on a slow connection, for an editor
+
+- **The check:** with Add Walkthrough Team Button on and the connection throttled, does the walkthrough page show exactly one "Back to management"? An owner's page does, but that's the site's own button; ours is only added where the site gives none.
+- **What it needs:** team access to a walkthrough whose page doesn't have the site's button.
+
 ### Row controls on Ready for review and Ready for publish walkthroughs
 
 - **The worry:** with a page open, the manage page's Pages rows get their order dropdown and delete cross back on In progress walkthroughs only (`manage-walkthrough/page-row-controls.tsx`, the `walkthroughMarkup.status` check). A Published walkthrough's rows have neither even with no page open; what Ready for review and Ready for publish show, and whether a page can be opened on them at all, hasn't been seen.
@@ -62,24 +67,13 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 
 ### Is it a real problem?
 
-- **Two buttons that work once per page:** on a gamer's achievements list (Group achievements by game) and on a games list (Highlight games not in collection), press the button, then change page. If the list changes without the whole page loading, pressing it again does nothing, and both need fixing: `GroupByGameButton.tsx` and `HighlightGamesNotInCollectionButton.tsx` only ever set their state to true. If the whole page loads, there's no bug.
-- **Old settings after the Back button:** change a setting on a second page, then press Back. If the first page's menu shows the old value, a list saved there would undo the change: `reloadSettings()` on `pageshow` when `persisted` is set.
-- **Large counts on the guide sites:** do they write them with a comma ("rated by 1,204 people")? Our reader takes both ways; none of the captured pages has one that large.
-- **A walkthrough with no achievements yet:** does its manage page show "Total records: 0"? If not, Add Missing Buttons never lists its missing ones.
+- **Large counts on Gamertag Nation:** does it write a rating count over 999 with a comma, or shortened ("2.1K", as it does its player counts, which our reader would take as 21)? The most seen: 229 (Halo 3). XboxAchievements writes neither ("1199 ratings"), and PlaystationTrophies is the same site reskinned.
 
 ### Do the latest fixes work there?
 
 - **Raise a Bug:** GitHub only uses a form once it's on `main`. Does the settings menu's button then open it with the version, browser, theme and settings filled in?
-- **The sticky header on a touch screen:** does it still move properly on a long flick?
-- **The tab bars:** with a mouse and with a touchpad, do the emoji panel's tabs drag, slide and stop as they should, stopping while the pointer is held still?
-- **The emoji panel:** one Tab reaches an emoji and one more leaves; the arrow keys move between them. Do the skin tone boxes change the picker while it's open?
-- **Remove Multiple Games:** does the list still reload after a removal, and do the keyboard's focus rings show on our links drawn as buttons ("Choose again" and "Link this guide" weren't seen in Storybook)?
-- **The staff editor:** does Toggle Theme work with Enter and Space, do the colour pickers sit right in Table, Cell and Row properties (and does Ok leave the colours unset on an untouched cell, and on an untouched table with Leave Table Colours Empty on), and does "Autosave failed." show at the next autosave with the connection off?
-- **The staff pages on a slow connection:** does the manage page still get its side column, and the walkthrough page one Back to management?
-- **Giveaways while Cloudflare blocks them:** one tab or warning in a quarter of an hour, not one a page.
-- **Firefox:** dismiss the blocked-page toast with its button, then trigger another: does it leave by itself?
-- **The rest that shows:** each at least once in both themes.
-- **On Windows:** does `pnpm test:stories` drive the installed Chrome, does the lint step run when Claude finishes a reply, and does Windows' emoji font draw every emoji left in the panel?
+- **Autosave when signed out:** with the editor left open and the user signed out in another tab, the site answers each autosave exactly as it does signed in (200, `{"d":""}`), so the toast goes by the missing `GamerID` cookie and says to sign in again. Whether the site keeps the text can't be checked from the site: even a signed-in autosave isn't loaded back into the editor or listed in Page History (site-quirks.md), so only the site's developers could say. The retry must not run for it: the site takes the answer as a save and books its own next one. Signing out removes the `GamerID` cookie, and it expires with the site's other sign-in cookies. Untested, as it can't be made to happen: the site ending the session on its own side while the cookies stay (the toast would then still say "Autosave successful.").
+- **The tab bars:** with a real touchpad, do the emoji panel's tabs slide and stop as they should? A mouse and a sideways wheel do.
 
 ## Waiting on the maintainer
 

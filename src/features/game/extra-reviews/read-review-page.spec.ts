@@ -1,5 +1,7 @@
 import { setHtml, setSettings, stillParsing, tick } from '@ta-x-test';
 
+import { importTabUrl } from '../shared';
+
 import { getImportedReview } from './imported-reviews';
 import { readReviewPage } from './read-review-page';
 
@@ -57,6 +59,19 @@ describe('game/extra-reviews/read-review-page', () => {
       expect(GM_listValues().filter((key) => key.startsWith('importedReviews:'))).toEqual([]);
     }
   );
+
+  test("should link a review with no link of its own to its page, without the marker of an import's tab", async () => {
+    const url = 'https://www.gamertagnation.com/game/grand-theft-auto-vi/reviews';
+    setHtml('@ta-x-test-views/gamertag-nation-reviews/gta-vi.html', { url: importTabUrl(url) });
+    document.querySelectorAll('strong > a').forEach((link) => link.setAttribute('href', 'http://'));
+    setSettings({ 'game.extraReviews.showGamertagNationReviews': true });
+
+    await readReviewPage();
+
+    const saved = JSON.stringify(await getImportedReview(url));
+    expect(saved).toContain(`"href":"${url}"`);
+    expect(saved).not.toContain('ta-x-import');
+  });
 
   test("should hand over that there's no review on the site's 404 page, so an import waiting for it finishes", async () => {
     const url = 'https://www.xboxachievements.com/game/outlast/review/';

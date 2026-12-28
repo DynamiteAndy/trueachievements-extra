@@ -1,5 +1,5 @@
-import { logger } from '@ta-x-lib';
-import { parseStoredJson, type IndexedDbService } from '@ta-x-storage';
+import { durationMs, logger } from '@ta-x-lib';
+import { parseStoredJson, reloadIfLeftWaiting, type IndexedDbService } from '@ta-x-storage';
 
 // What's read from a guide site's page (guides, a review) is handed over through a Tampermonkey value, the only storage
 // our script shares across sites: IndexedDB belongs to each site, so the guide site can't write to TrueAchievements'
@@ -17,6 +17,41 @@ export const pageKey = (url: string): string => {
   return `https://${host}${pathname.endsWith('/') ? pathname : `${pathname}/`}`;
 };
 
+// How long an import waits before it gives up and closes the site's tab: long enough for a bot check the user is
+// answering
+export const giveUpImportAfter = durationMs({ value: 2, period: 'minutes' });
+
+// Marks the address of a tab an import opened, so our script there knows the tab isn't the user's own. In the fragment,
+// which never reaches the site and is kept over its redirects. With the time it was opened: the user can open the same
+// address later (from the history, or reopening the tab), and that tab is theirs
+const importTabMarker = '#ta-x-import=';
+const importTabMarked = new RegExp(`${importTabMarker}(\\d+)$`);
+
+// The address an import opens a page at
+export const importTabUrl = (url: string): string => {
+  const marked = new URL(url);
+  marked.hash = `${importTabMarker}${Date.now()}`;
+
+  return marked.href;
+};
+
+// On the guide site: the page's address without an import's marker, which would otherwise be saved with what's read from
+// the page (a guide with no link of its own links to its page)
+export const readPageUrl = (): string => window.location.href.replace(importTabMarked, '');
+
+// How long an import's tab stays once its page is handed over: the page importing it closes it well before
+export const handedOverTabStays = durationMs({ value: 5, period: 'seconds' });
+
+// On the guide site: closes the tab after a while if an import opened it. The importing page closes it too, but may have
+// been left by then, and closing it on the way out would lose an import the tab can still finish
+export const closeImportTab = (after: number): void => {
+  const openedAt = importTabMarked.exec(window.location.hash)?.[1];
+
+  if (openedAt && Date.now() - Number(openedAt) < giveUpImportAfter) {
+    setTimeout(() => window.close(), after);
+  }
+};
+
 interface HandedOverPagesOptions<T> {
   // The Tampermonkey keys' prefix, e.g. importedGuides:
   prefix: string;
@@ -30,7 +65,7 @@ interface HandedOverPagesOptions<T> {
 }
 
 export interface HandedOverPages<T> {
-  // On the guide site: hand the page's content over to TrueAchievements
+  // On the guide site: hand the page's content over to TrueAchievements, then close the tab if an import opened it
   handOver: (url: string, value: T) => void;
   // On TrueAchievements: move every page's handed-over content into IndexedDB
   takeAll: () => Promise<void>;
@@ -38,7 +73,8 @@ export interface HandedOverPages<T> {
   get: (url: string) => Promise<T | null>;
   // Opens the page in a background tab, where our script reads it (the user's browser passes the site's check like any
   // visit), then stores what it hands over and closes the tab. Resolves once that's stored, or once the tab is closed
-  // before it arrives (by the user), without it, or once `signal` gives up waiting, which closes the tab
+  // before it arrives (by the user), without it, or once `signal` gives up waiting, which closes the tab. A page left
+  // meanwhile and returned to with Back loads again, as it can't tell whether the content arrived
   importFrom: (url: string, signal?: AbortSignal) => Promise<void>;
   // Forgets one page's content, however its address was written
   forget: (url: string) => Promise<void>;
@@ -78,6 +114,7 @@ export const handedOverPages = <T>({
   return {
     handOver: (url, value) => {
       GM_setValue(handOverKey(url), JSON.stringify(value));
+      closeImportTab(handedOverTabStays);
     },
 
     takeAll: async () => {
@@ -95,7 +132,13 @@ export const handedOverPages = <T>({
     importFrom: (url, signal) =>
       new Promise((resolve) => {
         const key = handOverKey(url);
-        const tab = GM_openInTab(url, { active: false, insert: true, setParent: true });
+        // The hand-over is missed while the page is left, and the values it reads on its return are the old ones
+        const stopWaiting = reloadIfLeftWaiting();
+        const done = (): void => {
+          stopWaiting();
+          resolve();
+        };
+        const tab = GM_openInTab(importTabUrl(url), { active: false, insert: true, setParent: true });
         // Storing it failing (IndexedDB) still ends the import, or the row stayed "Importing…" and the tab open; the
         // handed-over value stays where it is, for the maintenance task to take on a later page
         const finish = async (): Promise<void> => {
@@ -104,7 +147,7 @@ export const handedOverPages = <T>({
           } catch (error) {
             logger.warn(logArea, `the handed-over ${noun} couldn't be stored`, error);
           } finally {
-            resolve();
+            done();
             tab.close();
           }
         };
@@ -119,14 +162,14 @@ export const handedOverPages = <T>({
 
         tab.onclose = () => {
           GM_removeValueChangeListener(listenerId);
-          resolve();
+          done();
         };
 
         signal?.addEventListener(
           'abort',
           () => {
             GM_removeValueChangeListener(listenerId);
-            resolve();
+            done();
             tab.close();
           },
           { once: true }

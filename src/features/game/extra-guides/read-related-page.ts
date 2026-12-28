@@ -1,5 +1,7 @@
 import { whenParsed } from '@ta-x-page';
 
+import { readPageUrl } from '../shared';
+
 import { handOverRelatedGuides, relatedSiteFor } from './related-guides';
 
 // TrueTrophies or TrueSteamAchievements (matched only for their achievement pages), not TrueAchievements itself
@@ -18,5 +20,5 @@ export const readRelatedPage = async (): Promise<void> => {
   }
 
   await whenParsed();
-  handOverRelatedGuides(document, window.location.href);
+  handOverRelatedGuides(document, readPageUrl());
 };

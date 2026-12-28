@@ -39,8 +39,14 @@ const restricted = (files: string[], paths: RestrictedPath[], patterns: Restrict
   }
 });
 
+// The folders before `folder`, by relative path
+const pastTheAlias = (folder: string): RestrictedPattern[] =>
+  chain.slice(0, chain.indexOf(folder)).map((name) => ({
+    group: [`../**/${name}`, `../**/${name}/**`],
+    message: `Import from @ta-x-${name}, not past it into a file: specs spy on the alias (the project skill: folders.md, Imports go one way).`
+  }));
+
 const folderRule = (folder: string): OxlintOverride => {
-  const earlier = chain.slice(0, chain.indexOf(folder));
   const later = chain.slice(chain.indexOf(folder) + 1);
   const only = `src/${folder} may only import the folders before it`;
 
@@ -56,15 +62,13 @@ const folderRule = (folder: string): OxlintOverride => {
       ...(later.length > 0
         ? [
             {
-              group: later.flatMap((name) => [`**/${name}`, `**/${name}/**`]),
+              // Up and out of the folder: one of the same name inside it (./ui) is its own
+              group: later.flatMap((name) => [`../**/${name}`, `../**/${name}/**`]),
               message: `${only}, by relative path too: ${order}`
             }
           ]
         : []),
-      ...earlier.map((name) => ({
-        group: [`../**/${name}`, `../**/${name}/**`],
-        message: `Import from @ta-x-${name}, not past it into a file: specs spy on the alias (the project skill: folders.md, Imports go one way).`
-      })),
+      ...pastTheAlias(folder),
       storybookPath
     ]
   );
@@ -86,7 +90,9 @@ export const importDirection: OxlintOverride[] = [
         'ui',
         ' (A ui story may import features, to show a component where a feature uses it: Storybook only, never in the userscript.)'
       )
-    ]
+    ],
+    pastTheAlias('ui')
   ),
-  restricted(['./src/features/**/*.stories.tsx', './src/dev/**/*.stories.tsx'], [compat, ownBarrel('features')])
+  restricted(['./src/features/**/*.stories.tsx'], [compat, ownBarrel('features')], pastTheAlias('features')),
+  restricted(['./src/dev/**/*.stories.tsx'], [compat])
 ];

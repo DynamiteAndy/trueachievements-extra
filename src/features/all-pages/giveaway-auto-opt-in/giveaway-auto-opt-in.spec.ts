@@ -161,7 +161,7 @@ describe('giveaway-auto-opt-in', () => {
   test("should keep a giveaway page Cloudflare's check blocks as having none to enter for a while, before opening its tab", async () => {
     useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'], now: new Date('2026-11-28T12:00:00Z') });
     stubPageFetch(async () => new Response('', { status: 403, headers: { 'cf-mitigated': 'challenge' } }));
-    openTab();
+    const tab = openTab();
 
     onTestFinished(giveawayAutoOptIn());
     await vi.advanceTimersByTimeAsync(taxFetch.challengeRetryMs);
@@ -171,6 +171,12 @@ describe('giveaway-auto-opt-in', () => {
     // fetchOk asks again itself before it opens the tab
     await vi.advanceTimersByTimeAsync(taxFetch.challengeRetryMs);
     expect(GM_openInTab).toHaveBeenCalledOnce();
+
+    // Ends the wait, with the listener it keeps on the page
+    vi.spyOn(logger, 'error').mockImplementation(() => {});
+    vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    tab.onclose?.();
+    await vi.advanceTimersByTimeAsync(0);
   });
 
   test('should keep nothing when the giveaway page fails to load for another reason', async () => {

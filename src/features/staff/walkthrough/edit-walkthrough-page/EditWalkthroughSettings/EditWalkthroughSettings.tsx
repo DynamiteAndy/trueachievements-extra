@@ -10,6 +10,8 @@ export const EditWalkthroughSettings = () => {
 
       <CheckboxSetting label="Show Autosave Notifications" setting={editWalkthroughPage.autoSaveNotification} />
 
+      <CheckboxSetting label="Restart Autosaving After A Failure" setting={editWalkthroughPage.restartAutosave} />
+
       <CheckboxSetting label="Leave Table Colours Empty" setting={editWalkthroughPage.leaveTableColorsEmpty} />
     </Accordion>
   );

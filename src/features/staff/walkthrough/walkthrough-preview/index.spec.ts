@@ -4,17 +4,15 @@ import { arriveFrom, find, setHtml, setSettings, stillParsing } from '@ta-x-test
 
 import { forgetWalkthroughMayHaveChanged, takePostbackCommand } from '../shared';
 
-import { hideAside } from './hide-aside';
 import { populateAsideContent } from './populate-aside-content';
 
 import walkthroughPreview from '.';
 
 vi.mock('./populate-aside-content', () => ({ populateAsideContent: vi.fn() }));
-vi.mock('./hide-aside', () => ({ hideAside: vi.fn() }));
 
-// What hiding and filling the side column do is each one's own spec: this checks which runs
+// What the side column shows is populate-aside-content's specs: this checks where it runs
 describe('staff/walkthrough/walkthrough-preview', () => {
-  // What it hands back (the recorder's stop, the filled column's unmount) runs when the test ends: a recorder left
+  // What it hands back (the recorder's stop, what puts the side column back) runs when the test ends: a recorder left
   // listening on the shared page would record clicks in later tests and in later spec files in the worker
   const run = async (): Promise<(() => void) | undefined> => {
     const stop = await walkthroughPreview();
@@ -29,33 +27,20 @@ describe('staff/walkthrough/walkthrough-preview', () => {
     setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', {
       url: 'https://www.trueachievements.com/'
     });
-    setSettings({ 'staff.walkthrough.walkthroughPreview.populateAsideContent': false });
 
     await run();
 
-    expect(hideAside).not.toHaveBeenCalled();
     expect(populateAsideContent).not.toHaveBeenCalled();
   });
 
-  test('should hide the side column when "Fill In Side Column" is off', async () => {
+  test.each([true, false])('should hand back what puts the side column back, with the setting %s', async (on) => {
     setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', { url: pagePreview });
-    setSettings({ 'staff.walkthrough.walkthroughPreview.populateAsideContent': false });
-
-    await run();
-
-    expect(hideAside).toHaveBeenCalledExactlyOnceWith();
-    expect(populateAsideContent).not.toHaveBeenCalled();
-  });
-
-  test('should fill the side column, not hiding it, when the setting is on, handing back its unmount', async () => {
-    setHtml('@ta-x-test-views/staff-walkthrough-page-preview/area-86-in-progress-page.html', { url: pagePreview });
-    setSettings({ 'staff.walkthrough.walkthroughPreview.populateAsideContent': true });
+    setSettings({ 'staff.walkthrough.walkthroughPreview.populateAsideContent': on });
     const unmount = vi.fn();
     vi.mocked(populateAsideContent).mockResolvedValue(unmount);
 
     expect(await run()).toBe(unmount);
     expect(populateAsideContent).toHaveBeenCalledExactlyOnceWith();
-    expect(hideAside).not.toHaveBeenCalled();
   });
 
   // The preview keeps each walkthrough's manage page for a few hours; a post back that may have changed the
@@ -108,7 +93,6 @@ describe('staff/walkthrough/walkthrough-preview', () => {
         expect(await run()).toBeTypeOf('function');
 
         expect(await cached()).toEqual([null, '<html>cached</html>']);
-        expect(hideAside).not.toHaveBeenCalled();
         expect(populateAsideContent).not.toHaveBeenCalled();
       }
     );

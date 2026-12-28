@@ -58,6 +58,19 @@ describe('games-list/HighlightGamesNotInCollectionButton', () => {
     expect(inCollection.map(rowClass)).toEqual(['odd', 'odd']);
   });
 
+  // The site swaps in another page of the list without loading the page again
+  test('should highlight the next page of the list when pressed on it', async () => {
+    const nextPage = find('#oGameList').outerHTML;
+    const root = mountButton();
+    await act(() => required(root.element).click());
+
+    find('#oGameList').outerHTML = nextPage;
+    expect(notInCollection.map(rowClass)).not.toContain('green');
+    await act(() => required(root.element).click());
+
+    expect(notInCollection.map(rowClass)).toEqual(['green', 'green']);
+  });
+
   test("should give the rows their striping back when it's removed", async () => {
     const striping = notInCollection.map(rowClass);
     const root = mountButton();

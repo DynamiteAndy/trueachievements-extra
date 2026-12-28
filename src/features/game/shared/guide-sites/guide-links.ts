@@ -24,6 +24,9 @@ const guideLinks = {
   gameAchievementsRelatedGuideUrl: stored<[string, string[]][]>('gameAchievementsRelatedGuideUrl', [])
 };
 
+// For the pages that change the links (reloadOnReturn)
+export const guideLinkKeys: readonly string[] = Object.values(guideLinks).map(({ key }) => key);
+
 // A game's linked guide pages on a guide site. A tab opened before 4.0.0 arrived can still save a game's one
 // XboxAchievements address by itself, as it did, once the links have been moved to lists
 export const getGuideLinks = (site: GuideLinkSetting, game: string): string[] =>

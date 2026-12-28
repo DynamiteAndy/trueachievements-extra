@@ -82,6 +82,8 @@ const releaseMetadata = (): UserscriptMetadata => ({
     'GM_addValueChangeListener',
     'GM_removeValueChangeListener',
     'GM_openInTab',
+    // Lets an import's tab close itself: a page can't always close a tab it didn't open
+    'window.close',
     'GM_addStyle'
   ],
   require: []

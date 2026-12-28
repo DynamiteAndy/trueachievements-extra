@@ -7,6 +7,11 @@ body {
       @include variables.icon-at-text-size;
     }
 
+    // Below the desktop width the site hides its own gamer-page link, whose class the wrench borrows for its look
+    .nav-primary > .ta-x-settings-menu-wrench {
+      display: flex;
+    }
+
     .ta-x-settings-menu {
       // Opening it moves focus to the dialog itself (for its name), which would ring the whole page after a key opened
       // it: a container, not a control, so no ring (its controls keep theirs)

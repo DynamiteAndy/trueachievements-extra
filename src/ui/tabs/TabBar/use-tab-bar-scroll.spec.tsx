@@ -7,7 +7,7 @@ import type { Mock } from 'vitest';
 import styles from '../styles';
 import { TabLink } from '../TabLink';
 
-import { scrollTargetFor, useDragScroll, useScrollToSelected } from './use-tab-bar-scroll';
+import { scrollTargetFor, useDragScroll, useMoreTabs, useScrollToSelected } from './use-tab-bar-scroll';
 
 describe('useDragScroll', () => {
   // A tab bar with two tabs, dragged by the hook
@@ -143,7 +143,8 @@ describe('useDragScroll', () => {
 });
 
 describe('scrollTargetFor', () => {
-  // A 300px bar scrolled to scrollLeft, and a link whose box starts at linkLeft (as on screen) and is 100px wide
+  // A 300px bar with 600px of tabs, scrolled to scrollLeft, and a link whose box starts at linkLeft (as on screen) and
+  // is 100px wide
   const measure = ({
     scrollLeft = 0,
     clientWidth = 300,
@@ -156,6 +157,7 @@ describe('scrollTargetFor', () => {
     const bar = document.createElement('ul');
     const link = document.createElement('li');
     Object.defineProperty(bar, 'clientWidth', { value: clientWidth });
+    Object.defineProperty(bar, 'scrollWidth', { value: 600 });
     Object.defineProperty(bar, 'scrollLeft', { value: scrollLeft });
     bar.getBoundingClientRect = () => ({ left: 10, width: clientWidth }) as DOMRect;
     link.getBoundingClientRect = () => ({ left: 10 + linkLeft, width: 100 }) as DOMRect;
@@ -166,14 +168,26 @@ describe('scrollTargetFor', () => {
     expect(measure({ linkLeft: 150 })).toBeNull();
   });
 
-  test("scrolls just far enough to show a tab past the bar's right edge", () => {
-    // It runs from 250 to 350 in the content, so the bar scrolls 50px to end at 350
-    expect(measure({ linkLeft: 250 })).toBe(50);
+  test("scrolls just far enough to show a tab past the bar's right edge, clear of the fade there", () => {
+    // It runs from 250 to 350 in the content, so the bar scrolls 80px to end the fade's 30px past it
+    expect(measure({ linkLeft: 250 })).toBe(80);
   });
 
-  test("scrolls back to show a tab past the bar's left edge", () => {
-    // Scrolled 200px, a tab 50px left of the bar's edge starts at 150 in the content
-    expect(measure({ scrollLeft: 200, linkLeft: -50 })).toBe(150);
+  test('scrolls a tab in view but under a fade clear of it', () => {
+    expect(measure({ linkLeft: 190 })).toBe(20);
+    expect(measure({ scrollLeft: 200, linkLeft: 10 })).toBe(180);
+  });
+
+  test('scrolls no further than the bar goes for its first and last tabs, which have no fade past them', () => {
+    expect(measure({ scrollLeft: 200, linkLeft: -200 })).toBe(0);
+    // It runs from 500 to 600, the end of the content
+    expect(measure({ linkLeft: 500 })).toBe(300);
+    expect(measure({ scrollLeft: 300, linkLeft: 200 })).toBeNull();
+  });
+
+  test("scrolls back to show a tab past the bar's left edge, clear of the fade there", () => {
+    // Scrolled 200px, a tab 50px left of the bar's edge starts at 150 in the content, less the fade's 30px
+    expect(measure({ scrollLeft: 200, linkLeft: -50 })).toBe(120);
   });
 
   test('leaves a bar with no width alone (hidden, as in the closed settings menu)', () => {
@@ -186,7 +200,7 @@ describe('useScrollToSelected', () => {
   let resizes: ReturnType<typeof stubResizeObserver>;
   let scrollTo: Mock<(options: ScrollToOptions) => void>;
 
-  // A bar 100px wide holding a selected link 150px to 250px along, past its right edge
+  // A bar 100px wide holding a selected link 150px to 250px along, past its right edge and the last in it
   const Bar = ({ selected }: { selected: string }) => {
     const ref = useRef<HTMLUListElement>(null);
     useScrollToSelected(ref, selected);
@@ -204,6 +218,7 @@ describe('useScrollToSelected', () => {
     const { root } = mountInPage(<Bar selected="two" />);
     bar = find('ul');
     Object.defineProperty(bar, 'clientWidth', { value: 100, configurable: true });
+    Object.defineProperty(bar, 'scrollWidth', { value: 250, configurable: true });
     bar.getBoundingClientRect = () => ({ left: 0, width: 100 }) as DOMRect;
     find('li', bar).getBoundingClientRect = () => ({ left: 150, width: 100 }) as DOMRect;
     scrollTo = vi.fn<(options: ScrollToOptions) => void>();
@@ -253,5 +268,81 @@ describe('useScrollToSelected', () => {
     await act(() => root.unmount());
 
     expect(resizes.follows(bar)).toBe(false);
+  });
+});
+
+describe('useMoreTabs', () => {
+  const Bar = ({ ids = ['one', 'two'] }: { ids?: string[] }) => {
+    const ref = useRef<HTMLUListElement>(null);
+    const { before, after } = useMoreTabs(
+      ref,
+      ids.map((id) => ({ id }))
+    );
+
+    return (
+      <ul ref={ref} data-more={`${before} ${after}`}>
+        {ids.map((id) => (
+          <li key={id}>{id}</li>
+        ))}
+      </ul>
+    );
+  };
+
+  // The bar's own sizes: what shows, what it holds and how far along it is
+  const size = (bar: HTMLElement, clientWidth: number, scrollWidth: number, scrollLeft: number) => {
+    Object.defineProperty(bar, 'clientWidth', { value: clientWidth, configurable: true });
+    Object.defineProperty(bar, 'scrollWidth', { value: scrollWidth, configurable: true });
+    Object.defineProperty(bar, 'scrollLeft', { value: scrollLeft, configurable: true });
+  };
+
+  test.each([
+    { at: 'the start', scrollLeft: 0, more: 'false true' },
+    { at: 'the middle', scrollLeft: 50, more: 'true true' },
+    { at: 'the end', scrollLeft: 100, more: 'true false' },
+    { at: 'a fraction short of the end', scrollLeft: 99.6, more: 'true false' }
+  ])('says which edges have more tabs past them, scrolled to $at', async ({ scrollLeft, more }) => {
+    mountInPage(<Bar />);
+    const bar = find('ul');
+    size(bar, 200, 300, scrollLeft);
+
+    await act(() => void bar.dispatchEvent(new Event('scroll')));
+
+    expect(bar.dataset.more).toBe(more);
+  });
+
+  test('says neither edge has once the bar is wide enough for them all', async () => {
+    const resizes = stubResizeObserver();
+    mountInPage(<Bar />);
+    const bar = find('ul');
+    size(bar, 200, 300, 0);
+    await act(() => resizes.resize(bar));
+
+    expect(bar.dataset.more).toBe('false true');
+    size(bar, 300, 300, 0);
+    await act(() => resizes.resize(bar));
+
+    expect(bar.dataset.more).toBe('false false');
+  });
+
+  test('looks again when a tab changes size, one added later included', async () => {
+    const resizes = stubResizeObserver();
+    const { root } = mountInPage(<Bar />);
+    const bar = find('ul');
+    await act(() => root.render(<Bar ids={['one', 'two', 'three']} />));
+    size(bar, 200, 300, 0);
+
+    await act(() => resizes.resize(find('li:last-child', bar)));
+
+    expect(bar.dataset.more).toBe('false true');
+  });
+
+  test('stops watching once unmounted', async () => {
+    const resizes = stubResizeObserver();
+    const { root } = mountInPage(<Bar />);
+
+    expect(resizes.followedSizes()).toBe(3);
+    await act(() => root.unmount());
+
+    expect(resizes.followedSizes()).toBe(0);
   });
 });

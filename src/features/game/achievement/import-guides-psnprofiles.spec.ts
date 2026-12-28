@@ -4,7 +4,7 @@ import { click, find, openTab, readFixtureDocument, setHtml, setSettings, tick }
 import { importGuides, getPsnProfilesGuides, handOverImportedGuides } from '../extra-guides';
 import { guideSitePanel, stubSharedTitles } from '../extra-guides/guide-site-panel.spec-helpers';
 import { getGuideLinks, setGuideLinks } from '../shared';
-import { guideLinkSelectors } from '../shared/guide-sites/guide-links.spec-helpers';
+import { guideLinkSelectors, importTabFor } from '../shared/guide-sites/guide-links.spec-helpers';
 import { movesFrom } from '../shared/guide-sites/keep-in-place.spec-helpers';
 
 describe('game/achievement import guides: PSNProfiles', () => {
@@ -46,7 +46,7 @@ describe('game/achievement import guides: PSNProfiles', () => {
 
     expect(getGuideLinks(setting, 'Tunic')).toEqual([savedLink]);
     await vi.waitFor(() =>
-      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(savedLink, {
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(savedLink), {
         active: false,
         insert: true,
         setParent: true
@@ -108,7 +108,9 @@ describe('game/achievement import guides: PSNProfiles', () => {
       click(find(guideLinkSelectors.importLink, rows()[1]));
       handOverImportedGuides(savedLink, guidePageGuides());
 
-      await vi.waitFor(() => expect(GM_openInTab).toHaveBeenLastCalledWith(secondLink, expect.anything()));
+      await vi.waitFor(() =>
+        expect(GM_openInTab).toHaveBeenLastCalledWith(importTabFor(secondLink), expect.anything())
+      );
       expect(find('span', rows()[1]).textContent).toBe('Importing…');
     });
   });
@@ -147,7 +149,7 @@ describe('game/achievement import guides: PSNProfiles', () => {
     click(find(guideLinkSelectors.importLink, xbox.rows()[0]));
 
     await vi.waitFor(() =>
-      expect(vi.mocked(GM_openInTab).mock.calls.map(([url]) => url)).toEqual([savedLink, xboxGuide])
+      expect(vi.mocked(GM_openInTab).mock.calls.map(([url]) => url)).toEqual([savedLink, xboxGuide].map(importTabFor))
     );
     expect([find('span', rows()[0]).textContent, find('span', xbox.rows()[0]).textContent]).toEqual([
       'Importing…',
@@ -170,7 +172,7 @@ describe('game/achievement import guides: PSNProfiles', () => {
     handOverImportedGuides(savedLink, guidePageGuides());
 
     await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledTimes(2));
-    expect(vi.mocked(GM_openInTab).mock.calls.map(([url]) => url)).toEqual([savedLink, lastLink]);
+    expect(vi.mocked(GM_openInTab).mock.calls.map(([url]) => url)).toEqual([savedLink, lastLink].map(importTabFor));
     expect(getGuideLinks(setting, 'Tunic')).toEqual([savedLink, lastLink]);
   });
 

@@ -1,9 +1,7 @@
 import { mount, waitForElement } from '@ta-x-page';
 import { signedInGamerId } from '@ta-x-site';
 
-import type { Setting } from '@ta-x-storage';
-
-import { watchForChanges } from './reload-notice';
+import { watchForChanges, type SettingsAppliedLater } from './reload-notice';
 import { SettingsMenu, type SettingsTab } from './SettingsMenu';
 import { SettingsMenuButton } from './SettingsMenuButton';
 import { waitForSiteGamerPanel } from './site-gamer-panel';
@@ -17,10 +15,10 @@ export { waitForSiteGamerPanel } from './site-gamer-panel';
 export type { SettingsTab } from './SettingsMenu';
 
 // The wrench goes in the site's header, the menu after its gamer panel. They share whether the menu is open through a
-// signal (settings-menu-open.ts); the menu keeps its own tabs. Closing it after a change shows a "reload to apply"
-// toast (reload-notice.ts)
-export default async (settingsTabs: SettingsTab[], settingsAppliedOnArrival: readonly Setting[]): Promise<void> => {
-  watchForChanges(settingsAppliedOnArrival);
+// signal (settings-menu-open.ts); the menu keeps its own tabs. Closing it after changing a setting that doesn't apply
+// live shows a toast saying when it will (reload-notice.ts)
+export default async (settingsTabs: SettingsTab[], appliedLater: SettingsAppliedLater): Promise<void> => {
+  watchForChanges(appliedLater);
 
   const navigationBar = await waitForElement('header nav');
   if (!navigationBar) {

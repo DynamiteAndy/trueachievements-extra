@@ -1,6 +1,6 @@
 import { find, required, setHtml, setSettings, stillParsing, tick } from '@ta-x-test';
 
-import { guidePageFor } from '../shared';
+import { guidePageFor, importTabUrl } from '../shared';
 
 import { getImportedGuides } from './imported-guides';
 import { isGuideSite, readGuidePage } from './read-guide-page';
@@ -126,6 +126,14 @@ describe('game/extra-guides/read-guide-page', () => {
 
     test("should link a guide to the guide page when its achievement's link isn't a web address", async () => {
       required(document.querySelector('.achilist__header a')).setAttribute('href', 'javascript:alert(1)');
+      await readGuidePage();
+
+      expect(required(await getImportedGuides(guideUrl))[0].href).toBe(guideUrl);
+    });
+
+    test("should link it there without an import's marker, in a tab one opened", async () => {
+      required(document.querySelector('.achilist__header a')).setAttribute('href', 'http://');
+      window.history.replaceState(null, '', importTabUrl(guideUrl));
       await readGuidePage();
 
       expect(required(await getImportedGuides(guideUrl))[0].href).toBe(guideUrl);

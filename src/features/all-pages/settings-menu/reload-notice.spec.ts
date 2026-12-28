@@ -2,20 +2,23 @@ import { applyLive, settings } from '@ta-x-storage';
 import { toastMessage } from '@ta-x-ui';
 
 import { settingsAppliedOnArrival } from '../../game';
+import { settingsAppliedOnReload } from '../../settings-tabs';
 
 import { arrivalNotice, reloadNotice, watchForChanges } from './reload-notice';
 import { closeSettingsMenu, settingsMenuOpen } from './settings-menu-open';
 
 describe('all-pages/settings-menu/reload-notice', () => {
-  const emojis = settings.allPages.emojis;
+  const appliedLater = { onReload: settingsAppliedOnReload, onArrival: settingsAppliedOnArrival };
+  const { emojis, fallbacks } = settings.allPages;
+  const { backgroundTab } = fallbacks;
 
   beforeEach(() => {
-    watchForChanges(settingsAppliedOnArrival);
+    watchForChanges(appliedLater);
   });
 
   test('says to reload when the menu closes after a setting changed', () => {
     settingsMenuOpen.value = true;
-    emojis.value = !emojis.peek();
+    backgroundTab.value = !backgroundTab.peek();
 
     expect(toastMessage.value).toBeNull();
     closeSettingsMenu();
@@ -31,31 +34,43 @@ describe('all-pages/settings-menu/reload-notice', () => {
   });
 
   test('says nothing when a change was put back before closing', () => {
-    const was = emojis.peek();
+    const was = backgroundTab.peek();
     settingsMenuOpen.value = true;
-    emojis.value = !was;
-    emojis.value = was;
+    backgroundTab.value = !was;
+    backgroundTab.value = was;
+    closeSettingsMenu();
+
+    expect(toastMessage.value).toBeNull();
+  });
+
+  // Its feature isn't on this page, so nothing here registered it
+  test("says nothing for another page's setting that applies live there", () => {
+    const { leaveTableColorsEmpty } = settings.staff.walkthrough.editWalkthroughPage;
+
+    settingsMenuOpen.value = true;
+    leaveTableColorsEmpty.value = !leaveTableColorsEmpty.peek();
+    emojis.value = !emojis.peek();
     closeSettingsMenu();
 
     expect(toastMessage.value).toBeNull();
   });
 
   test('says nothing for a setting a feature on the page applies live', () => {
-    const stopApplyingLive = applyLive(emojis);
+    const stopApplyingLive = applyLive(backgroundTab);
     onTestFinished(stopApplyingLive);
 
     settingsMenuOpen.value = true;
-    emojis.value = !emojis.peek();
+    backgroundTab.value = !backgroundTab.peek();
     closeSettingsMenu();
 
     expect(toastMessage.value).toBeNull();
   });
 
   test('says to reload again once the feature no longer applies it live', () => {
-    applyLive(emojis)();
+    applyLive(backgroundTab)();
 
     settingsMenuOpen.value = true;
-    emojis.value = !emojis.peek();
+    backgroundTab.value = !backgroundTab.peek();
     closeSettingsMenu();
 
     expect(toastMessage.value).toEqual({ text: reloadNotice, type: 'info', timeoutMs: 5000 });
@@ -82,7 +97,7 @@ describe('all-pages/settings-menu/reload-notice', () => {
     });
 
     test('says both when another setting changed too', () => {
-      change(achievements.defaultStatus, emojis);
+      change(achievements.defaultStatus, backgroundTab);
 
       expect(toastMessage.value).toEqual({ text: `${reloadNotice} ${arrivalNotice}`, type: 'info', timeoutMs: 5000 });
     });
@@ -96,11 +111,11 @@ describe('all-pages/settings-menu/reload-notice', () => {
   });
 
   test('says it once, however many times the feature started', () => {
-    watchForChanges(settingsAppliedOnArrival);
+    watchForChanges(appliedLater);
     const show = vi.spyOn(toastMessage, 'value', 'set');
 
     settingsMenuOpen.value = true;
-    emojis.value = !emojis.peek();
+    backgroundTab.value = !backgroundTab.peek();
     closeSettingsMenu();
 
     expect(show).toHaveBeenCalledExactlyOnceWith({ text: reloadNotice, type: 'info', timeoutMs: 5000 });

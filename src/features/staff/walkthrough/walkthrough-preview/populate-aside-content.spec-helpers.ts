@@ -1,4 +1,12 @@
-import { fetchDocumentsThroughMemoizeFetch, fetchPagesByUrl, find, readFixture, setHtml, submitAsk } from '@ta-x-test';
+import {
+  fetchDocumentsThroughMemoizeFetch,
+  fetchPagesByUrl,
+  find,
+  readFixture,
+  setHtml,
+  setSettings,
+  submitAsk
+} from '@ta-x-test';
 import { hideClass, AskLoaderStyles } from '@ta-x-ui';
 
 import { populateAsideContent } from './populate-aside-content';
@@ -6,8 +14,7 @@ import { previewPageWalkthroughs, rememberPages } from './preview-page-walkthrou
 import styles from './styles';
 
 // For the populate-aside-content specs: the walkthrough preview pages they open, the sections they read in the aside,
-// and #BLUD's pages they're answered with. The feature's index runs it only while its setting is on (index.spec), so
-// no setting is needed
+// and #BLUD's pages they're answered with
 // #BLUD's pages the earlier preview saw (two more are added after it)
 export const pageIds = [
   '26658',
@@ -81,8 +88,9 @@ export const rememberBlud = (): Promise<void> => rememberPages('4138', pageIds);
 export const walkthroughsOf = (ids: string[]): Promise<(string | null)[]> =>
   Promise.all(ids.map((id) => previewPageWalkthroughs.get(id)));
 
-// Runs the feature, unmounting what it mounted when the test ends
+// Runs the feature with its setting on, unmounting what it mounted when the test ends
 export const populate = async (): Promise<void> => {
+  setSettings({ 'staff.walkthrough.walkthroughPreview.populateAsideContent': true });
   onTestFinished(await populateAsideContent());
 };
 

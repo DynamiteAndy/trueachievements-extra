@@ -16,7 +16,7 @@ import { fn } from 'storybook/test';
 
 import type { Meta, StoryObj } from 'storybook-preact-rsbuild';
 
-import { PreviewAside } from '../PreviewAside';
+import { FilledAside } from '../PreviewAside';
 
 import { type WalkthroughPreview, WalkthroughPreviewAside } from './WalkthroughPreviewAside';
 
@@ -67,7 +67,7 @@ const withPlaceholders = (read: WalkthroughPreview): WalkthroughPreview => ({
 const SideColumn = ({ sideColumn, noAchievementsYet, read }: Args & { read?: WalkthroughPreview }) => {
   // The feature's own, which asks for the walkthrough here, as Storybook's address isn't a preview's
   if (sideColumn === 'asking') {
-    return <PreviewAside />;
+    return <FilledAside />;
   }
 
   return sideColumn === 'filled' && read ? (

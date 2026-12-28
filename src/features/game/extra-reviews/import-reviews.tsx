@@ -1,7 +1,8 @@
 import { timed } from '@ta-x-lib';
 import { mount, waitForElement, waitForSideColumnSlot } from '@ta-x-page';
+import { reloadOnReturn } from '@ta-x-storage';
 
-import type { ReviewSiteId } from '../shared';
+import { guideLinkKeys, type ReviewSiteId } from '../shared';
 
 import { ExtraReviews } from './ExtraReviews';
 import { readOfficialReview } from './OfficialReview';
@@ -23,6 +24,8 @@ export const importReviews = async (): Promise<() => void> => {
   if (!holder) {
     return noStop;
   }
+
+  reloadOnReturn(guideLinkKeys);
 
   // Every site, the ones turned off too, so turning one on shows it at once
   const initialLinks = Object.fromEntries(

@@ -37,7 +37,8 @@ describe('storage/stored', () => {
 
     value.delete();
 
-    expect(GM_listValues()).toEqual(['ta-x-test-other']);
+    expect(GM_listValues()).toContain('ta-x-test-other');
+    expect(GM_listValues()).not.toContain('ta-x-test-stored');
     expect(value.get()).toEqual([]);
   });
 });

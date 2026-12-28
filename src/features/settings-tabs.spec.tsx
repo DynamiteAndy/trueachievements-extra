@@ -11,7 +11,7 @@ import {
 } from '@ta-x-test';
 import { SettingsStyles } from '@ta-x-ui';
 
-import { settingsTabs } from './settings-tabs';
+import { settingsAppliedOnReload, settingsTabs } from './settings-tabs';
 
 // Every settings panel (each area's <Area>Settings), checked here in place of a spec each: a new setting adds its row
 // to `menu`, plus one to the tables below if a toggle hides it, it has text under it or it's a dropdown
@@ -117,6 +117,7 @@ const menu: Record<string, Record<string, string[]>> = {
     'Edit Walkthrough': [
       'staff.walkthrough.editWalkthroughPage.improvedImageSelector',
       'staff.walkthrough.editWalkthroughPage.autoSaveNotification',
+      'staff.walkthrough.editWalkthroughPage.restartAutosave',
       'staff.walkthrough.editWalkthroughPage.leaveTableColorsEmpty'
     ],
     'Manage Walkthrough': [
@@ -348,6 +349,16 @@ describe('settings-tabs', () => {
     expect(notes).toEqual([
       ['Extra Guides', true, 'Guides are read from the page you link, in a background tab that closes itself.'],
       ['Extra Reviews', true, "Reviews are read from the game's review page, in a background tab that closes itself."]
+    ]);
+  });
+
+  // One left off the list says nothing when it changes, though it does nothing until the page is reloaded
+  test('the settings menu asks for a reload for the settings that need one', () => {
+    expect(settingsAppliedOnReload.map(({ key }) => key)).toEqual([
+      'allPages.fallbacks.backgroundTab',
+      'staff.walkthrough.manageWalkthrough.defaultStatus',
+      'staff.walkthrough.manageWalkthrough.defaultStatusValue',
+      'staff.walkthrough.manageWalkthrough.autoSelectFirst'
     ]);
   });
 });

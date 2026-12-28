@@ -51,6 +51,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **`httpIntercept` reading all the page's traffic to learn one request's status** (`site-gamer-panel.ts`, `auto-save-notification.ts`): not an issue (the maintainer).
 - **Two features asking for one page at the same moment both fetch it** (`memoize-fetch.ts`): left. No page does it today, and sharing the request would hand a staff page read before a save to a reader after it. *(verification)*
 - **`parsePage` for every fetched site page, bar the giveaway's and `image-handler.ts`'s:** Chrome never frees a parsed page holding a `<source media>`, which `parsePage` takes out, and those two pages have none. *(verification)*
+- **A page restored by Back hearing what other tabs change once it's back:** it does, so no `storage` event listener is needed beside `followChangesOnReturn`, which takes up what changed while it was away. Seen on the site: a keyword added in a second tab was kept when the restored page then saved its own, and a guide import finished on a restored page. *(verification)*
 
 ## Features
 
@@ -137,6 +138,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **The two thread filters' one-task `index.ts` files** (My Threads, View Board): stay. Folding them in loses a check `pages.spec.ts` makes, for 19 lines. *(verification)*
 - **Small repeats in the staff features** (the game id's pattern in `insert-xbox-images.ts`, the first-row-per-name lists): left, no real saving. *(verification)*
 - **jscolor keeping each Table properties picker it made until the page is left:** left, about 0.6 kB each time the dialog opens. *(verification)*
+- **`GroupByGameButton`'s check that a row's old next sibling is still in the list, with no spec of its own:** stays as it is. The site replaces the whole `#oAchievementList` and only deletes rows from `oTrophyCaseList`, so single rows don't go, and grouping still works with rows removed by hand. *(verification)*
 
 ## Build, CI and packages
 

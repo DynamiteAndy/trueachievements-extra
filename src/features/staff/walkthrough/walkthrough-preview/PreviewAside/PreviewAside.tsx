@@ -1,5 +1,6 @@
 import { logger } from '@ta-x-lib';
-import { useEffect, useState } from 'preact/hooks';
+import { settings } from '@ta-x-storage';
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 
 import type { AskLoaderState } from '@ta-x-ui';
 
@@ -7,9 +8,16 @@ import { findPreviewsWalkthrough, type Found, getAsideContent } from '../aside-c
 import { hideAside } from '../hide-aside';
 import { type WalkthroughPreview, WalkthroughPreviewAside } from '../WalkthroughPreviewAside';
 
-// The aside, owning its status and the walkthrough it found. Dev builds switch its status with Preact DevTools (its
-// useState)
-export const PreviewAside = () => {
+// Takes the side column off the page while it's shown. A layout effect, so it's never drawn first
+const HiddenAside = () => {
+  useLayoutEffect(hideAside, []);
+
+  return null;
+};
+
+// The filled aside, owning its status and the walkthrough it found. Dev builds switch its status with Preact DevTools
+// (its useState)
+export const FilledAside = () => {
   const [current, setCurrent] = useState<{
     status: AskLoaderState;
     walkthrough?: WalkthroughPreview;
@@ -39,13 +47,6 @@ export const PreviewAside = () => {
         show(null);
       });
   }, []);
-
-  useEffect(() => {
-    if (removed) {
-      // Its waits give up with null rather than rejecting
-      void hideAside();
-    }
-  }, [removed]);
 
   // A walkthrough id typed into the ask panel: its AskLoader shows the loader meanwhile. One that isn't a whole number,
   // or a walkthrough that isn't found, can't be shown or doesn't load, asks again saying so, so another can be tried:
@@ -77,5 +78,10 @@ export const PreviewAside = () => {
     }
   };
 
-  return removed ? null : <WalkthroughPreviewAside {...current} onSave={save} />;
+  return removed ? <HiddenAside /> : <WalkthroughPreviewAside {...current} onSave={save} />;
 };
+
+// The preview's side column: filled while "Fill In Side Column" is on, hidden while it's off. Turned on again, it looks
+// the walkthrough up afresh (from its cached copies)
+export const PreviewAside = () =>
+  settings.staff.walkthrough.walkthroughPreview.populateAsideContent.value ? <FilledAside /> : <HiddenAside />;

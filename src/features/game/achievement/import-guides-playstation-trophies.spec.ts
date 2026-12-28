@@ -4,7 +4,7 @@ import { click, find, openTab, readFixtureDocument, required, setHtml, setSettin
 import { importGuides, getReseroGuides, handOverImportedGuides, importedGuides } from '../extra-guides';
 import { guideSitePanel, guideSiteTabPanel, stubSharedTitles } from '../extra-guides/guide-site-panel.spec-helpers';
 import { getGuideLinks, setGuideLinks } from '../shared';
-import { guideLinkSelectors } from '../shared/guide-sites/guide-links.spec-helpers';
+import { guideLinkSelectors, importTabFor } from '../shared/guide-sites/guide-links.spec-helpers';
 
 describe('game/achievement import guides: PlayStationTrophies', () => {
   beforeEach(() => {
@@ -50,7 +50,11 @@ describe('game/achievement import guides: PlayStationTrophies', () => {
     const xboxPanel = find(guideSiteTabPanel('xbox-achievements'));
     click(find(guideLinkSelectors.importLink, xboxPanel));
     await vi.waitFor(() =>
-      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(xboxGforce, { active: false, insert: true, setParent: true })
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(xboxGforce), {
+        active: false,
+        insert: true,
+        setParent: true
+      })
     );
     handOverImportedGuides(xboxGforce, xboxGuides());
 
@@ -92,7 +96,11 @@ describe('game/achievement import guides: PlayStationTrophies', () => {
 
     expect(getGuideLinks(setting, 'GForce')).toEqual([metalGearSolid3, gforce]);
     await vi.waitFor(() =>
-      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(gforce, { active: false, insert: true, setParent: true })
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(gforce), {
+        active: false,
+        insert: true,
+        setParent: true
+      })
     );
     handOverImportedGuides(gforce, gforceGuides());
 

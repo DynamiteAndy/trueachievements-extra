@@ -7,6 +7,9 @@ export type PickedGuides = Record<string, Record<string, Record<string, number>>
 
 const picks = stored<PickedGuides>('extraGuidesPickedGuides', {});
 
+// For the pages that change the picks (reloadOnReturn)
+export const pickedGuidesKey = picks.key;
+
 // The picks, read once a page loads, and changed here as the user picks
 export const pickedGuides = signal<PickedGuides>(picks.get());
 

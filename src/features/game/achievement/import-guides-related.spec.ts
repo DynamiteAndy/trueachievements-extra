@@ -22,6 +22,7 @@ import { guideSitePanel, guideSiteTabPanel } from '../extra-guides/guide-site-pa
 import { importedGuides } from '../extra-guides/imported-guides';
 import { getRelatedGuides, readRelatedGuides, readRelatedRows, relatedSection } from '../extra-guides/related-guides';
 import { giveUpImportAfter, guideSitesStyles, slowImportAfter } from '../shared';
+import { importTabFor } from '../shared/guide-sites/guide-links.spec-helpers';
 
 describe('game/achievement import guides: related guides', () => {
   const pageUrl = 'https://www.trueachievements.com/a355467/a-friendship-resurrected-achievement';
@@ -223,7 +224,11 @@ describe('game/achievement import guides: related guides', () => {
     importVersion('truetrophies', 'Grand Theft Auto V (PS4)');
 
     await vi.waitFor(() =>
-      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(ps4Url, { active: false, insert: true, setParent: true })
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(ps4Url), {
+        active: false,
+        insert: true,
+        setParent: true
+      })
     );
     expect(versions('truetrophies')).toEqual([['Grand Theft Auto V (PS4)', 'Importing…']]);
     expect(document.activeElement).toBe(status);

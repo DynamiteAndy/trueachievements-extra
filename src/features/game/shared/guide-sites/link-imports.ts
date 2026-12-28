@@ -1,12 +1,16 @@
 import { durationMs, logger } from '@ta-x-lib';
 
+import { closeImportTab, giveUpImportAfter } from './handed-over-pages';
+
 import type { SiteLink } from './GuideLinks';
 
 // How long an import runs before its row says where to look: by then the site's tab is likely waiting on the user (a
 // bot check) or never got the page
 export const slowImportAfter = durationMs({ value: 30, period: 'seconds' });
-// How long before it stops waiting and closes the site's tab: long enough for a bot check the user is answering
-export const giveUpImportAfter = durationMs({ value: 2, period: 'minutes' });
+
+// On a guide or sister site: closes a tab an import opened that never hands its page over (a bot check nobody answers),
+// once its import has given up, as the page that would close it may have been left
+export const giveUpImportTab = (): void => closeImportTab(giveUpImportAfter);
 
 // Each site's imports take turns (a feature's own: its guides, or its reviews), so one tab is open at a time and the
 // list's one message is about the import running; the others wait. Kept outside the panels, whose renders each make

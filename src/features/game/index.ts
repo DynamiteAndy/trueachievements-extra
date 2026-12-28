@@ -23,7 +23,7 @@ export {
   takeAllHandedOverGuides
 } from './extra-guides';
 export { forgetUnlinkedReviewPages, readReviewPage, takeAllHandedOverReviews } from './extra-reviews';
-export { settingsAppliedOnArrival } from './shared';
+export { giveUpImportTab, settingsAppliedOnArrival } from './shared';
 export { GameSettings } from './GameSettings';
 
 export default async (): Promise<void> => {

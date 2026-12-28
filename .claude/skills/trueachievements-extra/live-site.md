@@ -111,7 +111,7 @@ Allowed if put back (the maintainer's rule). In one `javascript_tool` call:
 
 ## Is `httpIntercept` on?
 
-In the page, `XMLHttpRequest.name` is `CustomXHR` (and `fetch` isn't native code) while something listens; the page's own once the last listener goes (most pages, once the sticky header's gamer-header wait is over; the edit page keeps it for the autosave toast).
+In the page, `XMLHttpRequest.name` is `CustomXHR` (and `fetch` isn't native code) while something listens; the page's own once the last listener goes (most pages, once the sticky header's gamer-header wait is over; the edit page keeps it while either autosave setting is on).
 
 ## Faking a value in our own requests and responses
 

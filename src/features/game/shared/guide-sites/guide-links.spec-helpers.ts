@@ -19,3 +19,9 @@ export const slowImportText = (root: ParentNode = document): string | null => {
   const text = root.querySelector(`${guideLinkSelectors.importing} > p`)?.textContent ?? null;
   return text?.startsWith('This is taking a while') ? text : null;
 };
+
+// The address an import opens a page at, whenever that was
+export const importTabFor = (url: string): string =>
+  expect.stringMatching(
+    new RegExp(`^${url.replaceAll(/[$()*+.?[\\\]^{|}]/g, String.raw`\$&`)}#ta-x-import=\\d+$`)
+  ) as string;

@@ -1,18 +1,33 @@
-import { waitForElement } from '@ta-x-page';
-
-// The preview's side column, which both filling it and hiding it look for
+// The preview's side column
 export const asideSelector = '.page aside';
 
-// The preview without its side column: the site's no-aside class on main and its parent widens the content, and the
-// aside goes. Used when "Fill In Side Column" is off, and when it's on but there's nothing to show. Each part
-// is skipped if the site's markup isn't there, without stopping the other.
-export const hideAside = async (): Promise<void> => {
-  const main = await waitForElement('.page main');
-  if (main) {
-    main.parentElement?.classList.add('no-aside');
-    main.classList.add('no-aside');
-  }
+export const mainSelector = '.page main';
 
-  const aside = await waitForElement(asideSelector);
-  aside?.remove();
+// Widens the content over the side column's place, by the site's no-aside class on main and its parent. Returns what
+// takes off only the classes added here
+export const widenMain = (): (() => void) => {
+  const main = document.querySelector(mainSelector);
+  const widened = [main, main?.parentElement].filter(
+    (element): element is HTMLElement => !!element && !element.classList.contains('no-aside')
+  );
+  widened.forEach((element) => element.classList.add('no-aside'));
+
+  return () => widened.forEach((element) => element.classList.remove('no-aside'));
+};
+
+// The preview without its side column: the content widened and the aside gone. Used while "Fill In Side Column" is off,
+// and while it's on but there's nothing to show. Returns what puts the side column back where it was. Each part is
+// skipped if the site's markup isn't there
+export const hideAside = (): (() => void) => {
+  const narrow = widenMain();
+  const place = document.createComment('');
+  const aside = document.querySelector(asideSelector);
+  aside?.replaceWith(place);
+
+  return () => {
+    if (aside) {
+      place.replaceWith(aside);
+    }
+    narrow();
+  };
 };

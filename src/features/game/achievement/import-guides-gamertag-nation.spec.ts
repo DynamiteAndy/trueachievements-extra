@@ -4,6 +4,7 @@ import { find, openTab, readFixtureDocument, setHtml, setSettings, tick } from '
 import { importGuides, getGamertagNationGuides, handOverImportedGuides } from '../extra-guides';
 import { guideSitePanel, stubSharedTitles } from '../extra-guides/guide-site-panel.spec-helpers';
 import { getGuideLinks, setGuideLinks } from '../shared';
+import { importTabFor } from '../shared/guide-sites/guide-links.spec-helpers';
 
 describe('game/achievement import guides: Gamertag Nation', () => {
   beforeEach(() => {
@@ -45,7 +46,7 @@ describe('game/achievement import guides: Gamertag Nation', () => {
 
     expect(getGuideLinks(setting, 'LEGO-Pirates-of-the-Caribbean')).toEqual([`${guideUrl}/`]);
     await vi.waitFor(() =>
-      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(`${guideUrl}/`, {
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(`${guideUrl}/`), {
         active: false,
         insert: true,
         setParent: true

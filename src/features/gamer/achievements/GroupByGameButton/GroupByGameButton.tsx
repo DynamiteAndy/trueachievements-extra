@@ -24,23 +24,28 @@ const groupByGame = (): (() => void) | undefined => {
       tbody.appendChild(row);
     });
 
-  // Last first, so each row's old next sibling is already back in place
+  // Last first, so each row's old next sibling is already back in place. Rows the site has since taken out (it swaps the
+  // list when its page changes) stay out
   return () =>
-    places.toReversed().forEach(({ row, next, className }) => {
-      tbody.insertBefore(row, next);
-      row.className = className;
-    });
+    places
+      .filter(({ row }) => row.parentNode === tbody)
+      .toReversed()
+      .forEach(({ row, next, className }) => {
+        tbody.insertBefore(row, next?.parentNode === tbody ? next : null);
+        row.className = className;
+      });
 };
 
-// The achievement list's button that groups the achievements by game. The grouping lasts while the button is there:
-// once it's gone (the setting turned off), the rows go back to the site's order and striping
+// The achievement list's button that groups the achievements by game. Each press groups the list as it is then: the
+// site swaps in another page of it without loading the page again. The grouping lasts while the button is there: once
+// it's gone (the setting turned off), the rows go back to the site's order and striping
 export const GroupByGameButton = () => {
-  const [grouped, setGrouped] = useState(false);
+  const [presses, setPresses] = useState(0);
 
-  useLayoutEffect(() => (grouped ? groupByGame() : undefined), [grouped]);
+  useLayoutEffect(() => (presses > 0 ? groupByGame() : undefined), [presses]);
 
   return (
-    <SearchAndFilterButton class={styles.groupByGameButton} onClick={() => setGrouped(true)}>
+    <SearchAndFilterButton class={styles.groupByGameButton} onClick={() => setPresses((count) => count + 1)}>
       Group achievements by game
     </SearchAndFilterButton>
   );

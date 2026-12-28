@@ -18,6 +18,7 @@ const expected: [path: string, defaultValue: unknown][] = [
   ['allPages.fallbacks.backgroundTab', true],
   ['staff.walkthrough.editWalkthroughPage.improvedImageSelector', false],
   ['staff.walkthrough.editWalkthroughPage.autoSaveNotification', false],
+  ['staff.walkthrough.editWalkthroughPage.restartAutosave', false],
   ['staff.walkthrough.editWalkthroughPage.leaveTableColorsEmpty', false],
   ['staff.walkthrough.editWalkthroughPage.tinymceTheme', null],
   ['staff.walkthrough.manageWalkthrough.defaultStatus', false],

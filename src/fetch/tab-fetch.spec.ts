@@ -97,6 +97,36 @@ describe('fetchInTab', () => {
     expect(GM_getValue(key)).toBeUndefined();
   });
 
+  test('should write its value and then close the tab when the page waiting for it is left', async () => {
+    useFakeTimers({ toFake: ['Date'], now: 1000 });
+    const tab = openedTab();
+    // Tampermonkey drops a close with no write just before it
+    const storedAtClose: unknown[] = [];
+    tab.closeTab.mockImplementation(() => storedAtClose.push(GM_getValue(key)));
+    const loading = fetchInTab(pageUrl).catch(() => undefined);
+
+    vi.setSystemTime(2000);
+    window.dispatchEvent(new Event('pagehide'));
+
+    expect(storedAtClose).toEqual([JSON.stringify({ at: 2000 })]);
+    // Kept, so the tab starts no feature if it's slow to close
+    expect(GM_getValue(key)).toBeDefined();
+
+    tab.onclose?.();
+    await loading;
+  });
+
+  test('should leave a finished tab alone when the page is left', async () => {
+    const tab = openedTab();
+    const loading = fetchInTab(pageUrl);
+    handBack('<p>wishlist</p>');
+    await loading;
+
+    window.dispatchEvent(new Event('pagehide'));
+
+    expect(tab.closeTab).toHaveBeenCalledOnce();
+  });
+
   test('should open a new tab for a page asked for again after the last one finished', async () => {
     openedTab();
     const first = fetchInTab(pageUrl);

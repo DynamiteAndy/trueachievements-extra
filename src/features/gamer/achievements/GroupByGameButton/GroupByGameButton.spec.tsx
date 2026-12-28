@@ -106,6 +106,30 @@ describe('GroupByGameButton', () => {
     ).toEqual(['even', 'odd', 'even', 'odd', 'even', 'odd']);
   });
 
+  // The site swaps in another page of the list without loading the page again: its whole table, or the rows in it
+  test.each([
+    { swapped: 'table', replace: (html: string) => (find('#oAchievementList').outerHTML = html) },
+    {
+      swapped: 'rows',
+      replace: (html: string) => {
+        const next = new DOMParser().parseFromString(html, 'text/html');
+        find('#oAchievementList tbody').innerHTML = find('tbody', next).innerHTML;
+      }
+    }
+  ])('should group the next page of the list when pressed on it, its $swapped swapped in', async ({ replace }) => {
+    const nextPage = find('#oAchievementList').outerHTML;
+    const order = achievements();
+    const root = mountButton();
+    await act(() => required(root.element).click());
+    const grouped = achievements();
+
+    replace(nextPage);
+    expect(achievements()).toEqual(order);
+    await act(() => required(root.element).click());
+
+    expect(achievements()).toEqual(grouped);
+  });
+
   test("should put the rows back in the site's order and striping when it's removed", async () => {
     const order = achievements();
     const striping = rows().map((tr) => tr.className);

@@ -43,7 +43,8 @@ export const isChallengePage = (page: Document): boolean => page.getElementById(
 // Each page being waited for, so features asking for the same one at once share its tab
 const waiting = new Map<string, Promise<string>>();
 
-// The markup of `url`, loaded in a background tab. Rejects when the tab is closed first (by the user) or gives up
+// The markup of `url`, loaded in a background tab. Rejects when the tab gives up, or is closed first: by the user, or by
+// this page being left, if Back returns to it
 export const fetchInTab = (url: string): Promise<string> => {
   const page = absolute(url);
   const already = waiting.get(page);
@@ -62,8 +63,17 @@ export const fetchInTab = (url: string): Promise<string> => {
     const tab = GM_openInTab(marked.href, { active: false, insert: true, setParent: true });
     let timer: ReturnType<typeof setTimeout> | undefined;
 
+    // Only this page can close the tab, so it does on the way out. Tampermonkey drops a close made then unless a value is
+    // written just before it. The value isn't deleted, or a tab slow to close would run as a normal page:
+    // sweepTabFetches does that
+    const closeOnLeaving = (): void => {
+      GM_setValue(key, JSON.stringify({ at: Date.now() } satisfies TabFetch));
+      tab.close();
+    };
+
     const finish = (html: string | undefined): void => {
       clearTimeout(timer);
+      window.removeEventListener('pagehide', closeOnLeaving);
       GM_removeValueChangeListener(listenerId);
       GM_deleteValue(key);
       waiting.delete(page);
@@ -85,6 +95,7 @@ export const fetchInTab = (url: string): Promise<string> => {
     });
 
     tab.onclose = () => finish(undefined);
+    window.addEventListener('pagehide', closeOnLeaving);
     timer = setTimeout(() => finish(undefined), tabFetchTimeoutMs);
   });
 
@@ -119,8 +130,8 @@ export const handTabFetchBack = (): void => {
   }
 };
 
-// Deletes what a tab handed back to a tab closed while waiting, which nothing else would delete. Only waits well past
-// their time, so a tab still waiting keeps its own
+// Deletes the values of waits whose page was closed or left, which nothing else would delete. Only waits well past their
+// time, so a tab still waiting keeps its own
 export const sweepTabFetches = (): void => {
   for (const key of GM_listValues().filter((name) => name.startsWith(tabFetchPrefix))) {
     const waited = read(key);

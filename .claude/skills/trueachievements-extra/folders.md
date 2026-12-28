@@ -37,7 +37,7 @@ One copy: in the area's `shared/` folder when both features are in one area, oth
 - What's shared is code that is genuinely the same (a hook, a lookup, a list); a feature's own state and flow stay in its file, not behind a generic layer over two features' logic.
 - When two features only look alike, keep them apart and say why; if unsure which side a case is on, ask.
 
-**The settings menu imports no feature,** as features it doesn't own import it (the sticky header, the giveaway). Each area's `index.ts` exports its `<Area>Settings` panel (`GameSettings`, `GamesListSettings`), and `src/features/settings-tabs.tsx` lists the tabs (id, label, panel), composing a tab's panel when it shows several areas. The `game` area also hands over `settingsAppliedOnArrival` for the reload notice. A new area adds its panel there; anything else the menu needs from a feature is passed in the same way.
+**The settings menu imports no feature,** as features it doesn't own import it (the sticky header, the giveaway). Each area's `index.ts` exports its `<Area>Settings` panel (`GameSettings`, `GamesListSettings`), and `src/features/settings-tabs.tsx` lists the tabs (id, label, panel), composing a tab's panel when it shows several areas. For the reload notice, `settings-tabs.tsx` lists `settingsAppliedOnReload` (the settings that need a reload) and the `game` area hands over `settingsAppliedOnArrival` (the default filters). A new area adds its panel there; anything else the menu needs from a feature is passed in the same way.
 
 ## The shared folders, by subject (each one alias)
 

@@ -37,8 +37,14 @@ describe('staff/walkthrough/edit-walkthrough-page/auto-save-notification', () =>
     onTestFinished(autoSaveNotification());
   };
 
+  const signOut = (): void => {
+    document.cookie = 'GamerID=; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  };
+
   beforeEach(() => {
     setSettings({ 'staff.walkthrough.editWalkthroughPage.autoSaveNotification': true });
+    document.cookie = 'GamerID=12345';
+    onTestFinished(signOut);
   });
 
   test.each([
@@ -60,6 +66,32 @@ describe('staff/walkthrough/edit-walkthrough-page/auto-save-notification', () =>
     await expect(fetch(autoSaveUrl, { method: 'POST' })).rejects.toThrow('Failed to fetch');
 
     expect(toastMessage.value).toEqual({ text: 'Autosave failed.', type: 'danger' });
+  });
+
+  test('should say so when the site gets a page instead of the JSON it reads', async () => {
+    stubPageFetch(async () => recordedResponse({ ...autoSave, contentType: 'text/html', body: '<html></html>' }));
+
+    run();
+    await fetch(autoSaveUrl, { method: 'POST' });
+
+    expect(toastMessage.value).toEqual({ text: 'Autosave failed.', type: 'danger' });
+  });
+
+  // The site answers it as it does a signed-in one
+  test('should say the user is signed out, not that the autosave worked, until they sign in again', async () => {
+    respondWith(200);
+    run();
+
+    signOut();
+    await fetch(autoSaveUrl, { method: 'POST' });
+    expect(toastMessage.value).toEqual({
+      text: "You're signed out. Sign in again in another tab before you press Save.",
+      type: 'danger'
+    });
+
+    document.cookie = 'GamerID=12345';
+    await fetch(autoSaveUrl, { method: 'POST' });
+    expect(toastMessage.value).toEqual({ text: 'Autosave successful.', type: 'success' });
   });
 
   test('should ignore other requests', async () => {

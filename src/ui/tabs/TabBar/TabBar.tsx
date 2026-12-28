@@ -7,7 +7,7 @@ import { movedTo } from '../../arrow-keys';
 import styles from '../styles';
 import { TabLink } from '../TabLink';
 
-import { useDragScroll, useScrollToSelected } from './use-tab-bar-scroll';
+import { scrollToFocused, useDragScroll, useMoreTabs, useScrollToSelected } from './use-tab-bar-scroll';
 
 export interface Tab {
   id: string;
@@ -28,12 +28,14 @@ interface TabBarProps {
 }
 
 // A tab group's bar: a link per tab, scrolling (or dragged) sideways when they don't all fit, and keeping the selected
-// tab in view. The group keeps which is selected (useTabs) and shows the TabContent with the same id. The arrow keys
-// (and Home and End) select the next tab and move the focus to it, as a tab list does
+// tab in view. An edge with more tabs past it fades out. The group keeps which is selected (useTabs) and shows the
+// TabContent with the same id. The arrow keys (and Home and End) select the next tab and move the focus to it, as a tab
+// list does
 export const TabBar = ({ tabs, selected, onSelect, tabGroupId, class: classes, borderTop }: TabBarProps) => {
   const bar = useRef<HTMLUListElement>(null);
   useDragScroll(bar);
   useScrollToSelected(bar, selected);
+  const more = useMoreTabs(bar, tabs);
 
   // The tab Tab reaches: the selected one or, while a view with no tab of its own is shown (the settings menu's
   // changelog), the first, so the bar can still be reached
@@ -54,7 +56,15 @@ export const TabBar = ({ tabs, selected, onSelect, tabGroupId, class: classes, b
   };
 
   return (
-    <ul ref={bar} class={classNames(classes, styles.tabsLinkContainer)} role="tablist" onKeyDown={onKeyDown}>
+    <ul
+      ref={bar}
+      class={classNames(classes, styles.tabsLinkContainer)}
+      role="tablist"
+      data-more-before={more.before ? '' : undefined}
+      data-more-after={more.after ? '' : undefined}
+      onKeyDown={onKeyDown}
+      onFocusIn={scrollToFocused}
+    >
       {tabs.map(({ id, label }) => (
         <TabLink
           key={id}

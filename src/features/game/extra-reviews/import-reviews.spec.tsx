@@ -3,7 +3,7 @@ import { faComments } from '@fortawesome/free-solid-svg-icons/faComments';
 import { faStar } from '@fortawesome/free-solid-svg-icons/faStar';
 import { faThumbsDown } from '@fortawesome/free-solid-svg-icons/faThumbsDown';
 import { faThumbsUp } from '@fortawesome/free-solid-svg-icons/faThumbsUp';
-import { settings } from '@ta-x-storage';
+import * as storage from '@ta-x-storage';
 import {
   accessibilityViolations,
   click,
@@ -30,7 +30,7 @@ import {
   slowImportAfter,
   TabbedSectionStyles
 } from '../shared';
-import { guideLinkSelectors, slowImportText } from '../shared/guide-sites/guide-links.spec-helpers';
+import { guideLinkSelectors, importTabFor, slowImportText } from '../shared/guide-sites/guide-links.spec-helpers';
 import { movesFrom } from '../shared/guide-sites/keep-in-place.spec-helpers';
 
 import {
@@ -50,7 +50,7 @@ const iconNames = new Map(
 );
 
 describe('game/extra-reviews/import-reviews', () => {
-  const { extraReviews } = settings.game;
+  const { extraReviews } = storage.settings.game;
   const { xboxGuide, xboxReview } = gta6;
 
   const section = (): Element | null => document.querySelector(`.${styles.extraReviews}`);
@@ -92,6 +92,20 @@ describe('game/extra-reviews/import-reviews', () => {
     );
   };
   const page = (): string => withoutUniqueIds(document.body.innerHTML);
+
+  test('should have the page load again on Back once another page has changed a guide link', async () => {
+    const reloadOnReturn = vi.spyOn(storage, 'reloadOnReturn');
+
+    await openReviewsWith(importReviews);
+
+    expect(reloadOnReturn).toHaveBeenCalledExactlyOnceWith([
+      'gameAchievementsXboxAchievementsGuideUrl',
+      'gameAchievementsPlaystationTrophiesGuideUrl',
+      'gameAchievementsGamertagNationGuideUrl',
+      'gameAchievementsPsnProfilesGuideUrl',
+      'gameAchievementsRelatedGuideUrl'
+    ]);
+  });
 
   // A game's Reviews tab on TrueAchievements, with the given sites on
   const openReviews = (fixture?: string, game?: string, on?: Record<string, boolean>): Promise<void> =>
@@ -424,7 +438,9 @@ describe('game/extra-reviews/import-reviews', () => {
 
     expect(getGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Grand-Theft-Auto-VI')).toEqual([xboxGuide]);
     // The tab opens once the review is found not to have been read already (an IndexedDB look-up)
-    await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(xboxReview, expect.anything()));
+    await vi.waitFor(() =>
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(xboxReview), expect.anything())
+    );
     expect(rowStatus()).toEqual(['Importing…']);
 
     // The review page, open in the background tab, hands its review over
@@ -462,7 +478,9 @@ describe('game/extra-reviews/import-reviews', () => {
 
       expect(linkedPages()).toEqual([gearsOfWar]);
       expect(copied()).toHaveLength(0);
-      await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(gearsOfWar, expect.anything()));
+      await vi.waitFor(() =>
+        expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(gearsOfWar), expect.anything())
+      );
       // The old page's review is forgotten, as no game links it now; Gamertag Nation's stays, still linked
       await vi.waitFor(async () => expect(await importedReviews.keys()).toEqual([gta6.gtnReviews]));
     });
@@ -474,7 +492,9 @@ describe('game/extra-reviews/import-reviews', () => {
 
       submitAsk(xboxTab(), xboxReview);
 
-      await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(xboxReview, expect.anything()));
+      await vi.waitFor(() =>
+        expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(xboxReview), expect.anything())
+      );
       expect(rowStatus()).toEqual(['Importing…']);
     });
 
@@ -562,7 +582,7 @@ describe('game/extra-reviews/import-reviews', () => {
       await vi.waitFor(() => expect(rowStatus()).toEqual(['Review, 100%', 'Import']));
 
       expect(GM_openInTab).toHaveBeenCalledOnce();
-      expect(GM_openInTab).not.toHaveBeenCalledWith(adventureTime, expect.anything());
+      expect(GM_openInTab).not.toHaveBeenCalledWith(importTabFor(adventureTime), expect.anything());
     });
 
     test("should end the import when the review can't be read back, offering Import again", async () => {
@@ -607,7 +627,9 @@ describe('game/extra-reviews/import-reviews', () => {
       click(find(guideLinkSelectors.importLink, find(`.${styles.extraReviews} ${guideLinkSelectors.row}`)));
 
       // Opened once it's the site's turn to import, straight away with none running
-      await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(xboxReview, expect.anything()));
+      await vi.waitFor(() =>
+        expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(xboxReview), expect.anything())
+      );
       expect(rowStatus()).toEqual(['Importing…']);
     });
 
@@ -630,7 +652,9 @@ describe('game/extra-reviews/import-reviews', () => {
 
       click(find(guideLinkSelectors.importLink, find(`.${styles.extraReviews} ${guideLinkSelectors.row}`)));
 
-      await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(xboxReview, expect.anything()));
+      await vi.waitFor(() =>
+        expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(xboxReview), expect.anything())
+      );
     });
   });
 

@@ -5,6 +5,7 @@ import { importGuides, getReseroGuides, handOverImportedGuides, importedGuides }
 import { guideSitePanel, stubSharedTitles } from '../extra-guides/guide-site-panel.spec-helpers';
 import ImportGuidesStyles from '../extra-guides/styles';
 import { getGuideLinks } from '../shared';
+import { importTabFor } from '../shared/guide-sites/guide-links.spec-helpers';
 
 // The game's achievements list has the same tabs, but no solutions to add a guide to
 describe('game/achievements import guides: XboxAchievements', () => {
@@ -42,7 +43,11 @@ describe('game/achievements import guides: XboxAchievements', () => {
 
     submit(guideUrl);
     await vi.waitFor(() =>
-      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(guideUrl, { active: false, insert: true, setParent: true })
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(guideUrl), {
+        active: false,
+        insert: true,
+        setParent: true
+      })
     );
 
     // Our script on G-Force's guide page reads it

@@ -1,7 +1,7 @@
 import { whenParsed } from '@ta-x-page';
 import { onHost } from '@ta-x-site';
 
-import { guidePageFor } from '../shared';
+import { guidePageFor, readPageUrl } from '../shared';
 
 import { guideSiteList } from './guide-site-list';
 import { handOverImportedGuides } from './imported-guides';
@@ -31,8 +31,6 @@ export const readGuidePage = async (): Promise<void> => {
 
   // Handed over even when the game has no guides, so an import waiting for them finishes (with none). Under the page's
   // address as a link to it is saved (a PSNProfiles guide by its id alone), as the import opened it, wherever it landed
-  handOverImportedGuides(
-    guidePageFor(site.id, window.location.href) ?? window.location.href,
-    site.getGuides(document, window.location.href)
-  );
+  const url = readPageUrl();
+  handOverImportedGuides(guidePageFor(site.id, url) ?? url, site.getGuides(document, url));
 };

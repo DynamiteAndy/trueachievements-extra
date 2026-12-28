@@ -56,6 +56,7 @@ import staffWalkthrough from './staff/walkthrough';
 import editWalkthrough from './staff/walkthrough/edit-walkthrough-page';
 import { autoSaveNotification } from './staff/walkthrough/edit-walkthrough-page/auto-save-notification';
 import { improveImageSelector } from './staff/walkthrough/edit-walkthrough-page/improved-image-selector';
+import { restartAutosave } from './staff/walkthrough/edit-walkthrough-page/restart-autosave';
 import { themeEditorEarly, tinymce } from './staff/walkthrough/edit-walkthrough-page/tinymce';
 import manageWalkthrough from './staff/walkthrough/manage-walkthrough';
 import styles from './staff/walkthrough/styles';
@@ -278,6 +279,7 @@ const pages: Page[] = [
         'staff:walkthrough:edit-walkthrough-page:theme-editor-early': themeEditorEarly,
         'staff:walkthrough:edit-walkthrough-page:improve-image-selector': improveImageSelector,
         'staff:walkthrough:edit-walkthrough-page:auto-save-notification': autoSaveNotification,
+        'staff:walkthrough:edit-walkthrough-page:restart-autosave': restartAutosave,
         'staff:walkthrough:edit-walkthrough-page:tinymce': tinymce
       }
     }

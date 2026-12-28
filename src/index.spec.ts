@@ -5,6 +5,7 @@
 const tasks = vi.hoisted(() => ({
   readGuidePage: vi.fn(),
   readReviewPage: vi.fn(),
+  giveUpImportTab: vi.fn(),
   isGuideSite: vi.fn(),
   isOtherSisterSite: vi.fn(),
   readRelatedPage: vi.fn(),
@@ -13,6 +14,7 @@ const tasks = vi.hoisted(() => ({
   claimPage: vi.fn(),
   isDevScript: vi.fn(),
   warnDevStoodDown: vi.fn(),
+  followChangesOnReturn: vi.fn(),
   toast: vi.fn(),
   stylesheet: vi.fn(),
   settingsMenu: vi.fn(),
@@ -37,6 +39,8 @@ vi.mock('./claim-page', () => ({
 
 vi.mock('@ta-x-fetch', () => ({ isTabFetch: tasks.isTabFetch, handTabFetchBack: tasks.handTabFetchBack }));
 
+vi.mock('@ta-x-storage', () => ({ followChangesOnReturn: tasks.followChangesOnReturn }));
+
 vi.mock('@ta-x-ui', () => ({ toast: tasks.toast, stylesheet: tasks.stylesheet }));
 
 vi.mock('@ta-x-features', () => ({
@@ -52,11 +56,13 @@ vi.mock('@ta-x-features', () => ({
   readReviewPage: tasks.readReviewPage,
   isGuideSite: tasks.isGuideSite,
   isOtherSisterSite: tasks.isOtherSisterSite,
-  readRelatedPage: tasks.readRelatedPage
+  readRelatedPage: tasks.readRelatedPage,
+  giveUpImportTab: tasks.giveUpImportTab
 }));
 
 const trueAchievementsTasks = [
   'maintenance',
+  'followChangesOnReturn',
   'toast',
   'stylesheet',
   'settingsMenu',
@@ -112,6 +118,7 @@ describe('index', () => {
     await start(true);
 
     await vi.waitFor(() => expect(tasks.readGuidePage).toHaveBeenCalledExactlyOnceWith());
+    expect(tasks.giveUpImportTab).toHaveBeenCalledExactlyOnceWith();
     expect(tasks.readReviewPage).toHaveBeenCalledExactlyOnceWith();
     trueAchievementsTasks.forEach((name) => expect(tasks[name], name).not.toHaveBeenCalled());
     expect(tasks.forgetLastGamer).not.toHaveBeenCalled();
@@ -121,6 +128,7 @@ describe('index', () => {
     await start(false, true);
 
     await vi.waitFor(() => expect(tasks.readRelatedPage).toHaveBeenCalledExactlyOnceWith());
+    expect(tasks.giveUpImportTab).toHaveBeenCalledExactlyOnceWith();
     expect(tasks.readGuidePage).not.toHaveBeenCalled();
     expect(tasks.readReviewPage).not.toHaveBeenCalled();
     trueAchievementsTasks.forEach((name) => expect(tasks[name], name).not.toHaveBeenCalled());

@@ -1,5 +1,5 @@
 import { AchievementsRegex } from '@ta-x-site';
-import { isAppliedLive, settings } from '@ta-x-storage';
+import * as storage from '@ta-x-storage';
 import {
   changeSettingLive,
   click,
@@ -27,6 +27,7 @@ describe('game/extra-guides live', () => {
     stubSharedTitles();
   });
 
+  const { isAppliedLive, settings } = storage;
   const { extraGuides } = settings.game;
   const xboxGuideUrl = 'https://www.xboxachievements.com/game/g-force/guide/';
 
@@ -70,6 +71,21 @@ describe('game/extra-guides live', () => {
     expect(tabs()).toEqual([['Xbox Achievements', 'true']]);
     expect(rows()).toHaveLength(1);
     expect(solutions()).toHaveLength(1);
+  });
+
+  test('should have the page load again on Back once another page has changed a guide link or a pick', async () => {
+    const reloadOnReturn = vi.spyOn(storage, 'reloadOnReturn');
+
+    await openAchievement();
+
+    expect(reloadOnReturn).toHaveBeenCalledExactlyOnceWith([
+      'gameAchievementsXboxAchievementsGuideUrl',
+      'gameAchievementsPlaystationTrophiesGuideUrl',
+      'gameAchievementsGamertagNationGuideUrl',
+      'gameAchievementsPsnProfilesGuideUrl',
+      'gameAchievementsRelatedGuideUrl',
+      'extraGuidesPickedGuides'
+    ]);
   });
 
   test("should still show the section, offering Import, when the imported guides can't be read", async () => {

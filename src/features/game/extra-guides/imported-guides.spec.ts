@@ -2,6 +2,7 @@ import { logger } from '@ta-x-lib';
 import { openTab, required, tick } from '@ta-x-test';
 
 import { setGuideLinks } from '../shared';
+import { importTabFor } from '../shared/guide-sites/guide-links.spec-helpers';
 
 import {
   forgetImportedGuides,
@@ -94,7 +95,11 @@ describe('game/extra-guides/imported-guides', () => {
 
     const importing = importGuidesFrom(guideUrl).then(() => (imported = true));
 
-    expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(guideUrl, { active: false, insert: true, setParent: true });
+    expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(guideUrl), {
+      active: false,
+      insert: true,
+      setParent: true
+    });
     await tick();
     expect(imported).toBe(false);
     expect(tab.close).not.toHaveBeenCalled();

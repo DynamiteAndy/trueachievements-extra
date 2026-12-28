@@ -1,7 +1,9 @@
 import { httpIntercept } from '@ta-x-fetch';
-import { AjaxRegex } from '@ta-x-site';
+import { AjaxRegex, signedInGamerId } from '@ta-x-site';
 import { settings, whileSetting } from '@ta-x-storage';
 import { showToast } from '@ta-x-ui';
+
+import { autosaveWorked } from './autosave-worked';
 
 const { editWalkthroughPage } = settings.staff.walkthrough;
 
@@ -12,14 +14,21 @@ export const autoSaveNotification = (): (() => void) =>
     [editWalkthroughPage.autoSaveNotification],
     () => editWalkthroughPage.autoSaveNotification.value,
     () =>
-      httpIntercept.onResponse(({ req, res }) => {
+      httpIntercept.onResponse(async ({ req, res }) => {
         if (!AjaxRegex.Test.autosave(req.url)) {
           return;
         }
 
+        // The site answers an autosave sent signed out (in another tab, say) as it does one it saved
+        if (!signedInGamerId()) {
+          showToast({ text: "You're signed out. Sign in again in another tab before you press Save.", type: 'danger' });
+          return;
+        }
+
+        const worked = await autosaveWorked(res);
         showToast({
-          text: res.status === 200 ? 'Autosave successful.' : 'Autosave failed.',
-          type: res.status === 200 ? 'success' : 'danger'
+          text: worked ? 'Autosave successful.' : 'Autosave failed.',
+          type: worked ? 'success' : 'danger'
         });
       })
   );

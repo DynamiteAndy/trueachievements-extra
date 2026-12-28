@@ -5,12 +5,30 @@
 [![Github Actions](https://github.com/DynamiteAndy/trueachievements-extra/actions/workflows/ci.yml/badge.svg)](https://github.com/DynamiteAndy/trueachievements-extra/actions/workflows/ci.yml)
 [![AI Assisted](https://www.aihonestybadge.com/badges/ai-assisted-small.svg)](https://www.aihonestybadge.com)
 
-This is an unofficial addon for TrueAchievements, this addon requires [Tampermonkey](https://www.tampermonkey.net/). 
+This is an unofficial addon for TrueAchievements. It runs in your browser through the [Tampermonkey](https://www.tampermonkey.net/) extension.
 
 ## Installation
-Requires: [Tampermonkey](http://tampermonkey.net/)
 
-Open [trueachievements-extras.min.user.js](https://github.com/DynamiteAndy/trueachievements-extra/releases/latest/download/trueachievements-extras.min.user.js) (minified) or [trueachievements-extras.user.js](https://github.com/DynamiteAndy/trueachievements-extra/releases/latest/download/trueachievements-extras.user.js) (readable) and Tampermonkey will prompt you to install it. Every version, with what changed in it, is on the [Releases page](https://github.com/DynamiteAndy/trueachievements-extra/releases).
+### On your computer
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/) for your browser.
+2. In Chrome, Edge, Brave, Opera and similar browsers, open Tampermonkey's details on the extensions page and turn on **Allow User Scripts**. If you don't see it, turn on **Developer mode** on the extensions page instead. Firefox doesn't need this step.
+3. Open [trueachievements-extras.min.user.js](https://github.com/DynamiteAndy/trueachievements-extra/releases/latest/download/trueachievements-extras.min.user.js) and click **Install**.
+4. Open TrueAchievements and click the wrench at the top of the page to choose your settings.
+
+### On your Android phone or tablet
+
+Use Firefox, as Chrome on Android doesn't support Tampermonkey.
+
+1. Install [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox), then open it and add [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/).
+2. In Firefox, open [trueachievements-extras.min.user.js](https://github.com/DynamiteAndy/trueachievements-extra/releases/latest/download/trueachievements-extras.min.user.js) and tap **Install**.
+3. Open TrueAchievements and tap the wrench at the top of the page to choose your settings.
+
+### Updates and other versions
+
+Tampermonkey updates the addon for you. The [Releases page](https://github.com/DynamiteAndy/trueachievements-extra/releases) lists every version and what changed in it.
+
+If you'd like to read the code, install [trueachievements-extras.user.js](https://github.com/DynamiteAndy/trueachievements-extra/releases/latest/download/trueachievements-extras.user.js) instead. It's the same addon, just not minified.
 
 # Developer Guide
 Requires: [Node](https://nodejs.org/en/) at the version in `.nvmrc`, [pnpm](https://pnpm.io/) at the version in `package.json`'s `packageManager`, [Tampermonkey](http://tampermonkey.net/) and a code editor such as [Visual Studio Code](https://code.visualstudio.com/) or any alternative.

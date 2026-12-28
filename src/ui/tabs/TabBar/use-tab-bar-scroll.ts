@@ -1,12 +1,15 @@
 import { addClasses, resizeObserver } from '@ta-x-page';
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 
-import type { RefObject } from 'preact';
+import type { FocusEventHandler, RefObject } from 'preact';
 
 import styles from '../styles';
 
 // A mouse this long without a move had stopped before it was let go, so the bar stays where it was put
 const stoppedMs = 50;
+
+// The width of the fade at an edge with more tabs past it, as in the tabs CSS
+const fadeWidth = 30;
 
 // Lets a tab bar wider than its container be dragged sideways with the mouse, carrying on with a little momentum when
 // let go (the tabs CSS hides the bar's scrollbar)
@@ -94,8 +97,8 @@ export const useDragScroll = (ref: RefObject<HTMLElement | null>): void => {
   }, [ref]);
 };
 
-// Where the bar should scroll to so the link is fully in view, by the least distance: null if it already is, or if the
-// bar has no width (hidden, e.g. inside the closed settings menu)
+// Where the bar should scroll to so the link is fully in view and clear of the fades (an end tab has none past it), by
+// the least distance: null if it already is, or if the bar has no width (hidden, e.g. inside the closed settings menu)
 export const scrollTargetFor = (bar: HTMLElement, link: HTMLElement): number | null => {
   if (bar.clientWidth === 0) {
     return null;
@@ -103,8 +106,9 @@ export const scrollTargetFor = (bar: HTMLElement, link: HTMLElement): number | n
 
   const barBox = bar.getBoundingClientRect();
   const linkBox = link.getBoundingClientRect();
-  const start = linkBox.left - barBox.left + bar.scrollLeft;
-  const end = start + linkBox.width;
+  const left = linkBox.left - barBox.left + bar.scrollLeft;
+  const start = Math.max(left - fadeWidth, 0);
+  const end = Math.min(left + linkBox.width + fadeWidth, bar.scrollWidth);
 
   if (start < bar.scrollLeft) {
     return start;
@@ -117,12 +121,34 @@ export const scrollTargetFor = (bar: HTMLElement, link: HTMLElement): number | n
   return null;
 };
 
-const scrollToSelected = (bar: HTMLElement, behavior: ScrollBehavior): void => {
-  const link = bar.querySelector<HTMLElement>('[aria-selected="true"]');
-  const left = link && scrollTargetFor(bar, link);
+const scrollToLink = (bar: HTMLElement, link: HTMLElement, behavior: ScrollBehavior): void => {
+  const left = scrollTargetFor(bar, link);
 
   if (left !== null) {
     bar.scrollTo({ left, behavior });
+  }
+};
+
+const scrollToSelected = (bar: HTMLElement, behavior: ScrollBehavior): void => {
+  const link = bar.querySelector<HTMLElement>('[aria-selected="true"]');
+
+  if (link) {
+    scrollToLink(bar, link, behavior);
+  }
+};
+
+const isTab = (target: EventTarget | null): target is HTMLElement =>
+  target instanceof HTMLElement && target.getAttribute('role') === 'tab';
+
+// Brings the tab the keyboard reaches clear of the fades, which the browser's own scroll leaves it under. Not for focus
+// coming from another tab: the arrow keys select the tab they reach, so useScrollToSelected scrolls to it
+export const scrollToFocused: FocusEventHandler<HTMLElement> = ({ currentTarget, target, relatedTarget }) => {
+  if (
+    isTab(target) &&
+    target.matches(':focus-visible') &&
+    !(isTab(relatedTarget) && currentTarget.contains(relatedTarget))
+  ) {
+    scrollToLink(currentTarget, target, 'auto');
   }
 };
 
@@ -147,4 +173,42 @@ export const useScrollToSelected = (ref: RefObject<HTMLElement | null>, selected
     // The shared observer; its stop function is the effect's cleanup
     return resizeObserver.observe(bar, () => scrollToSelected(bar, 'auto'));
   }, [ref]);
+};
+
+interface MoreTabs {
+  before: boolean;
+  after: boolean;
+}
+
+// Whether tabs lie past each edge of the bar, kept as it scrolls and as it or its tabs change size (a tab's label can
+// fill in later)
+export const useMoreTabs = (ref: RefObject<HTMLElement | null>, tabs: { id: string }[]): MoreTabs => {
+  const [before, setBefore] = useState(false);
+  const [after, setAfter] = useState(false);
+  const ids = tabs.map(({ id }) => id).join();
+
+  useEffect(() => {
+    const bar = ref.current;
+
+    if (!bar) {
+      return;
+    }
+
+    const update = () => {
+      // A bar scrolled to its end can stop a fraction of a pixel short
+      setBefore(bar.scrollLeft >= 1);
+      setAfter(bar.scrollWidth - bar.clientWidth - bar.scrollLeft >= 1);
+    };
+
+    update();
+    bar.addEventListener('scroll', update, { passive: true });
+    const stops = [bar, ...bar.children].map((element) => resizeObserver.observe(element, update));
+
+    return () => {
+      bar.removeEventListener('scroll', update);
+      stops.forEach((stop) => stop());
+    };
+  }, [ref, ids]);
+
+  return { before, after };
 };

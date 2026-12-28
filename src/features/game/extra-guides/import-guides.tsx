@@ -1,12 +1,14 @@
 import { fetchOk } from '@ta-x-fetch';
 import { timed } from '@ta-x-lib';
 import { mount, waitForElement, waitForSideColumnSlot, whenParsed } from '@ta-x-page';
+import { reloadOnReturn } from '@ta-x-storage';
 
-import type { GuideSiteId } from '../shared';
+import { guideLinkKeys, type GuideSiteId } from '../shared';
 
 import { gameLink, getAchievement, loadGuideSite, type LoadedGuideSite } from './guide-site-links';
 import { guideSites } from './guide-sites';
 import { ImportGuides } from './ImportGuides';
+import { pickedGuidesKey } from './picked-guides';
 import { readRelatedRows, refreshRelatedGuides, relatedSection, type RelatedRow } from './related-guides';
 import { loadSharedTitles, needsSharedTitles } from './shared-titles';
 
@@ -47,6 +49,8 @@ export const importGuides = async (): Promise<() => void> => {
   if (!(await waitForElement(gameLink))) {
     return noStop;
   }
+
+  reloadOnReturn([...guideLinkKeys, pickedGuidesKey]);
 
   // This achievement's page may be a version whose guides were imported from another version's page
   void whenParsed()

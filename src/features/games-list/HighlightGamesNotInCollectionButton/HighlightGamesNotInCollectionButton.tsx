@@ -30,15 +30,16 @@ const highlightGamesNotInCollection = (): (() => void) => {
   return () => callAll(undos);
 };
 
-// The games list's button that highlights the games not in the collection. The highlight lasts while the button is
+// The games list's button that highlights the games not in the collection. Each press highlights the list as it is
+// then: the site swaps in another page of it without loading the page again. The highlight lasts while the button is
 // there: once it's gone (the setting turned off), the rows get the site's striping back
 export const HighlightGamesNotInCollectionButton = () => {
-  const [highlighted, setHighlighted] = useState(false);
+  const [presses, setPresses] = useState(0);
 
-  useLayoutEffect(() => (highlighted ? highlightGamesNotInCollection() : undefined), [highlighted]);
+  useLayoutEffect(() => (presses > 0 ? highlightGamesNotInCollection() : undefined), [presses]);
 
   return (
-    <SearchAndFilterButton class={styles.highlightGamesButton} onClick={() => setHighlighted(true)}>
+    <SearchAndFilterButton class={styles.highlightGamesButton} onClick={() => setPresses((count) => count + 1)}>
       Highlight games not in collection
     </SearchAndFilterButton>
   );

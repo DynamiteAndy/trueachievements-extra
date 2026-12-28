@@ -233,7 +233,11 @@ Each image shows its name under it and, in its top right corner as the site's up
 
 ### Show Autosave Notifications
 
-Shows a notification each time the walkthrough autosaves, saying whether it worked.
+Shows a notification each time the walkthrough autosaves, saying whether it worked, or that you're signed out (in another tab, for example), so you can sign in again before you press Save.
+
+### Restart Autosaving After A Failure
+
+Keeps the walkthrough autosaving after one fails, when your connection drops for example: it tries again every 30 seconds until one works. Without it, the site stops autosaving at the first failure until you reload the page. Works with or without Show Autosave Notifications.
 
 ### Leave Table Colours Empty
 

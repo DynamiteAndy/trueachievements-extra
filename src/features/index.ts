@@ -6,7 +6,14 @@ export { default as news } from './news';
 export { default as game } from './game';
 export { default as gamesList } from './games-list';
 export { default as gamer } from './gamer';
-export { readGuidePage, readReviewPage, isGuideSite, isOtherSisterSite, readRelatedPage } from './game';
+export {
+  readGuidePage,
+  readReviewPage,
+  isGuideSite,
+  isOtherSisterSite,
+  readRelatedPage,
+  giveUpImportTab
+} from './game';
 // For the maintenance task (src/maintenance.ts): the hand-over it takes, the stored lists it carries over and sweeps,
 // and the check a visit makes of the staff pages' copy
 export {

@@ -39,6 +39,8 @@ body {
         padding: 0;
         height: 28px;
         width: 28px;
+        // Beside a long heading, a flex row would squash the circle
+        flex-shrink: 0;
         border-radius: 50%;
         display: inline-flex;
         align-items: center;

@@ -15,7 +15,7 @@ import {
 import { importGuides, getReseroGuides, handOverImportedGuides, importedGuides } from '../extra-guides';
 import { guideSitePanel, stubSharedTitles } from '../extra-guides/guide-site-panel.spec-helpers';
 import { getGuideLinks, setGuideLinks, slowImportAfter } from '../shared';
-import { guideLinkSelectors, slowImportText } from '../shared/guide-sites/guide-links.spec-helpers';
+import { guideLinkSelectors, importTabFor, slowImportText } from '../shared/guide-sites/guide-links.spec-helpers';
 
 describe('game/achievement import guides: XboxAchievements', () => {
   beforeEach(() => {
@@ -67,7 +67,11 @@ describe('game/achievement import guides: XboxAchievements', () => {
 
     // XboxAchievements answers background requests with a Cloudflare challenge, so it's read in a tab instead
     await vi.waitFor(() =>
-      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(guideUrl, { active: false, insert: true, setParent: true })
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(guideUrl), {
+        active: false,
+        insert: true,
+        setParent: true
+      })
     );
     expect(getGuideLinks(setting, 'GForce')).toEqual([guideUrl]);
     expect(find('span', rows()[0]).textContent).toBe('Importing…');
@@ -193,7 +197,11 @@ describe('game/achievement import guides: XboxAchievements', () => {
     await vi.waitFor(() => expect(solutions()).toHaveLength(0));
     await vi.waitFor(async () => expect(await importedGuides.get(guideUrl)).toBeNull());
     await vi.waitFor(() =>
-      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(otherGame, { active: false, insert: true, setParent: true })
+      expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(otherGame), {
+        active: false,
+        insert: true,
+        setParent: true
+      })
     );
   });
 
@@ -232,7 +240,11 @@ describe('game/achievement import guides: XboxAchievements', () => {
 
       submit('https://www.xboxachievements.com/game/g-force/guide');
       await vi.waitFor(() =>
-        expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(guideUrl, { active: false, insert: true, setParent: true })
+        expect(GM_openInTab).toHaveBeenCalledExactlyOnceWith(importTabFor(guideUrl), {
+          active: false,
+          insert: true,
+          setParent: true
+        })
       );
       expect(rowStatus()).toBe('Importing…');
       // The user closes the tab before it hands any guides over
