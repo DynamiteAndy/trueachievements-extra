@@ -226,6 +226,18 @@ describe('game/extra-guides/related-guides', () => {
       expect(await importedGuides.get(`${xbox360Url}/`)).toHaveLength(3);
       expect(JSON.parse(String(GM_getValue('gameAchievementsRelatedGuideUrl')))).toEqual([[game, [`${xbox360Url}/`]]]);
     });
+
+    // Clearing the site's data takes the stored guides, but not the links Tampermonkey keeps
+    test('should link a version once when it is imported again with its guides gone', async () => {
+      GM_setValue('gameAchievementsRelatedGuideUrl', JSON.stringify([[game, [`${xbox360Url}/`]]]));
+      stubPageFetch(() =>
+        Promise.resolve(new Response(readFixture('@ta-x-test-views/achievement-page/related-solutions.html')))
+      );
+
+      await importRelatedGuides(game, xbox360Url);
+
+      expect(JSON.parse(String(GM_getValue('gameAchievementsRelatedGuideUrl')))).toEqual([[game, [`${xbox360Url}/`]]]);
+    });
   });
 
   describe('removeRelatedGuides', () => {

@@ -409,6 +409,39 @@ describe('game/extra-guides/guide-counts', () => {
     });
   });
 
+  // Thor's Savior of Asgard, unplayed: with no guides on the site, its row has no count to put the warning after
+  test("should warn first in a row the site shows no count in, and after a count of its own once a site's guide is the achievement's", async () => {
+    const title = 'Savior of Asgard';
+    const xbox = 'https://www.xboxachievements.com/game/thor-the-video-game/guide/';
+    const psn = 'https://psnprofiles.com/guide/1003-thor-trophy-guide';
+    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Thor-God-of-Thunder', [xbox]);
+    handOverImportedGuides(xbox, [guide(title), guide(title, '<p>Another way.</p>')]);
+    setGuideLinks('gameAchievementsPsnProfilesGuideUrl', 'Thor-God-of-Thunder', [psn]);
+    handOverImportedGuides(psn, [guide(title)]);
+    await open('game-achievements/thor-not-played', {});
+    const info = find('.info', rowOf(title));
+    const before = info.innerHTML;
+    const firstTwo = (): string[] =>
+      [...info.children]
+        .slice(0, 2)
+        .map((part) => part.querySelector('a')?.getAttribute('aria-label') ?? part.outerHTML);
+    const [ownFirst] = firstTwo();
+    const warning = `XboxAchievements has 2 guides titled ${title}: choose this achievement's on its page`;
+
+    setSettings({ 'game.extraGuides.showXboxAchievementGuides': true });
+    await vi.waitFor(() => expect(firstTwo()).toEqual([warning, ownFirst]));
+
+    setSettings({ 'game.extraGuides.showPsnProfilesGuides': true });
+    await vi.waitFor(() => expect(linkText(title)).toBe('1 guide'));
+    expect(firstTwo()).toEqual([required(guideLink(title).parentElement).outerHTML, warning]);
+
+    setSettings({
+      'game.extraGuides.showXboxAchievementGuides': false,
+      'game.extraGuides.showPsnProfilesGuides': false
+    });
+    await vi.waitFor(() => expect(info.innerHTML).toBe(before));
+  });
+
   describe("on an achievement page whose site's guides share its title", () => {
     const g = 'https://www.xboxachievements.com/game/g-force/guide/';
     const tab = (): Element => find(guideSiteTabPanel('xbox-achievements'));
