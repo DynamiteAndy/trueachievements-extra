@@ -179,7 +179,7 @@ describe('game/extra-guides/read-guide-page', () => {
 
     test('should keep only plain formatting: no script links, embeds, forms or SVG, and of a style only its text formatting', async () => {
       const guide = await readSoldierAllyWith(
-        '<p style="position:fixed;inset:0;text-align:center;color:red" class="overlay">Tip <a href="javascript:alert(1)">run</a> <img src="javascript:alert(2)" alt="x"></p>' +
+        '<p style="position:fixed;inset:0;text-align:center;color:red" class="overlay" id="x" name="x" data-x="x">Tip <a href="javascript:alert(1)">run</a> <img src="data:image/png,x" srcset="x.png 2x" alt="x"></p>' +
           '<object data="https://example.com/x.swf"></object><embed src="https://example.com/x.swf">' +
           '<svg><a href="javascript:alert(3)"><text>svg</text></a></svg>' +
           '<form action="/account/delete"><button>Go</button></form>'

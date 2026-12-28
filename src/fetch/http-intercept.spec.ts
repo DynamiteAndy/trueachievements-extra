@@ -149,8 +149,9 @@ describe('HttpInterceptService', () => {
       { once: true }
     );
 
-    await Promise.all([fetch('https://example.com/first'), fetch('https://example.com/second')]);
+    await Promise.all(['first', 'second', 'third'].map((page) => fetch(`https://example.com/${page}`)));
 
+    // Nor for the third, which waited too, as the second was the one
     expect(seen).toEqual(['https://example.com/first', 'https://example.com/second']);
     expect(httpIntercept.intercepting).toBe(false);
   });

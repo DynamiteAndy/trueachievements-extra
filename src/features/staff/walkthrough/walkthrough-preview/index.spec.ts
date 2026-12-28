@@ -1,6 +1,6 @@
 import { memoizedFetches } from '@ta-x-fetch';
 import { fromNow } from '@ta-x-lib';
-import { arriveFrom, find, setHtml, setSettings } from '@ta-x-test';
+import { arriveFrom, find, setHtml, setSettings, stillParsing } from '@ta-x-test';
 
 import { hideAside } from './hide-aside';
 import { populateAsideContent } from './populate-aside-content';
@@ -132,6 +132,20 @@ describe('staff/walkthrough/walkthrough-preview', () => {
         expect(await cached()).toEqual([null, search ? null : '<html>cached</html>']);
       }
     );
+
+    test('should wait for the walkthrough list on a manage page still loading', async () => {
+      const url = 'https://www.trueachievements.com/staff/walkthrough/managewalkthrough.aspx';
+      setHtml('@ta-x-test-views/empty.html', { url });
+      const parsed = stillParsing();
+      postBack();
+
+      const running = run();
+      setHtml('@ta-x-test-views/staff-manage-walkthrough/eight-pages-before-move.html', { url });
+      parsed();
+      await running;
+
+      expect(await cached()).toEqual([null, '<html>cached</html>']);
+    });
 
     // Picking a walkthrough, sorting a list or filtering it shows the walkthrough; it changes nothing
     test.each([

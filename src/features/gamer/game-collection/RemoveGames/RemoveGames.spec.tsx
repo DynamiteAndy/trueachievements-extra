@@ -497,5 +497,9 @@ describe('gamer/game-collection/RemoveGames', () => {
 
     expect(sent.map((data) => data.GameID)).toEqual([cafeteria, pocketClothier]);
     expect(toast()).toEqual(result('Removed 2 of 2 games.', 'success'));
+
+    // The run over, the button works again
+    button.click();
+    expect(toast()).toEqual(warning('Please select some games to remove'));
   });
 });

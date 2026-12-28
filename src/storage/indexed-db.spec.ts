@@ -265,6 +265,16 @@ describe('IndexedDbService', () => {
     expect(await service.get('key')).toBe('before');
   });
 
+  test('get rejects, not hangs, when its read fails', async () => {
+    vi.spyOn(IDBObjectStore.prototype, 'get').mockImplementationOnce(function (this: IDBObjectStore, key) {
+      const request = this.get(key);
+      this.transaction.abort();
+      return request;
+    });
+
+    await expect(service.get('key')).rejects.toThrow(/abort/);
+  });
+
   describe('replace', () => {
     test("rewrites an entry's value and keeps its expiry", async () => {
       useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-24T12:00:00Z') });
