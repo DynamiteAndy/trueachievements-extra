@@ -21,6 +21,7 @@ import { collapsibleGroups } from './collapsible-groups';
 import { individualProgress } from './individual-progress';
 
 const { achievements } = settings.game;
+const gearsOfWar4 = { trueAchievement: '1,283/1,590', gamerscore: '930/1,000', achievements: '38/39' };
 
 describe('game/achievements/individual-progress', () => {
   beforeEach(() => {
@@ -72,11 +73,8 @@ describe('game/achievements/individual-progress', () => {
 
     expect(fetchSpy.mock.calls).toEqual([[url]]);
     expect(keepSpy).not.toHaveBeenCalled();
-    expect(progressOf(progressHeaders().baseGame)).toEqual({
-      trueAchievement: '1,283/1,590',
-      gamerscore: '930/1,000',
-      achievements: '38/39'
-    });
+    const { baseGame, dlc } = progressHeaders();
+    expect([progressOf(baseGame), progressOf(dlc)]).toEqual([gearsOfWar4, null]);
   });
 
   // All lists every achievement, and Won every one won under its group's header, which is all the progress needs
@@ -95,61 +93,37 @@ describe('game/achievements/individual-progress', () => {
 
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(keepSpy).not.toHaveBeenCalled();
-    expect(progressOf(progressHeaders().baseGame)).toEqual({
-      trueAchievement: '1,283/1,590',
-      gamerscore: '930/1,000',
-      achievements: '38/39'
-    });
+    const { baseGame, dlc } = progressHeaders();
+    expect([progressOf(baseGame), progressOf(dlc)]).toEqual([
+      gearsOfWar4,
+      { trueAchievement: '376/376', gamerscore: '195/195', achievements: '7/7' }
+    ]);
   });
 
-  test.each([
-    {
-      view: '@ta-x-test-views/game-achievements/age-of-empires-2.html',
-      baseGame: { trueAchievement: '0/6,540', gamerscore: '0/1,000', achievements: '0/100' },
-      // The one DLC group the capture keeps an achievement of
-      dlcGroup: 'Return of Rome',
-      dlc: { trueAchievement: '0/1,446', gamerscore: '0/300', achievements: '0/36' }
-    },
-    {
-      view: '@ta-x-test-views/game-achievements/won-with-dlc.html',
-      baseGame: { trueAchievement: '1,283/1,590', gamerscore: '930/1,000', achievements: '38/39' },
-      dlc: { trueAchievement: '376/376', gamerscore: '195/195', achievements: '7/7' }
-    },
-    {
-      view: '@ta-x-test-views/game-achievements/won-with-dlc-won-status.html',
-      memoizedView: '@ta-x-test-views/game-achievements/won-with-dlc.html',
-      baseGame: { trueAchievement: '1,283/1,590', gamerscore: '930/1,000', achievements: '38/39' },
-      dlc: { trueAchievement: '376/376', gamerscore: '195/195', achievements: '7/7' }
-    },
-    {
-      view: '@ta-x-test-views/game-achievements/won-with-dlc-not-won-status.html',
-      memoizedView: '@ta-x-test-views/game-achievements/won-with-dlc.html',
-      baseGame: { trueAchievement: '1,283/1,590', gamerscore: '930/1,000', achievements: '38/39' },
-      dlc: null
-    }
-  ])(
-    "should show each header's TrueAchievement score, gamerscore and achievements if enabled",
-    async ({ view, memoizedView, baseGame, dlcGroup, dlc }) => {
-      setHtml(view);
+  test("should show each header's TrueAchievement score, gamerscore and achievements if enabled", async () => {
+    // Shows achievements not won, so it fetches the full list
+    const view = '@ta-x-test-views/game-achievements/age-of-empires-2.html';
+    setHtml(view);
+    setSettings({ 'game.achievements.individualProgress': true });
+    vi.spyOn(taxFetch, 'fetchOk').mockResolvedValueOnce(new Response(readFixture(view)));
 
-      setSettings({ 'game.achievements.individualProgress': true });
-      const fetchSpy = vi.spyOn(taxFetch, 'fetchOk');
-      fetchSpy.mockResolvedValueOnce(new Response(readFixture(memoizedView || view)));
+    await start(individualProgress);
 
-      await start(individualProgress);
-
-      const headers = progressHeaders();
-      expect(progressOf(headers.baseGame)).toEqual(baseGame);
-      const dlcHeader = dlcGroup
-        ? required(
-            [...document.querySelectorAll<HTMLElement>(dlcGroupHeader)].find(
-              (header) => find('h2', header).textContent.trim() === dlcGroup
-            )
-          )
-        : headers.dlc;
-      expect(progressOf(dlcHeader)).toEqual(dlc);
-    }
-  );
+    expect(progressOf(progressHeaders().baseGame)).toEqual({
+      trueAchievement: '0/6,540',
+      gamerscore: '0/1,000',
+      achievements: '0/100'
+    });
+    // The one DLC group the capture keeps an achievement of
+    const dlcHeader = [...document.querySelectorAll<HTMLElement>(dlcGroupHeader)].find(
+      (header) => find('h2', header).textContent.trim() === 'Return of Rome'
+    );
+    expect(progressOf(required(dlcHeader))).toEqual({
+      trueAchievement: '0/1,446',
+      gamerscore: '0/300',
+      achievements: '0/36'
+    });
+  });
 
   // It starts with the other list features once the page is parsed, so it waits for a task of its own
   test('should leave the list alone until it has a task of its own', async () => {

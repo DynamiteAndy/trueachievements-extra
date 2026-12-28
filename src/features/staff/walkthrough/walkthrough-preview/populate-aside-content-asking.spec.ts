@@ -49,24 +49,16 @@ describe('staff/walkthrough/walkthrough-preview/populate-aside-content asking fo
     expect([...find('aside').children]).toEqual([askSection()]);
   });
 
+  // Typed with spaces around it, which aren't remembered
   test('should load the walkthrough from the id typed in and remember its pages', async () => {
-    await openUnknownPagePreview();
-
-    typeWalkthroughId('4138');
-    await vi.waitFor(() => expect(achievementsSection()).not.toBeNull());
-
-    expect([...find('aside').children]).toEqual([pagesSection(), thanksSection(), achievementsSection()]);
-    // All of its pages, the two the earlier preview hadn't seen too
-    expect(await walkthroughsOf([...pageIds, '26672', '26673'])).toEqual(Array(13).fill('4138'));
-  });
-
-  test('should load the walkthrough from an id typed in with spaces around it, remembering it without them', async () => {
     await openUnknownPagePreview();
 
     typeWalkthroughId(' 4138 ');
     await vi.waitFor(() => expect(achievementsSection()).not.toBeNull());
 
-    expect(await walkthroughsOf(pageIds)).toEqual(Array(pageIds.length).fill('4138'));
+    expect([...find('aside').children]).toEqual([pagesSection(), thanksSection(), achievementsSection()]);
+    // All of its pages, the two the earlier preview hadn't seen too
+    expect(await walkthroughsOf([...pageIds, '26672', '26673'])).toEqual(Array(13).fill('4138'));
   });
 
   test.each(['abc', '41 38', '4138.5', '-4138'])(

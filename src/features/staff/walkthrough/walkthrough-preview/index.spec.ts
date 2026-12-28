@@ -163,35 +163,20 @@ describe('staff/walkthrough/walkthrough-preview', () => {
       expect(await cached()).toEqual(['<html>cached</html>', '<html>cached</html>']);
     });
 
-    // The table links and a published walkthrough's page list read its preview: a game, editor or page changed here
-    // shows in them too
-    test("should drop that walkthrough's cached preview too", async () => {
-      const preview = 'https://www.trueachievements.com/staff/walkthrough/walkthroughpreview.aspx?walkthroughid=4543';
-      await memoizedFetches.set(preview, '<html>cached</html>', fromNow({ value: 1, period: 'hours' }));
-      setHtml('@ta-x-test-views/staff-manage-walkthrough/eight-pages-before-move.html', {
-        url: 'https://www.trueachievements.com/staff/walkthrough/managewalkthrough.aspx?walkthroughid=4543'
-      });
+    // Its preview, which the table links and a published walkthrough's page list read, shows a game, editor or page
+    // changed here too; a published walkthrough's thanks and achievements come from its public page, cached under the
+    // manage page's address with the "View public page" hash
+    test.each([
+      ['preview', 'https://www.trueachievements.com/staff/walkthrough/walkthroughpreview.aspx?walkthroughid=4543'],
+      ['public page', `${managePage('4543')}#view-public-page`]
+    ])("should drop that walkthrough's cached %s too", async (_, copy) => {
+      await memoizedFetches.set(copy, '<html>cached</html>', fromNow({ value: 1, period: 'hours' }));
+      setHtml('@ta-x-test-views/staff-manage-walkthrough/eight-pages-before-move.html', { url: managePage('4543') });
       postBack();
 
       await run();
 
-      expect(await memoizedFetches.get(preview)).toBeNull();
-    });
-
-    // A published walkthrough's thanks and achievements come from its public page, cached under the manage page's
-    // address with the "View public page" hash
-    test("should drop that walkthrough's cached public page too", async () => {
-      const publicPage =
-        'https://www.trueachievements.com/staff/walkthrough/managewalkthrough.aspx?walkthroughid=4543#view-public-page';
-      await memoizedFetches.set(publicPage, '<html>cached</html>', fromNow({ value: 1, period: 'hours' }));
-      setHtml('@ta-x-test-views/staff-manage-walkthrough/eight-pages-before-move.html', {
-        url: 'https://www.trueachievements.com/staff/walkthrough/managewalkthrough.aspx?walkthroughid=4543'
-      });
-      postBack();
-
-      await run();
-
-      expect(await memoizedFetches.get(publicPage)).toBeNull();
+      expect(await memoizedFetches.get(copy)).toBeNull();
     });
 
     test.each(['', '?walkthroughid=abc'])(

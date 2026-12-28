@@ -146,13 +146,7 @@ describe('staff/walkthrough/walkthrough-preview/populate-aside-content a publish
     ]);
   });
 
-  test("should find its public page as the manage page's View public page button does, posting the form back unchanged", async () => {
-    const post = await openPublishedPagePreview();
-
-    expect(posted(post)).toEqual([viewPublicPage]);
-  });
-
-  test('should keep its public page, so its next preview reads it without posting again', async () => {
+  test("should find its public page as the manage page's View public page button does, and keep it, so its next preview doesn't post again", async () => {
     const post = await openPublishedPagePreview();
 
     await openPublishedPagePreview();
