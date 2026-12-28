@@ -1,5 +1,5 @@
 import { allConcurrently, timed } from '@ta-x-lib';
-import { isFreshArrival, waitForElement } from '@ta-x-page';
+import { waitForElement } from '@ta-x-page';
 
 import {
   forgetWalkthroughPreview,
@@ -16,7 +16,8 @@ import {
   sameName,
   selectedWalkthroughId,
   sharedNames,
-  walkthroughMarkup
+  walkthroughMarkup,
+  walkthroughMayHaveChanged
 } from '../shared';
 
 // The site's platforms by their usual short names, to fit the Achievements panel; Windows is short already
@@ -78,9 +79,9 @@ export const selectedWalkthroughPreview = async (): Promise<Document | null> => 
     return null;
   }
 
-  // A post back (a game or editor added or removed, another walkthrough picked) can leave the copy out of date: it's
+  // A post back that changed the walkthrough (a game or editor added or removed) leaves the copy out of date: it's
   // dropped before reading, as the drop on this page's visit (the walkthrough preview's) waits for the page to be parsed
-  if (!isFreshArrival()) {
+  if (walkthroughMayHaveChanged()) {
     await forgetWalkthroughPreview(walkthroughId);
   }
 

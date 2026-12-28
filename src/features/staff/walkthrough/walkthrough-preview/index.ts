@@ -1,13 +1,12 @@
-import { isFreshArrival, whenParsed } from '@ta-x-page';
+import { whenParsed } from '@ta-x-page';
 import { pageParam, StaffRegex } from '@ta-x-site';
 import { settings } from '@ta-x-storage';
 
-import { selectedWalkthroughId } from '../shared';
+import { recordPostbackCommands, selectedWalkthroughId, walkthroughMayHaveChanged } from '../shared';
 
 import { forgetWalkthroughCopies } from './aside-content';
 import { hideAside } from './hide-aside';
 import { populateAsideContent } from './populate-aside-content';
-import { changesWalkthrough, recordPostbackCommands, takePostbackCommand } from './postback-command';
 
 // For the maintenance task (src/maintenance.ts), which sweeps the list
 export { previewPageWalkthroughs } from './preview-page-walkthroughs';
@@ -38,10 +37,11 @@ export default async (): Promise<(() => void) | undefined> => {
   // cached copies of its manage page, preview and public page dropped, so what reads them next shows the change. A
   // plain visit, or a post back that only looks (a sort, a filter, picking a walkthrough), keeps them
   if (StaffRegex.Walkthroughs.Test.manageWalkthroughUrl() || StaffRegex.Walkthroughs.Test.walkthroughPageUrl()) {
-    const postback = takePostbackCommand();
+    // Asked before recording starts, so a click on this page isn't taken for what brought it here
+    const mayHaveChanged = walkthroughMayHaveChanged();
     const stopRecording = recordPostbackCommands();
 
-    if (!isFreshArrival() && changesWalkthrough(postback)) {
+    if (mayHaveChanged) {
       for (const walkthroughId of await visitedWalkthroughs()) {
         await forgetWalkthroughCopies(walkthroughId);
       }

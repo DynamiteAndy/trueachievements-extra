@@ -2,9 +2,10 @@ import { memoizedFetches } from '@ta-x-fetch';
 import { fromNow } from '@ta-x-lib';
 import { arriveFrom, find, setHtml, setSettings, stillParsing } from '@ta-x-test';
 
+import { forgetWalkthroughMayHaveChanged, takePostbackCommand } from '../shared';
+
 import { hideAside } from './hide-aside';
 import { populateAsideContent } from './populate-aside-content';
-import { takePostbackCommand } from './postback-command';
 
 import walkthroughPreview from '.';
 
@@ -72,6 +73,7 @@ describe('staff/walkthrough/walkthrough-preview', () => {
       document.addEventListener('click', (event) => event.stopImmediatePropagation(), { capture: true, once: true });
       control.dispatchEvent(new Event('click', { bubbles: true }));
       stop?.();
+      forgetWalkthroughMayHaveChanged();
     };
     const managePage = (id: string): string =>
       `https://www.trueachievements.com/staff/walkthrough/managewalkthrough.aspx?walkthroughid=${id}`;

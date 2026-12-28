@@ -6,9 +6,10 @@ import { pickedGuides } from '../../src/features/game/extra-guides/picked-guides
 import { copiedReviewCounts } from '../../src/features/game/extra-reviews/copied-review-counts';
 import { forgetReviewLinkReads } from '../../src/features/game/extra-reviews/review-site-links';
 import { forgetImportTurns } from '../../src/features/game/shared/guide-sites/link-imports';
+import { forgetWalkthroughMayHaveChanged } from '../../src/features/staff/walkthrough/shared/postback-command';
 import { clearPageAttributes, defaultUrl } from '../support/blank-page';
 
-// Each test starts on an empty page (setHtml loads a fixture into it), its <head> too (a stylesheet left there would style every later spec's page), at happy-dom's own address, with nothing marked on <html> or <body>, with no toast message waiting, no guide picked for an achievement, no copied reviews counted or review links read for the Reviews tab, and no import waiting its turn: page-wide
+// Each test starts on an empty page (setHtml loads a fixture into it), its <head> too (a stylesheet left there would style every later spec's page), at happy-dom's own address, with nothing marked on <html> or <body>, with no toast message waiting, no guide picked for an achievement, no copied reviews counted or review links read for the Reviews tab, no import waiting its turn, and no answer kept on whether a walkthrough may have changed: page-wide
 // state a test leaves behind, which would otherwise show up in the next. Mounts unmount themselves when their test ends (mountInPage, mountForTest), before this runs
 beforeEach(() => {
   document.body?.replaceChildren();
@@ -20,6 +21,7 @@ beforeEach(() => {
   copiedReviewCounts.value = {};
   forgetReviewLinkReads();
   forgetImportTurns();
+  forgetWalkthroughMayHaveChanged();
 });
 
 // The settings menu is shut as each test ends: an open menu listens for Escape on the document, and the next file's

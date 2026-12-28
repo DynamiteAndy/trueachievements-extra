@@ -1,3 +1,5 @@
+import { isFreshArrival } from '@ta-x-page';
+
 // Which post back brought the manage page or walkthrough page back, so the cached copies of a walkthrough are dropped
 // only when it changed. The site's Postback(command, argument, confirmDelete) fills hidden fields and calls the form's
 // submit(), which fires no submit event and leaves nothing the next page can read, so the command is read from the
@@ -84,3 +86,22 @@ const listSortOrPick = /^lst\w+[EH]$/;
 // none recorded (a reload) all count
 export const changesWalkthrough = (postback: PostbackCommand | null): boolean =>
   !postback || postback.deletes || !(viewOnly.has(postback.command) || listSortOrPick.test(postback.command));
+
+let mayHaveChanged: boolean | undefined;
+
+// Whether this page load may have changed the walkthrough, so its cached copies are out of date: a post back or reload
+// that counts as a change, never a visit from another page. The command is forgotten as it's read, so the answer is
+// worked out once and kept for the page, as both the table links and the preview's side column ask
+export const walkthroughMayHaveChanged = (): boolean => {
+  if (mayHaveChanged === undefined) {
+    const postback = takePostbackCommand();
+    mayHaveChanged = !isFreshArrival() && changesWalkthrough(postback);
+  }
+
+  return mayHaveChanged;
+};
+
+// Forgets the answer, as a new page would (specs, between tests)
+export const forgetWalkthroughMayHaveChanged = (): void => {
+  mayHaveChanged = undefined;
+};

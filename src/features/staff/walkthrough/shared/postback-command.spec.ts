@@ -1,8 +1,13 @@
-import { find, setHtml } from '@ta-x-test';
+import { arriveFrom, find, setHtml } from '@ta-x-test';
 
-import { changesWalkthrough, recordPostbackCommands, takePostbackCommand } from './postback-command';
+import {
+  changesWalkthrough,
+  recordPostbackCommands,
+  takePostbackCommand,
+  walkthroughMayHaveChanged
+} from './postback-command';
 
-describe('staff/walkthrough/walkthrough-preview/postback-command', () => {
+describe('staff/walkthrough/shared/postback-command', () => {
   // The manage page's own controls, clicked (or changed) without the site's handler running: the recorder listens
   // ahead of it, and this stops the event right after
   const fire = (selector: string, type: 'click' | 'change' = 'click'): void => {
@@ -92,5 +97,35 @@ describe('staff/walkthrough/walkthrough-preview/postback-command', () => {
     ["the walkthrough page's page picker", { command: 'sddWalkthroughPageID', deletes: false }, false]
   ])('should tell whether %s may have changed the walkthrough', (_kind, postback, changes) => {
     expect(changesWalkthrough(postback)).toBe(changes);
+  });
+
+  describe('whether the walkthrough may have changed', () => {
+    const recordSort = (): void => {
+      const stop = recordPostbackCommands();
+      fire(`a[href*="'lstWalkthroughIDH'"]`);
+      stop();
+    };
+
+    // The table links and the preview's side column both ask, and reading the command forgets it
+    test('should give everything that asks on a page the same answer', () => {
+      recordSort();
+      arriveFrom(window.location.href);
+
+      expect([walkthroughMayHaveChanged(), walkthroughMayHaveChanged()]).toEqual([false, false]);
+    });
+
+    test('should be no on a visit from another page, forgetting what an earlier page recorded', () => {
+      recordSort();
+      arriveFrom('https://www.trueachievements.com/staff');
+
+      expect(walkthroughMayHaveChanged()).toBe(false);
+      expect(takePostbackCommand()).toBeNull();
+    });
+
+    test('should be yes on a page posted back with nothing recorded', () => {
+      arriveFrom(window.location.href);
+
+      expect(walkthroughMayHaveChanged()).toBe(true);
+    });
   });
 });

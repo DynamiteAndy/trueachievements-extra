@@ -18,6 +18,7 @@ import {
   setSettings
 } from '@ta-x-test';
 
+import { recordPostbackCommands } from '../shared';
 import { answerPagePreviews, area86Pages } from '../shared/achievement-ids.spec-helpers';
 
 import { ManageWalkthrough } from './ManageWalkthrough';
@@ -90,16 +91,24 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
     );
   });
 
-  // A post back can change the walkthrough's games and editors, which the links read from its preview: the copy is
-  // dropped before the read, not left to the preview's own drop, which waits for the page to be parsed
+  // A save can change the walkthrough's games and editors, which the links read from its preview: the copy is dropped
+  // before the read, not left to the preview's own drop, which waits for the page to be parsed
   test.each([
-    { arrival: 'a visit from another page', postBack: false },
-    // A post back arrives with the page's own address as its referrer
-    { arrival: 'a post back', postBack: true }
-  ])("should drop the preview's cached copy before reading it only after $arrival", async ({ postBack }) => {
+    { does: 'keep', arrival: 'a visit from another page', control: null },
+    { does: 'keep', arrival: 'a sort of the achievements', control: `a[href*="'lstWalkthroughAchievementIDH'"]` },
+    { does: 'drop', arrival: 'a save', control: '#btnSave' }
+  ])("should $does the preview's cached copy before reading it after $arrival", async ({ does, control }) => {
     const preview = 'https://www.trueachievements.com/staff/walkthrough/walkthroughpreview.aspx?walkthroughid=3567';
     await memoizedFetches.set(preview, '<html>cached</html>', fromNow({ value: 1, period: 'hours' }));
-    arriveFrom(postBack ? window.location.href : 'https://www.trueachievements.com/staff');
+    if (control) {
+      // Clicked on the page before the post back, without the site's handler running
+      const stopRecording = recordPostbackCommands();
+      document.addEventListener('click', (event) => event.stopImmediatePropagation(), { capture: true, once: true });
+      find(control).dispatchEvent(new Event('click', { bubbles: true }));
+      stopRecording();
+    }
+    // A post back arrives with the page's own address as its referrer
+    arriveFrom(control ? window.location.href : 'https://www.trueachievements.com/staff');
     setSettings({ 'staff.walkthrough.manageWalkthrough.clickableTableLinks': true });
     const cachedAtRead: (string | null)[] = [];
     vi.spyOn(taxFetch, 'memoizeFetchDocument').mockImplementation(async (url) => {
@@ -109,7 +118,7 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
 
     await run();
 
-    await vi.waitFor(() => expect(cachedAtRead).toEqual([postBack ? null : '<html>cached</html>']));
+    await vi.waitFor(() => expect(cachedAtRead).toEqual([does === 'drop' ? null : '<html>cached</html>']));
   });
 
   test("should move the hidden Action menu's items into the buttons row, as buttons", async () => {
