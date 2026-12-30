@@ -61,6 +61,18 @@ describe('test/mocks/leaks', () => {
     expect(left()).toEqual([]);
   });
 
+  test("should name a storage's method a spy was left on, as restoring the spy does not take it off", () => {
+    const setItem: unknown = Reflect.get(localStorage, 'setItem');
+    onTestFinished(() => {
+      Object.defineProperty(localStorage, 'setItem', { value: setItem, writable: true, configurable: true });
+    });
+    const left = watchPage();
+
+    vi.spyOn(localStorage, 'setItem').mockRestore();
+
+    expect(left()).toEqual(['localStorage.setItem, replaced']);
+  });
+
   test('should name a cookie, without its value, and fake timers, but only for the test that left them', () => {
     const left = watchPage();
     useFakeTimers({ toFake: ['performance'] });
@@ -92,6 +104,17 @@ describe('test/mocks/leaks', () => {
       vi.useFakeTimers({ toFake: ['performance'] });
 
       expect(document.cookie).toContain('TaXLeaksCheck');
+    });
+
+    test.fails('should fail one that left a spy on the storage', () => {
+      vi.spyOn(localStorage, 'getItem').mockReturnValue('left');
+
+      expect(localStorage.getItem('ta-x-left')).toBe('left');
+    });
+
+    test('should take that spy off, so the next test reads the storage itself', () => {
+      expect(vi.isMockFunction(Reflect.get(localStorage, 'getItem'))).toBe(false);
+      expect(localStorage.getItem('ta-x-left')).toBeNull();
     });
 
     test('should take the cookie and fake timers away, so the next test does not fail for them', () => {

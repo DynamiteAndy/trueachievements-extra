@@ -1,6 +1,7 @@
 // The guard on the page spec files share (isolate: false): a test that leaves something there which the resets before
 // each test (page.ts, settings.ts, setup.ts) don't undo fails, naming it, rather than a later test failing for it in
-// some orders only. It watches the listeners on the page itself, the page's globals, cookies and fake timers.
+// some orders only. It watches the listeners on the page itself, the page's globals, its storages' methods, cookies and
+// fake timers.
 
 interface PageListener {
   on: string;
@@ -73,6 +74,35 @@ const globals = (): Map<string, unknown> =>
     })
   );
 
+interface StorageMethod {
+  name: string;
+  storage: Storage;
+  method: 'getItem' | 'setItem' | 'removeItem' | 'clear' | 'key';
+  value: unknown;
+}
+
+// What each method of the page's storages is. A spy on one stays, as neither restoreMocks nor mockRestore can take it off
+// happy-dom's storage, which refuses to have its methods deleted
+const storageMethods = (): StorageMethod[] =>
+  Object.entries({ localStorage, sessionStorage }).flatMap(([on, storage]) =>
+    (['getItem', 'setItem', 'removeItem', 'clear', 'key'] as const).map((method) => ({
+      name: `${on}.${method}`,
+      storage,
+      method,
+      value: Reflect.get(storage, method)
+    }))
+  );
+
+const replacedSince = (before: StorageMethod[]): StorageMethod[] => {
+  const now = new Map(storageMethods().map(({ name, value }) => [name, value]));
+  return before.filter(({ name, value }) => now.get(name) !== value);
+};
+
+const putBack = (methods: StorageMethod[]): void =>
+  methods.forEach(({ storage, method, value }) => {
+    Object.defineProperty(storage, method, { value, writable: true, configurable: true });
+  });
+
 // axe-core's own (test/support/axe.ts), which it adds as it loads and never takes away. Nothing of ours reads them
 const axeLeaves = new Set([
   'the global axe, added',
@@ -85,6 +115,7 @@ export const watchPage = (): (() => string[]) => {
   const listening = pageListeners();
   const listeners = new Set(listening);
   const before = globals();
+  const storageBefore = storageMethods();
   const cookiesBefore = cookies();
   const fakeTimersBefore = vi.isFakeTimers();
 
@@ -103,6 +134,7 @@ export const watchPage = (): (() => string[]) => {
     return [
       ...[...listening].filter((each) => !listeners.has(each)).map(({ on, type }) => `a ${type} listener on ${on}`),
       ...changed,
+      ...replacedSince(storageBefore).map(({ name }) => `${name}, replaced`),
       ...cookies()
         .filter((cookie) => !cookiesBefore.includes(cookie))
         .map((cookie) => `the cookie ${cookie.split('=')[0]}`),
@@ -114,6 +146,7 @@ export const watchPage = (): (() => string[]) => {
 // Registered before any other hook, so its end-of-test check runs last, after the test's own clean-up
 beforeEach(() => {
   const left = watchPage();
+  const storageBefore = storageMethods();
 
   onTestFinished(async () => {
     // Spies, which restoreMocks takes off before the next test, aren't left behind
@@ -127,13 +160,15 @@ beforeEach(() => {
     if (leaks.length > 0) {
       // Taken away, so that only this test fails for them
       vi.useRealTimers();
+      putBack(replacedSince(storageBefore));
       cookies().forEach((cookie) => {
         document.cookie = `${cookie.split('=')[0]}=; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
       });
 
       throw new Error(
         `This test left ${leaks.join(', ')} on the page later spec files share: undo it with onTestFinished` +
-          ' (stubPageGlobal puts a global back, useFakeTimers the real timers)'
+          ' (stubPageGlobal puts a global back, useFakeTimers the real timers; a spy on localStorage or sessionStorage' +
+          " can't be taken off, so stub the storage itself with stubPageGlobal)"
       );
     }
   });
