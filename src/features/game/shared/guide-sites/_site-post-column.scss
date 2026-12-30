@@ -3,6 +3,12 @@
 // A post's gamer column (the site's div.gamer) holding a guide site's logo and name instead of a gamer's, on an
 // imported guide and a copied review alike: the logo at an avatar's size, beside the name on small screens
 @mixin site-post-column {
+  // On a small screen, the line saying where it was imported from goes under the name, both beside the logo
+  @media (max-width: variables.$ta-x-tablet-breakpoint-max) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
   .ta-x-xboxachievements-icon,
   .ta-x-playstationtrophies-icon,
   .ta-x-gamertagnation-icon,
@@ -19,8 +25,9 @@
     }
   }
 
-  a {
-    flex: none;
+  // As wide as the name, or the space after it would open the author's page too
+  > a {
+    justify-self: start;
   }
 
   // Several authors' names, commas between them: the site lays out only a name that's the column's own
@@ -43,7 +50,8 @@
     }
   }
 
-  // The logo, not the icons in its lines. Never squeezed by the text beside it on a small screen
+  // The logo, not the icons in its lines. Never squeezed at a width between the two breakpoints (767.5px, on a scaled
+  // display), where the column is still the site's row
   > svg {
     flex: none;
 
@@ -52,6 +60,7 @@
     }
 
     @media (max-width: variables.$ta-x-tablet-breakpoint-max) {
+      grid-row: 1 / span 2;
       margin-right: 1rem;
     }
   }
@@ -59,7 +68,7 @@
   > .info {
     @media (max-width: variables.$ta-x-tablet-breakpoint-max) {
       display: block;
-      margin-left: 1rem;
+      grid-column: 2;
     }
   }
 }

@@ -100,6 +100,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **Community ratings are whole stars out of ten:** the review pages show nothing finer (the `data-rating` beside them is the reader's own rating).
 - **Copied reviews' dates come from a fixed month list** (`Sep`), not `Intl`'s en-GB (`Sept`): TrueAchievements' server writes its reviews' dates with `Sep`.
 - **A Gamertag Nation date whose order the page can't settle is shown as the site wrote it** (a signed-in reader's page with every day and month at 12 or under): the page has no machine-readable date, and guessing could swap day and month.
+- **The logo's `flex: none` in the guide and review author column stays** (`shared/guide-sites/_site-post-column.scss`): at a width between 767 and 768px, on a scaled display, neither breakpoint matches, and without it the logo shrinks beside several authors' names.
 - **The copied review's date is hidden below 768px wide, its "imported from" line kept:** as the site hides a post's dates there, and as an imported guide keeps its line.
 - **The guide sites' import closes its tab at the two-minute give-up:** stays, even if the user is still answering a bot check there (the maintainer's ruling, raised as an accessibility time limit; leaving the tab open or a "Keep waiting" control were declined).
 - **Version labels colliding on one platform** in manage walkthrough's table links (e.g. `Completionist (XBO), (XBO)`): declined by the maintainer, not a real scenario.

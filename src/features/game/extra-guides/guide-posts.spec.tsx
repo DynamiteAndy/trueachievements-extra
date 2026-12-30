@@ -156,7 +156,8 @@ describe('game/extra-guides/guide-posts', () => {
       ]);
     });
 
-    // The site makes the column a row on small screens, where the text beside the logo would squeeze it
+    // Between the two breakpoints (767.5px, on a scaled display) the column is still the site's row, where the text
+    // beside the logo would squeeze it
     test("keeps each name whole, and the logo's size, on any screen", () => {
       const css = sheet.replace(/\s+/g, '');
       const column = 'body.trueachievement-extras.ta-x-achievement-guide.gamer';

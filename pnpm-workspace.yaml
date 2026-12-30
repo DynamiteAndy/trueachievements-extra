@@ -6,6 +6,3 @@ allowBuilds:
 # Install fails on a Node outside package.json's engines range (pnpm reads this here, not from .npmrc). Dependencies'
 # own engines ranges become strict too
 engineStrict: true
-
-minimumReleaseAgeExclude:
-  - htmlnano@4.0.0

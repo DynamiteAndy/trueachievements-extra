@@ -20,6 +20,15 @@ body {
         }
       }
 
+      // The site limits its panel's width only on wider screens, so on a phone the row of tabs would stretch it off the
+      // screen: kept to the text box's width there
+      > .dropdownbuttonpanel {
+        @media (max-width: variables.$ta-x-mobile-breakpoint-max) {
+          box-sizing: border-box;
+          max-width: 100%;
+        }
+      }
+
       .ta-x-tabs-content {
         &[data-tab-visible] {
           height: 10rem;
