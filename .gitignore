@@ -19,8 +19,9 @@ ehthumbs.db
 node_modules/
 
 # Builds: only the release scripts in dist/ are tracked (CI commits them; the skill's build-and-ci.md). Everything
-# else there is ignored: the local builds, Vitest's coverage and JUnit reports (dist/coverage/), its bench baselines
-# (dist/test-results/, writing-specs.md) and each review's folder (dist/refactoring-lanes/, repo-review)
+# else there is ignored: the local builds, the dev build's cache (dist/cache/), Vitest's coverage and JUnit reports
+# (dist/coverage/), its bench baselines (dist/test-results/, writing-specs.md) and each review's folder
+# (dist/refactoring-lanes/, repo-review)
 dist/*
 
 # Vitest (its attachments in .vitest/, and the config's temporary copies)

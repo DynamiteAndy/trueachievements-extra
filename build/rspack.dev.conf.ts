@@ -1,3 +1,5 @@
+import { join } from 'node:path';
+
 import { rspack } from '@rspack/core';
 import { merge } from 'rspack-merge';
 
@@ -25,6 +27,8 @@ const devUserscriptPlugin: RspackPluginInstance = {
   }
 };
 
+const root = join(import.meta.dirname, '..');
+
 export default (): Configuration =>
   merge(baseConfig, {
     mode: 'development',
@@ -45,6 +49,18 @@ export default (): Configuration =>
     },
     output: {
       filename: 'trueachievements-extras.[name].js'
+    },
+    // Kept between runs, for the dev build only: a release never comes from a cache. Rspack doesn't notice a change to
+    // what builds the script (the loaders, their packages, the settings they read), so any change to these clears it
+    cache: {
+      type: 'persistent',
+      buildDependencies: [
+        `${import.meta.dirname}/`,
+        join(root, 'package.json'),
+        join(root, 'pnpm-lock.yaml'),
+        join(root, 'tsconfig.json')
+      ],
+      storage: { type: 'filesystem', directory: join(root, 'dist/cache') }
     },
     devtool: 'eval-cheap-module-source-map',
     watchOptions: {

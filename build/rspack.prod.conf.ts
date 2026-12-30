@@ -52,8 +52,8 @@ const prodConfig = (variant: 'prod' | 'prod-min', release: boolean): Configurati
     },
     optimization: {
       minimize,
-      // Short numeric module ids in the minified script; the readable one (and dev builds) keep full paths
-      moduleIds: minimize ? 'deterministic' : 'named',
+      // Short hashed module ids in the minified script; the readable one (and dev builds) keep full paths
+      moduleIds: minimize ? 'compact-hashed' : 'named',
       // Keeps @license comments (jscolor's GPLv3 notice) inline: swc's default drops every comment
       minimizer: [new rspack.SwcJsMinimizerRspackPlugin({ minimizerOptions: { format: { comments: 'some' } } })]
     },
