@@ -1,10 +1,10 @@
 import { fetchOk, parsePage } from '@ta-x-fetch';
-import { oneLine, toInt, yieldToPage } from '@ta-x-lib';
-import { mountDetached } from '@ta-x-page';
+import { callAll, oneLine, timed, toInt, yieldToPage } from '@ta-x-lib';
 import { allAchievementsShown, GamesRegex, wonAchievementsShown } from '@ta-x-site';
 import { AccordionStyles } from '@ta-x-ui';
 
 import {
+  achievementGroupOf,
   dlcGroupHeader,
   getBaseGroupHeader,
   getDlcGroupHeaders,
@@ -73,9 +73,25 @@ const getAchievementGroups = (main: HTMLElement): AchievementGroup[] => {
   ];
 };
 
+// Shows a header's progress from the group of its name, if there is one, in the root its group's features share. Returns
+// what gives the header its own text back
+const showGroupProgress = (header: HTMLElement, groups: AchievementGroup[]): (() => void) => {
+  const title = groupTitle(header).toLowerCase();
+  const group = groups.find((candidate) => candidate.title.toLowerCase() === title);
+  if (!group) {
+    return () => undefined;
+  }
+
+  const slot = achievementGroupOf(header).slotOf('individual-progress');
+  slot.show(<IndividualProgress header={header} group={group} />);
+
+  return () => slot.show(null);
+};
+
 // Started once the list is parsed, in a task of its own, as it reads every row. Applied live by the achievements, DLC
-// and challenges pages (whileSetting): `aborted` says it was turned off meanwhile. The headers are handed to an
-// IndividualProgress controller, and the function returned unmounts it, which puts each header's own text back
+// and challenges pages (whileSetting): `aborted` says it was turned off meanwhile. Each header is
+// handed to an IndividualProgress controller, and the function returned unmounts them, which puts each header's own text
+// back
 export const applyIndividualProgress = async (aborted?: AbortSignal): Promise<(() => void) | undefined> => {
   await yieldToPage();
   if (aborted?.aborted) {
@@ -102,7 +118,10 @@ export const applyIndividualProgress = async (aborted?: AbortSignal): Promise<((
     return undefined;
   }
 
-  return mountDetached(
-    <IndividualProgress headers={getProgressGroupHeaders()} groups={getAchievementGroups(mainElement)} />
-  ).unmount;
+  const groups = getAchievementGroups(mainElement);
+  const cleanups = timed('Individual progress: headers', () =>
+    getProgressGroupHeaders().map((header) => showGroupProgress(header, groups))
+  );
+
+  return () => callAll(cleanups);
 };

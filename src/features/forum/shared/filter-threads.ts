@@ -1,29 +1,30 @@
-import { callAll, oneLine, timed } from '@ta-x-lib';
+import { oneLine, timed } from '@ta-x-lib';
 import { whenParsed } from '@ta-x-page';
 import { settingsFrom, whileSetting } from '@ta-x-storage';
-import { hideRow } from '@ta-x-ui';
+import { hideRows } from '@ta-x-ui';
 
 import type { EffectiveSetting, Setting } from '@ta-x-storage';
+
+const boards = 'main .view-board, main .messageboard-index';
 
 // Hides every thread whose title has one of the filters in it; returns what gives them all back. Turned off (`aborted`)
 // while the board is still being parsed, it hides nothing
 export const applyThreadFilters = async (filters: string[], aborted?: AbortSignal): Promise<() => void> => {
-  const giveBacks: (() => void)[] = [];
-  const giveAllBack = (): void => callAll(giveBacks);
-
   if (!filters.length) {
-    return giveAllBack;
+    return () => undefined;
   }
 
   // Every thread is read, so not before the board has been parsed
   await whenParsed();
-  const board = document.querySelector('main .view-board, main .messageboard-index');
+  const board = document.querySelector(boards);
 
   if (!board || aborted?.aborted) {
-    return giveAllBack;
+    return () => undefined;
   }
 
-  timed('Thread filter', () => {
+  return timed('Thread filter', () => {
+    const matching: Parameters<typeof hideRows>[0] = [];
+
     for (const thread of board.querySelectorAll('li:not(.header)')) {
       // The first link in the thread's text: in .topic on a board, a plain div on My Threads, and in a plain <p> while
       // the thread has unread posts (p.read once read)
@@ -32,12 +33,12 @@ export const applyThreadFilters = async (filters: string[], aborted?: AbortSigna
       const activeFilter = filters.find((filter) => title.includes(filter.toLowerCase()));
 
       if (threadTitleAnchor && activeFilter) {
-        giveBacks.push(hideRow({ element: threadTitleAnchor, method: 'forum', hiddenBy: `filter "${activeFilter}"` }));
+        matching.push({ element: threadTitleAnchor, method: 'forum', hiddenBy: `filter "${activeFilter}"` });
       }
     }
-  });
 
-  return giveAllBack;
+    return hideRows(matching, boards);
+  });
 };
 
 // A page's thread filter, applied live: while it's on, its threads are filtered; a change of keywords gives every

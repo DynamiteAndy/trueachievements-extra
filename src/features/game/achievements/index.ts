@@ -3,11 +3,11 @@ import { whenParsed } from '@ta-x-page';
 import { GamesRegex } from '@ta-x-site';
 
 import { importGuides } from '../extra-guides';
-import { addAchievementLeaderboardLink } from '../shared';
 
 import { collapsibleGroups } from './collapsible-groups';
 import { changeToDefaultStatus } from './default-status';
 import { individualProgress } from './individual-progress';
+import { leaderboardLinks } from './leaderboard-links';
 
 export default async (): Promise<void> => {
   if (!GamesRegex.Test.achievementsUrl()) {
@@ -22,11 +22,11 @@ export default async (): Promise<void> => {
 
   await whenParsed();
 
-  // Individual progress and collapsible groups apply live, each handing back its stop, which nothing here needs
+  // All but the guides apply live, each handing back its stop, which nothing here needs
   await allConcurrently<unknown>('Game Achievements', [
     { name: 'game:achievements:individual-progress', task: individualProgress },
     { name: 'game:achievements:extra-guides', task: importGuides },
-    { name: 'game:achievements:achievement-leaderboard-link', task: addAchievementLeaderboardLink },
+    { name: 'game:achievements:achievement-leaderboard-link', task: leaderboardLinks },
     { name: 'game:achievements:collapsible-groups', task: collapsibleGroups }
   ]);
 };

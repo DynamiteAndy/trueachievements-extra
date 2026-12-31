@@ -4,7 +4,7 @@
 // from and what it's for. Only what the page shows when it runs is in it, so a dropdown or another tab's content is
 // opened first; with a server address, it's that page as the server sent it, before the site's scripts. For a fixture
 // a story shows, the site CSS also keeps the rules our components use: read first in a tab of the same page with the
-// script running (capture mode, `capture-on`), which leaves them for the capture, taken as ever with the script off,
+// script running (capture mode, script not off), which leaves them for the capture, taken as ever with the script off,
 // as ours changes the live page and the server's copy isn't what the site's scripts make of it.
 import { fetchAskingAgain } from '@ta-x-fetch';
 import { counted } from '@ta-x-lib';
@@ -36,7 +36,7 @@ export type ServerPage = { url: string; source: Document; sheets?: SiteSheet[]; 
 // The attribute on the site's CSS in a fixture, which setHtml takes out of the markup (test/support/document.ts)
 export const siteCssAttribute = 'data-ta-x-site-css';
 
-// Whether a copy of the script runs on the page (capture mode with `capture-on`), rather than none (script off)
+// Whether a copy of the script runs on the page (capture mode beside it), rather than none (script off)
 export const scriptRunning = (page: Document): boolean => {
   const running = page.documentElement.getAttribute(runningAttribute);
   return running !== null && running !== scriptOffMark;
@@ -53,6 +53,7 @@ export const siteTags = new Set([
   'ta-x-hide',
   'ta-x-staff',
   'ta-x-sale-ad-free',
+  'ta-x-sale-skip-off-screen',
   'ta-x-sticky-header',
   'ta-x-sticky-header-fit-menu',
   'ta-x-sticky-header-fit-menu-measuring',

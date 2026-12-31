@@ -19,7 +19,7 @@ const setUpPage = () => {
   mutationObserver.onElementAdded('a[href*="/forum"]', noop);
   // waitForElement-style matchers that never match here, so they stay registered for every iteration
   for (const selector of ['.mce-tinymce', '#txtWalkthrough_ifr', '.js-ta-x-settings-menu-wrench', '.author']) {
-    mutationObserver.onElementAdded(selector, noop, { once: true });
+    mutationObserver.onElementFound(selector, noop);
   }
   mutationObserver.onAttributeChange(find('.nav-gamer', page), ['class'], noop);
   mutationObserver.onAttributeChange(page, ['data-theme'], noop);

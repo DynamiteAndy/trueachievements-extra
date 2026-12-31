@@ -11,7 +11,7 @@ export interface RowRoot {
   unmount: () => void;
 }
 
-interface HideRowOptions {
+export interface HideRowOptions {
   // The row itself, or an element inside it (a forum thread's title link, a sale table's cell)
   element: HTMLElement;
   method: 'forum' | 'table';
@@ -19,9 +19,8 @@ interface HideRowOptions {
   // `Hide` and `Owned Items`, and reasons sharing a prefix share the quotes ("Hide Unobtainable Items and Owned Items")
   hiddenBy: string;
   prefix?: string;
-  // A place among others in a root they share, for a long list (Preact DevTools reads every root). Without it the row
-  // has a root of its own
-  rootFor?: (row: HTMLElement) => RowRoot;
+  // A place among others in a root they share, for a long list (hideRows). Without one the row has a root of its own
+  rootFor?: (row: HTMLElement) => RowRoot | null;
 }
 
 // The site's markup for each kind of row: the row, where our toggle goes and where the filter text goes

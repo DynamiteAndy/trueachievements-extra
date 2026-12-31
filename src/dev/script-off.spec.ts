@@ -3,11 +3,23 @@ import { logger } from '@ta-x-lib';
 import { claimPage, runningAttribute, scriptOffMark } from '../claim-page';
 
 import * as captureMode from './capture/capture-mode';
-import { captureModeValue, captureWithScriptValue, scriptOffKey, switchScriptOff } from './script-off';
+import { switchScriptOff } from './script-off';
+import { tabPresetKey } from './tab-preset';
 
 describe('script-off', () => {
-  test('should mark the page as taken, so the script stands down, while the tab has the key', () => {
-    sessionStorage.setItem(scriptOffKey, '');
+  const setPreset = (preset: unknown): void => sessionStorage.setItem(tabPresetKey, JSON.stringify(preset));
+
+  test('should switch the script off as the dev build loads it', async () => {
+    setPreset({ script: 'off' });
+    vi.resetModules();
+
+    await import('./script-off');
+
+    expect(document.documentElement.getAttribute(runningAttribute)).toBe(scriptOffMark);
+  });
+
+  test('should mark the page as taken, so the script stands down, while the preset says so', () => {
+    setPreset({ script: 'off' });
     vi.spyOn(logger, 'warn').mockImplementation(() => {});
 
     switchScriptOff();
@@ -16,15 +28,15 @@ describe('script-off', () => {
     expect(claimPage()).toBe(false);
   });
 
-  test('should start capture mode as well when the key says capture, and only then', () => {
+  test('should start capture mode as well when the preset says capture, and only then', () => {
     vi.spyOn(logger, 'warn').mockImplementation(() => {});
     const started = vi.spyOn(captureMode, 'startCaptureMode').mockReturnValue(() => {});
 
-    sessionStorage.setItem(scriptOffKey, '');
+    setPreset({ script: 'off' });
     switchScriptOff();
     expect(started).not.toHaveBeenCalled();
 
-    sessionStorage.setItem(scriptOffKey, captureModeValue);
+    setPreset({ script: 'off', capture: true });
     switchScriptOff();
     expect(started).toHaveBeenCalledOnce();
     expect(document.documentElement.getAttribute(runningAttribute)).toBe(scriptOffMark);
@@ -33,7 +45,7 @@ describe('script-off', () => {
   test("should keep another copy's claim, saying it can't switch that copy off, and start no capture mode", () => {
     // A release copy ordered above the dev script in Tampermonkey starts first
     document.documentElement.setAttribute(runningAttribute, 'trueachievements-extras.user.js');
-    sessionStorage.setItem(scriptOffKey, captureModeValue);
+    setPreset({ script: 'off', capture: true });
     const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
     const started = vi.spyOn(captureMode, 'startCaptureMode').mockReturnValue(() => {});
 
@@ -47,8 +59,8 @@ describe('script-off', () => {
     );
   });
 
-  test('should start capture mode with the script still running when the key says capture-on', () => {
-    sessionStorage.setItem(scriptOffKey, captureWithScriptValue);
+  test('should start capture mode with the script still running when the preset only says capture', () => {
+    setPreset({ capture: true });
     const started = vi.spyOn(captureMode, 'startCaptureMode').mockReturnValue(() => {});
 
     switchScriptOff();
@@ -58,7 +70,7 @@ describe('script-off', () => {
     expect(claimPage()).toBe(true);
   });
 
-  test('should leave the page alone without the key', () => {
+  test('should leave the page alone without a preset', () => {
     switchScriptOff();
 
     expect(document.documentElement.hasAttribute(runningAttribute)).toBe(false);

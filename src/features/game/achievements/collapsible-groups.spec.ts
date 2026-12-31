@@ -1,4 +1,3 @@
-import * as taxLib from '@ta-x-lib';
 import { isAppliedLive, settings } from '@ta-x-storage';
 import { changeSettingLive, expectAppliesLive, find, setHtml, setSettings, tick } from '@ta-x-test';
 
@@ -13,12 +12,8 @@ const { achievements } = settings.game;
 describe('game/achievements/collapsible-groups', () => {
   const applied = (): boolean => find('main').classList.contains(styles.collapsibleGroups);
   const main = (): string => find('main').outerHTML;
-  // Starts it, stopping it when the test ends. Each group waits for a task of its own, so `waits` says whether they do
-  // here (else they're all done at once)
-  const start = async ({ waits = false } = {}): Promise<void> => {
-    if (!waits) {
-      vi.spyOn(taxLib, 'yieldToPage').mockResolvedValue(undefined);
-    }
+  // Starts it, stopping it when the test ends
+  const start = async (): Promise<void> => {
     onTestFinished(collapsibleGroups());
     await tick();
   };
@@ -48,19 +43,5 @@ describe('game/achievements/collapsible-groups', () => {
     expect(isAppliedLive(achievements.collapsibleGroups)).toBe(true);
 
     await expectAppliesLive(achievements.collapsibleGroups, main);
-  });
-
-  test('should wrap no more groups once turned off part way, giving back those it had', async () => {
-    setSettings({ 'game.achievements.collapsibleGroups': false });
-    await start({ waits: true });
-    const before = main();
-
-    // On, and off once the first group is wrapped (each later one waits for a task of its own)
-    setSettings({ 'game.achievements.collapsibleGroups': true });
-    await tick();
-    expect(applied()).toBe(true);
-    await changeSettingLive(achievements.collapsibleGroups, false);
-
-    expect(main()).toBe(before);
   });
 });

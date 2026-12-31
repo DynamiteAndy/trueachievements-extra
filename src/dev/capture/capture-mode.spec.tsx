@@ -98,7 +98,7 @@ describe('capture-mode', () => {
 
     expect(read).toBe(
       'read the site selectors our components use, 1 with earlier reads of this page: show the next state and read' +
-        ' again, or capture this page in a tab with the script off (ta-x-script-off set to capture) within the hour'
+        ' again, or capture this page in a tab with the script off (ta-x-preset with script off and capture) within the hour'
     );
     expect(saved).toMatch(/^saved review\.html \(\d+ KB\) to the downloads, with the CSS our components use$/);
     // Used once

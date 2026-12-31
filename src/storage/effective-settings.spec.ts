@@ -43,11 +43,29 @@ const cases: [string, EffectiveSetting<unknown>, string, string, string, unknown
     false
   ],
   [
+    'dlc.leaderboardLinks',
+    effectiveSettings.dlc.leaderboardLinks,
+    'game.dlc.overrideAchievementsPageSettings',
+    'game.dlc.leaderboardLinks',
+    'game.achievements.leaderboardLinks',
+    true,
+    false
+  ],
+  [
     'challenges.individualProgress',
     effectiveSettings.challenges.individualProgress,
-    'game.challenges.overrideAchievementsIndividualProgress',
+    'game.challenges.overrideAchievementsPageSettings',
     'game.challenges.individualProgress',
     'game.achievements.individualProgress',
+    true,
+    false
+  ],
+  [
+    'challenges.leaderboardLinks',
+    effectiveSettings.challenges.leaderboardLinks,
+    'game.challenges.overrideAchievementsPageSettings',
+    'game.challenges.leaderboardLinks',
+    'game.achievements.leaderboardLinks',
     true,
     false
   ],

@@ -117,7 +117,7 @@ describe('game/extra-guides/shared-titles', () => {
     {
       name: "open on a gamer's progress, set to All",
       view: '@ta-x-test-views/game-achievements/won-with-dlc.html',
-      url: `${opusUrl}?gamerid=96119`,
+      url: `${opusUrl}?gamerid=12345`,
       titles: []
     },
     {
@@ -140,7 +140,7 @@ describe('game/extra-guides/shared-titles', () => {
   test("should keep the open achievements page's titles for the game's other pages", async () => {
     realCache();
     const asked = answerList();
-    setHtml(list, { url: `${listUrl}?gamerid=96119` });
+    setHtml(list, { url: `${listUrl}?gamerid=12345` });
     await loadSharedTitles();
     await vi.waitFor(async () =>
       expect(await taxFetch.memoizedFetches.get(`${listUrl}#shared-titles`)).toBe(JSON.stringify(sharing))
@@ -178,7 +178,7 @@ describe('game/extra-guides/shared-titles', () => {
   const listCutShort = (): Response => new Response(cutShort(readFixtureDocument(list)).documentElement.outerHTML);
 
   test.each([
-    { name: 'it filtered', view: list, url: `${listUrl}?gamerid=96119&filter=1`, address: listUrl },
+    { name: 'it filtered', view: list, url: `${listUrl}?gamerid=12345&filter=1`, address: listUrl },
     {
       name: 'it set to Not Won',
       view: '@ta-x-test-views/game-achievements/won-with-dlc-not-won-status.html',

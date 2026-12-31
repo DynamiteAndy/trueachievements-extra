@@ -1,3 +1,4 @@
+import * as page from '@ta-x-page';
 import { settings } from '@ta-x-storage';
 import { changeSettingLive, find, hiddenThreads, setHtml, setSettings, stillParsing, tick } from '@ta-x-test';
 
@@ -44,6 +45,17 @@ describe('forum/shared/filter-threads', () => {
       await applyThreadFilters(['xbox sale round-up', 'last post by']);
 
       expect(hiddenThreads()).toEqual(['shown', 'true', 'shown', 'true']);
+    });
+
+    test("should hide the board's threads from its one root", async () => {
+      const ownRoots = [vi.spyOn(page, 'mount'), vi.spyOn(page, 'mountDetached'), vi.spyOn(page, 'partsRoot')];
+      const boardRoots = vi.spyOn(page, 'sharedRootOf');
+
+      await applyThreadFilters(['xbox sale round-up', 'last post by']);
+
+      expect(hiddenThreads().filter((hidden) => hidden === 'true')).toHaveLength(2);
+      ownRoots.forEach((ownRoot) => expect(ownRoot).not.toHaveBeenCalled());
+      expect(boardRoots).toHaveBeenCalledExactlyOnceWith(find('main .messageboard-index, main .view-board'));
     });
 
     test('should give back every thread it hid', async () => {

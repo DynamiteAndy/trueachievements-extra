@@ -1,7 +1,7 @@
-import { callAll, timed, toInt } from '@ta-x-lib';
+import { callAll, toInt } from '@ta-x-lib';
 import { useLayoutEffect } from 'preact/hooks';
 
-import { groupStats, groupTitle } from '../achievement-groups';
+import { groupStats } from '../achievement-groups';
 
 // A group's totals as its header gives them, and what's won of each in the full list
 export interface AchievementGroup {
@@ -28,41 +28,33 @@ const showProgress = (header: Element, selector: string, total: string, won: str
   };
 };
 
-const setGroupProgress = (headers: HTMLElement[], groups: AchievementGroup[]): (() => void)[] =>
-  headers.flatMap((header) => {
-    const title = groupTitle(header).toLowerCase();
-    const group = groups.find((candidate) => candidate.title.toLowerCase() === title);
+const setGroupProgress = (header: HTMLElement, group: AchievementGroup): (() => void)[] => {
+  const { won } = group;
+  // All won: the totals as they are
+  const allWon = won.achievements === toInt(group.maxAchievements);
 
-    if (!group) {
-      return [];
-    }
-
-    const { won } = group;
-    // All won: the totals as they are
-    const allWon = won.achievements === toInt(group.maxAchievements);
-
-    return [
-      showProgress(header, groupStats.taScore, group.maxTAScore, allWon ? group.maxTAScore : won.taScore),
-      showProgress(header, groupStats.gamerscore, group.maxGamerScore, allWon ? group.maxGamerScore : won.gamerscore),
-      showProgress(header, groupStats.achievements, group.maxAchievements, won.achievements)
-    ];
-  });
+  return [
+    showProgress(header, groupStats.taScore, group.maxTAScore, allWon ? group.maxTAScore : won.taScore),
+    showProgress(header, groupStats.gamerscore, group.maxGamerScore, allWon ? group.maxGamerScore : won.gamerscore),
+    showProgress(header, groupStats.achievements, group.maxAchievements, won.achievements)
+  ];
+};
 
 interface IndividualProgressProps {
-  // The site's group headers on the page, whose stats it rewrites
-  headers: HTMLElement[];
-  // Each group's totals and what's won of them, read from the full list
-  groups: AchievementGroup[];
+  // The site's group header, whose stats it rewrites
+  header: HTMLElement;
+  // The group's totals and what's won of them, read from the full list
+  group: AchievementGroup;
 }
 
-// A controller for the site's group headers: while mounted, each header's stats show what was won of its group's
-// totals; unmounted, each header gets its own text back. It renders nothing of its own
-export const IndividualProgress = ({ headers, groups }: IndividualProgressProps) => {
+// A controller for one of the site's group headers: while mounted, the header's stats show what was won of its group's
+// totals; unmounted, it gets its own text back. It renders nothing of its own
+export const IndividualProgress = ({ header, group }: IndividualProgressProps) => {
   useLayoutEffect(() => {
-    const putBack = timed('Individual progress: headers', () => setGroupProgress(headers, groups));
+    const putBack = setGroupProgress(header, group);
 
     return () => callAll(putBack);
-  }, [headers, groups]);
+  }, [header, group]);
 
   return null;
 };

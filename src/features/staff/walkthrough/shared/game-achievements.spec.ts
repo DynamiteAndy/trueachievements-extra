@@ -338,7 +338,7 @@ describe('staff/walkthrough/shared/game-achievements', () => {
     });
 
     // The copy is kept at the plain address, whichever one the page is visited at
-    test.each(['?gamerid=96119', '?gamerid=0&filter=1', '#top'])(
+    test.each(['?gamerid=12345', '?gamerid=0&filter=1', '#top'])(
       'should bring the copy up to date when the page is visited at an address ending in %s',
       async (ending) => {
         const pageFetch = await keepCopy(oldTitle);

@@ -25,7 +25,17 @@ interface AddedMatcher {
   selector: string;
   // Null for the page's <body>, read as each element is checked: it doesn't exist yet at document-start
   root: Document | Element | null;
-  once: boolean;
+  // Fires for every match, until unregistered
+  once: false;
+  callback: ElementCallback;
+}
+
+interface FoundMatcher {
+  kind: 'found';
+  selector: string;
+  root: Document | Element;
+  // Only the first match is wanted: the matcher goes when it fires
+  once: true;
   callback: ElementCallback;
 }
 
@@ -46,13 +56,14 @@ interface RemovedMatcher {
   callback: ElementCallback;
 }
 
-type Matcher = AddedMatcher | AttributeMatcher | RemovedMatcher;
+type Matcher = AddedMatcher | FoundMatcher | AttributeMatcher | RemovedMatcher;
 
 class MutationObserverServiceImpl {
   private observer: MutationObserver | null = null;
   // Kept per kind, so each mutation only goes through the matchers of its own kind, and "still registered" is a
   // lookup rather than a scan. Attribute matchers are found by the element they watch
   private addedMatchers = new Set<AddedMatcher>();
+  private foundMatchers = new Set<FoundMatcher>();
   private attributeMatchers = new Map<Element, Set<AttributeMatcher>>();
   private removedMatchers = new Set<RemovedMatcher>();
   // The options the observer is observing with, as JSON (null while disconnected)
@@ -61,21 +72,23 @@ class MutationObserverServiceImpl {
   /**
    * Fires `callback` when a node matching `selector` (itself or a
    * descendant) is added anywhere under `root` (default the page's `<body>`, once there is one).
-   * Returns an unregister function. Pass `once: true` to auto-unregister
-   * after the first match — this is what `waitForElement` uses.
+   * Returns an unregister function. To wait for one element, use `onElementFound`: this checks every added element.
    */
   onElementAdded(
     selector: string,
     callback: ElementCallback,
-    opts: { root?: Document | Element; once?: boolean } = {}
+    { root = null }: { root?: Document | Element | null } = {}
   ): () => void {
-    return this.register({
-      kind: 'added',
-      selector,
-      root: opts.root ?? null,
-      once: opts.once ?? false,
-      callback
-    });
+    return this.register({ kind: 'added', selector, root, once: false, callback });
+  }
+
+  /**
+   * Fires `callback` once, with the first match for `selector` under `root`, when next something is added to the page
+   * and there is one. `root` is asked once per batch of changes rather than each added element being checked: a long
+   * page adds tens of thousands while it loads. Returns an unregister function. `waitForElement` uses this.
+   */
+  onElementFound(selector: string, callback: ElementCallback, root: Document | Element = document): () => void {
+    return this.register({ kind: 'found', selector, root, once: true, callback });
   }
 
   /**
@@ -97,6 +110,8 @@ class MutationObserverServiceImpl {
   private register(matcher: Matcher): () => void {
     if (matcher.kind === 'added') {
       this.addedMatchers.add(matcher);
+    } else if (matcher.kind === 'found') {
+      this.foundMatchers.add(matcher);
     } else if (matcher.kind === 'removed') {
       this.removedMatchers.add(matcher);
     } else {
@@ -113,6 +128,9 @@ class MutationObserverServiceImpl {
     if (matcher.kind === 'added') {
       return this.addedMatchers.has(matcher);
     }
+    if (matcher.kind === 'found') {
+      return this.foundMatchers.has(matcher);
+    }
     if (matcher.kind === 'removed') {
       return this.removedMatchers.has(matcher);
     }
@@ -126,6 +144,8 @@ class MutationObserverServiceImpl {
 
     if (matcher.kind === 'added') {
       this.addedMatchers.delete(matcher);
+    } else if (matcher.kind === 'found') {
+      this.foundMatchers.delete(matcher);
     } else if (matcher.kind === 'removed') {
       this.removedMatchers.delete(matcher);
     } else {
@@ -142,7 +162,9 @@ class MutationObserverServiceImpl {
   private getOptions(): MutationObserverInit | null {
     const attributeMatchers = [...this.attributeMatchers.values()].flatMap((forElement) => [...forElement]);
 
-    if (this.addedMatchers.size === 0 && this.removedMatchers.size === 0 && attributeMatchers.length === 0) {
+    const elementMatchers = this.addedMatchers.size + this.foundMatchers.size + this.removedMatchers.size;
+
+    if (elementMatchers === 0 && attributeMatchers.length === 0) {
       return null;
     }
 
@@ -182,11 +204,13 @@ class MutationObserverServiceImpl {
   }
 
   private handleMutations(mutations: MutationRecord[]): void {
+    let added = false;
     let removed = false;
 
     for (const mutation of mutations) {
       if (mutation.type === 'childList') {
         this.handleAdded(mutation.addedNodes);
+        added ||= mutation.addedNodes.length > 0;
         removed ||= mutation.removedNodes.length > 0;
       }
 
@@ -195,8 +219,21 @@ class MutationObserverServiceImpl {
       }
     }
 
+    if (added) {
+      this.handleFound();
+    }
+
     if (removed) {
       this.handleRemoved();
+    }
+  }
+
+  private handleFound(): void {
+    for (const matcher of this.foundMatchers) {
+      const element = matcher.root.querySelector<HTMLElement>(matcher.selector);
+      if (element) {
+        this.fire(matcher, element);
+      }
     }
   }
 
@@ -221,22 +258,21 @@ class MutationObserverServiceImpl {
 
       const element = node as HTMLElement;
 
-      // A Set can be gone through while matchers unregister (a `once` firing) or register (from a callback): one
-      // deleted before it's reached is skipped, so only a `once` matcher's own further matches need stopping (below)
+      // A Set can be gone through while matchers unregister or register (from a callback): one deleted before it's
+      // reached is skipped, so only a matcher's own further matches need stopping (below)
       for (const matcher of this.addedMatchers) {
         if (!(matcher.root ?? document.body)?.contains(element)) {
           continue;
         }
 
-        // A match can hold more matches (a list item holding a list): all are reported, unless only the first is wanted
-        const matchesItself = element.matches(matcher.selector);
-        const matches =
-          matchesItself && matcher.once
-            ? [element]
-            : [...(matchesItself ? [element] : []), ...element.querySelectorAll<HTMLElement>(matcher.selector)];
+        // A match can hold more matches (a list item holding a list): all are reported
+        const matches = [
+          ...(element.matches(matcher.selector) ? [element] : []),
+          ...element.querySelectorAll<HTMLElement>(matcher.selector)
+        ];
 
         for (const match of matches) {
-          if (matcher.once && !this.addedMatchers.has(matcher)) {
+          if (!this.addedMatchers.has(matcher)) {
             break;
           }
 
@@ -284,6 +320,7 @@ class MutationObserverServiceImpl {
     this.observer = null;
     this.observing = null;
     this.addedMatchers.clear();
+    this.foundMatchers.clear();
     this.removedMatchers.clear();
     // Each element's Set emptied too, not only the map: an attribute change being handled goes through its element's
     // Set, so stopped from one of its callbacks, the rest of that Set would still fire

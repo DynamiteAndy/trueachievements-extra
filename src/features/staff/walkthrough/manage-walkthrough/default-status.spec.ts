@@ -34,6 +34,18 @@ describe('staff/walkthrough/manage-walkthrough/default-status', () => {
     expect(trigger).toHaveBeenCalledExactlyOnceWith(status(), 'change');
   });
 
+  test("should put the filter back, and say nothing was posted, when the site's handler fails", async () => {
+    enable('In progress');
+    trigger.mockImplementation(() => {
+      window.dispatchEvent(new ErrorEvent('error'));
+    });
+
+    await expect(changeToDefaultStatus()).resolves.toBe(false);
+
+    expect(trigger).toHaveBeenCalledOnce();
+    expect(status().value).toBe('-1');
+  });
+
   test('should leave a status the site has selected', async () => {
     enable('In progress');
     find('[value="Published"]', status()).setAttribute('selected', '');

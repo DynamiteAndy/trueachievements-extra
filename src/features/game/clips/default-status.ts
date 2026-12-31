@@ -1,4 +1,4 @@
-import { isFreshArrival, triggerEvent, waitForElementWhileParsing } from '@ta-x-page';
+import { isFreshArrival, siteHandled, triggerEvent, waitForElementWhileParsing } from '@ta-x-page';
 import { settings } from '@ta-x-storage';
 
 const { clips } = settings.game;
@@ -16,13 +16,14 @@ const dropdowns = (): [selector: string, value: string][] => [
 
 // Sets the clips page's filters to the user's defaults on arriving at it (so a filter the user picks afterwards, which
 // posts the page back to itself, sticks). Every dropdown that differs is set first and then one posts back: the site's
-// Postback submits the whole form, so a single post back carries them all
+// Postback submits the whole form, so a single post back carries them all. When it fails
+// nothing is posted, so they go back to what the clips shown are filtered by
 export const changeToDefaultStatus = async (): Promise<void> => {
   if (!clips.defaultStatus.peek() || !isFreshArrival()) {
     return;
   }
 
-  const changed: HTMLSelectElement[] = [];
+  const changed: { select: HTMLSelectElement; shown: string }[] = [];
 
   for (const [selector, value] of dropdowns()) {
     const select = await waitForElementWhileParsing<HTMLSelectElement>(selector);
@@ -31,12 +32,14 @@ export const changeToDefaultStatus = async (): Promise<void> => {
       continue;
     }
 
+    changed.push({ select, shown: select.value });
     select.value = value;
-    changed.push(select);
   }
 
   const last = changed.at(-1);
-  if (last) {
-    triggerEvent(last, 'change');
+  if (last && !siteHandled(() => triggerEvent(last.select, 'change'))) {
+    changed.forEach(({ select, shown }) => {
+      select.value = shown;
+    });
   }
 };

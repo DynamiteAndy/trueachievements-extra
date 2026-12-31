@@ -84,6 +84,18 @@ describe('game default status', () => {
     expect(clicked).toEqual([Object.values(settings).at(-1)]);
   });
 
+  // True would leave the page's other tasks to a page that never comes
+  test("should put the filter back, and say nothing was posted, when the site's click handler fails", async () => {
+    defaultWon();
+    arrive(achievements);
+    find('#rdoWonAchievements').addEventListener('click', () => window.dispatchEvent(new ErrorEvent('error')));
+
+    expect(await onAchievements()).toBe(false);
+    expect(clicked).toEqual(['rdoWonAchievements']);
+    expect(find<HTMLInputElement>('#rdoWonAchievements').checked).toBe(false);
+    expect(find<HTMLInputElement>('#rdoNotWonAchievements').checked).toBe(true);
+  });
+
   // Each with a status chosen that isn't the page's, so it's what's named that stops it
   test.each([
     {
@@ -118,17 +130,17 @@ describe('game default status', () => {
     },
     {
       name: "they're another gamer's achievements",
-      page: { ...achievements, url: `${achievements.url}?gamerid=96119` },
+      page: { ...achievements, url: `${achievements.url}?gamerid=12345` },
       settings: defaultTo('achievements', 'rdoWonAchievements')
     },
     {
       name: "they're another gamer's challenges",
-      page: { ...challenges, url: `${challenges.url}?gamerid=96119` },
+      page: { ...challenges, url: `${challenges.url}?gamerid=12345` },
       settings: defaultTo('challenges', 'rdoWonChallenges')
     },
     {
       name: "they're another gamer's DLC",
-      page: { ...dlc, url: `${dlc.url}?gamerid=96119` },
+      page: { ...dlc, url: `${dlc.url}?gamerid=12345` },
       settings: defaultTo('achievements', 'rdoWonAchievements')
     },
     {

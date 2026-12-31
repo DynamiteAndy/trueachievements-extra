@@ -115,7 +115,8 @@ export const settings = settingsOf({
       defaultStatus: false,
       defaultStatusValue: 'rdoAllAchievements',
       individualProgress: false,
-      collapsibleGroups: false
+      collapsibleGroups: false,
+      leaderboardLinks: false
     },
     extraGuides: {
       showXboxAchievementGuides: false,
@@ -132,10 +133,13 @@ export const settings = settingsOf({
       showGamertagNationReviews: false
     },
     challenges: {
-      overrideAchievementsIndividualProgress: false,
+      // On: challenges use their own individual progress and leaderboard links below, not the game achievements page's
+      // (effective-settings.ts)
+      overrideAchievementsPageSettings: false,
       defaultStatus: false,
       defaultStatusValue: 'rdoAllChallenges',
-      individualProgress: false
+      individualProgress: false,
+      leaderboardLinks: false
     },
     clips: {
       defaultStatus: false,
@@ -145,13 +149,14 @@ export const settings = settingsOf({
       defaultSortByValue: 'Most viewed'
     },
     dlc: {
-      // On: DLC uses its own default status (and which), individual progress and collapsible groups below, not the game
-      // achievements page's (effective-settings.ts)
+      // On: DLC uses its own default status (and which), individual progress, collapsible groups and leaderboard links
+      // below, not the game achievements page's (effective-settings.ts)
       overrideAchievementsPageSettings: false,
       defaultStatus: false,
       defaultStatusValue: 'rdoAllAchievements',
       individualProgress: false,
-      collapsibleGroups: false
+      collapsibleGroups: false,
+      leaderboardLinks: false
     },
     forum: {
       overrideForumThreadFilter: false,

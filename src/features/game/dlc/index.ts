@@ -3,11 +3,11 @@ import { whenParsed } from '@ta-x-page';
 import { GamesRegex } from '@ta-x-site';
 
 import { importGuides } from '../extra-guides';
-import { addAchievementLeaderboardLink } from '../shared';
 
 import { collapsibleGroups } from './collapsible-groups';
 import { changeToDefaultStatus } from './default-status';
 import { individualProgress } from './individual-progress';
+import { leaderboardLinks } from './leaderboard-links';
 import { overrideAppliedLive } from './override-applied-live';
 
 export default async (): Promise<void> => {
@@ -23,21 +23,22 @@ export default async (): Promise<void> => {
 
   await whenParsed();
 
-  // One DLC's own page has no groups to count or collapse, so only the leaderboard link and the guides (and the
-  // override, which switches the two, isn't registered there either)
+  // One DLC's own page has no groups to count or collapse, so only the leaderboard links, with the override that
+  // switches them, and the guides
   if (GamesRegex.Test.individualDlcUrl()) {
     await allConcurrently<unknown>('Game DLC', [
-      { name: 'game:dlc:achievement-leaderboard-link', task: addAchievementLeaderboardLink },
-      { name: 'game:dlc:extra-guides', task: importGuides }
+      { name: 'game:dlc:achievement-leaderboard-link', task: leaderboardLinks },
+      { name: 'game:dlc:extra-guides', task: importGuides },
+      { name: 'game:dlc:override-applied-live', task: overrideAppliedLive }
     ]);
     return;
   }
 
-  // Individual progress and collapsible groups apply live, and with them the override (unless it would switch a default
-  // status), each handing back its stop, which nothing here needs
+  // All but the guides apply live, and with them the override (unless it would switch a default status), each handing
+  // back its stop, which nothing here needs
   await allConcurrently<unknown>('Game DLC', [
     { name: 'game:dlc:individual-progress', task: individualProgress },
-    { name: 'game:dlc:achievement-leaderboard-link', task: addAchievementLeaderboardLink },
+    { name: 'game:dlc:achievement-leaderboard-link', task: leaderboardLinks },
     { name: 'game:dlc:extra-guides', task: importGuides },
     { name: 'game:dlc:collapsible-groups', task: collapsibleGroups },
     { name: 'game:dlc:override-applied-live', task: overrideAppliedLive }

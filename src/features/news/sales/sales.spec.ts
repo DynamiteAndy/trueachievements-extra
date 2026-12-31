@@ -6,6 +6,7 @@ import collapsibleGroups from './collapsible-groups';
 import hideAdRows from './hide-ad-rows';
 import hideItems from './hide-items';
 import highlightWishlistItems from './highlight-wishlist-items';
+import skipOffScreenTables from './skip-off-screen-tables';
 
 import sales from '.';
 
@@ -13,6 +14,7 @@ import sales from '.';
 // parsed and only if it has a table the site sorts
 describe('news/sales', () => {
   const tableTasks = [
+    { name: 'news:sales:skip-off-screen-tables', task: skipOffScreenTables },
     { name: 'news:sales:auto-sort-by', task: autoSortBy },
     { name: 'news:sales:hide-items', task: hideItems },
     { name: 'news:sales:highlight-wishlist-items', task: highlightWishlistItems },

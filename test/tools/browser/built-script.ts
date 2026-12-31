@@ -16,6 +16,7 @@ import shoppingCart from '../../../src/features/all-pages/shopping-cart/styles.t
 import game from '../../../src/features/game/shared/styles.ts';
 
 import { openOffline } from './offline.ts';
+import { atDocumentStart, headerOf, migratedStorage, tampermonkey } from './userscript.ts';
 
 interface PageCheck {
   // In test/html
@@ -68,51 +69,14 @@ const checks: PageCheck[] = [
 const { values } = parseArgs({ options: { browser: { type: 'string' } } });
 const root = path.resolve(import.meta.dirname, '../../..');
 const script = readFileSync(path.join(root, 'dist/local', scriptFilename('prod-min')), 'utf8');
-const headerValues = (key: string): string[] =>
-  [...script.matchAll(new RegExp(`^// @${key} +(.+)$`, 'gm'))].map(([, value]) => value.trim());
-
-// Tampermonkey, as the page sees it: only what the script's header grants is there, so using anything else throws
-const tampermonkey = ({ stored, grants, info }: { stored: object; grants: string[]; info: object }): void => {
-  const store = new Map<string, unknown>(Object.entries(stored));
-  const api: Record<string, unknown> = {
-    GM_getValue: (key: string, defaultValue?: unknown) => (store.has(key) ? store.get(key) : defaultValue),
-    GM_setValue: (key: string, value: unknown) => store.set(key, value),
-    GM_deleteValue: (key: string) => store.delete(key),
-    GM_listValues: () => [...store.keys()],
-    GM_addValueChangeListener: () => 1,
-    GM_removeValueChangeListener: () => undefined,
-    GM_openInTab: () => ({ close: () => undefined }),
-    GM_addStyle: (css: string) => {
-      const style = document.createElement('style');
-      style.textContent = css;
-      (document.head ?? document.documentElement).append(style);
-      return style;
-    }
-  };
-
-  Object.assign(window, { GM_info: info }, Object.fromEntries(grants.map((name) => [name, api[name]])));
-};
-
-// At document-start, as Tampermonkey runs it: once the page has its root element, which it hasn't yet when Chromium runs
-// an init script
-const atDocumentStart = `(() => {
-  const start = () => {${script}
-  };
-  if (document.documentElement) {
-    start();
-    return;
-  }
-  new MutationObserver((_changes, observer) => {
-    if (document.documentElement) {
-      observer.disconnect();
-      start();
-    }
-  }).observe(document, { childList: true });
-})();`;
+const header = headerOf(script);
 
 const { context, close } = await openOffline(values.browser);
 // Signed in, as the captured pages are
 await context.addCookies([{ name: 'GamerID', value: '1', domain: '.trueachievements.com', path: '/' }]);
+
+// What the first page's migrations leave stored, for the pages after it
+let migrated: Record<string, unknown> = {};
 
 const run = async ({ fixture, stored, check }: PageCheck): Promise<string[]> => {
   const html = readFileSync(path.join(root, 'test/html', fixture), 'utf8');
@@ -138,14 +102,13 @@ const run = async ({ fixture, stored, check }: PageCheck): Promise<string[]> => 
       : route.abort('blockedbyclient')
   );
 
-  const info = { script: { name: headerValues('name')[0], downloadURL: headerValues('downloadURL')[0] } };
-  const grants = headerValues('grant').filter((name) => name.startsWith('GM_'));
-  await page.addInitScript(tampermonkey, { stored: { 'ta-x:storage-version': 7, ...stored }, grants, info });
-  await page.addInitScript({ content: atDocumentStart });
+  await page.addInitScript(tampermonkey, { stored: { ...migrated, ...stored }, ...header });
+  await page.addInitScript({ content: atDocumentStart(script) });
 
   try {
     await page.goto(address, { waitUntil: 'domcontentloaded' });
     await check(page);
+    migrated = await migratedStorage(page);
   } catch (error) {
     wrong.push(String(error));
   }
@@ -153,7 +116,14 @@ const run = async ({ fixture, stored, check }: PageCheck): Promise<string[]> => 
   return wrong;
 };
 
-const results = await Promise.all(checks.map(async (check) => ({ fixture: check.fixture, wrong: await run(check) })));
+const result = async (check: PageCheck): Promise<{ fixture: string; wrong: string[] }> => ({
+  fixture: check.fixture,
+  wrong: await run(check)
+});
+// The first page opens as a new install and runs every migration; the rest start from the version it saved
+const [first, ...rest] = checks;
+const results = [await result(first)];
+results.push(...(await Promise.all(rest.map(result))));
 await close();
 
 results.forEach(({ fixture, wrong }) =>

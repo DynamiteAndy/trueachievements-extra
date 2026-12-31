@@ -58,6 +58,20 @@ describe('game/clips/default-status', () => {
     expect(changes).toEqual(postedBack);
   });
 
+  test("should put every dropdown back when the site's handler fails", async () => {
+    setSettings({
+      'game.clips.defaultStatus': true,
+      'game.clips.defaultRecordedByValue': 'Me',
+      'game.clips.defaultRecordedValue': '0'
+    });
+    find('#ddlUploaded').addEventListener('change', () => window.dispatchEvent(new ErrorEvent('error')));
+
+    await changeToDefaultStatus();
+
+    expect(changes).toEqual(['ddlUploaded']);
+    expect(values()).toEqual(untouched);
+  });
+
   test('should apply only on arriving, so a filter the user picks afterwards sticks', async () => {
     setSettings({
       'game.clips.defaultStatus': true,

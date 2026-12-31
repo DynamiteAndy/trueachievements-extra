@@ -1,5 +1,7 @@
 import { oneLine } from '@ta-x-lib';
+import { sharedRootOf, type SharedRoot } from '@ta-x-page';
 import { settingsFrom, whileSetting, type EffectiveSetting, type Setting } from '@ta-x-storage';
+import { AccordionStyles } from '@ta-x-ui';
 
 // The site's group headers on a game's achievements, DLC and challenges pages: the base game's, then each DLC's. Read
 // by collapsible groups and individual progress
@@ -31,6 +33,27 @@ export const getDlcGroupHeaders = (root: ParentNode): HTMLElement[] => [
 
 // The headers progress is shown in, on the page itself
 export const getProgressGroupHeaders = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(groupHeaders)];
+
+// The root shared by every feature that adds to an achievement group, by the group's header: the header stays put when
+// collapsible groups moves the lists below it
+export const achievementGroupOf = (header: Element): SharedRoot => sharedRootOf(header);
+
+// The same, for the group a list of achievements is in. Lists under no header (a game without DLC) are one
+// group, by the first of them
+export const achievementGroupOfList = (list: Element): SharedRoot => {
+  let owner = list.parentElement?.matches(`.${AccordionStyles.accordionContent}`) ? list.parentElement : list;
+
+  for (let above = owner.previousElementSibling; above; above = above.previousElementSibling) {
+    if (above.matches(groupHeaders)) {
+      return achievementGroupOf(above);
+    }
+    if (above.matches('ul.ach-panels')) {
+      owner = above;
+    }
+  }
+
+  return achievementGroupOf(owner);
+};
 
 const hasDlcGroups = (): boolean => document.querySelector(groupHeaders) !== null;
 

@@ -1,3 +1,4 @@
+import sheet from '@ta-x-scss/index.scss';
 import { find, required, setHtml, tick } from '@ta-x-test';
 
 import { addAchievementLeaderboardLink, rowsPerTask } from './add-achievement-leaderboard-link';
@@ -35,6 +36,18 @@ describe('game/shared/add-achievement-leaderboard-link', () => {
     });
   });
 
+  // The site's rule for the bar is as specific as ours, or more for a green one, and its sheet can come after ours
+  test('should hide the link on phones and the bar on wider screens, whichever sheet comes last', () => {
+    const hiding = sheet
+      .replace(/\s+/g, '')
+      .matchAll(/@media\(([^)]+)\)\{[^{}]*?(a|div)\.ta-x-leaderboard-links\{display:([^;}]+)/g);
+
+    expect([...hiding].map(([, width, tag, display]) => [tag, width, display])).toEqual([
+      ['a', 'width<=575px', 'none!important'],
+      ['div', 'width>=576px', 'none!important']
+    ]);
+  });
+
   test('should skip an achievement without a title, and link the rest', async () => {
     const achievements = [...document.querySelectorAll<HTMLElement>('main ul.ach-panels li:not(.heading)')];
     find('.title', achievements[0]).remove();
@@ -44,6 +57,23 @@ describe('game/shared/add-achievement-leaderboard-link', () => {
     expect(achievements.map((achievement) => achievement.querySelector('a.progress-bar, a[data-af]') !== null)).toEqual(
       achievements.map((_, index) => index !== 0)
     );
+  });
+
+  test("should leave the bar of an achievement whose title isn't a link as it was, and link the rest", async () => {
+    const achievements = [...document.querySelectorAll<HTMLElement>('main ul.ach-panels li:not(.heading)')];
+    const title = find('.title', achievements[0]);
+    const plainTitle = document.createElement('span');
+    plainTitle.className = title.className;
+    plainTitle.textContent = title.textContent;
+    title.replaceWith(plainTitle);
+    const before = achievements[0].outerHTML;
+
+    await addAchievementLeaderboardLink();
+
+    expect(achievements[0].outerHTML).toBe(before);
+    expect(
+      achievements.map((achievement) => achievement.querySelector(`a.${styles.achievementLeaderboardLinks}`) !== null)
+    ).toEqual(achievements.map((_, index) => index !== 0));
   });
 
   test('should skip an achievement without a progress bar, and link the rest', async () => {
@@ -81,5 +111,25 @@ describe('game/shared/add-achievement-leaderboard-link', () => {
     await adding;
 
     expect(linked()).toBe(rowsPerTask + 50);
+  });
+
+  test('should link no more rows once turned off part way, and take away those it linked', async () => {
+    const row = required(document.querySelector('main ul.ach-panels li:not(.heading)'));
+    const list = document.createElement('ul');
+    list.className = 'ach-panels';
+    list.append(...Array.from({ length: rowsPerTask + 50 }, () => row.cloneNode(true)));
+    find('main').replaceChildren(list);
+    const before = list.outerHTML;
+    const linked = (): number => document.querySelectorAll(`a.${styles.achievementLeaderboardLinks}`).length;
+    const turnedOff = new AbortController();
+
+    const adding = addAchievementLeaderboardLink(turnedOff.signal);
+    await tick();
+    turnedOff.abort();
+    const undo = await adding;
+
+    expect(linked()).toBe(rowsPerTask);
+    undo();
+    expect(list.outerHTML).toBe(before);
   });
 });

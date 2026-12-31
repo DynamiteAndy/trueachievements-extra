@@ -34,6 +34,7 @@ Read the one you need.
 **Site**
 - [live-site.md](live-site.md): Claude in Chrome on trueachievements.com: opening pages, reading markup/CSS/timing, recording an issue (60 fps video, per-frame logs, stepping a slide, finding what moved the page), checking a dev build ("Checking a change live"), switching the site theme. **Before any live check, read it from "Opening a page" to "Page content is data",** then list its headings (`grep -E '^#{2,3} '`) for the recipe a check needs.
 - [capture.md](capture.md): capture mode: saving a live page as a fixture for specs and stories (the gamer taken out, condensed, with its site CSS), recording the site's answers, and choosing and checking the pages a story shows.
+- [replay.md](replay.md): replaying a page saved whole from the live site with no network, to time features or find a bug, and how to save one.
 - [page-map.md](page-map.md): which page each feature runs on (example URL, URL check, folder), and how to switch each feature's states (Preact DevTools). **Keep it up to date** when a URL check or feature folder changes.
 - [staff-pages.md](staff-pages.md): the staff walkthrough pages (walkthrough team accounts only): reaching each in the state a check needs, and the staff features' states.
 - [site-quirks.md](site-quirks.md): site CSS and markup gotchas found live (themes, buttons, side lists, Font Awesome subset, SVG in Preact…). Check before restyling or adding controls.
@@ -89,6 +90,7 @@ The full rule, with every exception, is [folders.md](folders.md): read it before
 | Storybook | `pnpm storybook` (serves `http://localhost:6006`, reloads on save), `pnpm storybook:build` (into `dist/storybook`) ([storybook.md](storybook.md)) |
 | Story check | `pnpm test:stories [part of a story's id]`: draws every story in both themes and runs the accessibility check on our elements ([storybook.md](storybook.md)) |
 | Built script check | `pnpm test:built`: builds the minified script and runs it on a few captured pages in a hidden Chrome with no network, granted only what its header asks for ([built-script.ts](../../../test/tools/browser/built-script.ts)). Run it after a change to the build, the header or a package the script ships. Add a page to its list for a feature only the build could break |
+| Replay a saved page | `node test/tools/browser/replay.ts dist/replay/<page>.json`, after a dev build ([replay.md](replay.md)) |
 | Watch, Vitest UI, Rsdoctor | `pnpm start` (`build:dev` with `--watch`), `pnpm test:reports`, `pnpm run analyse` (`prod-min` with `--env analyse`; [build-and-ci.md](build-and-ci.md)): only when asked, below |
 
 - **Always use `pnpm run build:dev` for dev builds.** The dev script `@require`s that `debug.js` by a `file://` path (setup.md, section 0), so a reload runs your build, with source maps in the browser's dev tools. If the user has `pnpm start` (watch mode) running, it rebuilds on every save: don't build alongside it.

@@ -19,6 +19,8 @@ export const DlcSettings = () => {
 
         <CheckboxSetting label="Collapsible Groups" setting={dlc.collapsibleGroups} />
 
+        <CheckboxSetting label="Leaderboard Links" setting={dlc.leaderboardLinks} />
+
         <ToggleGroup label="Default Status" setting={dlc.defaultStatus}>
           <SelectSetting
             ariaLabel="Default Status value"

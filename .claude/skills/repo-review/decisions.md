@@ -145,6 +145,8 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **"Open all in store" opens TrueAchievements' own `/ext` links, not the store's addresses the basket holds:** the maintainer's call, so the site keeps its referral credit, at a request to it per item.
 - **The basket's own two reads of a game's name from its address** (`gameOf` in `product-fields.ts`, `gameSlug` in `lookup-terms.ts`): stay, as `GamesRegex.Extract.gameName` matches `/game/` in lower case only and throws on a relative address.
 - **The basket's links are checked as an item is added or updated, not as a saved one is shown:** the check came before the basket's first release, so no released basket holds an unchecked link.
+- **Skipping off-screen achievement lists (`content-visibility`) on game pages, as the sale tables do:** not done. Timed live on a 370-achievement page, three loads each way, the longest freeze (337 to 309 ms) and the slow-frame time overlapped, and the page grew by about 500 px, as skipped lists stop collapsing their margins (the maintainer agreed).
+- **Basket buttons, or leaderboard links, only on rows near the screen:** not done. Buttons, timed live on a sale article of about 2,300 prices, three loads each way: every loading measure overlapped (longest freeze 568 to 634 ms), scrolling had more slow frames (53 to 110 ms) and the columns shifted as buttons appeared. Only switching the basket on in a loaded page gained (about 240 to 90 ms, once). Links, timed offline only on a 370-achievement page: no gain loading, and more work scrolling (245 to 328 ms) (the maintainer agreed).
 
 ## Build, CI and packages
 
@@ -155,6 +157,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **A `.meta.js` header file for `@updateURL`:** not wanted (the maintainer: leave it).
 - **Byte-exact per-source sizes** (a source-map script or `sonda`): not wanted. Rsdoctor (`pnpm run analyse`, `analyse:diff`) is enough.
 - **knip:** not added as a package or a CI step (it finds little beyond exports used only in their own file). Full reviews run it once from outside the repo (SKILL.md, step 3).
+- **A made-up high storage version for the browser tools** (`test/tools/browser/`), so no migration runs: not wanted (the maintainer). Each tool's first page migrates as a new install, and the rest start from the version it saved.
 - **Codecov bundle analysis:** not added. Codecov Test Analytics is in (`ci.yml`).
 - **A pnpm other than the pinned one:** stops with an error (`devEngines.packageManager.onFail: "error"`), rather than switching itself.
 - **Indirect packages:** the update step and its verification check direct packages and the Node and pnpm pins only; pnpm looks after the rest of the lockfile. The build lane has no lockfile check; the security lane's supply-chain check of it stays.

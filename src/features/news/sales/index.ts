@@ -7,6 +7,7 @@ import hideAdRows from './hide-ad-rows';
 import hideItems from './hide-items';
 import highlightWishlistItems from './highlight-wishlist-items';
 import { saleTables as saleTablesSelector } from './sale-tables';
+import skipOffScreenTables from './skip-off-screen-tables';
 
 // The table features read every sale table, so they start once the article is parsed, and only if it has one the
 // site sorts
@@ -19,6 +20,7 @@ const saleTables = async (): Promise<void> => {
 
   // Each applies live, handing back its stop, which nothing here needs
   await allConcurrently<unknown>('Sale Tables', [
+    { name: 'news:sales:skip-off-screen-tables', task: skipOffScreenTables },
     { name: 'news:sales:auto-sort-by', task: autoSortBy },
     { name: 'news:sales:hide-items', task: hideItems },
     { name: 'news:sales:highlight-wishlist-items', task: highlightWishlistItems },

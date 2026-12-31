@@ -1,4 +1,4 @@
-import { isFreshArrival, waitForElementWhileParsing } from '@ta-x-page';
+import { isFreshArrival, siteHandled, waitForElementWhileParsing } from '@ta-x-page';
 import { pageParam, signedInGamerId } from '@ta-x-site';
 
 // Picks the user's default status (All / Won / Not Won), while `enabled`, on arriving at a game's achievements,
@@ -8,7 +8,8 @@ import { pageParam, signedInGamerId } from '@ta-x-site';
 // won, as the filter would change nothing.
 // Picking one posts the page back, so it goes as early as it can: once the filter is parsed and one item not won is,
 // without waiting for the rest of a long list (a post back sent mid-parse works). Resolves whether it posted back, so
-// the page's other tasks can leave it to the page that comes back
+// the page's other tasks can leave it to the page that comes back. When the site's own click handler fails nothing is
+// posted, so the filter goes back to the status the list shows
 export const setDefaultStatus = async (
   enabled: boolean,
   statusId: string,
@@ -32,6 +33,14 @@ export const setDefaultStatus = async (
     return false;
   }
 
-  status.click();
-  return true;
+  const shown = document.querySelector<HTMLInputElement>(`input[name="${status.name}"]:checked`);
+  if (siteHandled(() => status.click())) {
+    return true;
+  }
+
+  status.checked = false;
+  if (shown) {
+    shown.checked = true;
+  }
+  return false;
 };

@@ -13,6 +13,8 @@ export const AchievementsSettings = () => {
 
       <CheckboxSetting label="Collapsible Groups" setting={achievements.collapsibleGroups} />
 
+      <CheckboxSetting label="Leaderboard Links" setting={achievements.leaderboardLinks} />
+
       <ToggleGroup label="Default Status" setting={achievements.defaultStatus}>
         <SelectSetting
           ariaLabel="Default Status value"

@@ -33,7 +33,7 @@ export const start = async (individualProgress: () => () => void): Promise<void>
 // The DLC and challenges pages' own individual progress setting, with its override of the achievements page's on
 const overrides = {
   dlc: 'game.dlc.overrideAchievementsPageSettings',
-  challenges: 'game.challenges.overrideAchievementsIndividualProgress'
+  challenges: 'game.challenges.overrideAchievementsPageSettings'
 };
 export const setOwnProgress = (page: keyof typeof overrides, on: boolean): void =>
   setSettings({ [overrides[page]]: true, [`game.${page}.individualProgress`]: on });

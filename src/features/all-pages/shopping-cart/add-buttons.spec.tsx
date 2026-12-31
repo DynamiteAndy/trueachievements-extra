@@ -3,6 +3,7 @@ import { find, tick } from '@ta-x-test';
 import { act } from 'preact/test-utils';
 
 import { addButtons } from './add-buttons';
+import * as nextFrame from './after-next-frame';
 import * as buyRows from './buy-rows';
 import * as cart from './cart';
 import { cartItem } from './shopping-cart.spec-helpers';
@@ -84,6 +85,50 @@ describe('all-pages/shopping-cart/add-buttons', () => {
 
     await act(() => stop.abort());
     expect(buttons()).toEqual([]);
+  });
+
+  test("should add a sale article's a frame after its other features change it", async () => {
+    const frame = Promise.withResolvers<void>();
+    vi.spyOn(nextFrame, 'afterNextFrame').mockReturnValue(frame.promise);
+    document.body.innerHTML =
+      '<table class="sale"><tr><td><a class="buy" id="A" href="/ext?u=A">£1</a></td></tr></table>';
+
+    const running = addButtons(stop.signal);
+    await tick();
+    expect(buttons()).toEqual([]);
+
+    await act(async () => {
+      frame.resolve();
+      await running;
+    });
+    expect(buttons()).toHaveLength(1);
+  });
+
+  test('should add none to a sale article if stopped while waiting for the frame', async () => {
+    const frame = Promise.withResolvers<void>();
+    vi.spyOn(nextFrame, 'afterNextFrame').mockReturnValue(frame.promise);
+    document.body.innerHTML =
+      '<table class="sale"><tr><td><a class="buy" id="A" href="/ext?u=A">£1</a></td></tr></table>';
+
+    const running = addButtons(stop.signal);
+    await tick();
+    stop.abort();
+    await act(async () => {
+      frame.resolve();
+      await running;
+    });
+
+    expect(buttons()).toEqual([]);
+  });
+
+  test('should not wait for a frame on a page with no sale table', async () => {
+    const frame = vi.spyOn(nextFrame, 'afterNextFrame');
+    document.body.innerHTML = list('A');
+
+    await start();
+
+    expect(frame).not.toHaveBeenCalled();
+    expect(buttons()).toHaveLength(1);
   });
 
   test("should leave a price page's discount straight after its price link, where the site fills it in", async () => {

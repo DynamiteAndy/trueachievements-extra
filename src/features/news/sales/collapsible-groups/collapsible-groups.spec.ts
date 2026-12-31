@@ -55,14 +55,14 @@ describe('news/sales/collapsible-groups', () => {
   });
 
   test("should add each header from its sale table's one root", () => {
-    const ownRoots = [vi.spyOn(page, 'mount'), vi.spyOn(page, 'partsRoot')];
-    const tableRoots = vi.spyOn(page, 'mountDetached');
+    const ownRoots = [vi.spyOn(page, 'mount'), vi.spyOn(page, 'mountDetached'), vi.spyOn(page, 'partsRoot')];
+    const tableRoots = vi.spyOn(page, 'sharedRootOf');
 
     start();
 
     expect(headers()).toHaveLength(2);
     ownRoots.forEach((ownRoot) => expect(ownRoot).not.toHaveBeenCalled());
-    expect(tableRoots).toHaveBeenCalledTimes(2);
+    expect(new Set(tableRoots.mock.results.map(({ value }) => value)).size).toBe(2);
   });
 
   test('should wrap each table in an accordion content after its header', async () => {

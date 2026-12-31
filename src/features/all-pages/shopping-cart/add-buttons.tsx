@@ -1,8 +1,10 @@
 import { mutationObserver, partsRoot, type PartsRoot, type PlacedPart, portalPlace, whenParsed } from '@ta-x-page';
 
 import { saleTableOf } from '../../news/sales/sale-table';
+import { saleTables } from '../../news/sales/sale-tables';
 
 import { AddToCartButton } from './AddToCartButton';
+import { afterNextFrame } from './after-next-frame';
 import { findBuyRows, regionPrice } from './buy-rows';
 import { updateSeen } from './cart';
 
@@ -30,6 +32,11 @@ const partsIn = (table: Element): PartsRoot => saleTableOf(table)?.partsOf('shop
 // shown. An article's buttons take up another region's prices when it shows them, but the basket's items don't
 export const addButtons = async (signal: AbortSignal): Promise<void> => {
   await whenParsed();
+  // A sale article's other features change most of its rows at the same moment: drawn first, the two don't add up to one
+  // long freeze
+  if (document.querySelector(saleTables)) {
+    await afterNextFrame();
+  }
   if (signal.aborted) {
     return;
   }

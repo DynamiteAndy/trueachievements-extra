@@ -51,13 +51,19 @@ export const effectiveSettings = {
       dlc.overrideAchievementsPageSettings,
       dlc.collapsibleGroups,
       achievements.collapsibleGroups
-    )
+    ),
+    leaderboardLinks: inherit(dlc.overrideAchievementsPageSettings, dlc.leaderboardLinks, achievements.leaderboardLinks)
   },
   challenges: {
     individualProgress: inherit(
-      challenges.overrideAchievementsIndividualProgress,
+      challenges.overrideAchievementsPageSettings,
       challenges.individualProgress,
       achievements.individualProgress
+    ),
+    leaderboardLinks: inherit(
+      challenges.overrideAchievementsPageSettings,
+      challenges.leaderboardLinks,
+      achievements.leaderboardLinks
     )
   },
   gameForum: {

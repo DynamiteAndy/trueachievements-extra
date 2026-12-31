@@ -65,7 +65,7 @@ The stories and details behind rules in [SKILL.md](SKILL.md) and the other skill
 - **Verify live** (2026-10-31): one quick check concluded `/games.aspx` lacked the site's `$.toast` CSS; a proper re-check showed it was there ("don't make an assumption, I can move you to a page with it").
 - **Real site markup in specs** (2026-10-31): when specs switched to captured markup, it showed three things the hand-written HTML had wrong: a `tr.NoDrop` header row inside `tbody`, games in the collection having an empty cell, and the real filter-bar siblings.
 - **Refactor as you go** (2026-10-31: "ideally if we can refactor as we go we should be too"), after refactors had piled up across phases. The first `refactoring.md` (2026-11-16) and the planning files (the Preact migration's plan, the spec review, the structure notes) were all finished and deleted on 2026-11-23; none was in git. "You can recreate refactoring.md if needed"; never delete an item while the list is in use (2026-11-16).
-- **Names say what they are** (2026-11-21): after `dlc.gameDLCOverride` became `dlc.override`, the maintainer asked "override, override what?", and again at `overrideForumSettings` ("override what forum settings?"), giving `overrideForumThreadFilter`, `overrideAchievementsIndividualProgress` and `overrideAchievementsPageSettings`.
+- **Names say what they are** (2026-11-21): after `dlc.gameDLCOverride` became `dlc.override`, the maintainer asked "override, override what?", and again at `overrideForumSettings` ("override what forum settings?"), giving `overrideForumThreadFilter`, `overrideAchievementsIndividualProgress` and `overrideAchievementsPageSettings`. The challenges page's took the DLC page's name once it covered leaderboard links too (2026-12-31).
 
 - Comments carry no measurements of behaviour (timings, counts, percentages, before/after figures), reasons in words only (2026-11-24, ruling on the whole-repo review). Refined the same day: CSS sizes that explain a style's value, and names or identifiers holding a number, are fine.
 - Configured values count too (2026-11-25, ruling on the repo review): spec comments stating a timeout ("its 10 s timeout", "up to 1 s", "250 ms") or a slide's duration were reworded without the figure, as they go stale when the value changes.
@@ -226,7 +226,9 @@ The stories and measurements taken out of comments and specs (2026-11-23 and 202
 - **Games:** XboxAchievements' secret achievements were skipped from v2.13.0 until 2026-11-23, which waited out the full timeout and showed no guide. The post back sent mid-parse and the referrer as the arrival signal were checked live on 2026-11-18. Clips used to take one post back per dropdown (up to four page loads).
 - **Imported guides' side list** has no margin of its own: a `-0.6rem` pull-up on it left its last line 2px from the section's edge once the section's bottom padding became 8px (2026-11-23).
 - **Leaderboard links, 100 rows per task:** all 700 of Halo MCC's rows in one go took about 115 ms, over the 50 ms that makes a long task.
-- **Collapsible achievement groups, a task per group:** all 7 of Halo MCC's groups in one go took about 84 ms.
+- **Collapsible achievement groups, all in one go** (2026-12-31, the maintainer's OK): they had a task per group, as all 7 of Halo MCC's in one go took about 84 ms, but each task that moves rows makes Chrome restyle the whole list. In an offline replay of Age of Empires II (dev build), one go cut style time from 426–568 ms to 93–94 ms, its longest frame going from 63–79 ms to 91–93 ms.
+- **Sale tables skip layout while off screen** (2026-12-31, the maintainer's OK): live on a sale article with 2,318 basket buttons and three sale settings on, the longest freeze went from 1,157 to 513 ms and the load from 2,755 to 2,142 ms (middle of three each way, no overlap). That is with the leaner link reads and the buttons waiting a frame; the three weren't timed apart live. The cost: more work while scrolling, and a page length up to 7% out until scrolled.
+- **Leaderboard links got a setting, off by default** (2026-12-31, the maintainer's choice): they had none, and were always on.
 
 ### `features/staff-walkthrough-improvements/`
 
@@ -294,6 +296,7 @@ The changelog audit ran old releases through a loader (live-site.md → "Running
 
 ## open-items.md: when each was opened
 
+- Saving a page for a replay; the freeze on very long sale articles; two `forgetLastGamer` specs failing: opened 2026-12-31.
 - Text colour buttons on the edit walkthrough page: opened 2026-11-24, closed 2026-11-24 (checked live: Code → `features/staff-walkthrough-improvements/`).
 - Giveaway auto opt-in on the giveaway page itself: opened 2026-11-23, closed 2026-11-25 (with the setting on and /win-xbox-games the first page loaded, the account was entered: the toast, then "You have entered" after a reload, and no second post. `test/html/giveaway/active.html` re-captured the same day with the form's real fields).
 - Text color and Background color applying a colour: opened and closed 2026-11-25 (after their move to jscolor, checked live with the user's go-ahead: a swatch, a gradient drag, ×, the button half and Background color all applied as specced, then undone to the original content before the next autosave).

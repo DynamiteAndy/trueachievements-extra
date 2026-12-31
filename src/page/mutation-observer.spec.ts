@@ -1,5 +1,5 @@
 import { logger } from '@ta-x-lib';
-import { tick } from '@ta-x-test';
+import { find, tick } from '@ta-x-test';
 
 import type { MockInstance } from 'vitest';
 
@@ -27,17 +27,9 @@ describe('MutationObserverService', () => {
 
   test('onElementAdded reports the matches inside an added element that matches itself', async () => {
     const found: string[] = [];
-    const first: string[] = [];
     mutationObserver.onElementAdded('li', (el) => {
       found.push(el.id);
     });
-    mutationObserver.onElementAdded(
-      'li',
-      (el) => {
-        first.push(el.id);
-      },
-      { once: true }
-    );
 
     const outer = document.createElement('li');
     outer.id = 'outer';
@@ -47,8 +39,6 @@ describe('MutationObserverService', () => {
     await tick();
 
     expect(found).toEqual(['outer', 'inner']);
-    // Only the first is wanted, so the search stops there
-    expect(first).toEqual(['outer']);
   });
 
   test('onElementAdded matches every descendant when several arrive in one batch', async () => {
@@ -68,53 +58,113 @@ describe('MutationObserverService', () => {
     expect(found).toEqual(['a', 'b', 'c']);
   });
 
-  test('once: true auto-unregisters after the first match', async () => {
-    const found: HTMLElement[] = [];
-    mutationObserver.onElementAdded(
-      '.target',
-      (el) => {
-        found.push(el);
-      },
-      { once: true }
-    );
-
-    const el1 = document.createElement('div');
-    el1.className = 'target';
-    document.body.appendChild(el1);
-    await tick();
-
-    const el2 = document.createElement('div');
-    el2.className = 'target';
-    document.body.appendChild(el2);
-    await tick();
-
-    expect(found).toHaveLength(1);
-    expect(found[0]).toBe(el1);
-  });
-
-  test('once: true fires once for an added element holding several matches', async () => {
-    const callback = vi.fn();
-    mutationObserver.onElementAdded('.target', callback, { once: true });
+  test('onElementAdded stops part-way through its matches once unregistered', async () => {
+    const callback = vi.fn(() => unregister());
+    const unregister = mutationObserver.onElementAdded('.target', callback);
 
     document.body.insertAdjacentHTML('beforeend', '<div><p class="target"></p><p class="target"></p></div>');
     await tick();
 
     expect(callback).toHaveBeenCalledOnce();
-    expect(callback.mock.calls[0][0]).toBe(document.querySelector('.target'));
+  });
+
+  describe('onElementFound', () => {
+    test('should fire once, with the first of several matches', async () => {
+      const callback = vi.fn();
+      mutationObserver.onElementFound('.target', callback);
+
+      document.body.insertAdjacentHTML('beforeend', '<div><p class="target"></p><p class="target"></p></div>');
+      await tick();
+      document.body.insertAdjacentHTML('beforeend', '<p class="target"></p>');
+      await tick();
+
+      expect(callback).toHaveBeenCalledExactlyOnceWith(document.querySelector('.target'));
+    });
+
+    test('should only look inside its root', async () => {
+      document.body.innerHTML = '<div id="scoped"></div>';
+      const scoped = find('#scoped');
+      const callback = vi.fn();
+      mutationObserver.onElementFound('.target', callback, scoped);
+
+      document.body.insertAdjacentHTML('beforeend', '<p class="target"></p>');
+      await tick();
+      expect(callback).not.toHaveBeenCalled();
+
+      scoped.innerHTML = '<p class="target"></p>';
+      await tick();
+      expect(callback).toHaveBeenCalledExactlyOnceWith(find('.target', scoped));
+    });
+
+    test('should find an element added before something else is removed in the same batch', async () => {
+      document.body.innerHTML = '<p id="other"></p>';
+      const callback = vi.fn();
+      mutationObserver.onElementFound('.target', callback);
+
+      document.body.insertAdjacentHTML('beforeend', '<p class="target"></p>');
+      find('#other').remove();
+      await tick();
+
+      expect(callback).toHaveBeenCalledExactlyOnceWith(find('.target'));
+    });
+
+    test('should ask its root once for a batch, however many elements it added', async () => {
+      const root = document.createElement('div');
+      document.body.append(root);
+      const matches = vi.spyOn(Element.prototype, 'matches');
+      const ask = vi.spyOn(root, 'querySelector');
+      mutationObserver.onElementFound('.target', () => {}, root);
+
+      for (let i = 0; i < 50; i++) {
+        root.append(document.createElement('p'));
+      }
+      await tick();
+
+      expect(ask).toHaveBeenCalledOnce();
+      expect(matches).not.toHaveBeenCalled();
+    });
+
+    test('should not fire once unregistered or stopped, leaving the observer disconnected', async () => {
+      const observe = vi.spyOn(MutationObserver.prototype, 'observe');
+      const disconnect = vi.spyOn(MutationObserver.prototype, 'disconnect');
+      const callback = vi.fn();
+
+      mutationObserver.onElementFound('.target', callback)();
+      expect(observe).toHaveBeenCalledOnce();
+      expect(leftDisconnected(observe, disconnect)).toBe(true);
+
+      mutationObserver.onElementFound('.target', callback);
+      mutationObserver.stop();
+      // Observing again for something else mustn't bring the stopped one back
+      mutationObserver.onElementAdded('.other', () => {});
+
+      document.body.insertAdjacentHTML('beforeend', '<p class="target"></p>');
+      await tick();
+
+      expect(callback).not.toHaveBeenCalled();
+    });
+
+    test('should also find an element for a wait started from a callback', async () => {
+      const callback = vi.fn();
+      mutationObserver.onElementFound('.first', () => {
+        mutationObserver.onElementFound('.second', callback);
+      });
+
+      document.body.insertAdjacentHTML('beforeend', '<p class="first"></p><p class="second"></p>');
+      await tick();
+
+      expect(callback).toHaveBeenCalledOnce();
+    });
   });
 
   test('a matcher registered from a callback also sees the rest of that batch', async () => {
-    // As waitForElement does inside a callback: the matchers are kept in a Set gone through as it changes
+    // The matchers are kept in a Set gone through as it changes
     const found: string[] = [];
-    mutationObserver.onElementAdded(
-      '.first',
-      () => {
-        mutationObserver.onElementAdded('.second', (el) => {
-          found.push(el.className);
-        });
-      },
-      { once: true }
-    );
+    mutationObserver.onElementAdded('.first', () => {
+      mutationObserver.onElementAdded('.second', (el) => {
+        found.push(el.className);
+      });
+    });
 
     document.body.insertAdjacentHTML('beforeend', '<div class="first"></div><div class="second"></div>');
     await tick();

@@ -90,19 +90,19 @@ Shows the progress for a game and each DLC as xx/xx rather than only the totals.
 
 Adds a collapse button to the game's and each DLC's header, so a long list can be folded away group by group.
 
+### Leaderboard Links
+
+Makes each achievement's tracked gamers bar a link to its leaderboard. Challenges and DLC follow this setting unless they override it below. On narrow screens the site's own bar stays as it is.
+
 ### Default Status
 
 Picks your chosen status filter when you arrive at a game's achievements page.
-
-### Leaderboard Links (no setting)
-
-On a game's achievements, challenges and DLC pages, each progress bar links to its leaderboard.
 
 ## Challenges
 
 ### Override Achievement Settings
 
-Gives challenges their own Show Progress As XX/XX.
+Gives challenges their own Show Progress As XX/XX and Leaderboard Links.
 
 ### Default Status
 
@@ -134,7 +134,7 @@ Hover over a paragraph in a game's walkthrough to highlight your progress in it.
 
 ### Override Achievement Settings
 
-Gives DLC their own Show Progress As XX/XX, Collapsible Groups and Default Status.
+Gives DLC their own Show Progress As XX/XX, Collapsible Groups, Leaderboard Links and Default Status.
 
 ## Price
 

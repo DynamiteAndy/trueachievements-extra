@@ -34,8 +34,9 @@ export default (): Configuration =>
     mode: 'development',
     entry: {
       // Preact's debug warnings and DevTools, the signal log, debug logging and request and response rewriting, ahead
-      // of the script so they see every render, signal and request; the tab's off switch last, as it loads the shared
-      // code (the ui barrel, Preact) the others must come before, and only has to run before the script claims the page
+      // of the script so they see every render, signal and request; the tab's off switch and settings last, as they
+      // load the shared code (the ui barrel, Preact) the others must come before, and only have to run before the script
+      // claims the page
       debug: [
         './src/dev/start-mark.ts',
         './src/dev/devtools-hook.ts',
@@ -44,6 +45,7 @@ export default (): Configuration =>
         './src/dev/debug-logging.ts',
         './src/dev/rewrite.ts',
         './src/dev/script-off.ts',
+        './src/dev/settings-preset.ts',
         entryPath
       ]
     },

@@ -210,4 +210,28 @@ describe('storage/migrations', () => {
       expect(storage()).toEqual(once);
     });
   });
+
+  describe("8: the challenges page's override renamed", () => {
+    const [, renameOverride] = migrations;
+    const before = 'game.challenges.overrideAchievementsIndividualProgress';
+    const after = 'game.challenges.overrideAchievementsPageSettings';
+
+    // Tabs starting together can each run it, the second after the setting was changed in the first
+    test('moves what was chosen to the new key, and changes nothing when run again', () => {
+      GM_setValue(before, true);
+
+      renameOverride.run();
+      expect(storage()).toEqual({ [after]: true });
+
+      GM_setValue(after, false);
+      renameOverride.run();
+      expect(storage()).toEqual({ [after]: false });
+    });
+
+    test('stores nothing when it was never changed', () => {
+      renameOverride.run();
+
+      expect(storage()).toEqual({});
+    });
+  });
 });

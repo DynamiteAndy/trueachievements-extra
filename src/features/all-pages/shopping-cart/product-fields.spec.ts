@@ -75,6 +75,14 @@ describe('all-pages/shopping-cart/product-fields', () => {
 
   test.each([
     { name: "a script written as the store's address", link: buyLink(`javascript://www.xbox.com/%0aalert(1)/${id}`) },
+    {
+      name: "an address of the site's that isn't a web one",
+      link: elementWith(
+        'a',
+        'href',
+        `ftp://www.trueachievements.com/ext?u=https://www.xbox.com/games/store/TUNIC/${id}`
+      )
+    },
     { name: 'another site', link: buyLink(`https://xbox.com.example.com/games/store/TUNIC/${id}`) },
     {
       name: "another site's buy link",

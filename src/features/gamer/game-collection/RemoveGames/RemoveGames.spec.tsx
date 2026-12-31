@@ -111,7 +111,7 @@ describe('gamer/game-collection/RemoveGames', () => {
     removedBySite = [];
     setHtml('@ta-x-test-views/gamer-game-collection/multi-edit-menu.html');
     document.body.insertAdjacentHTML('beforeend', readFixture('@ta-x-test-views/gamer-game-collection/list.html'));
-    vi.spyOn(document, 'cookie', 'get').mockReturnValue('GamerID=96119; HashKey=abc');
+    vi.spyOn(document, 'cookie', 'get').mockReturnValue('GamerID=12345; HashKey=abc');
   });
 
   test("should sit in the Edit values menu under the site's information line, looking like the site's own Remove", () => {
@@ -252,7 +252,7 @@ describe('gamer/game-collection/RemoveGames', () => {
 
     button.click();
     await vi.advanceTimersByTimeAsync(0);
-    expect(sent).toEqual([{ HashKey: 'abc', GamerID: '96119', Field: 'RemoveGame', GameID: cafeteria }]);
+    expect(sent).toEqual([{ HashKey: 'abc', GamerID: '12345', Field: 'RemoveGame', GameID: cafeteria }]);
     // Sent as the site's own removal is, field for field
     const siteData = (JSON.parse(required(removal.requestBody)) as { GameCollection_Data: Data }).GameCollection_Data;
     expect(Object.keys(sent[0])).toEqual(Object.keys(siteData));

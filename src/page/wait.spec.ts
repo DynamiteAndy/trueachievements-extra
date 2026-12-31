@@ -28,6 +28,23 @@ describe('waitForElement', () => {
     expect(element).toBe(document.body);
   });
 
+  test('should only wait for an element inside its root', async () => {
+    const root = document.createElement('div');
+    document.body.append(root);
+    const promise = waitForElement('.target', { root });
+
+    document.body.insertAdjacentHTML('beforeend', '<p class="target"></p>');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(await outcome(promise)).toEqual({ settled: false });
+
+    const inside = document.createElement('p');
+    inside.className = 'target';
+    root.append(inside);
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(await outcome(promise)).toEqual({ settled: true, value: inside });
+  });
+
   test('should return null once the timeout passes without the element', async () => {
     const promise = waitForElement('.does-not-exist', { timeoutMs: 250 });
 
@@ -129,9 +146,9 @@ describe('waitForElement', () => {
     }
   ])('should stop watching the page and its timer once it $end', async ({ endIt }) => {
     const unregisters: ReturnType<typeof vi.fn>[] = [];
-    const onElementAdded = mutationObserver.onElementAdded.bind(mutationObserver);
-    vi.spyOn(mutationObserver, 'onElementAdded').mockImplementation((...args) => {
-      const unregister = vi.fn(onElementAdded(...args));
+    const onElementFound = mutationObserver.onElementFound.bind(mutationObserver);
+    vi.spyOn(mutationObserver, 'onElementFound').mockImplementation((...args) => {
+      const unregister = vi.fn(onElementFound(...args));
       unregisters.push(unregister);
       return unregister;
     });

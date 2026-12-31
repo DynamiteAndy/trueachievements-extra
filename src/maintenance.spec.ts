@@ -152,7 +152,7 @@ describe('maintenance', () => {
     });
 
     test.each([
-      { change: 'another gamer signing in', before: '52877', after: '96119' },
+      { change: 'another gamer signing in', before: '52877', after: '12345' },
       { change: 'signing in after a visit signed out', before: '', after: '52877' },
       { change: 'signing out', before: '52877', after: '' },
       { change: "a first visit, the cache's gamer unknown", before: null, after: '52877' }
@@ -301,7 +301,7 @@ describe('maintenance', () => {
 
     // The page shown is another gamer's, so it isn't written over the signed-in gamer's
     test("should leave the plain address's copy alone when the page is visited for another gamer", async () => {
-      const visited = `${achievementsUrl}?gamerid=96119`;
+      const visited = `${achievementsUrl}?gamerid=12345`;
       await cachedThenVisited(achievementsUrl, 'game-achievements/won-with-dlc.html', visited);
 
       await refreshVisitedPage();

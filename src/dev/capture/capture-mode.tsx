@@ -1,5 +1,5 @@
-// Dev builds only: capture mode (script-off.ts, with `ta-x-script-off` set to `capture`, the script off, or to
-// `capture-on`, the script running, for a fixture a story shows). The page gets the capture panel and a console
+// Dev builds only: capture mode (a tab preset with `capture: true`, tab-preset.ts: with `script: "off"` too, or with the
+// script running, for a fixture a story shows). The page gets the capture panel and a console
 // command, both of which save the page as a fixture (capture.ts):
 //   document.dispatchEvent(new CustomEvent('ta-x-capture', { detail: JSON.stringify({ name, note, keep, … }) }))
 // The detail is JSON, as an object from the page's console doesn't reach the script's world. What it did is logged
@@ -82,7 +82,7 @@ export const runCapture = async (options: () => CaptureOptions): Promise<string>
       const count = leaveSelectorsForOurs(document);
       return report(
         `read the site selectors our components use, ${count} with earlier reads of this page: show the next state ` +
-          `and read again, or capture this page in a tab with the script off (ta-x-script-off set to capture) within ` +
+          `and read again, or capture this page in a tab with the script off (ta-x-preset with script off and capture) within ` +
           `the hour`
       );
     }

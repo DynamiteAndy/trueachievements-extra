@@ -1,11 +1,14 @@
 @use 'variables';
 
+// Important, as the site's own `display: flex` for the bar is as specific, or more for a green one, and either sheet can
+// be the later one: ours goes in while the head is still arriving
+
 body {
   &.trueachievement-extras {
     a {
       &.ta-x-leaderboard-links {
         @media (max-width: variables.$ta-x-mobile-breakpoint-max) {
-          display: none;
+          display: none !important;
         }
       }
     }
@@ -13,7 +16,7 @@ body {
     div {
       &.ta-x-leaderboard-links {
         @media (min-width: variables.$ta-x-tablet-breakpoint-min) {
-          display: none;
+          display: none !important;
         }
       }
     }

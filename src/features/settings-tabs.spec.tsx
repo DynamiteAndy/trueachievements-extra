@@ -54,12 +54,14 @@ const menu: Record<string, Record<string, string[]>> = {
     Achievements: [
       'game.achievements.individualProgress',
       'game.achievements.collapsibleGroups',
+      'game.achievements.leaderboardLinks',
       'game.achievements.defaultStatus',
       'game.achievements.defaultStatusValue'
     ],
     Challenges: [
-      'game.challenges.overrideAchievementsIndividualProgress',
+      'game.challenges.overrideAchievementsPageSettings',
       'game.challenges.individualProgress',
+      'game.challenges.leaderboardLinks',
       'game.challenges.defaultStatus',
       'game.challenges.defaultStatusValue'
     ],
@@ -82,6 +84,7 @@ const menu: Record<string, Record<string, string[]>> = {
       'game.dlc.overrideAchievementsPageSettings',
       'game.dlc.individualProgress',
       'game.dlc.collapsibleGroups',
+      'game.dlc.leaderboardLinks',
       'game.dlc.defaultStatus',
       'game.dlc.defaultStatusValue'
     ],
@@ -153,7 +156,10 @@ const hiddenWhileOff: Record<string, string[]> = {
   'forum.myThreads.overrideForumThreadFilter': ['forum.myThreads.threadFilter', 'forum.myThreads.threadFilterKeywords'],
   'forum.myThreads.threadFilter': ['forum.myThreads.threadFilterKeywords'],
   'game.achievements.defaultStatus': ['game.achievements.defaultStatusValue'],
-  'game.challenges.overrideAchievementsIndividualProgress': ['game.challenges.individualProgress'],
+  'game.challenges.overrideAchievementsPageSettings': [
+    'game.challenges.individualProgress',
+    'game.challenges.leaderboardLinks'
+  ],
   'game.challenges.defaultStatus': ['game.challenges.defaultStatusValue'],
   'game.forum.overrideForumThreadFilter': ['game.forum.threadFilter', 'game.forum.threadFilterKeywords'],
   'game.forum.threadFilter': ['game.forum.threadFilterKeywords'],
@@ -167,6 +173,7 @@ const hiddenWhileOff: Record<string, string[]> = {
   'game.dlc.overrideAchievementsPageSettings': [
     'game.dlc.individualProgress',
     'game.dlc.collapsibleGroups',
+    'game.dlc.leaderboardLinks',
     'game.dlc.defaultStatus',
     'game.dlc.defaultStatusValue'
   ],
@@ -180,7 +187,7 @@ const hiddenWhileOff: Record<string, string[]> = {
 // The text under the rows that have some, by their setting, in the menu's order
 const textWhileOff: Record<string, string> = {
   'forum.myThreads.overrideForumThreadFilter': 'Some settings will be inherited from the Forums tab.',
-  'game.challenges.overrideAchievementsIndividualProgress': 'Some settings will be inherited from Achievements.',
+  'game.challenges.overrideAchievementsPageSettings': 'Some settings will be inherited from Achievements.',
   'game.forum.overrideForumThreadFilter': 'Some settings will be inherited from the Forums tab.',
   'game.dlc.overrideAchievementsPageSettings': 'Some settings will be inherited from Achievements.'
 };

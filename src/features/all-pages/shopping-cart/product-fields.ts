@@ -1,5 +1,5 @@
 import { durationMs, fromNow, oneLine, toInt } from '@ta-x-lib';
-import { GamesRegex, getCookie, onHost, ProductRegex, siteUrl, storeId } from '@ta-x-site';
+import { GamesRegex, getCookie, onHost, ProductRegex, readStoreLink, siteUrl } from '@ta-x-site';
 
 import type { CartItem, GameStats, IncludedGame } from './types';
 
@@ -7,12 +7,14 @@ import type { CartItem, GameStats, IncludedGame } from './types';
 
 const siteHost = 'trueachievements.com';
 
+const isWeb = ({ protocol }: URL): boolean => /^https?:$/.test(protocol);
+
 // A web address, made absolute whichever page it was read from (a fetched one has no address). Null for any other kind,
 // such as javascript:, which would run as a script when its link was pressed
 const webAddress = (href: string | null | undefined): URL | null => {
   const url = href && URL.canParse(href, siteUrl) ? new URL(href, siteUrl) : null;
 
-  return url && /^https?:$/.test(url.protocol) ? url : null;
+  return url && isWeb(url) ? url : null;
 };
 
 // A link to a page of the site's
@@ -38,11 +40,10 @@ const isStore = ({ hostname, pathname }: URL): boolean =>
 // What a buy link sells: its id, and its address on the store. Null for any other link, and for one to another shop
 // (Latest's sidebar sells hardware on www.microsoft.com)
 export const storeProduct = (link: Element | null): { id: string; url: string } | null => {
-  const id = storeId(link);
-  const url = id === null ? null : new URL(linkUrl(link) ?? siteUrl).searchParams.get('u');
-  const store = webAddress(url);
+  const read = readStoreLink(link);
+  const ours = read && isWeb(read.link) && onHost(read.link.hostname, siteHost);
 
-  return id !== null && url !== null && store && isStore(store) ? { id, url } : null;
+  return ours && isWeb(read.store) && isStore(read.store) ? { id: read.id, url: read.url } : null;
 };
 
 // The store's name for a product, as its address has it: the part before the id (A-World-of-Keflings). Empty for an

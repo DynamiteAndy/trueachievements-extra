@@ -155,7 +155,9 @@ const articleRows = (root: ParentNode): BuyRow[] =>
     }
 
     const name = oneLine(link);
-    const discount = [...row.querySelectorAll('td')].map((cell) => oneLine(cell)).find((text) => /^-?\d+%$/.test(text));
+    const discount = [...row.querySelectorAll('td')]
+      .map((cell) => cell.textContent)
+      .find((text) => /^\s*-?\d+%\s*$/.test(text));
 
     return [
       {
@@ -171,7 +173,10 @@ const articleRows = (root: ParentNode): BuyRow[] =>
           }),
           lookup: pageLookup(url) ?? {
             kind: 'sales-search',
-            terms: searchTerms({ name, storeSlug: storeSlug(product), gameUrl: url })
+            // Worked out when a lookup asks: an article has thousands of rows, and few are added
+            get terms() {
+              return searchTerms({ name, storeSlug: storeSlug(product), gameUrl: url });
+            }
           },
           datedPrice: true
         }

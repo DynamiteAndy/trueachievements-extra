@@ -1,6 +1,6 @@
 import { mountForTest, required, setHtml } from '@ta-x-test';
 
-import { getBaseGroupHeader, getDlcGroupHeaders, groupTitle } from '../achievement-groups';
+import { getBaseGroupHeader, groupTitle } from '../achievement-groups';
 import { progressOf } from '../individual-progress.spec-helpers';
 
 import { IndividualProgress, type AchievementGroup } from './IndividualProgress';
@@ -28,10 +28,7 @@ describe('IndividualProgress', () => {
     const header = baseHeader();
     const totals = required(progressOf(header));
 
-    mountForTest(
-      <IndividualProgress headers={[header]} groups={[nothingWon(header)]} />,
-      document.createElement('div')
-    );
+    mountForTest(<IndividualProgress header={header} group={nothingWon(header)} />, document.createElement('div'));
 
     expect(progressOf(header)).toEqual({
       trueAchievement: `0/${totals.trueAchievement}`,
@@ -40,24 +37,12 @@ describe('IndividualProgress', () => {
     });
   });
 
-  test('should leave a header no group is named after as it is', () => {
-    const [dlcHeader] = getDlcGroupHeaders(document);
-    const served = dlcHeader.innerHTML;
-
-    mountForTest(
-      <IndividualProgress headers={[dlcHeader]} groups={[nothingWon(baseHeader())]} />,
-      document.createElement('div')
-    );
-
-    expect(dlcHeader.innerHTML).toBe(served);
-  });
-
-  test('should give each header its own text back when unmounted', () => {
+  test('should give the header its own text back when unmounted', () => {
     const header = baseHeader();
     const served = header.innerHTML;
 
     const root = mountForTest(
-      <IndividualProgress headers={[header]} groups={[nothingWon(header)]} />,
+      <IndividualProgress header={header} group={nothingWon(header)} />,
       document.createElement('div')
     );
     root.unmount();

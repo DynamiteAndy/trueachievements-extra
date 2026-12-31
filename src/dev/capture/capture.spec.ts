@@ -1,11 +1,12 @@
 import { challengeRetryMs } from '@ta-x-fetch';
 import { find, stubPageFetch, useFakeTimers } from '@ta-x-test';
 
-import { runningAttribute } from '../../claim-page';
+import { runningAttribute, scriptOffMark } from '../../claim-page';
 import stickyHeader from '../../features/all-pages/sticky-header/styles';
 import gameShared from '../../features/game/shared/styles';
 import hoverable from '../../features/game/walkthrough/hoverable-paragraphs/styles';
 import salesAds from '../../features/news/sales/hide-ad-rows/styles';
+import skipTables from '../../features/news/sales/skip-off-screen-tables/styles';
 import editPage from '../../features/staff/walkthrough/edit-walkthrough-page/styles';
 import manage from '../../features/staff/walkthrough/manage-walkthrough/styles';
 import staff from '../../features/staff/walkthrough/styles';
@@ -359,7 +360,7 @@ describe('dev/capture/capture', () => {
           'addClasses(review.article, hideClass)': [hideClass]
         },
         'features/game/shared/add-achievement-leaderboard-link.tsx': {
-          'classList.add(styles.achievementLeaderboardLinks)': [gameShared.achievementLeaderboardLinks]
+          'addClasses(progress, styles.achievementLeaderboardLinks)': [gameShared.achievementLeaderboardLinks]
         },
         'features/game/shared/collapsible-groups.tsx': {
           'addClasses(body, styles.collapsibleGroups)': [gameShared.collapsibleGroups]
@@ -375,6 +376,9 @@ describe('dev/capture/capture', () => {
           'classList.add(...striping)': ['even', 'odd']
         },
         'features/news/sales/hide-ad-rows/index.ts': { 'classList.add(styles.salesAdFree)': [salesAds.salesAdFree] },
+        'features/news/sales/skip-off-screen-tables/index.ts': {
+          'addClasses(parentElement, styles.skipOffScreen)': [skipTables.skipOffScreen]
+        },
         'features/staff/walkthrough/edit-walkthrough-page/ImprovedImageSelector/ImprovedImageSelector.tsx': {
           'addClasses(imageContainer, styles.improvedImageSelector)': [editPage.improvedImageSelector]
         },
@@ -482,6 +486,14 @@ describe('dev/capture/capture', () => {
       expect(() => leaveSelectorsForOurs(document)).toThrow('none of our components are on the page yet');
       expect(localStorage.getItem(forOursKey)).toBeNull();
     });
+  });
+
+  test('should capture a page marked as having the script off', () => {
+    document.documentElement.setAttribute(runningAttribute, scriptOffMark);
+
+    const { html } = capturePage(document, { name: 'review', note: 'A review.', keep: ['.newsitem'] });
+
+    expect(html).toContain('<p>Review</p>');
   });
 
   test('should keep the attributes asked for as the site wrote them, and say so in the header', () => {

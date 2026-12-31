@@ -77,6 +77,7 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 - **Autosave when signed out:** with the editor left open and the user signed out in another tab, the site answers each autosave exactly as it does signed in (200, `{"d":""}`), so the toast goes by the missing `GamerID` cookie and says to sign in again. Whether the site keeps the text can't be checked from the site: even a signed-in autosave isn't loaded back into the editor or listed in Page History (site-quirks.md), so only the site's developers could say. The retry must not run for it: the site takes the answer as a save and books its own next one. Signing out removes the `GamerID` cookie, and it expires with the site's other sign-in cookies. Untested, as it can't be made to happen: the site ending the session on its own side while the cookies stay (the toast would then still say "Autosave successful.").
 - **A sale's last day:** what does the sales list say in place of "10 days"? The basket reads days, hours and minutes (`shopping-cart/product-fields.ts`, `endsIn`). **What it needs:** a sale about to end.
 - **An ended sale in the basket:** does its refresh icon show, and bring in the price it's back to? **What it needs:** an item in the basket whose sale has ended.
+- **Saving a page for a replay:** does replay.md's snippet save a live page that replays with nothing `UNANSWERED`? It has only been run offline, inside a saved page. **What it needs:** one page load, signed in.
 - **The tab bars:** with a real touchpad, do the emoji panel's tabs slide and stop as they should? A mouse and a sideways wheel do.
 
 ## Seen, not fixed (each needs the maintainer's call)
@@ -85,6 +86,16 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 
 - **Seen:** twice, node's `writeFileSync` to FEATURE-DOCUMENTATION.md failed with `UNKNOWN` (errno -4094). Seconds later the file opened exclusively and for writing, wasn't read-only, and no window held it; the Edit tool then wrote it.
 - **What it needs:** next time, note what else was running (the dev build, an editor, a sync or antivirus scan) before retrying; the cause is unknown. A new one follows shell.md's steps and goes in local-history.md's log.
+
+### Two `forgetLastGamer` specs fail
+
+- **Seen:** "should still empty the cache, without failing" (both cases, `src/maintenance.spec.ts`) spies on `localStorage`'s `getItem` and `setItem`, and the leak guard (`test/mocks/leaks.ts`) fails a test that leaves a spy there. The code they check isn't at fault. The maintainer left them out of the work that found them.
+- **What it needs:** the maintainer's go-ahead, then replacing the storage itself with `stubPageGlobal`, which puts it back after the test.
+
+### The freeze on very long sale articles
+
+- **Seen:** on an article with about 2,300 prices and three sale settings on, the longest freeze while loading is still about half a second. Adding every basket button isn't the main cause: with buttons only near the screen, a freeze of about the same length is still there (decisions.md, "Features").
+- **What it needs:** tracing what the browser does in that freeze on the live page.
 
 ### The sticky header and what's stuck under it
 

@@ -11,9 +11,19 @@ export type Setting<T = unknown> = Signal<T> & {
   readonly defaultValue: T;
 };
 
+// The values this page keeps its settings at, by key, whatever is stored (holdSettings)
+let held: ReadonlyMap<string, unknown> | null = null;
+
 // A setting whose default is a list is stored as a JSON string
-const read = (key: string, defaultValue: unknown): unknown =>
-  Array.isArray(defaultValue) ? decodeList(key, GM_getValue(key, ''), defaultValue) : GM_getValue(key, defaultValue);
+const read = (key: string, defaultValue: unknown): unknown => {
+  if (held?.has(key)) {
+    return held.get(key);
+  }
+
+  return Array.isArray(defaultValue)
+    ? decodeList(key, GM_getValue(key, ''), defaultValue)
+    : GM_getValue(key, defaultValue);
+};
 
 // A stored list, or the default when it isn't stored or isn't a list of strings
 const decodeList = (key: string, stored: unknown, defaultValue: unknown): unknown => {
@@ -53,8 +63,11 @@ export const setting = <T>(key: string, defaultValue: T): Setting<T> => {
   };
 
   // Takes up a value another page saved
-  const follow = (stored: unknown): void =>
-    setFromStorage(Array.isArray(defaultValue) ? decodeList(key, stored, defaultValue) : (stored ?? defaultValue));
+  const follow = (stored: unknown): void => {
+    if (!held?.has(key)) {
+      setFromStorage(Array.isArray(defaultValue) ? decodeList(key, stored, defaultValue) : (stored ?? defaultValue));
+    }
+  };
 
   const listen = (): void => {
     if (listener !== undefined) {
@@ -65,7 +78,7 @@ export const setting = <T>(key: string, defaultValue: T): Setting<T> => {
   };
 
   value.subscribe((next) => {
-    if (!fromStorage) {
+    if (!fromStorage && !held?.has(key)) {
       const stored = Array.isArray(next) ? JSON.stringify(next) : (next as Tampermonkey.StorageValue);
       GM_setValue(key, stored);
       noteChange(key, stored);
@@ -87,6 +100,14 @@ export const setting = <T>(key: string, defaultValue: T): Setting<T> => {
 // Every setting reads its stored value again and listens again: after the migrations changed storage, and in the specs
 // after storage was cleared (test/mocks/settings.ts, before each test)
 export const reloadSettings = (): void => callAll(reloads);
+
+// Holds settings at these values on this page, by key: they're neither read from storage nor saved to it, and other
+// tabs' changes to them are ignored. A change made on this page still applies here. Null lets them go. For dev builds
+// (src/dev/settings-preset.ts)
+export const holdSettings = (values: ReadonlyMap<string, unknown> | null): void => {
+  held = values;
+  reloadSettings();
+};
 
 // The keys of this page's stored() values that a change since it was left reloads it for (reloadOnReturn)
 const reloadKeys = new Set<string>();

@@ -138,6 +138,18 @@ export const migrations: Migration[] = [
         );
       }
     }
+  },
+  {
+    version: 8,
+    note: "The challenges page's override covers its leaderboard links too, so it's named as the DLC page's is",
+    run: () => {
+      const renamed = 'game.challenges.overrideAchievementsIndividualProgress';
+
+      if (GM_listValues().includes(renamed)) {
+        GM_setValue('game.challenges.overrideAchievementsPageSettings', GM_getValue(renamed));
+        GM_deleteValue(renamed);
+      }
+    }
   }
 ];
 

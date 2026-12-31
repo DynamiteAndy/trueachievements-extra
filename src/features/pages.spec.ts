@@ -22,15 +22,18 @@ import achievements from './game/achievements';
 import * as onAchievements from './game/achievements/collapsible-groups';
 import { changeToDefaultStatus as achievementsStatus } from './game/achievements/default-status';
 import { individualProgress as achievementsProgress } from './game/achievements/individual-progress';
+import { leaderboardLinks as achievementsLeaderboardLinks } from './game/achievements/leaderboard-links';
 import challenges from './game/challenges';
 import { changeToDefaultStatus as challengesStatus } from './game/challenges/default-status';
 import { individualProgress as challengesProgress } from './game/challenges/individual-progress';
+import { leaderboardLinks as challengesLeaderboardLinks } from './game/challenges/leaderboard-links';
 import clips from './game/clips';
 import { changeToDefaultStatus as clipsStatus } from './game/clips/default-status';
 import dlc from './game/dlc';
 import * as onDlc from './game/dlc/collapsible-groups';
 import { changeToDefaultStatus as dlcStatus } from './game/dlc/default-status';
 import { individualProgress as dlcProgress } from './game/dlc/individual-progress';
+import { leaderboardLinks as dlcLeaderboardLinks } from './game/dlc/leaderboard-links';
 import { overrideAppliedLive } from './game/dlc/override-applied-live';
 import { importGuides } from './game/extra-guides';
 import { countCopiedReviews, importReviews } from './game/extra-reviews';
@@ -41,7 +44,6 @@ import { filterThreads as filterGameForum } from './game/forum/filter-threads';
 import price from './game/price';
 import trailerFallback from './game/price/trailer-fallback';
 import reviews from './game/reviews';
-import { addAchievementLeaderboardLink } from './game/shared';
 import walkthrough from './game/walkthrough';
 import hoverableParagraphs from './game/walkthrough/hoverable-paragraphs';
 import gamer from './gamer';
@@ -179,7 +181,7 @@ const pages: Page[] = [
       'Game Achievements': {
         'game:achievements:individual-progress': achievementsProgress,
         'game:achievements:extra-guides': importGuides,
-        'game:achievements:achievement-leaderboard-link': addAchievementLeaderboardLink,
+        'game:achievements:achievement-leaderboard-link': achievementsLeaderboardLinks,
         'game:achievements:collapsible-groups': onAchievements.collapsibleGroups
       }
     },
@@ -191,7 +193,7 @@ const pages: Page[] = [
     starts: {
       'Game Challenges': {
         'game:challenges:individual-progress': challengesProgress,
-        'game:challenges:achievement-leaderboard-link': addAchievementLeaderboardLink
+        'game:challenges:achievement-leaderboard-link': challengesLeaderboardLinks
       }
     },
     postsBack: challengesStatus
@@ -207,7 +209,7 @@ const pages: Page[] = [
     starts: {
       'Game DLC': {
         'game:dlc:individual-progress': dlcProgress,
-        'game:dlc:achievement-leaderboard-link': addAchievementLeaderboardLink,
+        'game:dlc:achievement-leaderboard-link': dlcLeaderboardLinks,
         'game:dlc:extra-guides': importGuides,
         'game:dlc:collapsible-groups': onDlc.collapsibleGroups,
         'game:dlc:override-applied-live': overrideAppliedLive
@@ -216,13 +218,14 @@ const pages: Page[] = [
     postsBack: dlcStatus
   },
   {
-    // It has no groups to count or collapse, so neither those nor the override that switches them
+    // It has no groups to count or collapse, so neither of those
     name: "one DLC's own page",
     url: '/game/Gears-of-War-3/dlc/Horde-Command-Pack',
     starts: {
       'Game DLC': {
-        'game:dlc:achievement-leaderboard-link': addAchievementLeaderboardLink,
-        'game:dlc:extra-guides': importGuides
+        'game:dlc:achievement-leaderboard-link': dlcLeaderboardLinks,
+        'game:dlc:extra-guides': importGuides,
+        'game:dlc:override-applied-live': overrideAppliedLive
       }
     },
     postsBack: dlcStatus

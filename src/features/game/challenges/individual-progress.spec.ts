@@ -70,7 +70,7 @@ describe('game/challenges/individual-progress', () => {
     shown: { trueAchievement: '42/6,340', gamerscore: '30/1,000', achievements: '6/45' },
     own: challenges.individualProgress,
     registered: [
-      challenges.overrideAchievementsIndividualProgress,
+      challenges.overrideAchievementsPageSettings,
       challenges.individualProgress,
       achievements.individualProgress
     ]

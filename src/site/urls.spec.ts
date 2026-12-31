@@ -21,7 +21,7 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     check: (input: string) => AchievementsRegex.Test.achievementUrl(input),
     cases: [
       { input: 'https://www.trueachievements.com/a299748/first-boss-achievement', expected: true },
-      { input: 'https://www.trueachievements.com/a223526/and-were-back-achievement?gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/a223526/and-were-back-achievement?gamerid=12345', expected: true },
       { input: 'https://www.trueachievements.com/game/Colt-Canyon/achievements', expected: false },
       { input: 'https://www.trueachievements.com/a12440/suburban-hero-achievement/gamers', expected: false }
     ]
@@ -31,7 +31,7 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     check: (input: string) => GamesRegex.Test.achievementsUrl(input),
     cases: [
       { input: 'https://www.trueachievements.com/game/Colt-Canyon/achievements', expected: true },
-      { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?gamerid=12345', expected: true },
       { input: 'https://www.trueachievements.com/a299748/first-boss-achievement', expected: false }
     ]
   },
@@ -40,15 +40,15 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     check: (input: string) => GamesRegex.Test.achievementsUrlWithGamerId(input),
     cases: [
       { input: 'https://www.trueachievements.com/game/Colt-Canyon/achievements', expected: false },
-      { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?gamerid=12345', expected: true },
       // Not only first in the query, and in any case
       {
-        input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?foo=1&gamerid=96119',
+        input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?foo=1&gamerid=12345',
         expected: true
       },
-      { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?GamerID=96119', expected: true },
+      { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?GamerID=12345', expected: true },
       // A parameter only ending in gamerid names no gamer
-      { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?notgamerid=96119', expected: false },
+      { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?notgamerid=12345', expected: false },
       { input: 'https://www.trueachievements.com/game/Digimon-Survive/achievements?foo=gamerid=1', expected: false }
     ]
   },
@@ -58,7 +58,7 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     cases: [
       { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc', expected: true },
       { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc/Horde-Command-Pack', expected: true },
-      { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc?gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc?gamerid=12345', expected: true },
       {
         input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc/Horde-Command-Pack/achievements',
         expected: false
@@ -70,14 +70,14 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     name: 'GamesRegex.Test.dlcWithGamerId',
     check: (input: string) => GamesRegex.Test.dlcWithGamerId(input),
     cases: [
-      { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc?gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc?gamerid=12345', expected: true },
       {
-        input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc/Horde-Command-Pack?gamerid=96119',
+        input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc/Horde-Command-Pack?gamerid=12345',
         expected: true
       },
-      { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc?foo=1&gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc?foo=1&gamerid=12345', expected: true },
       {
-        input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc/Horde-Command-Pack?foo=1&gamerid=96119',
+        input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc/Horde-Command-Pack?foo=1&gamerid=12345',
         expected: true
       },
       { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc', expected: false },
@@ -94,7 +94,7 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     cases: [
       { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc', expected: false },
       { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc/Horde-Command-Pack', expected: true },
-      { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc?gamerid=96119', expected: false }
+      { input: 'https://www.trueachievements.com/game/Gears-of-War-3/dlc?gamerid=12345', expected: false }
     ]
   },
   {
@@ -112,7 +112,7 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     check: (input: string) => GamesRegex.Test.gamesUrl(input),
     cases: [
       { input: 'https://www.trueachievements.com/games.aspx', expected: true },
-      { input: 'https://www.trueachievements.com/games.aspx?gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/games.aspx?gamerid=12345', expected: true },
       { input: 'https://www.trueachievements.com/game/Colt-Canyon', expected: false },
       { input: 'https://www.trueachievements.com/gamer/Amoa/games', expected: false },
       // ".aspx" means the dot, not any character
@@ -133,7 +133,7 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     check: (input: string) => GamesRegex.Test.challengesUrl(input),
     cases: [
       { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges', expected: true },
-      { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges?gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges?gamerid=12345', expected: true },
       { input: 'https://www.trueachievements.com/game/Halo-Infinite/achievements', expected: false }
     ]
   },
@@ -141,11 +141,11 @@ describe.each<{ name: string; check: (input: string) => unknown; cases: { input:
     name: 'GamesRegex.Test.challengesUrlWithGamerId',
     check: (input: string) => GamesRegex.Test.challengesUrlWithGamerId(input),
     cases: [
-      { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges?gamerid=96119', expected: true },
-      { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges?foo=1&gamerid=96119', expected: true },
+      { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges?gamerid=12345', expected: true },
+      { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges?foo=1&gamerid=12345', expected: true },
       { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges', expected: false },
-      { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges?notgamerid=96119', expected: false },
-      { input: 'https://www.trueachievements.com/game/Halo-Infinite/achievements?gamerid=96119', expected: false }
+      { input: 'https://www.trueachievements.com/game/Halo-Infinite/challenges?notgamerid=12345', expected: false },
+      { input: 'https://www.trueachievements.com/game/Halo-Infinite/achievements?gamerid=12345', expected: false }
     ]
   },
   {
@@ -556,7 +556,7 @@ describe('GamesRegex.Extract.gameName', () => {
       expected: 'Gears-of-War-3'
     },
     {
-      input: 'https://www.trueachievements.com/game/Colt-Canyon/achievements?gamerid=96119',
+      input: 'https://www.trueachievements.com/game/Colt-Canyon/achievements?gamerid=12345',
       expected: 'Colt-Canyon'
     },
     { input: 'https://www.trueachievements.com/game/BLUD', expected: 'BLUD' }

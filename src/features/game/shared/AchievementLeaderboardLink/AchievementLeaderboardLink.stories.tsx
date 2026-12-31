@@ -10,7 +10,7 @@ const markup = siteMarkup(achievementsPage, 'main');
 
 // A game's achievements page as the site lays it out (Gears of War, set to Won, captured for stories and drawn with its
 // CSS, `sitePage`), with each achievement's progress bar linked the way the achievements, challenges and DLC pages link
-// them. The feature has no stop: its links go with the page's markup
+// them. Nothing is undone: the links go with the page's markup
 const AchievementsPage = () => {
   useLayoutEffect(() => {
     void addAchievementLeaderboardLink();

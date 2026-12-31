@@ -12,7 +12,7 @@ export const runningAttribute = 'data-ta-x-running';
 
 // The mark a dev build's off switch puts on the page before any copy starts (src/dev/script-off.ts), so every copy
 // stands down: nothing of ours on the page, for capturing it as it is
-export const scriptOffMark = 'none (ta-x-script-off)';
+export const scriptOffMark = 'none (switched off)';
 
 export const isDevScript = (): boolean => GM_info.script.name.endsWith(' - Development');
 

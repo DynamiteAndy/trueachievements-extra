@@ -1,6 +1,7 @@
 import { find, readFixture, setHtml, useFakeTimers } from '@ta-x-test';
 
 import { findBuyRows, regionPrice } from './buy-rows';
+import * as lookupTerms from './lookup-terms';
 
 import type { CartItem } from './types';
 
@@ -210,6 +211,17 @@ describe('a sale article', () => {
       lookup: { kind: 'sales-search', terms: ['Light - Standard Edition', '007 First Light'] },
       datedPrice: true
     });
+  });
+
+  test('should work out what to search for only when a lookup asks', () => {
+    const searchTerms = vi.spyOn(lookupTerms, 'searchTerms');
+    setPage('@ta-x-test-views/sale-article/xbox-countdown-sale-2026-bundles.html', url);
+
+    const { lookup } = findBuyRows(document)[0].seed;
+    expect(searchTerms).not.toHaveBeenCalled();
+
+    expect(lookup).toHaveProperty('terms', ['Light - Standard Edition', '007 First Light']);
+    expect(searchTerms).toHaveBeenCalled();
   });
 
   test('should give no rows while every region is shown', () => {

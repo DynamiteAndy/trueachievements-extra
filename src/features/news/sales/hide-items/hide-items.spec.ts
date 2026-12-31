@@ -36,12 +36,16 @@ describe('news/sales/hide-items', () => {
       'news.sales.hideOwnedItems': false,
       'news.sales.hideUnobtainableItems': true
     });
-    const roots = vi.spyOn(page, 'mountDetached');
+    const ownRoots = [vi.spyOn(page, 'mount'), vi.spyOn(page, 'mountDetached'), vi.spyOn(page, 'partsRoot')];
+    const tableRoots = vi.spyOn(page, 'sharedRootOf');
 
     onTestFinished(hideItems());
 
     const hidden = [...document.querySelectorAll('table.sale [data-row-hidden="true"]')];
     expect(hidden).toHaveLength(2);
-    expect(roots).toHaveBeenCalledTimes(new Set(hidden.map((row) => row.closest('table'))).size);
+    ownRoots.forEach((ownRoot) => expect(ownRoot).not.toHaveBeenCalled());
+    expect(new Set(tableRoots.mock.results.map(({ value }) => value)).size).toBe(
+      new Set(hidden.map((row) => row.closest('table'))).size
+    );
   });
 });

@@ -10,7 +10,7 @@ describe('game/shared/collapsible-groups', () => {
 
   beforeEach(() => {
     setHtml('@ta-x-test-views/game-achievements/gears-of-war-won.html', {
-      url: 'https://www.trueachievements.com/game/Human-Fall-Flat/achievements?gamerid=96119'
+      url: 'https://www.trueachievements.com/game/Human-Fall-Flat/achievements?gamerid=12345'
     });
   });
 
@@ -167,17 +167,25 @@ describe('game/shared/collapsible-groups', () => {
   });
 
   // It starts with the other list features once the page is parsed, so it waits for a task of its own
-  test('should leave the list alone until it has a task of its own, then do one group per task', async () => {
+  test('should leave the list alone until it has a task of its own, then do every group in it', async () => {
     const applying = applyCollapsibleGroups();
 
     expect(buttons()).toHaveLength(0);
 
     await tick();
 
-    expect(buttons()).toHaveLength(1);
-
-    await applying;
-
     expect(buttons()).toHaveLength(3);
+    await applying;
+  });
+
+  test('should wrap nothing when turned off before its task comes', async () => {
+    const before = find('main').outerHTML;
+    const turnedOff = new AbortController();
+
+    const applying = applyCollapsibleGroups(turnedOff.signal);
+    turnedOff.abort();
+
+    expect(await applying).toBeUndefined();
+    expect(find('main').outerHTML).toBe(before);
   });
 });

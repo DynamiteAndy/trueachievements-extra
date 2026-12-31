@@ -1,4 +1,3 @@
-import * as taxLib from '@ta-x-lib';
 import { settings } from '@ta-x-storage';
 import { expectAppliesLive, find, setHtml, setSettings, tick } from '@ta-x-test';
 
@@ -16,9 +15,8 @@ describe('game/dlc/collapsible-groups', () => {
   const applied = (): boolean => find('main').classList.contains(styles.collapsibleGroups);
   const main = (): string => find('main').outerHTML;
   const open = (url: string) => setHtml('@ta-x-test-views/game-achievements/gears-of-war-won.html', { url });
-  // Starts it, stopping it when the test ends, with every group done at once (each waits for a task of its own)
+  // Starts it, stopping it when the test ends
   const start = async (): Promise<void> => {
-    vi.spyOn(taxLib, 'yieldToPage').mockResolvedValue(undefined);
     onTestFinished(collapsibleGroups());
     await tick();
   };

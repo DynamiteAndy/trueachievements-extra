@@ -2,10 +2,9 @@ import { allConcurrently } from '@ta-x-lib';
 import { whenParsed } from '@ta-x-page';
 import { GamesRegex } from '@ta-x-site';
 
-import { addAchievementLeaderboardLink } from '../shared';
-
 import { changeToDefaultStatus } from './default-status';
 import { individualProgress } from './individual-progress';
+import { leaderboardLinks } from './leaderboard-links';
 
 export default async (): Promise<void> => {
   if (!GamesRegex.Test.challengesUrl()) {
@@ -20,9 +19,9 @@ export default async (): Promise<void> => {
 
   await whenParsed();
 
-  // Individual progress applies live, handing back its stop, which nothing here needs
+  // Both apply live, each handing back its stop, which nothing here needs
   await allConcurrently<unknown>('Game Challenges', [
     { name: 'game:challenges:individual-progress', task: individualProgress },
-    { name: 'game:challenges:achievement-leaderboard-link', task: addAchievementLeaderboardLink }
+    { name: 'game:challenges:achievement-leaderboard-link', task: leaderboardLinks }
   ]);
 };

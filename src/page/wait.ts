@@ -17,14 +17,10 @@ export const bodyReady = (): Promise<HTMLElement> => {
   }
 
   pendingBody ??= new Promise((resolve) => {
-    mutationObserver.onElementAdded(
-      'body',
-      (body) => {
-        pendingBody = null;
-        resolve(document.body ?? body);
-      },
-      { root: document.documentElement, once: true }
-    );
+    mutationObserver.onElementFound('body', (body) => {
+      pendingBody = null;
+      resolve(body);
+    });
   });
 
   return pendingBody;
@@ -84,13 +80,13 @@ export const waitForElement = async <T extends Element = HTMLElement>(
 
     signal?.addEventListener('abort', giveUp, { once: true });
 
-    unregister = mutationObserver.onElementAdded(
+    unregister = mutationObserver.onElementFound(
       selector,
-      (addedElement) => {
+      (element) => {
         cleanup();
-        resolve(root.querySelector<T>(selector) ?? (addedElement as unknown as T));
+        resolve(element as unknown as T);
       },
-      { root }
+      root
     );
 
     document.addEventListener('visibilitychange', startTime);

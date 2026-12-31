@@ -6,12 +6,13 @@ body {
       display: none !important;
     }
 
-    // Our links drawn as buttons, and the emoji button: from the keyboard, a ring in the text's colour (both themes);
-    // important, as the site's a { outline: 0 } is. Inside the edge of one in the site's button look, whose text and
-    // ring are white on a page that can be
+    // Our links drawn as buttons, the emoji button and the leaderboard links: from the keyboard, a ring in the text's
+    // colour (both themes); important, as the site's a { outline: 0 } is. Inside the edge of one in the site's button
+    // look, whose text and ring are white on a page that can be
     [class*='ta-x-'] a[role='button'],
     a[role='button'][class*='ta-x-'],
-    .ta-x-emojis > a {
+    .ta-x-emojis > a,
+    a.ta-x-leaderboard-links {
       &:focus-visible {
         outline: 2px solid currentColor !important;
         outline-offset: 2px;

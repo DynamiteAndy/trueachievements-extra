@@ -17,10 +17,12 @@ export const ChallengesSettings = () => {
     <Accordion title="Challenges" contentClasses="t-settings">
       <ToggleGroup
         label="Override Achievement Settings"
-        setting={challenges.overrideAchievementsIndividualProgress}
+        setting={challenges.overrideAchievementsPageSettings}
         helperTextWhenUnchecked="Some settings will be inherited from Achievements."
       >
         <CheckboxSetting label="Show Progress As XX/XX" setting={challenges.individualProgress} />
+
+        <CheckboxSetting label="Leaderboard Links" setting={challenges.leaderboardLinks} />
       </ToggleGroup>
 
       <ToggleGroup label="Default Status" setting={challenges.defaultStatus}>
