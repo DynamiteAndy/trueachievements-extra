@@ -97,8 +97,8 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 - **Seen:** on an article with about 2,300 prices and three sale settings on, loading has three long freezes, timed live with a minified build:
   - **The site's own scripts as the page is parsed,** the longest on most loads: there with the script off too.
   - **The basket adding every button,** about 250 ms.
-  - **One just after the page has loaded, with none of our code running.** 216 to 288 ms with every setting off, about 565 ms with the sale settings on. A coupon extension was suspected, but it's the same with that removed.
-- **What it needs:** finding what the browser is doing in the last one (a live performance trace), and why the sale settings double it. Buttons only near the screen were tried for the second (decisions.md, "Features").
+  - **One just after the page has loaded, with no script running, ours or anyone's.** Performance recordings (one each way) show the browser painting the whole article, not only what's on screen: 134 ms with every setting off, 440 ms with the sale settings on. What asks for that paint isn't named in them. The sale settings make it longer because the tables skipped while off screen are all laid out then: the work is moved there, not added (about 2,150 ms of browser work in the first 2.6 s with the settings off, 2,225 ms with them on).
+- **What it needs:** nothing known that we can do about the first or the last. Skipping stays, as loading is worse without it, and buttons only near the screen were tried for the second (decisions.md, "Features").
 
 ### The sticky header and what's stuck under it
 
