@@ -4,7 +4,7 @@ import { stored } from '@ta-x-storage';
 
 import { lookUp } from './lookup';
 import { mergeDetails, mergeGameOnly, mergeOlderDetails, saleHasEnded } from './merge-details';
-import { isPricePage, isProductPage } from './product-fields';
+import { isEveryRegion, isPricePage, isProductPage } from './product-fields';
 
 import type { BuyRow, CartItem, CartLookup, CartSeed, LookupState, RefreshState } from './types';
 
@@ -160,8 +160,10 @@ const lookUpItem = async (
   try {
     const products = await lookUp(lookup, storeId, {
       fresh,
-      // Not once the cart is off or it's been removed, or an earlier lookup or a page the user opened covered it
-      stillWanted: () => following && typeof entryOf(storeId, basket.get())?.waitingSince === 'number'
+      // Not once the cart is off, every region is chosen or it's been removed, or an earlier lookup or a page the user
+      // opened covered it
+      stillWanted: () =>
+        following && !isEveryRegion() && typeof entryOf(storeId, basket.get())?.waitingSince === 'number'
     });
 
     if (products && following) {
@@ -200,8 +202,13 @@ export const removeFromCart = (storeId: string): void =>
 export const clearCart = (): void => change(() => []);
 
 // The item's own page once it's known, as that's one request. A game's price page may sell another edition, so it's only
-// for an item with no other lookup, such as one added on that page
+// for an item with no other lookup, such as one added on that page. None with every region chosen, as it would be priced
+// for a region that isn't the user's
 const refreshLookup = ({ item: { url }, lookup }: Entry): CartLookup | null => {
+  if (isEveryRegion()) {
+    return null;
+  }
+
   if (url === null) {
     return lookup;
   }

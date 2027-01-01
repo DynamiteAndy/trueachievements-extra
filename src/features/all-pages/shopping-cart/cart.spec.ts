@@ -96,6 +96,67 @@ beforeEach(() => {
   onTestFinished(followCart());
 });
 
+test('should keep the basket but check no prices with every region chosen', async () => {
+  const request = answering(pricePage);
+  addToCart(seedOf(vergil, { lookup: null, item: { url: priceUrl } }));
+  await wait(2 * minute);
+  expect(refreshStateOf(vergil)).toBe('ready');
+
+  setRegion('0');
+  expect(refreshStateOf(vergil)).toBe('none');
+  refreshItem(vergil);
+  await wait(minute);
+
+  expect(request).not.toHaveBeenCalled();
+  expect(inCart(vergil)).toBe(true);
+  removeFromCart(vergil);
+  expect(inCart(vergil)).toBe(false);
+});
+
+test('should drop the price checks still to come once every region is chosen', async () => {
+  const request = answering(noMatch, search);
+  addToCart(seedOf(vergil));
+  addToCart(seedOf(deluxe));
+  await wait();
+  expect(request).toHaveBeenCalledTimes(1);
+
+  setRegion('0');
+  // A button the page already had
+  addToCart(seedOf(other));
+  await wait(minute);
+
+  expect(request).toHaveBeenCalledTimes(1);
+  expect([vergil, deluxe, other].every(inCart)).toBe(true);
+});
+
+const keptKeys = (): string[] => vi.spyOn(memoizedFetches, 'set').mock.calls.map(([key]) => key.split('#')[1]);
+
+test('should keep a search that waited its turn for the region it was made in', async () => {
+  const request = answering(search);
+  addToCart(seedOf(vergil));
+  addToCart(seedOf(other, { lookup: { kind: 'sales-search', terms: ['Devil'] } }));
+  await wait();
+
+  setRegion('11');
+  await wait(minute);
+
+  expect(filtersOf(request, 1)).toContain('&sddContentRecordRegionID=11&');
+  expect(keptKeys()).toEqual(['cart-2-devil may cry 5', 'cart-11-devil']);
+});
+
+test('should not keep an answer the region changed during', async () => {
+  const request = stubPageFetch(async () => {
+    setRegion('11');
+    return new Response(search);
+  });
+  addToCart(seedOf(vergil));
+  await wait(minute);
+
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(lookupState(vergil)).toBe('idle');
+  expect(keptKeys()).toEqual([]);
+});
+
 describe('the basket', () => {
   test('should be neither read nor followed as the script loads, before its setting is known to be on', async () => {
     const listen = vi.spyOn(window, 'addEventListener');

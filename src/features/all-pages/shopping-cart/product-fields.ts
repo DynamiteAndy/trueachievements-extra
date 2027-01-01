@@ -65,9 +65,17 @@ export const storeSlug = ({ id, url }: { id: string; url: string }): string => {
   }
 };
 
+const regionCookie = 'ContentRecordRegionID';
+
 // The region the site shows prices for, by the id its lists and price data use (2 is the United Kingdom). It sets the
 // cookie on the first visit
-export const siteRegion = (): string => getCookie('ContentRecordRegionID') ?? '1';
+export const siteRegion = (): string => getCookie(regionCookie) ?? '1';
+
+// Whether a region is saved, by the user's choice or from where they are. The site's script reads 0 as none
+export const hasChosenRegion = (): boolean => Number(getCookie(regionCookie)) > 0;
+
+// Whether the region saved is 0, the site's "All regions": no one price is then the user's, so the cart offers none
+export const isEveryRegion = (): boolean => getCookie(regionCookie) === '0';
 
 // A price as shown: "£5.99", "R$33.91" or "Free"
 export const priceText = (element: Pick<Node, 'textContent'> | null): string | null => {

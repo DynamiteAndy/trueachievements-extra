@@ -41,6 +41,26 @@ test.each([
   expect(findBuyRows(document)).toHaveLength(listed);
 });
 
+test.each([
+  ['the sales list', '@ta-x-test-views/xbox-store/sales.html', '/products/xbox-sales'],
+  ['the latest products', '@ta-x-test-views/xbox-store/latest.html', '/products/latest'],
+  ['the hot content', '@ta-x-test-views/xbox-store/hot.html', '/products/hot'],
+  ['a price page', '@ta-x-test-views/game-price/on-sale.html', '/game/Rebel-Galaxy/price'],
+  ['a sale article', '@ta-x-test-views/sale-article/xbox-countdown-sale-2026.html', '/news/xbox-countdown-sale-2026']
+])('should read nothing to buy on %s with every region chosen', (_, path, address) => {
+  const showOnePrice = () =>
+    document.querySelectorAll<HTMLElement>(regionPrice).forEach((price) => {
+      price.style.display = price.classList.contains('spnRegion_2') ? 'inline' : 'none';
+    });
+  setPage(path, `${site}${address}`);
+  showOnePrice();
+  expect(findBuyRows(document)).not.toEqual([]);
+
+  setPage(path, `${site}${address}`, '0');
+  showOnePrice();
+  expect(findBuyRows(document)).toEqual([]);
+});
+
 describe('the sales list', () => {
   beforeEach(() => setPage('@ta-x-test-views/xbox-store/sales.html', `${site}/products/xbox-sales`));
 

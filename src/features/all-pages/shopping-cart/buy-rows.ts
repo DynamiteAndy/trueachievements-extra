@@ -5,6 +5,7 @@ import { searchTerms } from './lookup-terms';
 import {
   discountBetween,
   imageUrl,
+  isEveryRegion,
   isPricePage,
   isProductPage,
   linkUrl,
@@ -213,8 +214,13 @@ const mainRows = (root: ParentNode): BuyRow[] => {
 };
 
 // Every buyable row on the current page, those of the boxes beside it last, or [] on a page with none. A box shows less
-// than the page's own rows, so a product in both has the page's details, but not an article's, whose price may be old
+// than the page's own rows, so a product in both has the page's details, but not an article's, whose price may be old.
+// None with every region chosen
 export const findBuyRows = (root: ParentNode): BuyRow[] => {
+  if (isEveryRegion()) {
+    return [];
+  }
+
   const main = mainRows(root);
   const known = new Map(main.filter(({ seed }) => !seed.datedPrice).map(({ seed }) => [seed.item.storeId, seed]));
   const boxed = [...hotBoxRows(root), ...purchaseOptionRows(root)];

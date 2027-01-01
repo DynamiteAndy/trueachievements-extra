@@ -1,5 +1,5 @@
 import * as page from '@ta-x-page';
-import { find, tick } from '@ta-x-test';
+import { find, setHtml, tick } from '@ta-x-test';
 import { act } from 'preact/test-utils';
 
 import { addButtons } from './add-buttons';
@@ -279,6 +279,120 @@ describe('all-pages/shopping-cart/add-buttons', () => {
     vi.mocked(buyRows.findBuyRows).mockReturnValue([]);
     await switchTo('block');
     expect(buttons()).toEqual([]);
+  });
+
+  test.each([
+    ['whose first link lists them both', ''],
+    ['whose first link lists neither', '.spnRegion_2, .spnRegion_4, .spnRegion_6']
+  ])('should follow an article from one region to another, %s', async (_, missing) => {
+    const { findBuyRows } = await vi.importActual<typeof buyRows>('./buy-rows');
+    vi.mocked(buyRows.findBuyRows).mockImplementation(findBuyRows);
+    vi.spyOn(document, 'cookie', 'get').mockReturnValue('ContentRecordRegionID=2');
+    setHtml('@ta-x-test-views/sale-article/xbox-countdown-sale-2026.html', {
+      url: 'https://www.trueachievements.com/news/xbox-countdown-sale-2026'
+    });
+    if (missing) {
+      find('table.sale a[href*="/ext?"]')
+        .querySelectorAll(missing)
+        .forEach((price) => price.remove());
+    }
+    // As the site's script does: what's hidden already is left alone
+    const showRegion = (region: string) =>
+      act(async () => {
+        document.querySelectorAll<HTMLElement>(buyRows.regionPrice).forEach((price) => {
+          const display = price.classList.contains(`spnRegion_${region}`) ? 'inline' : 'none';
+          if (price.style.display !== display) {
+            price.style.display = display;
+          }
+        });
+        await tick();
+      });
+    const seenPrices = () => vi.mocked(cart.updateSeen).mock.calls.map(([rows]) => rows[0].seed.item.price?.[0]);
+    await showRegion('2');
+
+    const watch = page.mutationObserver.onAttributeChange.bind(page.mutationObserver);
+    const stopped = vi.fn();
+    const watched = vi.spyOn(page.mutationObserver, 'onAttributeChange').mockImplementation((...args) => {
+      const stopWatching = watch(...args);
+      return () => {
+        stopped(args[0]);
+        stopWatching();
+      };
+    });
+    await start();
+    expect(watched).toHaveBeenCalled();
+
+    await showRegion('4');
+    expect(seenPrices()).toEqual(['£', '€']);
+
+    await act(() => stop.abort());
+    await showRegion('2');
+    expect(seenPrices()).toHaveLength(2);
+    expect(stopped.mock.calls.flat()).toEqual(watched.mock.calls.map(([price]) => price));
+  });
+
+  test("should read a sale article once, when the site shows the region's prices", async () => {
+    vi.spyOn(document, 'readyState', 'get').mockReturnValue('interactive');
+    vi.spyOn(nextFrame, 'afterNextFrame').mockResolvedValue();
+    vi.spyOn(document, 'cookie', 'get').mockReturnValue('ContentRecordRegionID=2');
+    document.body.innerHTML =
+      '<table class="sale"><tr><td><a class="buy" id="A" href="/ext?u=A"><span class="spnRegion_2">£1</span></a></td></tr></table>';
+    vi.mocked(buyRows.findBuyRows).mockClear();
+
+    const running = addButtons(stop.signal);
+    await tick();
+    expect(buyRows.findBuyRows).not.toHaveBeenCalled();
+
+    await act(async () => {
+      find<HTMLElement>('.spnRegion_2').style.display = 'inline';
+      await running;
+      await tick();
+    });
+    expect(buyRows.findBuyRows).toHaveBeenCalledOnce();
+    expect(buttons()).toHaveLength(1);
+  });
+
+  test("should follow a price page's region dropdown, until stopped", async () => {
+    const watch = page.mutationObserver.onElementAdded.bind(page.mutationObserver);
+    const stopped = vi.fn();
+    const watched = vi.spyOn(page.mutationObserver, 'onElementAdded').mockImplementation((...args) => {
+      const stopWatching = watch(...args);
+      return () => {
+        stopped(args[0]);
+        stopWatching();
+      };
+    });
+    const { findBuyRows } = await vi.importActual<typeof buyRows>('./buy-rows');
+    vi.mocked(buyRows.findBuyRows).mockImplementation(findBuyRows);
+    setHtml('@ta-x-test-views/game-price/on-sale.html', {
+      url: 'https://www.trueachievements.com/game/Rebel-Galaxy/price'
+    });
+    const cookie = vi.spyOn(document, 'cookie', 'get').mockReturnValue('ContentRecordRegionID=2');
+    // As the page's script does: the cookie first, then the link's contents
+    const choose = (region: string, price: string) =>
+      act(async () => {
+        cookie.mockReturnValue(`ContentRecordRegionID=${region}`);
+        find('[data-prices-full]').innerHTML = `${price} <i class="fa fa-shopping-cart"></i>`;
+        await tick();
+      });
+    const seenPrices = () => vi.mocked(cart.updateSeen).mock.calls.map(([rows]) => rows[0].seed.item.price);
+    await start();
+
+    await choose('4', '€4.99');
+    expect(seenPrices()).toEqual(['£3.99', '€4.99']);
+    expect(buttons()).toHaveLength(1);
+
+    await choose('0', '€4.99');
+    expect(buttons()).toEqual([]);
+    await choose('4', '€4.99');
+    expect(buttons()).toHaveLength(1);
+
+    vi.mocked(cart.updateSeen).mockClear();
+    await act(() => stop.abort());
+    await choose('2', '£3.99');
+    expect(seenPrices()).toEqual([]);
+    expect(buttons()).toEqual([]);
+    expect(stopped.mock.calls.flat()).toEqual(expect.arrayContaining(watched.mock.calls.map(([selector]) => selector)));
   });
 
   test('should take the buttons off once stopped, and add no more', async () => {

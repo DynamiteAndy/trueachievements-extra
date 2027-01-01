@@ -7,6 +7,8 @@ import { AddToCartButton } from './AddToCartButton';
 import { afterNextFrame } from './after-next-frame';
 import { findBuyRows, regionPrice } from './buy-rows';
 import { updateSeen } from './cart';
+import { pagePriceLink } from './product-page';
+import { regionPricesShown } from './region-prices';
 
 import type { CartSeed } from './types';
 
@@ -32,6 +34,7 @@ const partsIn = (table: Element): PartsRoot => saleTableOf(table)?.partsOf('shop
 // shown. An article's buttons take up another region's prices when it shows them, but the basket's items don't
 export const addButtons = async (signal: AbortSignal): Promise<void> => {
   await whenParsed();
+  await regionPricesShown(signal);
   // A sale article's other features change most of its rows at the same moment: drawn first, the two don't add up to one
   // long freeze
   if (document.querySelector(saleTables)) {
@@ -118,15 +121,23 @@ export const addButtons = async (signal: AbortSignal): Promise<void> => {
     }
   });
 
-  // The site switches every price in an article at once, so the first tells of them all
-  const price = document.querySelector(regionPrice);
-  const stopWatchingRegion = price && mutationObserver.onAttributeChange(price, ['style'], updateSoon);
+  // The site switches all of a region's prices in an article at once, so one of each tells of the rest. Every region's is
+  // watched, as those hidden both before and after a switch don't change, and no one link need list them all
+  const pricePerRegion = new Map([...document.querySelectorAll(regionPrice)].map((price) => [price.className, price]));
+  const stopWatchingRegions = [...pricePerRegion.values()].map((price) =>
+    mutationObserver.onAttributeChange(price, ['style'], updateSoon)
+  );
+
+  // A price page's region dropdown fills its price link again, keeping the link
+  const pagePrice = pagePriceLink(document);
+  const stopWatchingPrice = pagePrice && mutationObserver.onElementAdded('*', updateSoon, { root: pagePrice });
 
   signal.addEventListener(
     'abort',
     () => {
       stopWatchingLinks();
-      stopWatchingRegion?.();
+      stopWatchingRegions.forEach((stopWatching) => stopWatching());
+      stopWatchingPrice?.();
       tables.forEach(({ parts }) => parts.show([]));
     },
     { once: true }

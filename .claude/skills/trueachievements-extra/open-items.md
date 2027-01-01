@@ -94,8 +94,11 @@ Which walkthroughs this developer's account manages, their statuses: local.md (t
 
 ### The freeze on very long sale articles
 
-- **Seen:** on an article with about 2,300 prices and three sale settings on, the longest freeze while loading is still about half a second. Adding every basket button isn't the main cause: with buttons only near the screen, a freeze of about the same length is still there (decisions.md, "Features").
-- **What it needs:** tracing what the browser does in that freeze on the live page.
+- **Seen:** on an article with about 2,300 prices and three sale settings on, loading has three long freezes, timed live with a minified build:
+  - **The site's own scripts as the page is parsed,** the longest on most loads: there with the script off too.
+  - **The basket adding every button,** about 250 ms.
+  - **One just after the page has loaded, with none of our code running.** 216 to 288 ms with every setting off, about 565 ms with the sale settings on. A coupon extension was suspected, but it's the same with that removed.
+- **What it needs:** finding what the browser is doing in the last one (a live performance trace), and why the sale settings double it. Buttons only near the screen were tried for the second (decisions.md, "Features").
 
 ### The sticky header and what's stuck under it
 

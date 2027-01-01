@@ -41,13 +41,13 @@ const searchUrl = (term: string): string => {
 
 // One thing to ask the site, and how to read the products from its answer
 interface Question {
-  // What the products are kept under: prices differ by region
-  key: string;
+  // What the products are kept under: prices differ by region, which may change while this waits its turn
+  key: () => string;
   ask: (ask: Ask) => Promise<CartItem[]>;
 }
 
 const pageQuestion = (url: string): Question => ({
-  key: `${url}#cart-${siteRegion()}`,
+  key: () => `${url}#cart-${siteRegion()}`,
   ask: (ask) =>
     ask(new URL(url).pathname, {}, (body) => {
       const page = parsePage(body);
@@ -62,7 +62,7 @@ const pageQuestion = (url: string): Question => ({
 });
 
 const searchQuestion = (term: string): Question => ({
-  key: `${siteUrl}${salesListPath}#cart-${siteRegion()}-${term.toLowerCase()}`,
+  key: () => `${siteUrl}${salesListPath}#cart-${siteRegion()}-${term.toLowerCase()}`,
   ask: (ask) =>
     ask(searchUrl(term), { method: 'POST' }, (body) => {
       const answer = parsePage(body);
@@ -102,7 +102,7 @@ const answer = async (
   question: Question,
   { fresh = false, stillWanted = () => true }: LookupOptions
 ): Promise<CartItem[] | null> => {
-  const already = async (): Promise<CartItem[] | null> => (fresh ? null : kept(question.key));
+  const already = async (): Promise<CartItem[] | null> => (fresh ? null : kept(question.key()));
 
   return (
     (await already()) ??
@@ -122,8 +122,14 @@ const answer = async (
         return null;
       }
 
+      const key = question.key();
       const asked = await question.ask(ask);
-      await keep(question.key, asked);
+
+      // With the region changed meanwhile, the prices may be either one's
+      if (question.key() === key) {
+        await keep(key, asked);
+      }
+
       return asked;
     })
   );

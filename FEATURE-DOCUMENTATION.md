@@ -26,7 +26,7 @@ Enters you into the site's daily Xbox game giveaway, at most once an hour while 
 
 ### Shopping Cart
 
-Adds a **+** beside each price on the Current Xbox Sales, Latest Products and Hot Content pages, in sale articles, on price and product pages, in the Hot Content box and in a game's Purchase Options. Press it to put the item in your basket, and press the green tick it turns into to take it out again. The cart in the header shows how many items you have, and opens the basket.
+Adds a **+** beside each price on the Current Xbox Sales, Latest Products and Hot Content pages, in sale articles, on price and product pages, in the Hot Content box and in a game's Purchase Options. Press it to put the item in your basket, and press the green tick it turns into to take it out again. A sale article showing **All regions** has none, as no one price there is yours: choose your region to get them back. The cart in the header shows how many items you have, and opens the basket.
 
 The basket shows each item's price, discount and when its sale ends, with a game's TA score, achievements, completion time and rating. A product of several games lists them under it, and a game that's also in one of your bundles says so. The total and what you save count everything except items whose sale has ended, with a total for each currency. An item whose sale has ended stays, dimmed, at its normal price.
 
