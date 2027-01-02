@@ -1,3 +1,4 @@
+import * as page from '@ta-x-page';
 import { AchievementsRegex } from '@ta-x-site';
 import { settings } from '@ta-x-storage';
 import {
@@ -13,7 +14,7 @@ import {
 } from '@ta-x-test';
 import { act } from 'preact/test-utils';
 
-import { setGuideLinks } from '../shared';
+import { addAchievementLeaderboardLink, setGuideLinks } from '../shared';
 import { guideLinkSelectors } from '../shared/guide-sites/guide-links.spec-helpers';
 
 import * as guideMatches from './guide-matches';
@@ -41,7 +42,7 @@ describe('game/extra-guides/guide-counts', () => {
     'https://psnprofiles.com/guide/1002-opus-castle-dlc-guide'
   ];
 
-  const page = (): string => withoutUniqueIds(document.body.innerHTML);
+  const pageHtml = (): string => withoutUniqueIds(document.body.innerHTML);
   // Each linking its own achievement on the site
   let links = 0;
   const guide = (title: string, text = '<p>Play it.</p>'): ImportedGuide => ({
@@ -90,7 +91,7 @@ describe('game/extra-guides/guide-counts', () => {
     await open('game-achievements/won-with-dlc', {});
     const before = guideLink('Coming right towards you').outerHTML;
 
-    await expectAppliesLive(extraGuides.showXboxAchievementGuides, page);
+    await expectAppliesLive(extraGuides.showXboxAchievementGuides, pageHtml);
 
     expect(linkText("Old brother's secrets")).toBe('2 guides');
     // "Add a guide" becomes the count, linked to the solutions the copied guide shows in, as the site's counts are
@@ -128,7 +129,7 @@ describe('game/extra-guides/guide-counts', () => {
       find('.title', rowOf('Punch in the face')).removeAttribute('href');
     });
 
-    await expectAppliesLive(extraGuides.showXboxAchievementGuides, page);
+    await expectAppliesLive(extraGuides.showXboxAchievementGuides, pageHtml);
 
     expect(linkText("Old brother's secrets")).toBe('2 guides');
   });
@@ -164,6 +165,35 @@ describe('game/extra-guides/guide-counts', () => {
 
     setSettings({ 'game.extraGuides.showXboxAchievementGuides': false });
     await vi.waitFor(() => expect(info()).toBe(before));
+  });
+
+  // Thor again, with no count on the site for either row: one gets a count, the other a warning
+  test("should draw a list's counts and warnings from the one root its group's features share, leaving theirs when taken away", async () => {
+    const url = 'https://www.xboxachievements.com/game/thor-the-video-game/guide/';
+    setGuideLinks('gameAchievementsXboxAchievementsGuideUrl', 'Thor-God-of-Thunder', [url]);
+    handOverImportedGuides(url, [
+      guide('Savior of Asgard'),
+      guide('Legend of Valhalla'),
+      guide('Legend of Valhalla', '<p>Another way.</p>')
+    ]);
+    await open('game-achievements/thor-not-played', {}, false, () => {
+      guideLink('Legend of Valhalla').parentElement?.remove();
+    });
+    const list = required(rowOf('Savior of Asgard').parentElement);
+    const mounted = vi.spyOn(page, 'mount');
+    const groupRoots = vi.spyOn(page, 'sharedRootOf');
+    onTestFinished(await addAchievementLeaderboardLink());
+    const withLinks = list.innerHTML;
+
+    setSettings({ 'game.extraGuides.showXboxAchievementGuides': true });
+    await vi.waitFor(() => expect(linkText('Savior of Asgard')).toBe('1 guide'));
+
+    expect(list.querySelectorAll(`.${styles.guideCountsChoose}`)).toHaveLength(1);
+    expect(mounted.mock.calls.filter(([, parent]) => list.contains(parent))).toEqual([]);
+    expect(new Set(groupRoots.mock.results.map(({ value }) => value)).size).toBe(1);
+
+    setSettings({ 'game.extraGuides.showXboxAchievementGuides': false });
+    await vi.waitFor(() => expect(list.innerHTML).toBe(withLinks));
   });
 
   // A site turned off adds nothing, even while another site is on and both have the achievement's guide
@@ -389,7 +419,7 @@ describe('game/extra-guides/guide-counts', () => {
     test("should add neither where nothing tells them apart, warning on both, until one's picked, and take the warnings away off", async () => {
       linkXboxGuides([guide(title), guide(title, '<p>Find it in the DLC.</p>')]);
       await open('game-achievements/won-with-dlc', {}, false, shareTitle);
-      const before = page();
+      const before = pageHtml();
 
       setSettings({ 'game.extraGuides.showXboxAchievementGuides': true });
       const warning = `XboxAchievements has 2 guides titled ${title}: choose this achievement's on its page`;
@@ -406,7 +436,7 @@ describe('game/extra-guides/guide-counts', () => {
 
       setSettings({ 'game.extraGuides.showXboxAchievementGuides': false });
       await act(() => pickGuide(xboxUrl, title, '374829', 0));
-      await vi.waitFor(() => expect(page()).toBe(before));
+      await vi.waitFor(() => expect(pageHtml()).toBe(before));
     });
   });
 

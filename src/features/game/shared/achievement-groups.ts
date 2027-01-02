@@ -1,5 +1,5 @@
 import { oneLine } from '@ta-x-lib';
-import { sharedRootOf, type SharedRoot } from '@ta-x-page';
+import { type PartsRoot, type PlacedPart, sharedRootOf, type SharedRoot } from '@ta-x-page';
 import { settingsFrom, whileSetting, type EffectiveSetting, type Setting } from '@ta-x-storage';
 import { AccordionStyles } from '@ta-x-ui';
 
@@ -53,6 +53,55 @@ export const achievementGroupOfList = (list: Element): SharedRoot => {
   }
 
   return achievementGroupOf(owner);
+};
+
+interface GroupParts {
+  root: PartsRoot;
+  parts: PlacedPart[];
+}
+
+interface GroupedParts {
+  // A part for a row of this list, shown by the next `show`
+  add: (list: Element, part: PlacedPart) => void;
+  // Shows the parts of each group added to since the last
+  show: () => void;
+  // Takes every part away
+  clear: () => void;
+}
+
+// A feature's parts in the rows of achievement lists, each group's shown from the root its features share
+export const groupedParts = (feature: string): GroupedParts => {
+  // A group's lists share its root, so its parts are shown together
+  const byList = new Map<Element, GroupParts>();
+  const byRoot = new Map<SharedRoot, GroupParts>();
+  const changed = new Set<GroupParts>();
+
+  const groupOf = (list: Element): GroupParts => {
+    const known = byList.get(list);
+    if (known) {
+      return known;
+    }
+
+    const root = achievementGroupOfList(list);
+    const group = byRoot.get(root) ?? { root: root.partsOf(feature), parts: [] };
+    byList.set(list, group);
+    byRoot.set(root, group);
+
+    return group;
+  };
+
+  return {
+    add: (list, part) => {
+      const group = groupOf(list);
+      group.parts.push(part);
+      changed.add(group);
+    },
+    show: () => {
+      changed.forEach(({ root, parts }) => root.show(parts));
+      changed.clear();
+    },
+    clear: () => byRoot.forEach(({ root }) => root.show([]))
+  };
 };
 
 const hasDlcGroups = (): boolean => document.querySelector(groupHeaders) !== null;

@@ -1,7 +1,11 @@
-import { counted, oneLine } from '@ta-x-lib';
-import { mount } from '@ta-x-page';
+import { callAll, counted, oneLine } from '@ta-x-lib';
+import { type PlacedPart, portalPlace } from '@ta-x-page';
 import { Warning } from '@ta-x-ui';
 import { useLayoutEffect } from 'preact/hooks';
+
+import type { VNode } from 'preact';
+
+import { groupedParts } from '../shared';
 
 import { matchPages, rowAchievement, shownGuides } from './guide-matches';
 import { hasContent, type GuideAchievement, type SharedTitles } from './guide-matching';
@@ -67,46 +71,22 @@ const addToLink = (link: HTMLAnchorElement, title: string, added: number): (() =
   };
 };
 
-// Where the site shows no guide link, one of our own as the site draws its counts. An achievement page's panel has the
-// site's lock (its unlock date if won, "Locked" if played and not, or empty), and its count goes in it, after that as
-// " - N guides"; a row of a game the viewer hasn't played has none, and its count goes first in the info, in a plain
-// span. What it returns takes it away
-const drawLink = (info: Element, page: string, title: string, added: number): (() => void) => {
-  const link = (
-    <a href={`${page}#oSolutions`} title={`How to unlock the ${title} achievement`}>
-      {guides(added)}
-    </a>
-  );
-  const lock = info.querySelector(':scope > span.lock');
-
-  if (lock) {
-    const date = lock.textContent.trim();
-    return mount(
-      <>
-        {date ? ' - ' : ''}
-        {link}
-      </>,
-      lock
-    ).unmount;
-  }
-  return mount(<span>{link}</span>, info, info.firstChild).unmount;
-};
+// Where the site shows no guide link, one of our own
+const ownCount = (page: string, title: string, added: number): VNode => (
+  <a href={`${page}#oSolutions`} title={`How to unlock the ${title} achievement`}>
+    {guides(added)}
+  </a>
+);
 
 // Where a site has guides with the achievement's title that nothing says are its (several, or one that may be another
 // achievement's): a warning linking to the achievement's page, whose guide site tab asks which is its (on that page, the
-// warning alone, pointing to the tab), put in `parent` before `before`. What it returns takes it away
-const drawChooseMark = (
-  parent: Node,
-  before: Node | null,
-  page: string,
-  onItsPage: boolean,
-  reasons: string[]
-): (() => void) => {
+// warning alone, pointing to the tab)
+const chooseMark = (page: string, onItsPage: boolean, reasons: string[]): VNode => {
   const reason = reasons.join('. ');
   const label = onItsPage
     ? `${reason}: choose this achievement's in its guide site tab`
     : `${reason}: choose this achievement's on its page`;
-  return mount(
+  return (
     <span class={styles.guideCountsChoose}>
       {onItsPage ? (
         <span role="img" title={label} aria-label={label}>
@@ -117,10 +97,45 @@ const drawChooseMark = (
           <Warning />
         </a>
       )}
-    </span>,
-    parent,
-    before
-  ).unmount;
+    </span>
+  );
+};
+
+// Where a row's own count and warning go, as the site draws its counts. An achievement page's panel has the site's lock
+// (its unlock date if won, "Locked" if played and not, or empty), and a count goes in it, after that as " - N guides"; a
+// row of a game the viewer hasn't played has none, and its count goes first in the info, in a plain span. The warning
+// goes after the count, the site's or ours, or first where there's none
+const placeParts = (
+  info: Element,
+  link: Element | undefined,
+  count: VNode | null,
+  mark: VNode | null
+): Omit<PlacedPart, 'key'>[] => {
+  const lock = count && info.querySelector(':scope > span.lock');
+  const markOnly = (before: Node | null): Omit<PlacedPart, 'key'>[] =>
+    mark ? [{ part: mark, place: portalPlace(info, before) }] : [];
+
+  if (lock) {
+    const part = (
+      <>
+        {lock.textContent.trim() ? ' - ' : ''}
+        {count}
+      </>
+    );
+    return [{ part, place: portalPlace(lock) }, ...markOnly(lock.nextSibling)];
+  }
+  if (count) {
+    // One part, which keeps the two in order
+    const part = (
+      <>
+        <span>{count}</span>
+        {mark}
+      </>
+    );
+    return [{ part, place: portalPlace(info, info.firstChild) }];
+  }
+
+  return markOnly(link?.parentElement ? link.parentElement.nextSibling : info.firstChild);
 };
 
 // A site's linked pages, under its name
@@ -150,30 +165,6 @@ const countFor = (
   return { added, unsettled };
 };
 
-// Puts a row's count and warning in place: the count added to the site's link, or one drawn where it has none, and the
-// warning after the count (or first, where there's none). What it returns puts the row back
-const countRow = (
-  info: Element,
-  page: string,
-  onItsPage: boolean,
-  title: string,
-  added: number,
-  unsettled: string[]
-): (() => void)[] => {
-  const link = guideLinkIn(info);
-  const stops: (() => void)[] = [];
-
-  if (added !== 0) {
-    stops.push(link ? addToLink(link, title, added) : drawLink(info, page, title, added));
-  }
-  if (unsettled.length !== 0) {
-    const count = link?.parentElement ?? (added !== 0 ? info.firstElementChild : null);
-    stops.push(drawChooseMark(info, count ? count.nextSibling : info.firstChild, page, onItsPage, unsettled));
-  }
-
-  return stops;
-};
-
 // A controller of the site's guide links: each achievement's count includes the guides copied from the sites turned on,
 // matched as its page matches them, and an achievement page's the guides imported from its other versions. Where a site's
 // are left to choose, they add nothing until the user chooses, and a warning says so. Unmounting puts every link back
@@ -195,13 +186,16 @@ export const GuideCounts = ({
       return undefined;
     }
 
-    const stops = [...document.querySelectorAll(achievementRows)].flatMap((row) => {
+    const parts = groupedParts('guide-counts');
+    const putBacks: (() => void)[] = [];
+
+    document.querySelectorAll(achievementRows).forEach((row, index) => {
       const info = row.querySelector(':scope > .info');
       const titleElement = row.querySelector(':scope > .title');
       const achievement = rowAchievement(row);
 
       if (!info || !titleElement || !achievement) {
-        return [];
+        return;
       }
 
       const page = achievementPage(titleElement) ?? `/a${achievement.id}/`;
@@ -209,10 +203,23 @@ export const GuideCounts = ({
       // The achievement page's panel's title is no link: the page is its own
       const onItsPage = !(titleElement instanceof HTMLAnchorElement);
       const copied = added + (onItsPage ? relatedGuides : 0);
-      return countRow(info, page, onItsPage, achievement.title, copied, unsettled);
-    });
+      const link = guideLinkIn(info);
+      if (link && copied !== 0) {
+        putBacks.push(addToLink(link, achievement.title, copied));
+      }
 
-    return () => stops.forEach((stop) => stop());
+      const count = link || copied === 0 ? null : ownCount(page, achievement.title, copied);
+      const mark = unsettled.length === 0 ? null : chooseMark(page, onItsPage, unsettled);
+      // The achievement page's panel is in no list, so it's a group by itself
+      const list = row.closest('ul.ach-panels') ?? row;
+      placeParts(info, link, count, mark).forEach((part, nth) => parts.add(list, { key: `${index} ${nth}`, ...part }));
+    });
+    parts.show();
+
+    return () => {
+      parts.clear();
+      callAll(putBacks);
+    };
   }, [sites, relatedGuides, picks, sharedTitles]);
 
   return null;

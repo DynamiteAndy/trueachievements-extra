@@ -1,7 +1,7 @@
 import { callAll, yieldToPage } from '@ta-x-lib';
-import { addClasses, type PartsRoot, type PlacedPart, portalPlace, type SharedRoot } from '@ta-x-page';
+import { addClasses, type PlacedPart, portalPlace } from '@ta-x-page';
 
-import { achievementGroupOfList } from './achievement-groups';
+import { groupedParts } from './achievement-groups';
 import { AchievementLeaderboardLink } from './AchievementLeaderboardLink';
 import styles from './styles';
 
@@ -41,35 +41,14 @@ const linkToLeaderboard = (achievement: HTMLElement): LinkedAchievement | null =
   };
 };
 
-interface GroupLinks {
-  parts: PartsRoot;
-  links: PlacedPart[];
-}
-
 // Each achievement's progress bar links to its leaderboard: a copy of the bar as a link goes right after it. Started
 // once the list is parsed (the achievements, challenges and DLC entry points), a task of its own per `rowsPerTask` rows.
 // Applied live (whileSetting): `aborted` says it was turned off meanwhile, so the rows left aren't linked. The function
 // returned takes the links away
 export const addAchievementLeaderboardLink = async (aborted?: AbortSignal): Promise<() => void> => {
   const achievements = [...document.querySelectorAll<HTMLElement>('main ul.ach-panels li:not(.heading)')];
-  // Each list's group, whose root its links go in: a group's lists share one
-  const groupsByList = new Map<Element, GroupLinks>();
-  const groupsByRoot = new Map<SharedRoot, GroupLinks>();
+  const links = groupedParts('leaderboard-links');
   const cleanups: (() => void)[] = [];
-
-  const groupOf = (list: Element): GroupLinks => {
-    const known = groupsByList.get(list);
-    if (known) {
-      return known;
-    }
-
-    const root = achievementGroupOfList(list);
-    const group = groupsByRoot.get(root) ?? { parts: root.partsOf('leaderboard-links'), links: [] };
-    groupsByList.set(list, group);
-    groupsByRoot.set(root, group);
-
-    return group;
-  };
 
   for (let start = 0; start < achievements.length; start += rowsPerTask) {
     await yieldToPage();
@@ -77,7 +56,6 @@ export const addAchievementLeaderboardLink = async (aborted?: AbortSignal): Prom
       break;
     }
 
-    const changed = new Set<GroupLinks>();
     achievements.slice(start, start + rowsPerTask).forEach((achievement, index) => {
       const list = achievement.closest('ul.ach-panels');
       const linked = list && linkToLeaderboard(achievement);
@@ -85,16 +63,14 @@ export const addAchievementLeaderboardLink = async (aborted?: AbortSignal): Prom
         return;
       }
 
-      const group = groupOf(list);
-      group.links.push({ key: start + index, ...linked.link });
+      links.add(list, { key: start + index, ...linked.link });
       cleanups.push(linked.giveClassBack);
-      changed.add(group);
     });
-    changed.forEach(({ parts, links }) => parts.show(links));
+    links.show();
   }
 
   return () => {
-    groupsByRoot.forEach(({ parts }) => parts.show([]));
+    links.clear();
     callAll(cleanups);
   };
 };
