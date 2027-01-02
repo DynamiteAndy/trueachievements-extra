@@ -78,6 +78,7 @@ describe('CartItemRow', () => {
     expect(rows(row).at(-1)).toEqual(['Sale ended', 'Ended 2 days ago']);
     expect(text(find(`.${styles.prices}`, row))).toBe('£54.99');
     expect(find('b', row).title).toBe('Normal price when you added it. Not counted in the total.');
+    expect(row).toHaveExactClasses([styles.item, styles.ended]);
   });
 
   test('should show a product of several games with no stats of its own, its games in a closed accordion', () => {

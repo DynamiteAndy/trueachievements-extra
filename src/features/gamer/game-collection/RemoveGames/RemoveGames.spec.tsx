@@ -241,7 +241,7 @@ describe('gamer/game-collection/RemoveGames', () => {
 
   test('should remove the games not started one at a time, a random pause apart, then clear the selection and reload the list', async () => {
     useFakeTimers();
-    // Halfway through the range: a 4000ms pause, so a fixed pause of either bound would fail
+    // Halfway through the range, so a fixed pause of either bound would fail
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
     const { sent } = answerSite();
     const clicks = refreshClicks();

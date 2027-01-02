@@ -1,5 +1,5 @@
 import { fetchOk } from '@ta-x-fetch';
-import { counted, logger } from '@ta-x-lib';
+import { logger } from '@ta-x-lib';
 import { getCookie, signedInGamerId } from '@ta-x-site';
 import { clickOnEnterOrSpace, hideClass, hideToast, showToast } from '@ta-x-ui';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -8,10 +8,7 @@ import type { ToastMessage } from '@ta-x-ui';
 
 import styles from '../styles';
 
-interface Skipped {
-  started: number;
-  unknown: number;
-}
+import { nothingRemovableText, removedText, removingText, type Skipped } from './removal-texts';
 
 // The pause between removing one game and the next, a random time in this range so the site isn't sent a burst.
 // About as fast as removing them by hand
@@ -19,8 +16,6 @@ export const pauseBetweenGames = { min: 3000, max: 5000 };
 
 export const randomPause = (): number =>
   pauseBetweenGames.min + Math.floor(Math.random() * (pauseBetweenGames.max - pauseBetweenGames.min + 1));
-
-const games = (count: number): string => counted(count, 'game');
 
 // The games ticked in the site's multi game mode, which keeps their ids in a hidden field
 const selectedGameIds = (): string[] =>
@@ -97,26 +92,6 @@ const tickAgain = (gameId: string): void => {
   }
 };
 
-const skippedText = ({ started, unknown }: Skipped): (string | false)[] => [
-  started > 0 && `${games(started)} already started left in.`,
-  unknown > 0 && `${games(unknown)} that couldn't be checked on this page left in.`
-];
-
-const sentence = (parts: (string | false)[]): string => parts.filter(Boolean).join(' ');
-
-// The game a step of the run is on, by its title in the list, or by number when the list doesn't show it
-const removingText = (name: string | undefined, step: number, total: number): string =>
-  name ? `Removing ${name} (${step} of ${total})` : `Removing game ${step} of ${total}`;
-
-// A failed game by its title when the list showed it, more than one by count
-const failedText = (failed: (string | undefined)[]): string | false => {
-  if (failed.length === 0) {
-    return false;
-  }
-  const named = (failed.length === 1 && failed[0]) || games(failed.length);
-  return `${named} couldn't be removed, try again.`;
-};
-
 // How long its toasts other than the progress stay, a little longer than others as they can name games
 export const resultShown = { ms: 6000 };
 
@@ -161,7 +136,7 @@ export const RemoveGames = () => {
 
     const { removable, skipped } = sortGames(ids);
     if (removable.length === 0) {
-      result(sentence(['No selected game can be removed.', ...skippedText(skipped)]), 'warning');
+      result(nothingRemovableText(skipped), 'warning');
       return;
     }
 
@@ -215,14 +190,8 @@ export const RemoveGames = () => {
       failed.forEach(tickAgain);
     }
 
-    result(
-      sentence([
-        `Removed ${total - failed.length} of ${games(total)}.`,
-        failedText(failed.map((id) => names.get(id))),
-        ...skippedText(skipped)
-      ]),
-      failed.length > 0 ? 'warning' : 'success'
-    );
+    const failedNames = failed.map((id) => names.get(id));
+    result(removedText({ total, failed: failedNames, skipped }), failed.length > 0 ? 'warning' : 'success');
   };
 
   return (

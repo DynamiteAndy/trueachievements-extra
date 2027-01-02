@@ -29,6 +29,16 @@ body {
         }
       }
 
+      // From the keyboard, a ring in the text's colour (both themes), as the browser's near-black one barely shows on the
+      // dark panel. Inside the edge, which the tab bar and the scrolling emojis would cut off
+      .ta-x-tabs-link,
+      .ta-x-tabs-content span {
+        &:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: -2px;
+        }
+      }
+
       .ta-x-tabs-content {
         &[data-tab-visible] {
           height: 10rem;
@@ -36,6 +46,8 @@ body {
           margin-right: -1rem;
           display: grid;
           grid-template-columns: repeat(5, 1fr);
+          // A tab with too few emojis to fill the panel would stretch its rows, and their focus rings, down it
+          align-content: start;
           text-align: center;
         }
 

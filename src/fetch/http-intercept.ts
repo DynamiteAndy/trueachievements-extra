@@ -55,7 +55,7 @@ type Kind = 'request' | 'response';
 class HttpInterceptServiceImpl {
   private vista: Vista<FetchContext> | null = null;
   // In registration order. Adding or removing one replaces the array, so traffic already going through the listeners
-  // keeps the ones it started with: one added since doesn't run on it, and fire skips one removed since
+  // keeps the ones it started with: one added since doesn't run on it, and run skips one removed since
   private requestMatchers: Matcher<HttpRequestEvent>[] = [];
   private responseMatchers: Matcher<HttpResponseEvent>[] = [];
 
@@ -187,7 +187,7 @@ class HttpInterceptServiceImpl {
       const done = change();
       changes.push(done);
       const result = done.then(() => undefined);
-      // A listener that didn't await its modify drops this promise; fire logs the failure instead
+      // A listener that didn't await its modify drops this promise; the failure is logged below instead
       result.catch(() => undefined);
       return result;
     };

@@ -11,8 +11,11 @@ const stoppedMs = 50;
 // The width of the fade at an edge with more tabs past it, as in the tabs CSS
 const fadeWidth = 30;
 
+// Whether the user has asked their system for less motion
+const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Lets a tab bar wider than its container be dragged sideways with the mouse, carrying on with a little momentum when
-// let go (the tabs CSS hides the bar's scrollbar)
+// let go, unless less motion is asked for (the tabs CSS hides the bar's scrollbar)
 export const useDragScroll = (ref: RefObject<HTMLElement | null>): void => {
   useEffect(() => {
     const container = ref.current;
@@ -59,7 +62,7 @@ export const useDragScroll = (ref: RefObject<HTMLElement | null>): void => {
     const onMouseUp = (event: MouseEvent) => {
       release();
 
-      if (event.timeStamp - movedAt < stoppedMs) {
+      if (event.timeStamp - movedAt < stoppedMs && !prefersReducedMotion()) {
         momentum = requestAnimationFrame(glide);
       }
     };
@@ -158,8 +161,7 @@ export const scrollToFocused: FocusEventHandler<HTMLElement> = ({ currentTarget,
 export const useScrollToSelected = (ref: RefObject<HTMLElement | null>, selected: string): void => {
   useEffect(() => {
     if (ref.current) {
-      // At once rather than smoothly for someone who has asked their system for less motion
-      scrollToSelected(ref.current, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+      scrollToSelected(ref.current, prefersReducedMotion() ? 'auto' : 'smooth');
     }
   }, [ref, selected]);
 

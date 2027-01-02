@@ -8,7 +8,10 @@ import { useEffect } from 'preact/hooks';
 import type { Meta, StoryObj } from 'storybook-preact-rsbuild';
 
 import { blockedToast } from '../../../features/all-pages/fallbacks/blocked-toast';
+import { enteredToast } from '../../../features/all-pages/giveaway-auto-opt-in/entered-toast';
 import { arrivalNotice, reloadNotice } from '../../../features/all-pages/settings-menu/reload-notice';
+import { removedText, removingText } from '../../../features/gamer/game-collection/RemoveGames/removal-texts';
+import { autosaveToast } from '../../../features/staff/walkthrough/edit-walkthrough-page/auto-save-notification';
 import { showToast, toastMessage } from '../toast-message';
 
 import { Toast, type ToastMessage } from './Toast';
@@ -30,24 +33,21 @@ const messages = {
   'Reload notice': () => ({ text: reloadNotice, type: 'info' }),
   // The same notice for a default filter, which applies on the next visit, and both together
   'Reload and arrival notices': () => ({ text: `${reloadNotice} ${arrivalNotice}`, type: 'info' }),
-  // The edit walkthrough page's autosave notifications (their texts are the feature's own, written where it shows them)
-  'Autosave successful': () => ({ text: 'Autosave successful.', type: 'success' }),
-  'Autosave failed': () => ({ text: 'Autosave failed.', type: 'danger' }),
+  // The edit walkthrough page's autosave notifications
+  'Autosave successful': () => autosaveToast(true),
+  'Autosave failed': () => autosaveToast(false),
   // The giveaway auto opt-in's toast, linking the game entered: the focus on the link holds it
-  'Giveaway entered': () => ({
-    text: (
-      <>
-        Entered giveaway for <a href={game?.getAttribute('href') ?? ''}>{game?.textContent.trim()}</a>.
-      </>
-    ),
-    type: 'success'
-  }),
+  'Giveaway entered': () =>
+    enteredToast(game && { href: game.getAttribute('href') ?? '', title: game.textContent.trim() }),
   // The game collection's Remove from collection (the games are the list fixture's): part way, with the site's loader
   // bar along the bottom showing how far along it is, then the end of a run
-  'Removing games': () => ({ text: 'Removing Pocket Clothier (2 of 2)', type: 'info', progress: 0.5 }),
-  'Games removed': () => ({ text: 'Removed 2 of 2 games. 1 game already started left in.', type: 'success' }),
+  'Removing games': () => ({ text: removingText('Pocket Clothier', 2, 2), type: 'info', progress: 0.5 }),
+  'Games removed': () => ({
+    text: removedText({ total: 2, failed: [], skipped: { started: 1, unknown: 0 } }),
+    type: 'success'
+  }),
   'Games partly removed': () => ({
-    text: "Removed 1 of 2 games. Pocket Clothier couldn't be removed, try again.",
+    text: removedText({ total: 2, failed: ['Pocket Clothier'], skipped: { started: 0, unknown: 0 } }),
     type: 'warning'
   }),
   // A page Cloudflare's check kept from a feature, linked by its address: with the background tab setting off it points

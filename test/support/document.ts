@@ -127,8 +127,11 @@ const uniqueIdPrefixes = [
   'ta-x-accordion-content',
   'ta-x-accordion-header',
   'ta-x-score-bar-text',
+  'ta-x-shopping-cart-confirm',
   'group',
   'playstation-trophies-svg',
+  'true-trophies-glow-svg',
+  'true-trophies-shine-svg',
   'xbox-achievements-svg'
 ];
 

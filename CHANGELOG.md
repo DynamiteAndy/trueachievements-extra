@@ -125,6 +125,8 @@
 - Fixed the manage walkthrough page's Add page, View public page, Preview, View and edit content and Clear Cache going missing when the page was slow to load: the site's Action menu now stays until they're in the buttons row,
 - Fixed the manage walkthrough page's side column never appearing when the page took over a second to load, and Add Missing Buttons always taking a second to add its buttons,
 - Fixed the manage walkthrough page sometimes leaving an achievement guided on several pages listed more than once on a long walkthrough, with the list's total not corrected,
+- Fixed the manage walkthrough page showing its tabs twice while a walkthrough is open, and its Pages list's columns not lining up with their headings: the list now scrolls as one, its heading staying in view,
+- Updated the walkthrough team's pages to a black page background, in both themes,
 - Fixed the manage walkthrough page's Default Status sometimes replacing a status you picked, and the walkthrough page sometimes showing Back to management twice, when the page was slow to load,
 - Fixed Auto Select First Walkthrough sometimes picking the first walkthrough of the whole list rather than of your Default Status's list,
 - Fixed Improved Image Selector staying open when you clicked an icon, such as the settings menu's wrench,

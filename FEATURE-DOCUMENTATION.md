@@ -28,7 +28,7 @@ Enters you into the site's daily Xbox game giveaway, at most once an hour while 
 
 Adds a **+** beside each price on the Current Xbox Sales, Latest Products and Hot Content pages, in sale articles, on price and product pages, in the Hot Content box and in a game's Purchase Options. Press it to put the item in your basket, which then looks up any details the page doesn't show, and press the green tick it turns into to take it out again. A sale article showing **All regions** has none, as no one price there is yours: choose your region to get them back. The cart in the header shows how many items you have, and opens the basket.
 
-The basket shows each item's price, discount and when its sale ends, with a game's TA score, achievements, completion time and rating. A product of several games lists them under it, and a game that's also in one of your bundles says so. The total and what you save count everything except items whose sale has ended, with a total for each currency. An item whose sale has ended stays, dimmed, at its normal price.
+The basket shows each item's price, discount and when its sale ends, with a game's TA score, achievements, completion time and rating. A product of several games lists them under it, and a game that's also in one of your bundles says so. The total and what you save count everything except items whose sale has ended, with a total for each currency. An item whose sale has ended stays, its picture, details and price dimmed, at its normal price.
 
 **Open all in store** opens everything except items whose sale has ended on the Xbox store, each in its own tab, asking first if there are more than five. It goes through TrueAchievements' own store links, so the site is still credited. **Clear basket** empties it, asking first. Opening the basket never loads anything from the site, so an item not checked for a week says so. An item gets a refresh icon under its cross only when checking it again could help: its sale has ended, its sale's end or its picture isn't known, it hasn't been checked for a week, or its last check failed. The icon turns while the item is checked, and is greyed out for a minute after. It checks that one item.
 
@@ -177,7 +177,7 @@ Adds the guides from an achievement's other versions, on [TrueAchievements.com](
 
 ## Extra Reviews
 
-### Show XboxAchievements.com / PlaystationTrophies.org / GamertagNation.com Reviews
+### Show XboxAchievements.com / GamertagNation.com / PlaystationTrophies.org Reviews
 
 Adds the review from [XboxAchievements.com](https://www.xboxachievements.com/) or [PlaystationTrophies.org](https://www.playstationtrophies.org/), or the players' reviews from [GamertagNation.com](https://www.gamertagnation.com/), to a game's Reviews tab. Each site has its own setting and its own tab in the side column of the Reviews tab.
 
@@ -274,6 +274,7 @@ Starts Table properties with no Border color or Background color when the table 
 - A light and dark theme toggle for the editor and its image selector, following the site's theme until you pick one. Your pick then stays, whatever the site's theme.
 - An icon for the toolbar's Select all button, which the site's editor leaves blank, and a trophy for Add Achievement that shows in the dark theme too.
 - Long image URLs in a table wrap when they'd make the editor scroll sideways. The saved walkthrough is unchanged.
+- A black page background, as on the other walkthrough team pages.
 - Text color and Background color pick from the site's colours, or any colour from the picker.
 - A Controller Buttons menu, an Insert Xbox captures button and a Source Code button.
 - A colour picker for Table, Cell and Row properties' Border and Background colours.
@@ -299,6 +300,8 @@ Picks your chosen walkthrough status when none is selected and no walkthrough is
 ### Page Layout (no setting)
 
 - An achievement listed on several pages shows as one row, with all its pages and the total corrected.
+- With a walkthrough open, its tabs show once (the site lists them twice).
+- The Pages list scrolls as one, its heading staying in view, so its columns line up.
 - The side panels sit in a column of their own, and the Action menu's items show as buttons.
 - The achievements' names get the room of the table's empty last column, so most fit on one line.
 - A black page background, as on the walkthrough page and preview.

@@ -284,8 +284,8 @@ const meta = {
       asdivineDios: 'Asdivine Dios: no reviews, asking for the first; elsewhere only rated, on Gamertag Nation'
     }),
     showXboxAchievementsReviews: settingToggle('Show XboxAchievements.com Reviews'),
-    showPlaystationTrophiesReviews: settingToggle('Show PlaystationTrophies.org Reviews'),
     showGamertagNationReviews: settingToggle('Show GamertagNation.com Reviews'),
+    showPlaystationTrophiesReviews: settingToggle('Show PlaystationTrophies.org Reviews'),
     linked: choice('State', linkedPagesName, {
       none: linkedPages.none,
       linked: linkedPages.linked,

@@ -20,7 +20,7 @@ describe('page/sticky/sticky', () => {
   const variable = (name: string): string => element.style.getPropertyValue(name);
 
   // The header 79px tall (as live): showing (y-show), slid away (y-hide), or not slid yet (neither: it's in view, as
-  // before the user's first scroll); the container's top `containerTop` px down the window
+  // before the user's first scroll)
   const setUp = ({
     enabled = true,
     stuck = false,

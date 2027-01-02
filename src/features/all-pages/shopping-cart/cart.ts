@@ -2,6 +2,8 @@ import { computed, type ReadonlySignal, signal } from '@preact/signals';
 import { durationMs, logger } from '@ta-x-lib';
 import { stored } from '@ta-x-storage';
 
+import { saleTables } from '../../news/sales';
+
 import { lookUp } from './lookup';
 import { mergeDetails, mergeGameOnly, mergeOlderDetails, saleHasEnded } from './merge-details';
 import { isEveryRegion, isPricePage, isProductPage } from './product-fields';
@@ -256,7 +258,7 @@ const sameDetails = (a: Entry, b: Entry): boolean =>
 // Brings basket items up to date with the rows the page shows. Not an article's, whose prices are as old as the article
 export const updateSeen = (rows: BuyRow[]): void => {
   const seen = new Map(
-    rows.filter(({ buyLink }) => !buyLink.closest('table.sale')).map(({ seed }) => [seed.item.storeId, seed])
+    rows.filter(({ buyLink }) => !buyLink.closest(saleTables)).map(({ seed }) => [seed.item.storeId, seed])
   );
 
   change((current) =>

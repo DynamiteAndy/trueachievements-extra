@@ -1,6 +1,7 @@
 import vm from 'node:vm';
 
 import { pageScript } from '@ta-x-page';
+import { tick } from '@ta-x-test';
 
 import { restartTrailer } from './restart-trailer';
 
@@ -52,7 +53,7 @@ describe('game/price restartTrailer', () => {
     onTestFinished(() => void process.off('unhandledRejection', refused));
 
     restart({ play: () => Promise.reject(new DOMException('Press it first', 'NotAllowedError')) });
-    await new Promise((resolve) => setTimeout(resolve));
+    await tick();
 
     expect(refused).not.toHaveBeenCalled();
   });

@@ -30,15 +30,15 @@ export const reviewSiteList: ListedReviewSite[] = [
     getReview: getReseroReview
   },
   {
-    ...guideSiteDetails['playstation-trophies'],
-    enabled: extraReviews.showPlaystationTrophiesReviews,
-    isReviewPage: ExternalRegex.Test.playstationTrophiesReview,
-    getReview: getReseroReview
-  },
-  {
     ...guideSiteDetails['gamertag-nation'],
     enabled: extraReviews.showGamertagNationReviews,
     isReviewPage: ExternalRegex.Test.gamertagNationReviews,
     getReview: getGamertagNationReviews
+  },
+  {
+    ...guideSiteDetails['playstation-trophies'],
+    enabled: extraReviews.showPlaystationTrophiesReviews,
+    isReviewPage: ExternalRegex.Test.playstationTrophiesReview,
+    getReview: getReseroReview
   }
 ];

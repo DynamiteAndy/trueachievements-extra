@@ -102,6 +102,16 @@ describe('useDragScroll', () => {
       expect(slide()).toBe(0);
     });
 
+    test('should stay where it is for someone who asked their system for less motion', () => {
+      vi.spyOn(window, 'matchMedia').mockImplementation(
+        (query) => ({ matches: query === '(prefers-reduced-motion: reduce)' }) as MediaQueryList
+      );
+      drag();
+      mouse('mouseup', 90);
+
+      expect(slide()).toBe(0);
+    });
+
     test('should stay where it is when the mouse had stopped before it was let go', () => {
       drag();
       vi.advanceTimersByTime(200);

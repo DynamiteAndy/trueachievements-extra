@@ -15,10 +15,8 @@ import type { WalkthroughPreview } from '../../src/features/staff/walkthrough/wa
 
 import { startAt } from './address';
 
-// The staff walkthrough stories' captured walkthroughs: their pages answered from test/html, read as the preview's side
-// column reads them
-// The pages the side column reads for a walkthrough, captured: by a part of their address, and for a published one the
-// public page its manage page's View public page post lands on
+// The pages the staff walkthrough stories' side column reads for a walkthrough, captured, and answered from test/html:
+// by a part of their address, and for a published one the public page its manage page's View public page post lands on
 export interface CapturedWalkthrough {
   walkthroughId: string;
   pages: Record<string, string>;

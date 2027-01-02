@@ -15,12 +15,14 @@ import {
   readFixture,
   required,
   setHtml,
-  setSettings
+  setSettings,
+  tick
 } from '@ta-x-test';
 
 import { recordPostbackCommands } from '../shared';
 import { answerPagePreviews, area86Pages } from '../shared/row-achievements.spec-helpers';
 
+import * as tableLinks from './clickable-table-links';
 import { ManageWalkthrough } from './ManageWalkthrough';
 import styles from './styles';
 
@@ -35,7 +37,7 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
     ...document.querySelectorAll<HTMLTableRowElement>('#scrolllstWalkthroughAchievementID tr')
   ];
 
-  // The table links come after a chain of page reads, which a full run on a busy machine can hold past waitFor's 1 s
+  // The table links come after a chain of page reads, which a full run on a busy machine can hold past waitFor's own limit
   const linked = { timeout: 4000 };
 
   // Runs the feature, unmounting its controller when the test ends
@@ -281,6 +283,27 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
     const pagesOf = (): [string, string][] =>
       achievementRows().map((row) => [find('.c1', row).textContent.trim(), find('.c2', row).textContent.trim()]);
 
+    // The pages' previews, answered only while let through
+    const holdPreviews = () => {
+      let answered = Promise.withResolvers<void>();
+      const fetched = answerPagePreviews();
+      const answerPreviews = required(fetched.getMockImplementation());
+      fetched.mockImplementation(async (...args) => {
+        await answered.promise;
+        return answerPreviews(...args);
+      });
+
+      return {
+        fetched,
+        answer: (): void => answered.resolve(),
+        hold: (): void => {
+          answered = Promise.withResolvers<void>();
+        }
+      };
+    };
+    const linkedIds = (): string[] =>
+      achievementRows().map((row) => find<HTMLAnchorElement>('.c1 a', row).pathname.split('/')[1]);
+
     beforeEach(() => {
       fetchPagesByUrl(area86Pages());
       setHtml('@ta-x-test-views/staff-manage-walkthrough/same-name-achievements.html');
@@ -319,16 +342,7 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
     });
 
     test('should merge by name until the ids are read, then merge again by them, from the rows as the site listed them', async () => {
-      let answer = (): void => undefined;
-      const answered = new Promise<void>((resolve) => {
-        answer = resolve;
-      });
-      const fetched = answerPagePreviews();
-      const answerPreviews = fetched.getMockImplementation();
-      fetched.mockImplementation(async (...args) => {
-        await answered;
-        return required(answerPreviews)(...args);
-      });
+      const { fetched, answer } = holdPreviews();
 
       await run();
 
@@ -353,16 +367,8 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
 
     // Left, or a postback, while the page previews are still being read: their ids come too late to merge anything
     test('should leave the table as the site listed it when the ids are read after it has unmounted', async () => {
-      let answer = (): void => undefined;
-      const answered = new Promise<void>((resolve) => {
-        answer = resolve;
-      });
-      const fetched = answerPagePreviews();
-      const answerPreviews = required(fetched.getMockImplementation());
-      fetched.mockImplementation(async (...args) => {
-        await answered;
-        return answerPreviews(...args);
-      });
+      const { fetched, answer } = holdPreviews();
+      const readIds = vi.spyOn(tableLinks, 'readTableAchievementIds');
       const listed = pagesOf();
 
       const root = mountForTest(
@@ -373,8 +379,9 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
       await vi.waitFor(() => expect(fetched).toHaveBeenCalled());
       root.unmount();
       answer();
-      await Promise.allSettled(fetched.mock.results.map(({ value }) => value));
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      // Read after all, so merging them was only a step away
+      expect((await readIds.mock.results[0].value).names.size).toBeGreaterThan(0);
+      await tick();
 
       expect(pagesOf()).toEqual(listed);
       expect(find('#lstWalkthroughAchievementID .total').textContent).toBe('Total records: 4');
@@ -400,57 +407,51 @@ describe('staff/walkthrough/manage-walkthrough parts', () => {
 
     test('should link each row of a shared name by its own id when the table links are turned on live', async () => {
       setSettings({ 'staff.walkthrough.manageWalkthrough.clickableTableLinks': false });
-      // Answered late, as the site does, so the redone merge comes after the links have turned on
-      const fetched = answerPagePreviews();
-      const answerPreviews = required(fetched.getMockImplementation());
-      fetched.mockImplementation(async (...args) => {
-        await new Promise((resolve) => setTimeout(resolve, 40));
-        return answerPreviews(...args);
-      });
+      const { answer, hold } = holdPreviews();
+      answer();
 
       await run();
       await vi.waitFor(() => expect(achievementRows()).toHaveLength(3));
+      // Answered late, as the site does, so the redone merge comes after the links have turned on
+      hold();
       await changeSettingLive(settings.staff.walkthrough.manageWalkthrough.clickableTableLinks, true);
+      answer();
 
       await vi.waitFor(
         () => expect(find('#lstWalkthroughAchievementID .total').textContent).toBe('Total records: 3/3'),
         linked
       );
-      expect(achievementRows().map((row) => find<HTMLAnchorElement>('.c1 a', row).pathname.split('/')[1])).toEqual([
-        'a309445',
-        'a309453',
-        'a309449'
-      ]);
+      expect(linkedIds()).toEqual(['a309445', 'a309453', 'a309449']);
     });
 
     test('should link each row by its own id when the table links are turned off and on again before a read answers', async () => {
       setSettings({ 'staff.walkthrough.manageWalkthrough.clickableTableLinks': true });
       const setting = settings.staff.walkthrough.manageWalkthrough.clickableTableLinks;
-      const fetched = answerPagePreviews();
-      const answerPreviews = required(fetched.getMockImplementation());
-      fetched.mockImplementation(async (...args) => {
-        await new Promise((resolve) => setTimeout(resolve, 40));
-        return answerPreviews(...args);
-      });
+      const { answer, hold } = holdPreviews();
+      answer();
 
       await run();
       await vi.waitFor(
         () => expect(find('#lstWalkthroughAchievementID .total').textContent).toBe('Total records: 3/3'),
         linked
       );
+      hold();
+      const linking = vi.spyOn(tableLinks, 'linkAchievements').mockClear();
       await changeSettingLive(setting, false);
       await changeSettingLive(setting, true);
+      // Preact runs the effect that starts the links after a frame, queued ahead of this one: not from the earlier
+      // merge's ids, whose rows are gone
+      await tick();
+      await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
+      expect(linking).not.toHaveBeenCalled();
+      answer();
 
       // Once the read for the links answers, as it would on a fresh load
       await vi.waitFor(
         () => expect(find('#lstWalkthroughAchievementID .total').textContent).toBe('Total records: 3/3'),
         linked
       );
-      expect(achievementRows().map((row) => find<HTMLAnchorElement>('.c1 a', row).pathname.split('/')[1])).toEqual([
-        'a309445',
-        'a309453',
-        'a309449'
-      ]);
+      expect(linkedIds()).toEqual(['a309445', 'a309453', 'a309449']);
     });
 
     test("should leave the rows sharing a name as the site lists them when their pages' previews can't be read", async () => {

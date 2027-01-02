@@ -1,7 +1,6 @@
 import { settings } from '@ta-x-storage';
-import { choice, expandedArg, noControl, SettingsTab, toggle, withSettings } from '@ta-x-storybook';
+import { choice, expandedArg, noControl, settingArgs, SettingsTab, settingToggle } from '@ta-x-storybook';
 
-import type { Setting } from '@ta-x-storage';
 import type { ComponentType } from 'preact';
 import type { Meta, StoryObj } from 'storybook-preact-rsbuild';
 
@@ -11,24 +10,27 @@ import { ForumSettings } from '../../../features/forum/ForumSettings';
 const { threadFilter } = settings.forum;
 const { overrideForumThreadFilter } = settings.forum.myThreads;
 const { enabled: stickyHeader } = settings.allPages.stickyHeader;
+const fromArgs = settingArgs({ threadFilter, overrideForumThreadFilter, stickyHeader });
 
 interface Row {
   tab: 'general' | 'forums';
   Settings: ComponentType;
-  setting: Setting<boolean>;
 }
 
 // A toggle of each kind, by the text under it, in the settings panel that has it: the forums' thread filter, My
 // Threads' override of it (which says what it inherits while off) and the sticky header (which warns while on)
 const rows = {
-  'No text': { tab: 'forums', Settings: ForumSettings, setting: threadFilter },
-  'Text while off': { tab: 'forums', Settings: ForumSettings, setting: overrideForumThreadFilter },
-  'Text while on': { tab: 'general', Settings: StickyHeaderSettings, setting: stickyHeader }
+  'No text': { tab: 'forums', Settings: ForumSettings },
+  'Text while off': { tab: 'forums', Settings: ForumSettings },
+  'Text while on': { tab: 'general', Settings: StickyHeaderSettings }
 } satisfies Record<string, Row>;
 
 interface Args {
   row: keyof typeof rows;
-  on: boolean;
+  // Each offered with its own row (Storybook leaves out an arg whose control is hidden)
+  threadFilter?: boolean;
+  overrideForumThreadFilter?: boolean;
+  stickyHeader?: boolean;
   expanded: boolean;
 }
 
@@ -36,9 +38,8 @@ interface Args {
 // toggle or its label saves the setting too
 const meta = {
   title: 'UI/Settings/CheckboxSetting',
-  render: ({ row, on }) => {
-    const { tab, Settings, setting }: Row = rows[row];
-    setting.value = on;
+  render: ({ row }) => {
+    const { tab, Settings }: Row = rows[row];
 
     return (
       <SettingsTab tab={tab}>
@@ -46,18 +47,26 @@ const meta = {
       </SettingsTab>
     );
   },
-  decorators: [expandedArg],
-  args: { row: 'Text while off', on: false, expanded: true },
+  decorators: [expandedArg, fromArgs.decorator],
+  args: {
+    row: 'Text while off',
+    threadFilter: false,
+    overrideForumThreadFilter: false,
+    stickyHeader: false,
+    expanded: true
+  },
   argTypes: {
     row: choice('Page', 'Setting', {
       'No text': 'Hide Threads By Keyword: no text under it',
       'Text while off': 'Override Forum Settings: text while off',
       'Text while on': 'Sticky Header: text while on'
     }),
-    on: toggle('Settings', 'Turned on'),
+    threadFilter: settingToggle('Hide Threads By Keyword', { arg: 'row', eq: 'No text' }),
+    overrideForumThreadFilter: settingToggle('Override Forum Settings', { arg: 'row', eq: 'Text while off' }),
+    stickyHeader: settingToggle('Sticky Header', { arg: 'row', eq: 'Text while on' }),
     expanded: noControl
   },
-  beforeEach: withSettings([threadFilter, false], [overrideForumThreadFilter, false], [stickyHeader, false])
+  beforeEach: fromArgs.beforeEach
 } satisfies Meta<Args>;
 
 export default meta;

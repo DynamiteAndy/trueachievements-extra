@@ -20,7 +20,7 @@ import { guideLinkSelectors } from '../shared/guide-sites/guide-links.spec-helpe
 import * as guideMatches from './guide-matches';
 import { getGamertagNationGuides, getReseroGuides } from './guide-pages';
 import * as guideSiteLinks from './guide-site-links';
-import { guideSitePanel, guideSiteTabPanel, stubSharedTitles } from './guide-site-panel.spec-helpers';
+import { addSideColumn, guideSitePanel, guideSiteTabPanel, stubSharedTitles } from './guide-site-panel.spec-helpers';
 import { importGuides } from './import-guides';
 import { handOverImportedGuides } from './imported-guides';
 import { pickedGuides, pickGuide } from './picked-guides';
@@ -70,10 +70,7 @@ describe('game/extra-guides/guide-counts', () => {
   ): Promise<void> => {
     setHtml(`@ta-x-test-views/${fixture}.html`);
     prepare();
-    // The lists' fixtures keep only the lists: the section goes in the site's side column, as on the page
-    if (!document.querySelector('.main aside')) {
-      document.body.insertAdjacentHTML('beforeend', '<div class="main"><aside><section></section></aside></div>');
-    }
+    addSideColumn();
     setSettings(Object.fromEntries(Object.entries(on).map(([name, value]) => [`game.extraGuides.${name}`, value])));
     vi.spyOn(AchievementsRegex.Test, 'achievementUrl').mockReturnValue(achievementPage);
 

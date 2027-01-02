@@ -1,7 +1,10 @@
+import { useFakeTimers } from '@ta-x-test';
+
 import { afterNextFrame } from './after-next-frame';
 
 describe('all-pages/shopping-cart/after-next-frame', () => {
   test('should resolve in a task after the next frame', async () => {
+    useFakeTimers();
     const order: string[] = [];
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
       setTimeout(() => {
@@ -14,7 +17,8 @@ describe('all-pages/shopping-cart/after-next-frame', () => {
       return 1;
     });
 
-    await afterNextFrame().then(() => order.push('resolved'));
+    void afterNextFrame().then(() => order.push('resolved'));
+    await vi.advanceTimersByTimeAsync(20);
 
     expect(order).toEqual(['frame', 'drawing', 'resolved']);
   });

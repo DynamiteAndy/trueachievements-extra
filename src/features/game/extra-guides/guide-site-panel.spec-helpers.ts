@@ -1,4 +1,4 @@
-import { find, submitAsk } from '@ta-x-test';
+import { find, readFixtureDocument, submitAsk } from '@ta-x-test';
 
 import { guideSitesStyles } from '../shared';
 import { guideLinkSelectors } from '../shared/guide-sites/guide-links.spec-helpers';
@@ -11,6 +11,16 @@ import type { SharedTitles } from './guide-matching';
 // The game's achievements sharing a title, answered without its achievements page (none, unless given)
 export const stubSharedTitles = (titles: SharedTitles = []) =>
   vi.spyOn(sharedTitles, 'loadSharedTitles').mockResolvedValue(titles);
+
+// The achievements lists' fixtures keep only the lists, so a captured side column, which the section goes in, is put
+// beside one. Nothing is added to a page with its own
+export const addSideColumn = (): void => {
+  if (!document.querySelector('.main aside')) {
+    document.body.append(
+      find('.main', readFixtureDocument('@ta-x-test-views/game-achievements/thor-side-column.html'))
+    );
+  }
+};
 
 // A guide site's tab panel in the Extra Guides section, by the site's id ('xbox-achievements'): its id is
 // ta-x-tabs-<the tab group's id>-<the site's id>

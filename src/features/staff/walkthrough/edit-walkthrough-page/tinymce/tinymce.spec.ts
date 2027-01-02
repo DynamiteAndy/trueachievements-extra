@@ -158,6 +158,7 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce', () => {
   // Each finds our group at its own moment, so started together they'd be in a different order from one page load to
   // the next
   test("should add our group's buttons in the same order, whichever is ready first", async () => {
+    useFakeTimers();
     vi.mocked(taxLib.allConcurrently).mockRestore();
     const added: string[] = [];
     const readyAfter = (ms: number, buttons: string) => async (): Promise<undefined> => {
@@ -168,7 +169,9 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce', () => {
     vi.mocked(addSourceCodeButton).mockImplementationOnce(readyAfter(10, 'source code'));
     vi.mocked(addToggleThemeButton).mockImplementationOnce(readyAfter(0, 'toggle theme'));
 
-    await tinymce();
+    const running = tinymce();
+    await vi.advanceTimersByTimeAsync(50);
+    await running;
 
     expect(added).toEqual(['text colours', 'source code', 'toggle theme']);
   });

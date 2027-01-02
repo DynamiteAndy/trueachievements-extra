@@ -1,7 +1,6 @@
 import { mutationObserver, partsRoot, type PartsRoot, type PlacedPart, portalPlace, whenParsed } from '@ta-x-page';
 
-import { saleTableOf } from '../../news/sales/sale-table';
-import { saleTables } from '../../news/sales/sale-tables';
+import { saleTableOf, saleTables } from '../../news/sales';
 
 import { AddToCartButton } from './AddToCartButton';
 import { afterNextFrame } from './after-next-frame';

@@ -1,5 +1,6 @@
 import { setHtml } from '@ta-x-test';
 
+import { guideTabOrder } from '../extra-guides/guide-site-list';
 import { getGuideLinks, setGuideLinks } from '../shared';
 
 import { handOverImportedReview } from './imported-reviews';
@@ -22,6 +23,12 @@ describe('game/extra-reviews/review-site-links', () => {
     setHtml('@ta-x-test-views/game-reviews/g-force-user-review.html', {
       url: 'https://www.trueachievements.com/game/GForce/reviews'
     });
+  });
+
+  test("should go in Extra Guides' order, so a game's two sections match", () => {
+    const sites = reviewSiteList.map(({ id }) => id);
+
+    expect(sites).toEqual(guideTabOrder.filter((id) => sites.some((listed) => listed === id)));
   });
 
   test('should list the review page of each guide page the game links, with any review read', async () => {

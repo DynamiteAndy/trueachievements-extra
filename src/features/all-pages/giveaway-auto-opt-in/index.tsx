@@ -7,6 +7,8 @@ import { showToast } from '@ta-x-ui';
 
 import { settingsMenuOpen } from '../settings-menu';
 
+import { enteredToast } from './entered-toast';
+
 const { giveawayAutoOptIn: setting } = settings.allPages;
 
 // The giveaway page's entry is kept only a short while. Once entered it has no countdown, so it can't be kept until the
@@ -88,24 +90,6 @@ const getCurrentEntry = async (): Promise<GiveawayEntry | null> =>
     ? whenParsed().then(() => readEntry(document))
     : fetchEntry(giveawayUrl, {}, keepGiveawayPage);
 
-// The giveaway's game, when the site's response names it
-type GiveawayGame = { href: string; title: string };
-
-// The toast after entering a giveaway, linking its game when the response names it
-const showEntered = (game: GiveawayGame | null): void => {
-  showToast({
-    text: game ? (
-      <>
-        Entered giveaway for <a href={game.href}>{game.title}</a>.
-      </>
-    ) : (
-      'Giveaway entered.'
-    ),
-    type: 'success',
-    timeoutMs: 5000
-  });
-};
-
 const enterGiveaway = async ({ argument, body: requestBody }: GiveawayEntry): Promise<void> => {
   try {
     const response = await fetchOk('/win-xbox-games', {
@@ -126,7 +110,9 @@ const enterGiveaway = async ({ argument, body: requestBody }: GiveawayEntry): Pr
     if (bodyDocument.querySelector('.competition .game')?.classList.contains('entered')) {
       const gameTitle = bodyDocument.querySelector('.competition a');
 
-      showEntered(gameTitle && { href: gameTitle.getAttribute('href') ?? '', title: gameTitle.textContent.trim() });
+      showToast(
+        enteredToast(gameTitle && { href: gameTitle.getAttribute('href') ?? '', title: gameTitle.textContent.trim() })
+      );
 
       await fetchEntry.update(giveawayUrl, bodyDocument, keepGiveawayPage);
     }

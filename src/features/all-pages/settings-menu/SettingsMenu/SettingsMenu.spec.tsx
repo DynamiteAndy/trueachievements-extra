@@ -238,10 +238,10 @@ describe('SettingsMenu', () => {
         'Show Related TrueTrophies.com Guides',
         'Show Related TrueSteamAchievements.com Guides'
       ],
-      'Show XboxAchievements.com / PlaystationTrophies.org / GamertagNation.com Reviews': [
+      'Show XboxAchievements.com / GamertagNation.com / PlaystationTrophies.org Reviews': [
         'Show XboxAchievements.com Reviews',
-        'Show PlaystationTrophies.org Reviews',
-        'Show GamertagNation.com Reviews'
+        'Show GamertagNation.com Reviews',
+        'Show PlaystationTrophies.org Reviews'
       ]
     };
     const headings = (section: Element) =>

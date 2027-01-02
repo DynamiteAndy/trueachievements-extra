@@ -101,8 +101,8 @@ const menu: Record<string, Record<string, string[]>> = {
     ],
     'Extra Reviews': [
       'game.extraReviews.showXboxAchievementsReviews',
-      'game.extraReviews.showPlaystationTrophiesReviews',
-      'game.extraReviews.showGamertagNationReviews'
+      'game.extraReviews.showGamertagNationReviews',
+      'game.extraReviews.showPlaystationTrophiesReviews'
     ]
   },
   news: {

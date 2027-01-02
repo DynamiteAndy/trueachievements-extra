@@ -87,8 +87,8 @@ const meta = {
       thor: 'Thor: God of Thunder: the site shows no count; 1 on XboxAchievements'
     }),
     showXboxAchievementsReviews: settingToggle('Show XboxAchievements.com Reviews'),
-    showPlaystationTrophiesReviews: settingToggle('Show PlaystationTrophies.org Reviews'),
-    showGamertagNationReviews: settingToggle('Show GamertagNation.com Reviews')
+    showGamertagNationReviews: settingToggle('Show GamertagNation.com Reviews'),
+    showPlaystationTrophiesReviews: settingToggle('Show PlaystationTrophies.org Reviews')
   }
 } satisfies Meta<StoryArgs>;
 

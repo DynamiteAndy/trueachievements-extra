@@ -50,7 +50,7 @@ const applyRules = (rules: Rule[], body: string): string =>
   );
 
 // The request listener: sends the request with every matching rule's `find` replaced in its body
-export const rewriteRequest = async ({ req, modify }: HttpRequestEvent): Promise<void> => {
+const rewriteRequest = async ({ req, modify }: HttpRequestEvent): Promise<void> => {
   const rules = rulesFor(requestsKey, req.url);
   if (rules.length === 0) {
     return;
@@ -81,7 +81,7 @@ export const rewriteRequest = async ({ req, modify }: HttpRequestEvent): Promise
 };
 
 // The response listener: gives the script the response with every matching rule's `find` replaced in its body
-export const rewriteResponse = async ({ req, res, modify }: HttpResponseEvent): Promise<void> => {
+const rewriteResponse = async ({ req, res, modify }: HttpResponseEvent): Promise<void> => {
   const rules = rulesFor(responsesKey, req.url);
   if (rules.length === 0) {
     return;

@@ -52,6 +52,21 @@ describe('all-pages/emojis/EmojiPicker', () => {
     expect([outlineStyle, outlineWidth, outlineOffset]).toEqual(['solid', '2px', '-2px']);
   });
 
+  // The browser's own ring is near black, which barely shows on the dark theme's panel
+  test('rings its tabs and emojis from the keyboard in the colour of their text, inside their edge', () => {
+    setHtml('@ta-x-test-views/forum-thread/gta-vi-walkthrough-not-published.html', { styles: true });
+    const picker = render();
+    const tab = find<HTMLElement>('[role="tab"]', picker);
+    const emoji = find<HTMLElement>('[role="tabpanel"] > span', picker);
+
+    for (const item of [tab, emoji]) {
+      item.tabIndex = 0;
+      item.focus();
+      const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(item);
+      expect([outlineStyle, outlineWidth, outlineOffset]).toEqual(['solid', '2px', '-2px']);
+    }
+  });
+
   test("puts the site's smileys and controller buttons first, then each emoji group", () => {
     const picker = render();
 

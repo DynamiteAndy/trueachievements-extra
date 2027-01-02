@@ -299,6 +299,19 @@ body {
         &:focus-visible {
           outline-offset: -2px;
         }
+
+        // Its picture, details and price. What can be pressed stays as it is, as the dark theme's links are only just
+        // light enough to read, and so does its Sale ended label
+        &.ta-x-shopping-cart-ended {
+          .ta-x-shopping-cart-image,
+          .ta-x-shopping-cart-name:not(:has(a)),
+          .ta-x-shopping-cart-row > span:not(.ta-x-shopping-cart-badge),
+          .ta-x-shopping-cart-note,
+          .ta-x-shopping-cart-prices,
+          .ta-x-shopping-cart-included-game > img {
+            opacity: 0.8;
+          }
+        }
       }
 
       .ta-x-shopping-cart-image {
@@ -454,10 +467,6 @@ body {
         b {
           font-size: 1.4rem;
           font-weight: 700;
-        }
-
-        &.ta-x-shopping-cart-ended {
-          opacity: 0.8;
         }
       }
 

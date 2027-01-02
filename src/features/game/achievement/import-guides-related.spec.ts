@@ -175,8 +175,8 @@ describe('game/achievement import guides: related guides', () => {
     useFakeTimers();
     await openAchievement(allOn, { lateSideColumn: false });
 
-    // Its whole wait for the site's at once: a second per try, with waitFor's pause after each, takes half of waitFor's
-    // own one-second limit, and all of it on a busy machine
+    // Its whole wait for the site's at once: try by try, waitFor's pause after each could use up waitFor's own limit on a
+    // busy machine
     await vi.advanceTimersByTimeAsync(10_000);
     await vi.waitFor(() => expect(versions('trueachievements')).toHaveLength(3));
     expect(pageFetch).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('?sbonly=1'), undefined);

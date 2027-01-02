@@ -43,7 +43,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **The "…WithId" URL checks accepting an empty id:** nothing goes wrong; it would only tighten them. *(verification)*
 - **`callAll` stopping at the first undo that throws:** none of the undos can realistically throw (`moveInto` guards a moved reference, the effects catch their own errors). *(verification)*
 - **`waitForSideColumnSlot` waiting out its 10 s on a page with no side column:** no feature calls it there. *(verification)*
-- **A tab bar's slide after a drag stays,** and a pointer held still before it lets go starts none. The maintainer's call.
+- **A tab bar's slide after a drag stays,** and a pointer held still before it lets go starts none. Nor does one where less motion is asked for. The maintainer's call.
 - **Releasing a drag over a tab selects it:** it doesn't; the click goes to the tab bar. *(verification)*
 - **Capture's site CSS keeping every `@font-face` and `@keyframes`, whatever the fixture uses:** stays, comment included; trimming unused animations is more code for fixture bytes nobody has asked about (the maintainer kept it).
 - **Capture's server-read sheets treating alternate, print or `<noscript>` sheets as screen CSS, and dropping `@import` without a word:** stays; none of the test/html fixtures has one. Raise it again only if a page's `<head>` or sheets gain one (the maintainer kept it).

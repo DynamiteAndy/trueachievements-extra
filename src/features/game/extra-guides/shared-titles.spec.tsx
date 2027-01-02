@@ -20,7 +20,7 @@ import {
 import { setGuideLinks } from '../shared';
 
 import { getGamertagNationGuides, getPsnProfilesGuides } from './guide-pages';
-import { guideSitePanel, guideSiteTabPanel } from './guide-site-panel.spec-helpers';
+import { addSideColumn, guideSitePanel, guideSiteTabPanel } from './guide-site-panel.spec-helpers';
 import { importGuides } from './import-guides';
 import { handOverImportedGuides } from './imported-guides';
 import { loadSharedTitles, readSharedTitles } from './shared-titles';
@@ -83,9 +83,7 @@ describe('game/extra-guides/shared-titles', () => {
 
   const open = async (fixture: string, url: string, showGamertagNation = true): Promise<void> => {
     setHtml(fixture, { url });
-    if (!document.querySelector('.main aside')) {
-      document.body.insertAdjacentHTML('beforeend', '<div class="main"><aside><section></section></aside></div>');
-    }
+    addSideColumn();
     setSettings({
       'game.extraGuides.showGamertagNationGuides': showGamertagNation,
       'game.extraGuides.showPsnProfilesGuides': true

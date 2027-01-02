@@ -5,8 +5,8 @@
 // bundle, but it's injected as its own source text. So it may use only its parameters and what the page itself has
 // (`document`, `window`, `console`): never an import, a constant from its module or a helper beside it. Its inputs are
 // passed as arguments: JSON values, page globals by name (`pageGlobal('tinymce')`), or other page functions (by their
-// source, for one to call). page-script.spec.ts runs each of ours from its source in an empty context, which fails on
-// anything it reaches for outside itself.
+// source, for one to call). Each one's spec runs it from its source in a context with only the page's own globals, which
+// fails on anything else it reaches for.
 
 // A page global, by name, passed to a page function as that global itself (e.g. the editor: `tinymce.activeEditor`)
 interface PageGlobal {

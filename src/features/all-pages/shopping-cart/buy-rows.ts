@@ -1,6 +1,8 @@
 import { oneLine, toInt } from '@ta-x-lib';
 import { GamesRegex, NewsRegex, ProductRegex, siteUrl } from '@ta-x-site';
 
+import { saleRows } from '../../news/sales';
+
 import { searchTerms } from './lookup-terms';
 import {
   discountBetween,
@@ -143,7 +145,7 @@ const shownPrice = (buyLink: Element): string | null => {
 };
 
 const articleRows = (root: ParentNode): BuyRow[] =>
-  [...root.querySelectorAll('table.sale tbody tr')].flatMap((row) => {
+  [...root.querySelectorAll(saleRows)].flatMap((row) => {
     // The first is the row's own: a bundle's row links the games in it too
     const link = row.querySelector(anyProductLink);
     const buyLink = row.querySelector<HTMLAnchorElement>('a[href*="/ext?"]');

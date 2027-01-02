@@ -8,6 +8,7 @@ import {
   mountInPage,
   pressKey,
   required,
+  setHtml,
   useFakeTimers
 } from '@ta-x-test';
 import { act } from 'preact/test-utils';
@@ -58,6 +59,29 @@ describe('CartPanel', () => {
     expect(panel.getAttribute('aria-label')).toBe('Basket');
     expect(panel.querySelectorAll(`.${styles.item}`)).toHaveLength(1);
     expect(panel.classList).toContain('open');
+  });
+
+  // Links and buttons aren't dimmed: the dark theme's links would be too faint to read
+  test("should dim an ended item's details, but nothing that can be pressed, nor its Sale ended label", async () => {
+    setHtml('@ta-x-test-views/home-page/header-signed-in.html', { styles: true });
+    const endedBundle = bundle(now, { saleEnds: daysFrom(now, -3) });
+    const panel = await openPanel([game, ended, endedBundle]);
+    // Empty where no rule sets it
+    const isDimmed = (part: Element): boolean => Number(getComputedStyle(part).opacity || 1) < 1;
+    const dimmed = (row: Element): string[] =>
+      [...row.querySelectorAll('*')].filter((part) => isDimmed(part)).map((part) => part.className);
+    const [onSale, linked, unlinked] = panel.querySelectorAll(`.${styles.item}`);
+
+    expect(dimmed(onSale)).toEqual([]);
+    expect(dimmed(linked)).toEqual(expect.arrayContaining([styles.image, styles.rating, styles.prices]));
+    // Its name is a link
+    expect(dimmed(linked)).not.toContain(styles.name);
+    expect(dimmed(unlinked)).toContain(styles.name);
+    for (const pressable of panel.querySelectorAll(`a, button, [role="button"], .${styles.badge}`)) {
+      for (let part: Element | null = pressable; part && part !== panel; part = part.parentElement) {
+        expect(isDimmed(part)).toBe(false);
+      }
+    }
   });
 
   test('should say so when the basket is empty', async () => {

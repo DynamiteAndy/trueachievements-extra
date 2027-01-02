@@ -6,11 +6,5 @@ body {
     .ta-x-site-icon {
       @include variables.icon-at-text-size;
     }
-
-    // A comments button with no votes before it (a guide from a site without votes) lines up with the bar's start, as
-    // the vote buttons do: the site spaces it from the votes with a wider left margin
-    .ta-x-achievement-guide + article > .info > .cmt:first-child {
-      margin-left: 0.25rem;
-    }
   }
 }

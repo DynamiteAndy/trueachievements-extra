@@ -164,7 +164,7 @@ export const CartItemRow = ({ item, items, state, refreshState, now, onRemove, o
 
   return (
     // Focused by script when what had the focus in the list goes (CartPanel)
-    <li class={styles.item} tabIndex={-1} aria-label={name}>
+    <li class={classNames(styles.item, ended && styles.ended)} tabIndex={-1} aria-label={name}>
       <div class={styles.image}>{image && <img src={image} alt="" loading="lazy" />}</div>
 
       <div class={styles.details}>
@@ -188,7 +188,7 @@ export const CartItemRow = ({ item, items, state, refreshState, now, onRemove, o
         )}
       </div>
 
-      <div class={classNames(styles.prices, ended && styles.ended)}>
+      <div class={styles.prices}>
         {ended ? (
           <b title={NORMAL_PRICE}>{oldPrice ?? price}</b>
         ) : (

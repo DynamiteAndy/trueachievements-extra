@@ -6,15 +6,19 @@ import collapsibleGroups from './collapsible-groups';
 import hideAdRows from './hide-ad-rows';
 import hideItems from './hide-items';
 import highlightWishlistItems from './highlight-wishlist-items';
-import { saleTables as saleTablesSelector } from './sale-tables';
+import { saleTables } from './sale-tables';
 import skipOffScreenTables from './skip-off-screen-tables';
+
+// The sale articles' tables, which the basket reads and adds its buttons to
+export { saleTableOf } from './sale-table';
+export { saleRows, saleTables } from './sale-tables';
 
 // The table features read every sale table, so they start once the article is parsed, and only if it has one the
 // site sorts
-const saleTables = async (): Promise<void> => {
+const tableFeatures = async (): Promise<void> => {
   await whenParsed();
 
-  if (!document.querySelector(`.newsitem ${saleTablesSelector} [data-sort]`)) {
+  if (!document.querySelector(`.newsitem ${saleTables} [data-sort]`)) {
     return;
   }
 
@@ -32,6 +36,6 @@ const saleTables = async (): Promise<void> => {
 export default async (): Promise<void> => {
   await allConcurrently('Sales News', [
     { name: 'news:sales:hide-ad-rows', task: hideAdRows },
-    { name: 'news:sales:tables', task: saleTables }
+    { name: 'news:sales:tables', task: tableFeatures }
   ]);
 };

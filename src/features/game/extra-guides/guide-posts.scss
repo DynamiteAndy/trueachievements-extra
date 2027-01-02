@@ -11,6 +11,12 @@ body {
       // Its top bar: its comments or votes, then the pagination through a site's several guides, on the right
       + article > .info {
         @include site-pagination.top-bar;
+
+        // A comments button with no votes before it (a guide from a site without votes) lines up with the bar's start,
+        // as the vote buttons do: the site spaces it from the votes with a wider left margin
+        > .cmt:first-child {
+          margin-left: 0.25rem;
+        }
       }
     }
 
