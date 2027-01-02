@@ -138,7 +138,7 @@ What reviews have settled: what the maintainer declined or kept, and what verifi
 - **A copied picture reaching other TrueAchievements addresses through an encoded slash** (`copied-html.ts`): left. The same author can use a picture of their own that redirects there, so closing it protects nobody. *(verification)*
 - **`copied-html.ts` listing the elements it removes, not those it keeps:** stays, as nothing harmful gets through and a list to keep could drop real content. The browser's own `setHTML` isn't in Safari. *(verification)*
 - **The two thread filters' one-task `index.ts` files** (My Threads, View Board): stay. Folding them in loses a check `pages.spec.ts` makes, for 19 lines. *(verification)*
-- **Small repeats in the staff features** (the game id's pattern in `insert-xbox-images.ts`, the first-row-per-name lists): left, no real saving. *(verification)*
+- **A small repeat in the staff features** (the game id's pattern in `insert-xbox-images.ts`, also in `image-handler.ts`): left, no real saving. *(verification)*
 - **jscolor keeping each Table properties picker it made until the page is left:** left, about 0.6 kB each time the dialog opens. *(verification)*
 - **`GroupByGameButton`'s check that a row's old next sibling is still in the list, with no spec of its own:** stays as it is. The site replaces the whole `#oAchievementList` and only deletes rows from `oTrophyCaseList`, so single rows don't go, and grouping still works with rows removed by hand. *(verification)*
 - **The basket has no button that refreshes several items:** each item has its own refresh icon, which asks the site for that item. A bulk one could send a request or more for each item, and the maintainer won't load the site that way.

@@ -24,6 +24,9 @@ const guideLinks = {
   gameAchievementsRelatedGuideUrl: stored<[string, string[]][]>('gameAchievementsRelatedGuideUrl', [])
 };
 
+// A guide site's links, and whether a game can link several of its pages
+export type LinkedSite = { setting: GuideLinkSetting; multiple: boolean };
+
 // For the pages that change the links (reloadOnReturn)
 export const guideLinkKeys: readonly string[] = Object.values(guideLinks).map(({ key }) => key);
 
@@ -48,6 +51,28 @@ export const setGuideLinks = (site: GuideLinkSetting, game: string, links: strin
 
   guideLinks[site].set([...games]);
 };
+
+// Links a guide page to a game, after the site's others or in place of the one a site takes. This and unlinkPages change
+// the links as they're stored now, not as the page read them: another tab may have changed them since
+export const linkPage = ({ setting, multiple }: LinkedSite, game: string, url: string): void => {
+  const links = getGuideLinks(setting, game);
+
+  if (!links.includes(url)) {
+    setGuideLinks(setting, game, [...(multiple ? links : []), url]);
+  }
+};
+
+// Unlinks each of a game's guide pages on a site that `unlinked` picks
+export const unlinkPages = (
+  { setting }: Pick<LinkedSite, 'setting'>,
+  game: string,
+  unlinked: (link: string) => boolean
+): void =>
+  setGuideLinks(
+    setting,
+    game,
+    getGuideLinks(setting, game).filter((link) => !unlinked(link))
+  );
 
 // Every guide page any game links, on any site: what's stored from a page no game links is never shown
 export const linkedGuidePages = (): Set<string> =>

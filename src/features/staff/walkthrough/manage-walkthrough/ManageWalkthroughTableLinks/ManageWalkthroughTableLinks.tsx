@@ -3,13 +3,12 @@ import { applyLive, settings } from '@ta-x-storage';
 import { createElement, createPortal } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 
-import { walkthroughMarkup } from '../../shared';
+import { type RowAchievementIds, walkthroughMarkup } from '../../shared';
 import {
   type AchievementLinks,
   linkAchievements,
   linkNames,
   type ReadGamePage,
-  type RowAchievementIds,
   type TableLink
 } from '../clickable-table-links';
 import { ManageWalkthroughAchievementRow, NameWithVersions, nameWithVersion } from '../ManageWalkthroughAchievementRow';

@@ -1,4 +1,11 @@
-import { getGuideLinks, isGuidePageLinked, linkedGuidePages, setGuideLinks } from './linked-pages';
+import {
+  getGuideLinks,
+  isGuidePageLinked,
+  linkedGuidePages,
+  linkPage,
+  setGuideLinks,
+  unlinkPages
+} from './linked-pages';
 
 describe('game/shared/guide-sites/linked-pages', () => {
   const site = 'gameAchievementsPlaystationTrophiesGuideUrl';
@@ -35,6 +42,37 @@ describe('game/shared/guide-sites/linked-pages', () => {
     setGuideLinks(site, 'Metal-Gear-Solid-HD-Collection', []);
 
     expect(GM_getValue(site)).toBe(JSON.stringify([['Mass-Effect', [massEffect]]]));
+  });
+
+  test.each([
+    { name: "after the site's others", multiple: true, linked: [mgs2, mgs3] },
+    { name: 'in place of the one a site takes', multiple: false, linked: [mgs3] }
+  ])('should link a guide page $name', ({ multiple, linked }) => {
+    setGuideLinks(site, 'Metal-Gear-Solid-HD-Collection', [mgs2]);
+
+    linkPage({ setting: site, multiple }, 'Metal-Gear-Solid-HD-Collection', mgs3);
+
+    expect(getGuideLinks(site, 'Metal-Gear-Solid-HD-Collection')).toEqual(linked);
+  });
+
+  test('should leave the links as they are when the guide page is already one of them', () => {
+    setGuideLinks(site, 'Metal-Gear-Solid-HD-Collection', [mgs2, mgs3]);
+
+    linkPage({ setting: site, multiple: true }, 'Metal-Gear-Solid-HD-Collection', mgs2);
+
+    expect(getGuideLinks(site, 'Metal-Gear-Solid-HD-Collection')).toEqual([mgs2, mgs3]);
+  });
+
+  test("should unlink only the game's guide pages picked, and no other game's", () => {
+    setGuideLinks(site, 'Metal-Gear-Solid-HD-Collection', [mgs2, mgs3]);
+    setGuideLinks(site, 'Metal-Gear-Solid-3-HD', [mgs3]);
+
+    unlinkPages({ setting: site }, 'Metal-Gear-Solid-HD-Collection', (link) => link === mgs3);
+
+    expect([
+      getGuideLinks(site, 'Metal-Gear-Solid-HD-Collection'),
+      getGuideLinks(site, 'Metal-Gear-Solid-3-HD')
+    ]).toEqual([[mgs2], [mgs3]]);
   });
 
   test('should tell whether any game links a guide page, as games can share one', () => {

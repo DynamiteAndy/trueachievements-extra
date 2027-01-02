@@ -3,12 +3,18 @@ import { addClasses, moveInto } from '@ta-x-page';
 import { settings } from '@ta-x-storage';
 import { useLayoutEffect, useMemo, useState } from 'preact/hooks';
 
-import { nameKey, useElement, walkthroughMarkup } from '../../shared';
+import {
+  byNameAlone,
+  readAchievementRows,
+  type RowAchievementIds,
+  rowIdentity,
+  useElement,
+  walkthroughMarkup
+} from '../../shared';
 import {
   achievementRows,
   gamePageReader,
   readTableAchievementIds,
-  type RowAchievementIds,
   selectedWalkthroughPreview
 } from '../clickable-table-links';
 import { ManageWalkthroughTableLinks } from '../ManageWalkthroughTableLinks';
@@ -18,22 +24,16 @@ const { manageWalkthrough } = settings.staff.walkthrough;
 
 // An achievement guided on several pages is listed once per page: merges each into its first row, listing every page,
 // and corrects the list's total. Rows are the same achievement by name, or by id for a name two achievements share
-// (readTableAchievementIds); such a row whose id couldn't be read is left as it is. Returns how to undo it
-const deDupeAchievements = (
-  achievementsPanel: HTMLElement,
-  { ids, names: byIdNames }: RowAchievementIds
-): (() => void) => {
-  const names = achievementRows(achievementsPanel).flatMap((row) => row.querySelector<HTMLElement>('.c1') ?? []);
+// (rowIdentity); such a row whose id couldn't be read is left as it is. Returns how to undo it
+const deDupeAchievements = (achievementsPanel: HTMLElement, rowIds: RowAchievementIds): (() => void) => {
+  const tableRows = readAchievementRows(achievementRows(achievementsPanel));
   const byAchievement = new Map<string, HTMLElement[]>();
-  for (const name of names) {
-    const key = nameKey(name.textContent);
-    const row = name.closest('tr');
-    const id = row ? ids.get(row) : undefined;
-    if (byIdNames.has(key) && !id) {
-      continue;
+  for (const tableRow of tableRows) {
+    const achievement = rowIdentity(tableRow, rowIds);
+    const name = tableRow.row.querySelector<HTMLElement>('.c1');
+    if (achievement !== undefined && name) {
+      byAchievement.set(achievement, [...(byAchievement.get(achievement) ?? []), name]);
     }
-    const achievement = id ? `#${id}` : key;
-    byAchievement.set(achievement, [...(byAchievement.get(achievement) ?? []), name]);
   }
   const duplicates = [...byAchievement.values()].filter((rows) => rows.length > 1);
   const undo: (() => void)[] = [];
@@ -75,7 +75,7 @@ const deDupeAchievements = (
   const total = achievementsPanel.querySelector<HTMLElement>(walkthroughMarkup.achievementsTotal);
   if (total) {
     const totalText = total.textContent;
-    total.textContent = totalText.replace(names.length.toString(), (names.length - removedRows).toString());
+    total.textContent = totalText.replace(tableRows.length.toString(), (tableRows.length - removedRows).toString());
     undo.push(() => {
       total.textContent = totalText;
     });
@@ -127,9 +127,7 @@ export const ManageWalkthrough = ({ holder }: ManageWalkthroughProps) => {
     // site lists them before it awaits anything, so it's started before the merge removes any
     let unmounted = false;
     const read = readTableAchievementIds(panel, readPreview, readGamePage, linksOn);
-    let undo = timed('Manage walkthrough: merge duplicates', () =>
-      deDupeAchievements(panel, { ids: new Map(), names: new Set() })
-    );
+    let undo = timed('Manage walkthrough: merge duplicates', () => deDupeAchievements(panel, byNameAlone));
     void read.then((ids) => {
       if (unmounted) {
         return;

@@ -6,13 +6,11 @@ import {
   forgetWalkthroughPreview,
   getGamePage,
   keptFor4Hours,
-  nameKey,
-  namesWithIds,
   readManagedPages,
   readAchievementRows,
-  readRowAchievementIds,
+  readSharedNameIds,
   readWalkthroughPreview,
-  sharedNames,
+  rowFinder,
   walkthroughMarkup,
   walkthroughPagePreviewPath
 } from '../shared';
@@ -254,51 +252,25 @@ const getAchievementsInWalkthrough = async (
   gameAchievements: GameAchievement[],
   pages: AsideContentPreviewPage[]
 ): Promise<AsideContentPreviewAchievement[]> => {
-  const rows = [
+  const rows = readAchievementRows([
     ...manageWalkthroughDocument.querySelectorAll<HTMLTableRowElement>(
       `${walkthroughMarkup.achievementsTable} tbody tr`
     )
-  ];
+  ]);
   // A name two of the game's achievements share is matched by the ids its pages' previews give its rows: by name, both
   // would take the first row's page, even where the walkthrough covers only one of them
-  const shared = sharedNames([gameAchievements]);
-  const ambiguous = new Set(readAchievementRows(rows).flatMap(({ key }) => (shared.has(key) ? [key] : [])));
-  const ids =
-    ambiguous.size > 0
-      ? await readRowAchievementIds(readAchievementRows(rows), pages, ambiguous)
-      : new Map<HTMLTableRowElement, string>();
-
-  // Those whose rows' ids were all read match by id; the rest can't say which row is which, so their page isn't known
-  const resolved = namesWithIds(rows, ids, ambiguous);
-
-  // Each row's name read once, not once per achievement, as a long walkthrough lists many. A name the table lists twice
-  // takes its first row, and an id its first row with it
-  const rowsByName = new Map<string, HTMLTableRowElement>();
-  const rowsById = new Map<string, HTMLTableRowElement>();
-  rows.forEach((row) => {
-    const key = nameKey(row.querySelector('.c1')?.textContent ?? '');
-    const id = ids.get(row);
-    if (!rowsByName.has(key)) {
-      rowsByName.set(key, row);
-    }
-    if (id && !rowsById.has(id)) {
-      rowsById.set(id, row);
-    }
-  });
+  const findRow = rowFinder(rows, await readSharedNameIds(rows, pages, [gameAchievements]));
   const achievementsMerged: AsideContentPreviewAchievement[] = [];
 
   gameAchievements.forEach(({ title: achievementName, description, id, icon }) => {
-    const key = nameKey(achievementName);
-    const walkthroughAchievement = resolved.has(key) ? rowsById.get(id) : rowsByName.get(key);
+    const row = findRow({ title: achievementName, id });
 
-    if (!walkthroughAchievement) {
+    if (!row) {
       return;
     }
 
-    const pageIndex =
-      ambiguous.has(key) && !resolved.has(key)
-        ? undefined
-        : walkthroughAchievement.querySelector('.c2')?.textContent.trim();
+    // Listed without its page while the name's rows can't be told apart
+    const pageIndex = row === 'unknown' ? undefined : row.querySelector('.c2')?.textContent.trim();
     const page = pages.find(({ index }) => index === pageIndex);
 
     achievementsMerged.push({

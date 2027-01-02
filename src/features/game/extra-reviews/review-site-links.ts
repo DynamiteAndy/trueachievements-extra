@@ -3,9 +3,10 @@ import { GamesRegex } from '@ta-x-site';
 import {
   getGuideLinks,
   guidePageFor,
+  linkPage,
   pageKey,
   reviewPageFor,
-  setGuideLinks,
+  unlinkPages,
   type ReviewSiteId,
   type SiteLink
 } from '../shared';
@@ -78,12 +79,8 @@ export const linkReviewPage = (site: ListedReviewSite, value: string): string | 
     return null;
   }
 
-  const links = getGuideLinks(site.setting, game);
   const link = pageKey(guidePage);
-
-  if (!links.includes(link)) {
-    setGuideLinks(site.setting, game, [...(site.multiple ? links : []), link]);
-  }
+  linkPage(site, game, link);
 
   return reviewPagesOf(site, [link])[0] ?? null;
 };
@@ -92,13 +89,7 @@ export const linkReviewPage = (site: ListedReviewSite, value: string): string | 
 export const unlinkReviewPage = (site: ListedReviewSite, reviewPage: string): void => {
   const game = getGameName();
 
-  if (game === '') {
-    return;
+  if (game !== '') {
+    unlinkPages(site, game, (guidePage) => reviewPagesOf(site, [guidePage]).includes(reviewPage));
   }
-
-  setGuideLinks(
-    site.setting,
-    game,
-    getGuideLinks(site.setting, game).filter((guidePage) => !reviewPagesOf(site, [guidePage]).includes(reviewPage))
-  );
 };

@@ -2,20 +2,21 @@ import { allConcurrently, timed } from '@ta-x-lib';
 import { waitForElement } from '@ta-x-page';
 
 import {
+  byNameAlone,
   forgetWalkthroughPreview,
   type GameAchievement,
   type GamePage,
   getGamePage,
   nameKey,
-  namesWithIds,
   readAchievementRows,
   readManagedPages,
-  readRowAchievementIds,
+  readSharedNameIds,
   readWalkthroughPreview,
   repeatedNames,
+  type RowAchievementIds,
+  rowFinder,
   sameName,
   selectedWalkthroughId,
-  sharedNames,
   walkthroughMarkup,
   walkthroughMayHaveChanged
 } from '../shared';
@@ -114,29 +115,23 @@ export const achievementRows = (achievementsPanel: ParentNode): HTMLTableRowElem
   );
 
 // Which achievement each of the table's rows is, where its name can't say: the ids of the rows whose name two
-// achievements of one of the walkthrough's games share (readRowAchievementIds), and those names. For the table links
+// achievements of one of the walkthrough's games share (readSharedNameIds), and those names. For the table links
 // (`everyName`) that's every such name the table lists, as a row listed once still can't say which of the two it is;
 // the merge alone only needs the names it lists twice, so nothing is fetched unless it does. When the preview or a
 // game's achievements can't be read, no name is known to be shared, so rows are told apart by name, as before. The
 // rows' names and pages are read when it's called, before it awaits anything, so a merge started after it doesn't hide
 // the repeats or change the pages
-export interface RowAchievementIds {
-  ids: Map<HTMLTableRowElement, string>;
-  names: Set<string>;
-}
-
 export const readTableAchievementIds = async (
   achievementsPanel: HTMLElement,
   readPreview: () => Promise<Document | null>,
   readGamePage: ReadGamePage = gamePageReader(),
   everyName = false
 ): Promise<RowAchievementIds> => {
-  const none: RowAchievementIds = { ids: new Map(), names: new Set() };
   const tableRows = achievementRows(achievementsPanel);
   const rows = readAchievementRows(tableRows);
-  const listed = everyName ? new Set(rows.map(({ key }) => key)) : repeatedNames(tableRows);
-  if (listed.size === 0) {
-    return none;
+  const listed = everyName ? undefined : repeatedNames(tableRows);
+  if (rows.length === 0 || listed?.size === 0) {
+    return byNameAlone;
   }
 
   const preview = await readPreview().catch(() => null);
@@ -150,13 +145,10 @@ export const readTableAchievementIds = async (
     3
   );
   if (games.length === 0 || found.some((achievements) => !achievements)) {
-    return none;
+    return byNameAlone;
   }
 
-  const shared = sharedNames(found as GameAchievement[][]);
-  const names = new Set([...listed].filter((key) => shared.has(key)));
-
-  return names.size > 0 ? { ids: await readRowAchievementIds(rows, readManagedPages(document), names), names } : none;
+  return readSharedNameIds(rows, readManagedPages(document), found as GameAchievement[][], listed);
 };
 
 // Matches each name in one of the page's tables (its games or its gamers) to the preview's link to it, by name. Each
@@ -185,7 +177,7 @@ export const linkNames = (panel: HTMLElement, cells: string, links: HTMLAnchorEl
 export const linkAchievements = async (
   achievementsPanel: HTMLElement,
   walkthroughPreviewDocument: Document,
-  { ids, names }: RowAchievementIds = { ids: new Map(), names: new Set() },
+  rowIds: RowAchievementIds = byNameAlone,
   readGamePage: ReadGamePage = gamePageReader()
 ): Promise<AchievementLinks | undefined> => {
   // Looked up first, so a panel with no table fetches no game's achievements page
@@ -214,24 +206,7 @@ export const linkAchievements = async (
     games[game].innerText;
 
   const body = table.tBodies.item(0);
-  // Each cell's text read once, not once per achievement, as a long walkthrough lists many. A name the table lists
-  // twice takes its first row
-  const cellsByName = new Map<string, HTMLElement>();
-  // The rows whose ids were read, by their ids. A name two achievements share whose rows' ids couldn't all be read can't
-  // say which row is which, so its rows aren't linked
-  const resolved = namesWithIds(achievementRows(achievementsPanel), ids, names);
-  const cellsById = new Map<string, HTMLElement>();
-  achievementsPanel.querySelectorAll<HTMLElement>(`${walkthroughMarkup.achievementsTable} .c1`).forEach((cell) => {
-    const key = nameKey(cell.innerText);
-    if (!cellsByName.has(key)) {
-      cellsByName.set(key, cell);
-    }
-    const row = cell.closest('tr');
-    const id = row ? ids.get(row) : undefined;
-    if (id) {
-      cellsById.set(id, cell);
-    }
-  });
+  const findRow = rowFinder(readAchievementRows(achievementRows(achievementsPanel)), rowIds);
 
   // Each achievement's entry (from the first game's page to have it), and the games whose links it has, that one first.
   // Keyed by its name and which of the game's achievements of that name it is, so in a game stack each version's second
@@ -256,15 +231,14 @@ export const linkAchievements = async (
         return;
       }
 
-      let cell: HTMLElement | undefined;
-      // Its row found by its id, or, as the name's other rows were, it isn't listed; neither, while they can't be told
-      // apart
-      if (names.has(key)) {
-        if (!resolved.has(key)) {
-          return;
-        }
-        cell = cellsById.get(id);
-      } else if (nth > 0) {
+      const row = findRow({ title, id });
+      // Neither linked nor missing, while the name's rows can't be told apart
+      if (row === 'unknown') {
+        return;
+      }
+
+      let cell: HTMLElement | null | undefined;
+      if (nth > 0 && !rowIds.names.has(key)) {
         // Two achievements of one game sharing a name whose rows' ids weren't read: while the table lists neither, both
         // are missing. Once it lists the name, its row can't say which of the two it is, so it links to the first
         const first = byName.get(`${key}\n0`)?.entry;
@@ -272,7 +246,7 @@ export const linkAchievements = async (
           return;
         }
       } else {
-        cell = cellsByName.get(key);
+        cell = row?.querySelector<HTMLElement>('.c1');
       }
 
       // Drawn as the achievements page draws it, as a missing one is (ManageWalkthroughAchievementRow)

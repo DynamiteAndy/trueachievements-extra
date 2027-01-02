@@ -3,7 +3,7 @@ import { countIn, oneLine } from '@ta-x-lib';
 import { onHost } from '@ta-x-site';
 import { type Setting, settings } from '@ta-x-storage';
 
-import { copiedHtml, getGuideLinks, isGuidePageLinked, pageKey, setGuideLinks } from '../shared';
+import { copiedHtml, isGuidePageLinked, linkPage, pageKey, unlinkPages, type LinkedSite } from '../shared';
 
 import {
   forgetImportedGuides,
@@ -143,17 +143,9 @@ export const byScore = (a: RelatedGuide, b: RelatedGuide): number =>
 // A version's page is an imported guide page like any other: its guides go in the imported guides' store and hand-over,
 // and importing it links it to the game, so it's read again on each visit and forgotten once no game links it. No other
 // version's page is read, so browsing a sister site doesn't fill the store
-const related = 'gameAchievementsRelatedGuideUrl';
+const related: LinkedSite = { setting: 'gameAchievementsRelatedGuideUrl', multiple: true };
 
-const isImportedPage = (url: string): boolean => isGuidePageLinked(related, pageKey(url));
-
-const linkToGame = (game: string, url: string): void => {
-  const links = getGuideLinks(related, game);
-
-  if (!links.includes(pageKey(url))) {
-    setGuideLinks(related, game, [...links, pageKey(url)]);
-  }
-};
+const isImportedPage = (url: string): boolean => isGuidePageLinked(related.setting, pageKey(url));
 
 const isEnabledOn = (url: string): boolean => relatedSiteFor(new URL(url).hostname)?.enabled.peek() === true;
 
@@ -161,11 +153,7 @@ export const getRelatedGuides = getImportedGuides;
 
 // Unlinks a version's page from the game, as removing a guide link does: its guides are forgotten once no game links it
 export const removeRelatedGuides = async (game: string, url: string): Promise<void> => {
-  setGuideLinks(
-    related,
-    game,
-    getGuideLinks(related, game).filter((link) => link !== pageKey(url))
-  );
+  unlinkPages(related, game, (link) => link === pageKey(url));
 
   if (!isImportedPage(url)) {
     await forgetImportedGuides(url);
@@ -175,7 +163,7 @@ export const removeRelatedGuides = async (game: string, url: string): Promise<vo
 // TrueAchievements' own versions are fetched; the other sites' are opened in a background tab (they'd refuse the
 // request), where our script reads them and hands them over. Resolves once stored, or once `signal` gives up
 export const importRelatedGuides = async (game: string, url: string, signal?: AbortSignal): Promise<void> => {
-  linkToGame(game, url);
+  linkPage(related, game, pageKey(url));
 
   if (relatedSiteFor(new URL(url).hostname)?.id === 'trueachievements') {
     const response = await fetchOk(url, { signal });
