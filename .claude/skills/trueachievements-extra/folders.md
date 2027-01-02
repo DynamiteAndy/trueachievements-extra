@@ -59,6 +59,7 @@ One copy: in the area's `shared/` folder when both features are in one area, oth
 - every URL check, in `site/urls.ts`;
 - `site/sentences.ts`;
 - `controllerButtonStaticFolder` in `site/images.ts`;
+- `buyLinkUrl` in `site/store-id.ts` and `wonAchievementsShown` in `site/achievement-status.ts`: each is one half of a pair (the same link written and read, the same setting's Won and All), and the other half has several users;
 - `page/intersection-observer.ts` (a twin of the mutation and resize services);
 - `page/sticky/` (the header's slide and the elements stuck under it are one mechanism).
 
