@@ -35,15 +35,13 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/toggle-theme-button sy
 
   afterEach(() => stop());
 
-  test("should set the toggle to the site's theme when it switches, and theme the editor", async () => {
+  test("should follow the site's theme as it switches while none is picked, saving nothing", async () => {
     page().setAttribute('data-theme', 'normal');
     await observed();
 
     expect(toggle().getAttribute(attributes.tinymceTheme)).toBe('');
     expect(document.body.getAttribute(attributes.theme)).toBe('');
-    // The site's light theme (`normal` after a reload) saved and given to the editor as its light, `''`, as a click
-    // would
-    expect(tinymceTheme.peek()).toBe('');
+    // The site's light theme (`normal` after a reload) given to the editor as its light, `''`, as a click would
     expect(editorBody.getAttribute(attributes.tinymceTheme)).toBe('');
 
     page().setAttribute('data-theme', 'dark');
@@ -51,8 +49,25 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/toggle-theme-button sy
 
     expect(toggle().getAttribute(attributes.tinymceTheme)).toBe('dark');
     expect(document.body.getAttribute(attributes.theme)).toBe('dark');
-    expect(tinymceTheme.peek()).toBe('dark');
     expect(editorBody.getAttribute(attributes.tinymceTheme)).toBe('dark');
+    expect(tinymceTheme.peek()).toBeNull();
+  });
+
+  // Picked light on the dark site, which then goes light and dark again
+  test("should keep the theme picked from the toggle, whatever the site's switches to", async () => {
+    toggle().setAttribute(attributes.tinymceTheme, '');
+    await observed();
+
+    for (const siteTheme of ['normal', 'dark']) {
+      page().setAttribute('data-theme', siteTheme);
+      await observed();
+      await observed();
+
+      expect(tinymceTheme.peek()).toBe('');
+      expect(toggle().getAttribute(attributes.tinymceTheme)).toBe('');
+      expect(document.body.getAttribute(attributes.theme)).toBe('');
+      expect(editorBody.getAttribute(attributes.tinymceTheme)).toBe('');
+    }
   });
 
   // The toolbar's Paragraph menu as TinyMCE leaves it opened in the dark theme: its first preview given the dark
@@ -106,15 +121,15 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/toggle-theme-button sy
     expect(editorBody.getAttribute(attributes.tinymceTheme)).toBe('dark');
   });
 
-  test("should apply the site's theme switch once, through the toggle", async () => {
+  test("should apply the site's theme switch once", async () => {
     const themed = vi.spyOn(document.body, 'setAttribute');
 
-    page().setAttribute('data-theme', 'dark');
-    // The site's record, then the toggle's, which the site's watcher queues
+    page().setAttribute('data-theme', 'normal');
+    // The site's record, then the toggle's, set to match
     await observed();
     await observed();
 
-    expect(themed.mock.calls.filter(([name]) => name === attributes.theme)).toEqual([[attributes.theme, 'dark']]);
+    expect(themed.mock.calls.filter(([name]) => name === attributes.theme)).toEqual([[attributes.theme, '']]);
   });
 
   // A theme picked in another tab's editor reaches this one through the saved setting
@@ -140,7 +155,8 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/toggle-theme-button sy
     toggle().setAttribute(attributes.tinymceTheme, '');
     await observed();
 
-    expect(editorBody.hasAttribute(attributes.tinymceTheme)).toBe(false);
+    // The site's dark, as it was while followed
+    expect(editorBody.getAttribute(attributes.tinymceTheme)).toBe('dark');
     expect(tinymceTheme.peek()).toBeNull();
   });
 });

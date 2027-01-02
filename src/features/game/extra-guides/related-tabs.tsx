@@ -45,12 +45,15 @@ const relatedInfo = (site: RelatedSite, version: string) => (
   </>
 );
 
-// A site's imported guides as solutions, across its versions: the highest scored first, each saying which version
-// it came from
-const relatedPosts = (site: RelatedSite, rows: RelatedRow[], links: RelatedLinks) =>
+// A site's imported guides across its versions, each with the version it came from
+const importedFrom = (site: RelatedSite, rows: RelatedRow[], links: RelatedLinks) =>
   rows
     .filter((row) => row.site === site.id)
-    .flatMap((row) => (links[row.href]?.read ?? []).map((guide) => ({ row, guide })))
+    .flatMap((row) => (links[row.href]?.read ?? []).map((guide) => ({ row, guide })));
+
+// A site's imported guides as solutions: the highest scored first, each saying which version it came from
+const relatedPosts = (site: RelatedSite, rows: RelatedRow[], links: RelatedLinks) =>
+  importedFrom(site, rows, links)
     .sort((a, b) => byScore(a.guide, b.guide))
     .map(({ row, guide }) =>
       guideSolutionPost({
@@ -68,13 +71,19 @@ const relatedPosts = (site: RelatedSite, rows: RelatedRow[], links: RelatedLinks
 
 const importQueue = (site: RelatedSiteId): string => `related-guides:${site}`;
 
+// The sister sites' tabs, and how many imported guides those turned on show
+interface RelatedTabs {
+  tabs: ExtraTabs | undefined;
+  guideCount: number;
+}
+
 // The sister sites' tabs, on an achievement page only (its Related Achievements and Trophies rows are the achievement's
 // own): the rows are read once a site is turned on, and each version's guides when the user imports them. Imports take
 // turns and give up as a guide site's do; a site turned off or the tabs gone, none waiting its turn is imported
 export const useRelatedTabs = (
   achievement: GuideAchievement | null,
   loadRows: () => Promise<RelatedRow[]>
-): ExtraTabs | undefined => {
+): RelatedTabs => {
   const anyOn = relatedSites.some(({ enabled }) => enabled.value);
   const [rows, setRows] = useState<RelatedRow[] | null>(null);
   const [links, setLinks] = useState<RelatedLinks>({});
@@ -140,7 +149,7 @@ export const useRelatedTabs = (
   useLayoutEffect(() => () => relatedSites.forEach(({ id }) => cancelWaitingImports(importQueue(id))), []);
 
   if (!achievement) {
-    return undefined;
+    return { tabs: undefined, guideCount: 0 };
   }
 
   // Every row has its entry once the rows are read, before any can be imported
@@ -169,7 +178,7 @@ export const useRelatedTabs = (
 
   const siteRows = (id: string): RelatedRow[] | null => rows?.filter((row) => row.site === id) ?? null;
 
-  return {
+  const tabs: ExtraTabs = {
     sites: relatedSites,
     content: (tab) => {
       const site = relatedSites.find(({ id }) => id === tab.id) ?? relatedSites[0];
@@ -189,5 +198,12 @@ export const useRelatedTabs = (
       const site = relatedSites.find(({ id }) => id === tab.id) ?? relatedSites[0];
       return relatedPosts(site, rows ?? [], links);
     }
+  };
+
+  return {
+    tabs,
+    guideCount: relatedSites
+      .filter(({ enabled }) => enabled.value)
+      .flatMap((site) => importedFrom(site, rows ?? [], links)).length
   };
 };

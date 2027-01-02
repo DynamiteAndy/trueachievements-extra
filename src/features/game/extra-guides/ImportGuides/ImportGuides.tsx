@@ -102,7 +102,7 @@ export const ImportGuides = ({
     }
   });
   const { links } = siteLinks;
-  const relatedTabs = useRelatedTabs(achievement, loadRelatedRows);
+  const related = useRelatedTabs(achievement, loadRelatedRows);
   const picks = pickedGuides.value;
   const shown = sites.filter(({ enabled }) => enabled.value);
 
@@ -199,8 +199,15 @@ export const ImportGuides = ({
       postsFor={(site) => shownGuides(matches[site.id]).map((guide) => shownGuidePost(site, guide))}
       noun="guide"
       placeList={() => solutionsList(achievement?.title ?? '')}
-      after={<GuideCounts sites={countedSites} picks={picks} sharedTitles={sharedTitles} />}
-      extraTabs={relatedTabs}
+      after={
+        <GuideCounts
+          sites={countedSites}
+          relatedGuides={related.guideCount}
+          picks={picks}
+          sharedTitles={sharedTitles}
+        />
+      }
+      extraTabs={related.tabs}
       tabOrder={guideTabOrder}
     />
   );

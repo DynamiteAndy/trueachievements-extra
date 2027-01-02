@@ -169,6 +169,7 @@ Adds the guides from an achievement's other versions, on [TrueAchievements.com](
 2. A TrueAchievements version's guides are read straight away. TrueTrophies and TrueSteamAchievements don't let the script fetch their pages, so the version's page opens in a background tab, its guides are read, and the tab closes itself.
 3. The site's guides then show at the top of the achievement's solutions, every imported version's together, one at a time with the site's pagination: the highest scored first (up votes less down votes), the oldest first among the same score. Each says which version it came from ("The guide was imported from Grand Theft Auto V (PS4) - TrueTrophies.com") and shows who wrote it, its votes and its comments, as the site shows them. Spoilers open with a click.
 
+- The achievement's guide count on its page includes the imported versions' guides.
 - An imported version's **×** removes it with its guides, and its **Import** shows again.
 - Visiting an imported version's page yourself reads its guides again. Other versions' pages are never read, so browsing TrueTrophies or TrueSteamAchievements stores nothing.
 - If a TrueTrophies or TrueSteamAchievements background tab doesn't close, switch to it: the site may want you to confirm you're not a bot (the side column's tab says where to look if it takes a while). After two minutes the import stops, closes the background tab and says nothing was read: **Import** tries again. A site imports one version at a time: the others say "Waiting…" until it finishes.
@@ -270,7 +271,7 @@ Starts Table properties with no Border color or Background color when the table 
 ### Editor Tweaks (no setting)
 
 - The editor's toolbar stays under the header as you scroll.
-- A light and dark theme toggle for the editor and its image selector, following the site's theme until you pick one.
+- A light and dark theme toggle for the editor and its image selector, following the site's theme until you pick one. Your pick then stays, whatever the site's theme.
 - An icon for the toolbar's Select all button, which the site's editor leaves blank, and a trophy for Add Achievement that shows in the dark theme too.
 - Long image URLs in a table wrap when they'd make the editor scroll sideways. The saved walkthrough is unchanged.
 - Text color and Background color pick from the site's colours, or any colour from the picker.

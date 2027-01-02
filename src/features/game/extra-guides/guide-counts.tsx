@@ -175,20 +175,23 @@ const countRow = (
 };
 
 // A controller of the site's guide links: each achievement's count includes the guides copied from the sites turned on,
-// matched as its page matches them. Where a site's are left to choose, they add nothing until the user chooses, and a
-// warning says so. Unmounting puts every link back
+// matched as its page matches them, and an achievement page's the guides imported from its other versions. Where a site's
+// are left to choose, they add nothing until the user chooses, and a warning says so. Unmounting puts every link back
 export const GuideCounts = ({
   sites,
+  relatedGuides,
   picks,
   sharedTitles
 }: {
   sites: CountedSite[];
+  // The guides on show from the achievement's other versions, all the page's own achievement's (none on a list)
+  relatedGuides: number;
   picks: PickedGuides;
   sharedTitles: SharedTitles;
 }) => {
   useLayoutEffect(() => {
     // Most games have no copied guides: no row is read before the page shows
-    if (!sites.some(({ pages }) => pages.some(({ guides }) => guides?.some(hasContent)))) {
+    if (relatedGuides === 0 && !sites.some(({ pages }) => pages.some(({ guides }) => guides?.some(hasContent)))) {
       return undefined;
     }
 
@@ -205,11 +208,12 @@ export const GuideCounts = ({
       const { added, unsettled } = countFor(sites, achievement, picks, sharedTitles);
       // The achievement page's panel's title is no link: the page is its own
       const onItsPage = !(titleElement instanceof HTMLAnchorElement);
-      return countRow(info, page, onItsPage, achievement.title, added, unsettled);
+      const copied = added + (onItsPage ? relatedGuides : 0);
+      return countRow(info, page, onItsPage, achievement.title, copied, unsettled);
     });
 
     return () => stops.forEach((stop) => stop());
-  }, [sites, picks, sharedTitles]);
+  }, [sites, relatedGuides, picks, sharedTitles]);
 
   return null;
 };

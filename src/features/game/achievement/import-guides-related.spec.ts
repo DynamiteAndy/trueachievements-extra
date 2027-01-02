@@ -291,6 +291,38 @@ describe('game/achievement import guides: related guides', () => {
     expect(JSON.parse(String(GM_getValue('gameAchievementsRelatedGuideUrl')))).toEqual([]);
   });
 
+  // The site shows no count for a game the viewer hasn't played, so the panel gets one of its own
+  test("should add every imported version's guides to the achievement's guide count, those of a site turned off and a version removed taken off", async () => {
+    stubSite();
+    openTab();
+    const count = (): string | undefined =>
+      document.querySelector('.ach-panel > .info a[href$="#oSolutions"]')?.textContent;
+    await openAchievement({
+      'game.extraGuides.showRelatedTrueAchievementsGuides': true,
+      'game.extraGuides.showRelatedTrueTrophiesGuides': true
+    });
+    await vi.waitFor(() => expect(versions('truetrophies')).toHaveLength(1));
+    expect(count()).toBeUndefined();
+
+    importVersion('trueachievements', 'Grand Theft Auto V (Xbox 360)');
+    await vi.waitFor(() => expect(count()).toBe('3 guides'));
+    importVersion('trueachievements', 'Grand Theft Auto V (Xbox One)');
+    await vi.waitFor(() => expect(count()).toBe('5 guides'));
+    importVersion('truetrophies', 'Grand Theft Auto V (PS4)');
+    await vi.waitFor(() => expect(GM_openInTab).toHaveBeenCalledOnce());
+    handOverRelatedGuides(
+      readFixtureDocument('@ta-x-test-views/truetrophies-achievement/a-friendship-resurrected.html'),
+      ps4Url
+    );
+    await vi.waitFor(() => expect(count()).toBe('6 guides'));
+
+    setSettings({ 'game.extraGuides.showRelatedTrueTrophiesGuides': false });
+    await vi.waitFor(() => expect(count()).toBe('5 guides'));
+
+    click(find('a[title="Remove"]', tabPanel('trueachievements')));
+    await vi.waitFor(() => expect(count()).toBe('2 guides'));
+  });
+
   test("should keep a version's imported guides for the next visit", async () => {
     stubSite();
     await openAchievement({ 'game.extraGuides.showRelatedTrueAchievementsGuides': true });

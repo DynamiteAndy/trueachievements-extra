@@ -1,6 +1,6 @@
 import { mutationObserver } from '@ta-x-page';
 import { settings } from '@ta-x-storage';
-import { useLayoutEffect } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 
 import attributes from '../../attributes';
 import { editorTheme } from '../editor-theme';
@@ -18,6 +18,8 @@ const clearPreviewColours = (): void =>
     style.removeProperty('background-color');
   });
 
+const themeOf = (globalTheme: HTMLElement): string => editorTheme(globalTheme.getAttribute('data-theme') ?? '');
+
 interface EditorThemeProps {
   editor: Editor;
   // The site's theme holder (div.page's data-theme)
@@ -27,47 +29,39 @@ interface EditorThemeProps {
 }
 
 // A controller keeping the editor's theme in step with its toggle, with the site's theme and with the saved setting.
-// The site's theme switching sets the toggle to match; the toggle changing (clicked, or set to follow the site) saves
-// its theme. The saved theme, changed here or in another tab, is what the editor's document, the page's body (which
-// themes the toolbar and its menus) and the toggle show. Renders nothing
+// Clicking the toggle saves its theme. The saved theme, picked here or in another tab, or the site's until one is picked,
+// is what the editor's document, the page's body (which themes the toolbar and its menus) and the toggle show. Renders
+// nothing
 export const EditorTheme = ({ editor, globalTheme, themeToggle }: EditorThemeProps) => {
-  const theme = tinymceTheme.value;
+  const [siteTheme, setSiteTheme] = useState(() => themeOf(globalTheme));
+  const theme = editorTheme(tinymceTheme.value ?? siteTheme);
 
-  // Watched from the mount, as the toggle and the site can change straight away. The toggle's own watcher takes it
-  // from there (setAttribute is seen even when the value stays the same)
+  // Watched from the mount, as the toggle and the site can change straight away
   useLayoutEffect(
-    () =>
-      mutationObserver.onAttributeChange(globalTheme, ['data-theme'], () =>
-        themeToggle.setAttribute(attributes.tinymceTheme, editorTheme(globalTheme.getAttribute('data-theme') ?? ''))
-      ),
-    [globalTheme, themeToggle]
+    () => mutationObserver.onAttributeChange(globalTheme, ['data-theme'], () => setSiteTheme(themeOf(globalTheme))),
+    [globalTheme]
   );
 
   useLayoutEffect(
     () =>
       mutationObserver.onAttributeChange(themeToggle, [attributes.tinymceTheme], () => {
         const toggled = themeToggle.getAttribute(attributes.tinymceTheme);
-        if (toggled !== null) {
+        // A click flips the toggle away from the theme on show. Set below to match that theme, it's no pick to save
+        if (toggled !== null && editorTheme(toggled) !== editorTheme(tinymceTheme.peek() ?? themeOf(globalTheme))) {
           tinymceTheme.value = editorTheme(toggled);
         }
       }),
-    [themeToggle]
+    [globalTheme, themeToggle]
   );
 
   useLayoutEffect(() => {
-    // Nothing saved yet: the page keeps the theme it started with (themeEditorEarly)
-    if (theme === null) {
-      return;
-    }
-
-    const ours = editorTheme(theme);
-    if (document.body.getAttribute(attributes.theme) !== ours) {
+    if (document.body.getAttribute(attributes.theme) !== theme) {
       clearPreviewColours();
-      document.body.setAttribute(attributes.theme, ours);
+      document.body.setAttribute(attributes.theme, theme);
     }
-    editor.iframe.contentDocument?.querySelector('#tinymce')?.setAttribute(attributes.tinymceTheme, ours);
-    if (themeToggle.getAttribute(attributes.tinymceTheme) !== ours) {
-      themeToggle.setAttribute(attributes.tinymceTheme, ours);
+    editor.iframe.contentDocument?.querySelector('#tinymce')?.setAttribute(attributes.tinymceTheme, theme);
+    if (themeToggle.getAttribute(attributes.tinymceTheme) !== theme) {
+      themeToggle.setAttribute(attributes.tinymceTheme, theme);
     }
   }, [theme, editor, themeToggle]);
 
