@@ -385,7 +385,7 @@ describe('forum/view-thread/show-owner-progress', () => {
       expect(await ownerProgressUrls.get('286975')).toBeNull();
     });
 
-    // An older version remembered a thread's link on any site; its page's links would be shown as they are
+    // Its page's links would be shown as they are
     test('should fetch nothing for a link remembered on another site, and ask', async () => {
       const memoizeFetch = fetchPages();
       await ownerProgressUrls.set('286975', 'https://other.example/game/x/walkthrough');

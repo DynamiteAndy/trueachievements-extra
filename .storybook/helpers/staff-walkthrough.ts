@@ -13,6 +13,8 @@ import { previewPageWalkthroughs } from '../../src/features/staff/walkthrough/wa
 
 import type { WalkthroughPreview } from '../../src/features/staff/walkthrough/walkthrough-preview/WalkthroughPreviewAside';
 
+import { startAt } from './address';
+
 // The staff walkthrough stories' captured walkthroughs: their pages answered from test/html, read as the preview's side
 // column reads them
 // The pages the side column reads for a walkthrough, captured: by a part of their address, and for a published one the
@@ -103,20 +105,14 @@ export const readCapturedPreview = async (
   walkthrough: CapturedWalkthrough,
   pageId?: string
 ): Promise<WalkthroughPreview> => {
-  const storybookAddress = window.location.href;
   await forgetCaptures(walkthrough);
   const putFetchBack = answerFromCaptures(walkthrough);
-
-  if (pageId) {
-    window.history.replaceState(
-      window.history.state,
-      '',
-      `/staff/walkthrough/walkthroughpagepreview.aspx?pageid=${pageId}`
-    );
-  }
+  const read = () => getAsideContent(walkthrough.walkthroughId);
 
   try {
-    const found = await getAsideContent(walkthrough.walkthroughId);
+    const found = await (pageId
+      ? startAt(`/staff/walkthrough/walkthroughpagepreview.aspx?pageid=${pageId}`, read)
+      : read());
 
     if (found === null || found === 'remove') {
       throw new Error(`Walkthrough ${walkthrough.walkthroughId}'s captured pages gave no side column`);
@@ -124,7 +120,6 @@ export const readCapturedPreview = async (
 
     return found;
   } finally {
-    window.history.replaceState(window.history.state, '', storybookAddress);
     putFetchBack();
     await forgetCaptures(walkthrough);
   }

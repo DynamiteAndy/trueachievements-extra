@@ -44,7 +44,7 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/append-color-picker', 
     openDialog();
     await observed();
 
-    // The text colour grid's colours as swatches, in its rows of 8
+    // The text colours on offer as swatches, a row of their list to a row
     const swatches = { palette: textColors, paletteCols: 8 };
     expect(vi.mocked(JsColor).mock.calls).toEqual([
       // The border colour takes alpha
@@ -270,7 +270,7 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/append-color-picker', 
       });
     });
 
-    test("should give the field a picker drawn in the panel, with the grid's colours, No color last", async () => {
+    test('should give the field a picker drawn in the panel, with the text colours on offer, No color last', async () => {
       await appendColorPicker(editor);
 
       const { panel, field } = openPanel();

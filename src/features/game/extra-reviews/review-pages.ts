@@ -220,7 +220,7 @@ export const getGamertagNationReviews = (reviewDocument: Document, reviewUrl: st
 
       return {
         author: oneLine(author),
-        // The player's profile on the site, or the review where it has none
+        // The player's profile on the site, or the reviews page where it has none
         authorHref: withoutSessionId(copiedHref(author, baseUrl, reviewUrl)),
         date: dates[index],
         rating: stars ? fiveStarScore(stars) : null,

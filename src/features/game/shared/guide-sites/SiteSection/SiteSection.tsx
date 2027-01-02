@@ -19,7 +19,7 @@ type SiteLinksList<Link extends SiteLink> = Pick<
 
 // Tabs of the feature's own after the sites' (Extra Guides' related versions): their sites (the same list each render),
 // and each one's content and posts
-export type ExtraTabSite = TabSite & { label: string };
+type ExtraTabSite = TabSite & { label: string };
 export interface ExtraTabs {
   sites: ExtraTabSite[];
   content: (site: ExtraTabSite) => ComponentChildren;

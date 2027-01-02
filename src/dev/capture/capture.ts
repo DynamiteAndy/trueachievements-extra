@@ -11,7 +11,7 @@ import { counted } from '@ta-x-lib';
 
 import { runningAttribute, scriptOffMark } from '../../claim-page';
 
-import { condense, type CondenseOptions } from './condense';
+import { condense, type CondenseOptions, ourClass } from './condense';
 import { blankGamer, checkNoGamer, readGamer, removeGamer, replaceGamer, standInGamers } from './gamer';
 import { pictureSizes, standInPictures, standInSheets } from './pictures';
 import { loremProse, proseLine } from './prose';
@@ -28,10 +28,10 @@ export type CaptureOptions = CondenseOptions & {
   server?: string;
 };
 
-export type Capture = { name: string; html: string };
+type Capture = { name: string; html: string };
 
 // What readServerPage read, with the CSS of the page it came from
-export type ServerPage = { url: string; source: Document; sheets?: SiteSheet[]; unread?: string[] };
+type ServerPage = { url: string; source: Document; sheets?: SiteSheet[]; unread?: string[] };
 
 // The attribute on the site's CSS in a fixture, which setHtml takes out of the markup (test/support/document.ts)
 export const siteCssAttribute = 'data-ta-x-site-css';
@@ -103,7 +103,7 @@ const elementsWithClassWeAdd = (page: Document): Element[] => {
 // what's in it, and so does a landmark (the header, whatever it is given)
 export const madeByUs = (element: Element): boolean =>
   !siteLandmarks.has(element.tagName) &&
-  [...element.classList].some((name) => /^(js-|mce-)?ta-x-/.test(name) && !siteTags.has(name));
+  [...element.classList].some((name) => ourClass.test(name) && !siteTags.has(name));
 
 // Our components' elements on the live page, each once (every element in one we made), bar the capture panel's
 const ourElements = (page: Document): Element[] => {
@@ -125,7 +125,7 @@ const isOurs = (rules: CSSRuleList): boolean =>
   [...rules].some((rule) => 'selectorText' in rule && ours.test(String(rule.selectorText)));
 
 // Where a tab with the script running leaves the selectors our components use, for the capture in a tab with it off
-// (localStorage, which the site's tabs share): for the page it was read on, for an hour
+// (localStorage, which the site's tabs share): for the page it was read on, and only for a while
 export const forOursKey = 'ta-x-capture-ours';
 const forOursLife = 60 * 60 * 1000;
 type ForOurs = { page: string; at: number; selectors: string[] };
@@ -134,7 +134,7 @@ type ForOurs = { page: string; at: number; selectors: string[] };
 const pageOf = (page: Document): string => page.location.pathname;
 
 // With the script running: the site's selectors our components on the page use, left for the capture, added to those
-// an earlier read of the page left within the hour, so states shown one after another (a section, then its form) are
+// an earlier read of the page left, if still kept, so states shown one after another (a section, then its form) are
 // all kept. Returns how many are left in all
 export const leaveSelectorsForOurs = (page: Document): number => {
   const elements = ourElements(page);
@@ -154,7 +154,7 @@ export const leaveSelectorsForOurs = (page: Document): number => {
   return selectors.length;
 };
 
-// What leaveSelectorsForOurs left for this page within the hour; nothing otherwise. Left in place, for runCapture to
+// What leaveSelectorsForOurs left for this page, if it's still kept; nothing otherwise. Left in place, for runCapture to
 // take away once a capture used it
 export const selectorsLeftForOurs = (page: Document): string[] => {
   let left: ForOurs | undefined;

@@ -5,7 +5,7 @@ import { useLayoutEffect } from 'preact/hooks';
 // A tab's site: its id, and the setting that turns it on
 export type TabSite = { id: string; enabled: Setting<boolean> };
 
-export interface SiteTabs<Site extends TabSite> {
+interface SiteTabs<Site extends TabSite> {
   // The sites turned on, in their tabs' order
   shown: Site[];
   // The selected tab's site: the first shown until another is selected, and again once the one selected is turned off

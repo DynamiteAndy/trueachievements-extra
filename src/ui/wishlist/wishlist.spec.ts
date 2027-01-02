@@ -51,7 +51,7 @@ describe('ui/wishlist', () => {
       expect([items.size, containing.size]).toEqual([0, 0]);
     });
 
-    // Every sale article reads it: only the ids are kept, for an hour, so a later one parses no wishlist page
+    // Every sale article reads it: only the ids are kept, so a later one parses no wishlist page
     test('should keep only the lists of ids, and read them from the cache the next time', async () => {
       realCache();
       const fetchSpy = answer(readFixture('@ta-x-test-views/gamer-wishlist/on-sale.html'));

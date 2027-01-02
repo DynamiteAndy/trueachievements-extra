@@ -108,7 +108,7 @@ describe('game/shared/guide-sites/copied-html', () => {
   });
 
   // The Resero Network sites float a picture (or a picture with its caption) left or right with these classes, which
-  // copied-body.scss lays out as the sites do: every other class goes, as before
+  // copied-body.scss lays out as the sites do: every other class goes
   test('should keep only the picture-float classes', () => {
     const cleaned = cleanCopiedHtml(
       '<p class="u_text"><img class="image-style-align-right lazyload" src="https://img.playstationtrophies.org/a.jpg"></p>' +

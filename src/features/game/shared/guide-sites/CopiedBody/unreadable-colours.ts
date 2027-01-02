@@ -1,5 +1,5 @@
 // Below this, a colour an author chose for their own site's background can't be read on ours: WCAG's least contrast
-// for large text. An author's highlight colours on the dark theme sit just above it (about 3.3), black at 1.4
+// for large text. An author's highlight colours on the dark theme sit just above it, black well below
 export const leastContrast = 3;
 
 const channels = (colour: string): number[] | undefined => {

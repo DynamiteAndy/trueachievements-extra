@@ -1,4 +1,4 @@
-import { find, readFixture, setHtml, useFakeTimers } from '@ta-x-test';
+import { find, readFixture, readFixtureDocument, setHtml, useFakeTimers } from '@ta-x-test';
 
 import { findBuyRows, regionPrice } from './buy-rows';
 import * as lookupTerms from './lookup-terms';
@@ -22,6 +22,10 @@ const item = (name: string): CartItem => {
   }
   return row.seed.item;
 };
+
+// A buy link as it would be for another product, or the same one at another address
+const sellAt = (buyLink: Element, address: string): void =>
+  buyLink.setAttribute('href', `/ext?u=${encodeURIComponent(address)}`);
 
 beforeEach(() => {
   useFakeTimers({ toFake: ['Date'], now });
@@ -202,12 +206,6 @@ describe('Hot', () => {
 
 describe('a sale article', () => {
   const url = `${site}/news/xbox-countdown-sale-2026-bundles`;
-  const store = (slug: string, id: string): string =>
-    `/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2F${slug}%2F${id}&amp;s=3`;
-  const setRow = (cells: string): void => {
-    window.location.href = url;
-    document.body.innerHTML = `<table class="sale"><tbody><tr>${cells}</tr></tbody></table>`;
-  };
 
   test("should read the chosen region's price, and search for the edition its address names", () => {
     setPage('@ta-x-test-views/sale-article/xbox-countdown-sale-2026-bundles.html', url);
@@ -275,50 +273,64 @@ describe('a sale article', () => {
   });
 
   test('should look a bundle up on its own page, not as the first game in it', () => {
-    setRow(`<td><a href="/products/12/Two-Games">Two Games</a> <a href="/game/One/achievements">One</a></td>
-      <td><a href="${store('Two-Games', '9NPF9F0DCVKS')}">£5.99</a></td><td>-60%</td>`);
+    setPage('@ta-x-test-views/sale-article/xbox-countdown-sale-2026-bundles.html', url);
 
-    expect(findBuyRows(document)[0].seed).toMatchObject({
-      item: { name: 'Two Games', price: '£5.99', discount: 60, url: `${site}/products/12/Two-Games` },
-      lookup: { kind: 'page', url: `${site}/products/12/Two-Games` }
+    const bundle = findBuyRows(document).find(({ seed }) => seed.item.name === '#CouchClash Bundle');
+
+    expect(bundle?.seed).toMatchObject({
+      item: { price: '£5.99', discount: 60, url: `${site}/products/91157/CouchClash-Bundle` },
+      lookup: { kind: 'page', url: `${site}/products/91157/CouchClash-Bundle` }
     });
   });
 
   test('should read a Windows game sold on an app page, searched for by the name in the article', () => {
-    const address = 'https://apps.microsoft.com/detail/9N87RTWZDTJ1';
+    const address = 'https://apps.microsoft.com/detail/9ND0CG3LM22K';
+    setPage('@ta-x-test-views/sale-article/xbox-countdown-sale-2026.html', url);
+    sellAt(find('a[href*="9ND0CG3LM22K"]'), address);
 
-    setRow(`<td><a href="/game/Call-of-Duty-Black-Ops-Windows/achievements">Call of Duty: Black Ops (Win)</a></td>
-      <td><a href="/ext?u=${encodeURIComponent(address)}">£17.49</a></td>`);
-
-    expect(findBuyRows(document)[0].seed).toMatchObject({
-      item: { storeId: '9N87RTWZDTJ1', storeUrl: address, price: '£17.49' },
-      lookup: { kind: 'sales-search', terms: ['Call of Duty: Black Ops (Win)', 'Call of Duty Black Ops Windows'] }
+    expect(findBuyRows(document).at(-1)?.seed).toMatchObject({
+      item: { storeId: '9ND0CG3LM22K', storeUrl: address, price: '£6.99' },
+      lookup: { kind: 'sales-search', terms: ['A Plague Tale: Innocence', 'A Plague Tale Innocence Windows'] }
     });
   });
 
-  test("should read a Windows game sold at the Microsoft Store's older address", () => {
-    const address = 'https://www.microsoft.com/en-gb/p/Call-of-Duty-Black-Ops-2010/9N87RTWZDTJ1';
+  test("should read a Windows game sold at the Microsoft Store's older address, with a region in it or none", () => {
+    setPage('@ta-x-test-views/sale-article/xbox-countdown-sale-2026-bundles.html', url);
+    const address = findBuyRows(document).at(-1)?.seed.item.storeUrl ?? '';
+    const inRegion = address.replace('.com/p/', '.com/en-gb/p/');
 
-    setRow(`<td><a href="/game/Call-of-Duty-Black-Ops-Windows/achievements">Call of Duty: Black Ops (Win)</a></td>
-      <td><a href="/ext?u=${encodeURIComponent(address)}">£17.49</a></td>`);
+    expect(address).toMatch(/^https:\/\/www\.microsoft\.com\/p\/Call-of-Duty-Black-Ops-III-.*\/9P5QVB59F\w+$/);
 
-    expect(findBuyRows(document)[0].seed.item).toMatchObject({ storeId: '9N87RTWZDTJ1', storeUrl: address });
+    sellAt(find('a[href*="www.microsoft.com"]'), inRegion);
+
+    expect(findBuyRows(document).at(-1)?.seed.item).toMatchObject({
+      name: 'Call of Duty®: Black Ops III - Zombies Chronicles Edition (Windows)',
+      storeUrl: inRegion
+    });
   });
 
   test('should read every row when a store address has a stray % in its name', () => {
-    const game = '<a href="/game/TUNIC/achievements">TUNIC</a>';
+    setPage('@ta-x-test-views/sale-article/xbox-countdown-sale-2026-bundles.html', url);
+    const ids = findBuyRows(document).map(({ seed }) => seed.item.storeId);
+    sellAt(
+      find('a[href*="9NPF9F0DCVKS"]'),
+      'https://www.xbox.com/games/store/007-First-Light-100%-Edition/9NPF9F0DCVKS'
+    );
 
-    setRow(`<td>${game}</td><td><a href="${store('TUNIC-100%25-Edition', '9NPF9F0DCVKS')}">£5.99</a></td></tr>
-      <tr><td>${game}</td><td><a href="${store('TUNIC', '9PC1D0103GFF')}">£4.99</a></td>`);
+    const rows = findBuyRows(document);
 
-    expect(findBuyRows(document).map(({ seed }) => seed.item.storeId)).toEqual(['9NPF9F0DCVKS', '9PC1D0103GFF']);
+    expect(rows.map(({ seed }) => seed.item.storeId)).toEqual(ids);
+    expect(rows[0].seed.lookup).toHaveProperty('terms', ['007 First Light', '007 First']);
   });
 
   test('should skip hardware, sold on another site', () => {
-    setRow(`<td><a href="/game/One/achievements">One</a></td>
-      <td><a href="/ext?u=https%3A%2F%2Fwww.microsoft.com%2Fen-gb%2Fd%2Fpad%2F8XN59K2ZWGQ9">£49.99</a></td>`);
+    setPage('@ta-x-test-views/sale-article/xbox-countdown-sale-2026-bundles.html', url);
+    const listed = findBuyRows(document);
+    sellAt(listed[0].buyLink, 'https://www.microsoft.com/en-gb/d/pad/8XN59K2ZWGQ9');
 
-    expect(findBuyRows(document)).toEqual([]);
+    expect(findBuyRows(document).map(({ seed }) => seed.item.storeId)).toEqual(
+      listed.slice(1).map(({ seed }) => seed.item.storeId)
+    );
   });
 });
 
@@ -461,80 +473,104 @@ describe('a price or product page', () => {
 });
 
 describe('the boxes beside a page', () => {
-  const store = (id: string): string =>
-    `/ext?u=${encodeURIComponent(`https://www.xbox.com/en-gb/games/store/x/${id}`)}`;
-  const option = (name: string, id: string, price: string): string =>
-    `<div><img src="/contentimages/${id}.jpg"><div><span>${name}</span>${price}
-      <div class="button-holder"><a href="/products/12/${name}">Info</a><a href="${store(id)}">Buy</a></div></div></div>`;
+  const hotBoxPage = '@ta-x-test-views/xbox-sales/sale-list-with-hot-content.html';
+  const boxed = (): ReturnType<typeof findBuyRows> =>
+    findBuyRows(document).filter(({ buyLink }) => buyLink.closest('.hot-content'));
 
   test("should read Hot Content's items, after the page's own", () => {
-    setPage('@ta-x-test-views/xbox-store/sales.html', `${site}/products/xbox-sales`);
-    const listed = findBuyRows(document).length;
-    document.body.insertAdjacentHTML(
-      'beforeend',
-      `<section class="hot-content"><article><div><img src="/hot.jpg"><a href="/game/Halo/price">Halo</a>
-        <div class="price"><a class="sale" href="${store('BZP3R43F8DNH')}">£5<small>10</small></a></div></div></article></section>`
-    );
+    setPage(hotBoxPage, `${site}/products/xbox-sales`);
 
     const rows = findBuyRows(document);
 
-    expect(rows).toHaveLength(listed + 1);
-    expect(rows.at(-1)?.seed).toMatchObject({
-      item: { storeId: 'BZP3R43F8DNH', name: 'Halo', price: '£5', oldPrice: '£10', discount: 50 },
-      lookup: { kind: 'page', url: `${site}/game/Halo/price` }
+    expect(rows.slice(4)).toEqual(boxed());
+    // Each the box has a price for in this region
+    expect(boxed().map(({ seed }) => [seed.item.name, seed.item.price])).toEqual([
+      ['LEGO® The Incredibles', '£49.99'],
+      ['Tracks - The Train Set Game', '£3.99'],
+      ['Grim Idle (Xbox One)', 'Free'],
+      ['Grim Idle', 'Free'],
+      ['Manhunt', '£7.19'],
+      ['Ghost Keeper', '£12.49'],
+      ['House Flipper', '£17.99'],
+      ['Anomaly Warzone Earth', '£0.67']
+    ]);
+    expect(boxed()[1].seed).toMatchObject({
+      item: { storeId: '9PCTJNL0GDS9', price: '£3.99', oldPrice: '£19.99', discount: 80 },
+      lookup: { kind: 'page', url: `${site}/game/Tracks-The-Train-Set-Game/price` }
     });
   });
 
-  const addHotBox = (id: string): void =>
-    document.body.insertAdjacentHTML(
-      'beforeend',
-      `<section class="hot-content"><article><div><a href="/game/TUNIC/price">TUNIC</a>
-        <div class="price"><a href="${store(id)}">£5</a></div></div></article></section>`
-    );
-
   test("should give a product that's also in the page's own list the details it has there", () => {
-    setPage('@ta-x-test-views/xbox-store/sales.html', `${site}/products/xbox-sales`);
+    setPage(hotBoxPage, `${site}/products/xbox-sales`);
     const own = findBuyRows(document)[1];
-    addHotBox(own.seed.item.storeId);
+    sellAt(boxed()[0].buyLink, own.seed.item.storeUrl);
 
-    const boxed = findBuyRows(document).at(-1);
-
-    expect(boxed?.buyLink.textContent).toBe('£5');
-    expect(boxed?.seed).toEqual(own.seed);
+    expect(boxed()[0].buyLink.textContent).toBe('£49.99');
+    expect(boxed()[0].seed).toEqual(own.seed);
   });
 
   test("should keep a box's own price beside an article, whose prices may be long out of date", () => {
     setPage('@ta-x-test-views/sale-article/xbox-countdown-sale-2026-bundles.html', `${site}/news/xbox-countdown-sale`);
     const [article] = findBuyRows(document);
-    addHotBox(article.seed.item.storeId);
+    document.body.append(find('.hot-content', readFixtureDocument(hotBoxPage)));
+    sellAt(boxed()[0].buyLink, article.seed.item.storeUrl);
 
     expect(article.seed.datedPrice).toBe(true);
-    expect(findBuyRows(document).at(-1)?.seed.item).toMatchObject({ name: 'TUNIC', price: '£5' });
+    expect(boxed()[0].seed.item).toMatchObject({
+      storeId: article.seed.item.storeId,
+      name: 'LEGO® The Incredibles',
+      price: '£49.99'
+    });
   });
 
-  test("should read each edition a game's Purchase Options have a price for", () => {
-    window.location.href = `${site}/game/Halo/achievements?gamerid=1`;
-    document.body.innerHTML = `<section class="content-options"><article>
-      ${option('Deluxe', '9PB3D6WMP0Q8', '<div class="price"><span>£29.24</span><span class="strk">£58.49</span></div>')}
-      ${option('Base', '9PCW2TJD8PZW', '<div class="price"><span>£8.39</span></div>')}
-      ${option('Unsold', '9MWVC6256DRZ', '<div>No pricing available for your region</div>')}
-    </article></section>`;
+  test("should read a game's Purchase Options", () => {
+    setPage(
+      '@ta-x-test-views/game-achievements/tunic-purchase-options.html',
+      `${site}/game/TUNIC/achievements?gamerid=1`
+    );
 
-    const rows = findBuyRows(document);
+    const [{ buyLink, seed }, ...others] = findBuyRows(document);
 
-    expect(rows.map(({ seed }) => seed.item.name)).toEqual(['Deluxe', 'Base']);
-    expect(rows[0].buyLink.textContent).toBe('Buy');
-    expect(rows[0].seed).toMatchObject({
+    expect(others).toEqual([]);
+    expect(buyLink.textContent.trim()).toBe('Buy');
+    expect(seed).toMatchObject({
       item: {
-        storeId: '9PB3D6WMP0Q8',
-        image: `${site}/contentimages/9PB3D6WMP0Q8.jpg`,
-        price: '£29.24',
-        oldPrice: '£58.49',
-        discount: 50
+        storeId: '9NLRT31Z4RWM',
+        name: 'TUNIC',
+        image: `${site}/images/placeholder/thumb-ta-fill.svg`,
+        price: '£24.99',
+        oldPrice: null,
+        discount: null
       },
-      lookup: { kind: 'page', url: `${site}/products/12/Deluxe` }
+      lookup: { kind: 'page', url: `${site}/products/57682/TUNIC` }
     });
-    expect(rows[1].seed.item).toMatchObject({ price: '£8.39', oldPrice: null, discount: null });
+  });
+
+  test('should read each edition Purchase Options have a price for, with its discount', () => {
+    setPage(
+      '@ta-x-test-views/game-achievements/age-of-empires-2-side-column.html',
+      `${site}/game/Age-of-Empires-II-Definitive-Edition/achievements`
+    );
+    // The capture leaves out the store addresses the buy links hold
+    const ids = ['9N42SSSX2MTG', '9PB3D6WMP0Q8', '9PCW2TJD8PZW'];
+    const buyLinks = document.querySelectorAll('.content-options .view-button');
+    buyLinks.forEach((buyLink, index) => sellAt(buyLink, `https://www.xbox.com/en-gb/games/store/x/${ids[index]}`));
+    // As the site shows an edition not sold in the region
+    const unsold = find('.price', buyLinks[1].closest('.button-holder')?.parentElement ?? undefined);
+    unsold.replaceWith(find('.hot-content .info', readFixtureDocument(hotBoxPage)));
+
+    expect(
+      findBuyRows(document).map(({ seed: { item } }) => [
+        item.storeId,
+        item.name,
+        item.price,
+        item.oldPrice,
+        item.discount
+      ])
+    ).toEqual([
+      ['9N42SSSX2MTG', 'Age of Empires II: Definitive Edition', '£17.41', '£25.99', 33],
+      ['9PCW2TJD8PZW', 'Age of Empires: Definitive Collection', '£39.99', null, null]
+    ]);
   });
 });
 

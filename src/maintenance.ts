@@ -45,7 +45,7 @@ const setCacheGamer = (gamer: string): void => {
 // Pages are cached by address, and some show the signed-in gamer's own state (the staff pages, the giveaway page): on
 // a shared computer, the next account would read the last one's. So when the gamer signed in isn't the one the cache was
 // filled for (signing out counts), the cache is emptied and what the giveaway tried forgotten. Null when it's the same
-// gamer, so start-up waits for nothing then. A cache that can't be cleared just means its copies expire as before
+// gamer, so start-up waits for nothing then. A cache that can't be cleared just means its copies stay until they expire
 export const forgetLastGamer = (): Promise<void> | null => {
   const gamer = signedInGamerId() ?? '';
 

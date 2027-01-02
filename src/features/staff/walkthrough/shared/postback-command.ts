@@ -6,7 +6,7 @@ import { isFreshArrival } from '@ta-x-page';
 // clicked control's own Postback call as the click (or change) happens, and kept in this tab until the page comes back
 const key = 'ta-x-walkthrough-postback';
 
-export interface PostbackCommand {
+interface PostbackCommand {
   command: string;
   // Posted with the site's "Are you sure that you want to delete this record?"
   deletes: boolean;

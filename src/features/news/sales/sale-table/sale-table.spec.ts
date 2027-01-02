@@ -1,16 +1,15 @@
-import { find, required } from '@ta-x-test';
+import { find, required, setHtml } from '@ta-x-test';
 
 import { saleTableOf } from './sale-table';
 
 describe('news/sales/sale-table', () => {
   test('should be one for each sale table, and none outside one', () => {
-    document.body.innerHTML =
-      '<table class="sale"><tr><td id="cell"></td><td id="price"></td></tr></table>' +
-      '<table class="sale"><tr><td id="other"></td></tr></table><p id="outside"></p>';
-    const tableOf = (selector: string) => required(saleTableOf(find(selector)));
+    setHtml('@ta-x-test-views/sale-article/xbox-countdown-sale-2026-bundles.html');
+    const [first, second] = document.querySelectorAll('table.sale');
+    const tableOf = (element: Element) => required(saleTableOf(element));
 
-    expect(tableOf('#cell')).toBe(tableOf('#price'));
-    expect(tableOf('#other')).not.toBe(tableOf('#cell'));
-    expect(saleTableOf(find('#outside'))).toBeNull();
+    expect(tableOf(find('td', first))).toBe(tableOf(find('td.price', first)));
+    expect(tableOf(find('td', second))).not.toBe(tableOf(find('td', first)));
+    expect(saleTableOf(required(first.parentElement))).toBeNull();
   });
 });

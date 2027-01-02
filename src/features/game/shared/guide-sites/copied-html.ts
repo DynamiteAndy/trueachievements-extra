@@ -201,8 +201,8 @@ const cleanCopied = (guide: Element): void => {
   });
 };
 
-// Stored HTML cleaned again before it's shown, as a guide read by an older version was cleaned less (and its pictures
-// left as the guide site's): baseUrl is its page on the guide site
+// Stored HTML cleaned again before it's shown, as it goes into the page as HTML and what was stored isn't trusted:
+// baseUrl is its page on the guide site
 export const cleanCopiedHtml = (html: string, baseUrl: string): string => {
   const guide = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html').body;
   swapInTrueAchievementsImages(guide, baseUrl);

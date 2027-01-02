@@ -16,7 +16,7 @@ export type CaptureFields = {
   server: string;
 };
 
-export type CapturePanelProps = {
+type CapturePanelProps = {
   // Captures the page with the fields, and says what happened
   onCapture: (fields: CaptureFields) => Promise<string>;
   // Starts recording answers to requests whose address contains the text (recorder.ts), and says so

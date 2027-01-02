@@ -11,6 +11,8 @@ import { parseArgs } from 'node:util';
 
 import type { Page } from 'playwright-core';
 
+import { debugFilename, devFilename } from '../../../build/metadata.ts';
+
 import { openOffline } from './offline.ts';
 import { atDocumentStart, headerOf, migratedStorage, tampermonkey } from './userscript.ts';
 
@@ -77,8 +79,8 @@ if (values.each) {
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const save = JSON.parse(readFileSync(positionals[0], 'utf8')) as Save;
-const script = readFileSync(path.join(root, 'dist/trueachievements-extras.debug.js'), 'utf8');
-const header = headerOf(readFileSync(path.join(root, 'dist/trueachievements-extras.dev.user.js'), 'utf8'));
+const script = readFileSync(path.join(root, 'dist', debugFilename), 'utf8');
+const header = headerOf(readFileSync(path.join(root, 'dist', devFilename('dev')), 'utf8'));
 
 const files = new Map(save.files.map(({ url, type, body }) => [url, { type, body: Buffer.from(body, 'base64') }]));
 const waits = new Map(save.timings.map(({ url, wait: ms }) => [url, ms]));

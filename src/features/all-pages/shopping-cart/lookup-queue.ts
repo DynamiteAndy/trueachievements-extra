@@ -1,7 +1,7 @@
 import { durationMs, logger } from '@ta-x-lib';
 
-// The basket's requests to the site, kept as few and as gentle as they can be: one at a time across every tab, at least
-// a second apart, never asked again by themselves, and all stopped once one fails or the site says to slow down
+// The basket's requests to the site, kept as few and as gentle as they can be: one at a time across every tab, with
+// a gap between them, never asked again by themselves, and all stopped once one fails or the site says to slow down
 
 // Held by the tab making a request. The browser lets it go if that tab closes
 const lockName = 'ta-x:shopping-cart';

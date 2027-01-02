@@ -14,11 +14,12 @@ Read this before adding, moving or sharing code. SKILL.md holds the short form.
 | `gamer` | `/gamer/<name>/…` |
 | `forum` | `/forum/…`: `view-board`, `my-threads`, `view-thread` |
 | `news` | `/news/…` |
+| `products` | `/products/…`: the Current Xbox Sales, Latest Products and Hot Content lists |
 | `staff/walkthrough` | `/staff/walkthrough/…`, each page named after its `.aspx`: `manage-walkthrough`, `walkthrough-page`, `edit-walkthrough-page`, and `walkthrough-preview` for both previews (`walkthroughpreview.aspx`, `walkthroughpagepreview.aspx`) |
 
 - A settings tab shows one or more areas (`settings-tabs.tsx`: Games is `games-list` then `game`), so a folder never moves when a setting moves tab.
 - The settings tree (`storage/settings-tree.ts`) has the same shape, and each setting's storage key is its path there (`game.dlc.collapsibleGroups`): a feature that moves folder moves its settings' keys too, with a migration.
-- **No `<page>` level** where the area is one page or runs everywhere (`all-pages/sticky-header`, `games-list`; `news` has one page, `news/sales`, the sale articles), or for a feature of several of its area's pages with its own settings group (`game/extra-guides`: the achievements, DLC and achievement pages). A small feature may be a file in its page's folder (`game/achievements/collapsible-groups.ts`).
+- **No `<page>` level** where the area is one page or runs everywhere (`all-pages/sticky-header`, `games-list`; `products`, whose lists share their features; `news` has one page, `news/sales`, the sale articles), or for a feature of several of its area's pages with its own settings group (`game/extra-guides`: the achievements, DLC and achievement pages). A small feature may be a file in its page's folder (`game/achievements/collapsible-groups.ts`).
 - **A feature lives with its main page, where its setting is,** even when its work reaches other pages: the game forum's default thread links rewrite forum links on every page from `game/forum`; Show Walkthrough Information remembers a walkthrough's thread on a game's walkthrough page from `forum/view-thread`.
 - **The settings menu is `all-pages/settings-menu`** (it runs on every page), but `src/index.ts` starts it through `settings-tabs.tsx` (`settingsMenu`), which hands it every area's panel, not through `all-pages/index.ts`.
 

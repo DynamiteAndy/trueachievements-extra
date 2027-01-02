@@ -4,6 +4,7 @@ import type { ComponentChildren } from 'preact';
 
 import { CopiedBody, isWebAddress, type PlacedList, type SectionPost } from '../shared';
 
+import { SolutionsList } from './SolutionsList';
 import styles from './styles';
 
 import type { ShownGuide } from './guide-matches';
@@ -13,15 +14,15 @@ export interface GuidePostProps {
   // The guide site's name and icon, as the solution's author
   name: string;
   icon: ComponentChildren;
-  // The guide on the guide site, kept only where it's a web address (as a guide stored by an older version may not be)
+  // The guide on the guide site, linked only where it's a web address, as what was stored isn't trusted
   href: string;
   // e.g. This guide was imported from XboxAchievements.com
   info: ComponentChildren;
   // The guide's text as HTML, cleaned when it was read (links made absolute, anything that could run removed), and
-  // again here, as a guide stored by an older version was cleaned less
+  // again here, as what was stored isn't trusted
   guide: string;
-  // Who wrote it, shown as a solution's gamer, linking to their profile where the site has one (none for a guide read
-  // by an older version, which shows the site's name)
+  // Who wrote it, shown as a solution's gamer, linking to their profile where the site has one. The site's name
+  // is shown where its page names nobody
   author?: string;
   authorHref?: string;
   coAuthors?: { name: string; href: string }[];
@@ -83,17 +84,6 @@ export const shownGuidePost = (site: GuideSite, { guide }: ShownGuide): SectionP
     comments: guide.comments,
     votes: guide.votes
   });
-
-// The site's solutions heading and list, as it lays them out (#oSolutions), for an achievement that has none yet. Ours,
-// so capture mode keeps the site's rules for them (capture.ts)
-const SolutionsList = ({ title }: { title: string }) => (
-  <>
-    <h2 id="oSolutions" class={`block topmargin ${styles.solutionsHeading}`}>
-      How to unlock the {title} achievement
-    </h2>
-    <ul class={`posts ${styles.solutionsList}`} />
-  </>
-);
 
 // Where the site puts its solutions, after the first of these it finds: #divDynLb; failing that, the achievement's buttons
 const solutionsAfter = ['main #divDynLb', 'main .ach-buttons'];

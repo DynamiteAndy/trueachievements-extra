@@ -14,12 +14,12 @@ export type ReviewSubScore = { label: string; score: ReviewScore; text?: string 
 type StaffReview = {
   kind: 'staff';
   author: string;
-  // The author's page on the site (none on a page read by an older version)
+  // The author's page on the site, or the review where it has none
   authorHref?: string;
   date: string;
   verdict: string;
   score: ReviewScore | null;
-  // The site's members' rating, from its side column (none on a page read by an older version, or with no ratings)
+  // The site's members' rating, from its side column (none with no ratings)
   community?: CommunityRating;
   subScores: ReviewSubScore[];
   html: string;
@@ -28,21 +28,21 @@ type StaffReview = {
 // One player's review as the site's list shows it: its text shortened, so it links to the whole review
 export type PlayerReview = {
   author: string;
-  // The player's profile on the site (none on a page read by an older version)
+  // The player's profile on the site, or the reviews page where it has none
   authorHref?: string;
   date: string;
   rating: ReviewScore | null;
   text: string;
   href: string;
-  // Its votes and comments on the site, as a TrueAchievements review shows its own (none on a page read by an older
-  // version)
+  // Its votes and comments on the site, as a TrueAchievements review shows its own (none where the list
+  // has no vote buttons)
   votes?: ReviewVotes;
 };
 
 type ReviewVotes = { up: number; down: number; comments: number };
 
 // The players' reviews (Gamertag Nation): their average and how many rated the game, the share of ratings at each
-// star (none on a page read by an older version), and the reviews written
+// star, and the reviews written
 type PlayerReviews = {
   kind: 'players';
   average: ReviewScore | null;

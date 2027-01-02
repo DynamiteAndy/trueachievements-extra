@@ -3,7 +3,7 @@
 ## 4.0.0
 - Updated the script to install and update from GitHub Releases, where every version is now listed with its notes,
 - Renamed the settings tabs to General, Forums, Gamer, Games, News and Staff, and settings to say what they do: Collapsible Groups (achievements and DLC), Hide Threads By Keyword, Show Walkthrough Information (in Walkthrough Threads), Highlight Progress On Hover, Default Filters (clips), Default Sort (sales), Show XboxAchievements.com / PlaystationTrophies.org / GamertagNation.com Guides, Add Not In Collection Button, More Emojis, Show Autosave Notifications, Stick Page History To The Left, Highlight Page Locked Message and Fill In Side Column, and the keyword lists' button to Add Keyword,
-- Added the Extra Guides section to a game's DLC pages, and moved the guide sites' settings into their own Extra Guides group, last in the Games tab, whose groups now follow the order of a game's own tabs,
+- Added the Extra Guides section to a game's DLC pages, and moved the guide sites' settings into their own Extra Guides group, after the game's own groups in the Games tab, whose groups now follow the order of a game's own tabs,
 - Updated how your settings are stored. **4.0.0 starts fresh:** the first time it runs, every setting goes back to its default, so choose yours again. Your linked XboxAchievements guides are kept: turn Show XboxAchievements.com Guides back on, then import them again,
 - Added support for importing guides from PlaystationTrophies, with several guide links per game,
 - Added support for importing guides from Gamertag Nation,

@@ -11,7 +11,7 @@ import { hideUnreadableColours, whenSettled } from './unreadable-colours';
 
 interface CopiedBodyProps {
   // A guide's or review's text as HTML, cleaned when it was read (links made absolute, anything that could run
-  // removed), and again here, as a guide stored by an older version was cleaned less
+  // removed), and again here, as what was stored isn't trusted
   html: string;
   // Its page on the guide site, which its links and pictures were read against
   baseUrl: string;

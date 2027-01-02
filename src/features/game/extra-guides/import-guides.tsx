@@ -1,4 +1,4 @@
-import { fetchOk } from '@ta-x-fetch';
+import { fetchOk, parsePage } from '@ta-x-fetch';
 import { timed } from '@ta-x-lib';
 import { mount, waitForElement, waitForSideColumnSlot, whenParsed } from '@ta-x-page';
 import { reloadOnReturn } from '@ta-x-storage';
@@ -28,10 +28,10 @@ const loadRelatedRows = async (): Promise<RelatedRow[]> => {
   }
 
   const sideColumn = await (await fetchOk(`${window.location.pathname}?sbonly=1`)).text();
-  return readRelatedRows(new DOMParser().parseFromString(sideColumn, 'text/html'), window.location.href);
+  return readRelatedRows(parsePage(sideColumn), window.location.href);
 };
 
-// How long the section waits for the game's achievements page, which Cloudflare's check can hold up for a minute
+// How long the section waits for the game's achievements page, which Cloudflare's check can hold up
 const sharedTitlesWaitMs = 1000;
 
 // The shared titles, or 'reading' if the page hasn't answered in time: the section shows without them, and the guides

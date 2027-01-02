@@ -60,7 +60,7 @@ describe('game/shared/guide-sites/CopiedBody/unreadable-colours', () => {
   test('should leave out a highlight too light for the light theme, and keep the rest', () => {
     const { coloured } = mountOn('tunic-highlights.html', 'light');
 
-    // Gold on white is about 2.9
+    // Gold on white
     expect(contrast('rgb(194, 144, 62)', backgrounds.light)).toBeLessThan(leastContrast);
     expect(coloured()).toContain('');
     expect(coloured()).not.toContain('rgb(194, 144, 62)');

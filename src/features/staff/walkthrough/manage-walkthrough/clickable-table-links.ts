@@ -118,7 +118,7 @@ export const achievementRows = (achievementsPanel: ParentNode): HTMLTableRowElem
 // achievements of one of the walkthrough's games share (readSharedNameIds), and those names. For the table links
 // (`everyName`) that's every such name the table lists, as a row listed once still can't say which of the two it is;
 // the merge alone only needs the names it lists twice, so nothing is fetched unless it does. When the preview or a
-// game's achievements can't be read, no name is known to be shared, so rows are told apart by name, as before. The
+// game's achievements can't be read, no name is known to be shared, so rows are told apart by name. The
 // rows' names and pages are read when it's called, before it awaits anything, so a merge started after it doesn't hide
 // the repeats or change the pages
 export const readTableAchievementIds = async (

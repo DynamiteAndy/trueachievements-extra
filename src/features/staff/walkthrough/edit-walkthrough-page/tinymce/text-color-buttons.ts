@@ -14,7 +14,7 @@ import type {
   TinyMCEPanelEvent
 } from './tinymce-api';
 
-// The site's colours on offer, in the grid's order (a row at a time), each with the name TinyMCE's own grid gave it:
+// The site's colours on offer, in TinyMCE's order (a row at a time), each with the name TinyMCE's own grid gave it:
 // the swatch's tooltip and its name for a screen reader
 export const namedTextColors: { color: string; name: string }[] = [
   { color: '#000000', name: 'Black' },
@@ -69,8 +69,8 @@ type TextColorClasses = {
 };
 
 // A page function (page/page-script.ts): adds Text color and Background color to our TA-X group, each a TinyMCE
-// colour button whose panel holds a field our script gives a colour picker (append-color-picker.ts): the grid's colours
-// as its swatches, No color last. A colour picked, there or on its pad and sliders, is written into the field
+// colour button whose panel holds a field our script gives a colour picker (append-color-picker.ts): the colours on
+// offer as its swatches, No color last. A colour picked, there or on its pad and sliders, is written into the field
 export const addTextColors = (
   editor: TinyMCEEditor,
   append: AppendButtons,
@@ -159,7 +159,7 @@ export const addTextColors = (
     true
   );
 
-  // A swatch closes the panel, as a cell of the grid did; the pad and sliders leave it open, to keep adjusting
+  // A swatch closes the panel; the pad and sliders leave it open, to keep adjusting
   const onPanelClick = (event: TinyMCEPanelEvent): void => {
     if (event.target.closest('.jscolor-palette-sw')) {
       event.control.parent().hidePanel();

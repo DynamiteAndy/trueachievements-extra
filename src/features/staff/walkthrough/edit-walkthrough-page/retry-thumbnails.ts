@@ -1,7 +1,7 @@
 import { siteUrl } from '@ta-x-site';
 
-// The wait before each time a thumbnail that fails to load is asked for again: a few, spaced out, over three minutes, as
-// the site can take over a minute after an upload to write it
+// The wait before each time a thumbnail that fails to load is asked for again: a few, spaced out, as
+// the site can take a while after an upload to write it
 export const thumbnailRetryWaitsMs = [5000, 10_000, 20_000, 40_000, 60_000, 60_000] as const;
 
 // The site's own stand-in picture, shown while a thumbnail isn't there yet

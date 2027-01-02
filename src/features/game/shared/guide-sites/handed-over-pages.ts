@@ -64,7 +64,7 @@ interface HandedOverPagesOptions<T> {
   logArea: string;
 }
 
-export interface HandedOverPages<T> {
+interface HandedOverPages<T> {
   // On the guide site: hand the page's content over to TrueAchievements, then close the tab if an import opened it
   handOver: (url: string, value: T) => void;
   // On TrueAchievements: move every page's handed-over content into IndexedDB

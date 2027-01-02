@@ -168,7 +168,6 @@ describe('game/extra-guides/guide-posts', () => {
   });
 
   test('leaves out a stored link to the guide that is no web address', () => {
-    // A guide stored by an older version, whose link wasn't checked when it was read
     const solution = renderElement(
       <GuidePost
         name="Gamertag Nation"
@@ -209,8 +208,8 @@ describe('game/extra-guides/guide-posts', () => {
 
   test.each([
     {
-      // Close Shave (Metal Gear Solid HD Edition), as stored before its buttons were TrueAchievements': the site's own
-      // address, which TrueAchievements doesn't have
+      // Close Shave (Metal Gear Solid HD Edition), stored with the site's own address for its button, which
+      // TrueAchievements doesn't have
       site: 'XboxAchievements',
       href: 'https://www.xboxachievements.com/game/metal-gear-solid-hd-collection/achievement/61613-close-shave.html',
       button: '<img src="/images/misc/y.png" title="Y But">',
@@ -233,7 +232,7 @@ describe('game/extra-guides/guide-posts', () => {
     expect(find('article > .body', solution).innerHTML).toBe(`Press ${expected}.`);
   });
 
-  test('cleans a guide stored by an older version, which kept script links and embeds', () => {
+  test('cleans a stored guide again, taking out a script link and an embed', () => {
     const solution = renderElement(
       <GuidePost
         name="XboxAchievements"

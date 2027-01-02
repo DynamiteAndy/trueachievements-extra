@@ -123,7 +123,7 @@ describe('game/achievement import guides: PlayStationTrophies', () => {
     await vi.waitFor(() => expect(rows()).toHaveLength(1));
     expect(rows().map((row) => find('a', row).textContent)).toEqual(['metal-gear-solid-3-snake-eater-hd/guide/']);
     expect(getGuideLinks(setting, 'GForce')).toEqual([metalGearSolid3]);
-    // The shown solutions follow a re-read of the stored guides, which can land after the rows (games N17)
+    // The shown solutions follow a re-read of the stored guides, which can land after the rows
     await vi.waitFor(() => expect(solutions()).toHaveLength(0));
     await vi.waitFor(async () => expect(await importedGuides.get(gforce)).toBeNull());
     expect(await importedGuides.get(metalGearSolid3)).toHaveLength(2);

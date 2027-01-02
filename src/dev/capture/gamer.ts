@@ -2,7 +2,7 @@
 // are replaced everywhere in the copy (links, the avatar's alt text, the progress image's address, the header's menus),
 // and a capture still holding either is refused, so a new place the site shows them can't reach a fixture unnoticed.
 
-export type Gamer = { id?: string; tags: string[] };
+type Gamer = { id?: string; tags: string[] };
 
 // What they become in a fixture
 const placeholderId = '0';

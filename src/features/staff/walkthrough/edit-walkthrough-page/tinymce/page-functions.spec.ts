@@ -415,7 +415,7 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce page functions', () =>
       expect(pickerClick).not.toHaveBeenCalled();
     });
 
-    test('a swatch should close the panel, as a cell of the grid did, and the pad and sliders should leave it open', () => {
+    test('a swatch should close the panel, and the pad and sliders should leave it open', () => {
       const panel = openPanel();
       panelClick({ control: { parent: () => button }, target: find(`.${textColorClasses.picker}`, panel) });
       expect(button.hidePanel).not.toHaveBeenCalled();

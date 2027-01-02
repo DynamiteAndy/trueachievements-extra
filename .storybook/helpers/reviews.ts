@@ -34,7 +34,7 @@ import { underSiteName } from './site-names';
 
 // The Extra Reviews stories' review pages: each captured page read by its site's own reader, at the address it was
 // captured from, as an import stores it, but for its reviews' authors (`underSiteName`)
-export interface ReadReviewPage {
+interface ReadReviewPage {
   site: ReviewSite;
   link: ReviewLink;
 }

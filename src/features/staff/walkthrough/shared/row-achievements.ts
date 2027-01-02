@@ -1,4 +1,4 @@
-import { fetchOk } from '@ta-x-fetch';
+import { fetchOk, parsePage } from '@ta-x-fetch';
 import { allConcurrently } from '@ta-x-lib';
 import { siteUrl } from '@ta-x-site';
 
@@ -23,7 +23,7 @@ export const readManagedPages = (root: ParentNode): WalkthroughPage[] =>
   }));
 
 // An achievements table row, with its name's key and the page it's on (one per row, as the site lists them)
-export interface AchievementRow {
+interface AchievementRow {
   row: HTMLTableRowElement;
   key: string;
   page: string;
@@ -65,10 +65,7 @@ const sharedNames = (gamesAchievements: GameAchievement[][]): Set<string> => {
 
 // A page's preview, as the server sends it. Not cached: it changes as achievements are given to the page
 const readPagePreview = async (pageId: string): Promise<Document> =>
-  new DOMParser().parseFromString(
-    await (await fetchOk(`${siteUrl}${walkthroughPagePreviewPath(pageId)}`)).text(),
-    'text/html'
-  );
+  parsePage(await (await fetchOk(`${siteUrl}${walkthroughPagePreviewPath(pageId)}`)).text());
 
 // The achievements table names an achievement, not which one, so a row with one of `names` can't be told apart from
 // another with its name. Each page's preview marks its achievements with their ids (`ap<id>`): those rows' ids are read

@@ -35,7 +35,7 @@ export const saleEndsText = (item: CartItem, now: number): string => {
   return `Ends in ${left < day ? counted(Math.floor(left / hour), 'hour') : counted(Math.floor(left / day), 'day')}`;
 };
 
-// "Checked 8 days ago" for an item not checked for a week, else null
+// "Checked 8 days ago" for an item not checked for too long, else null
 export const staleText = ({ checkedAt }: CartItem, now: number): string | null => {
   const days = Math.floor((now - checkedAt) / day);
 

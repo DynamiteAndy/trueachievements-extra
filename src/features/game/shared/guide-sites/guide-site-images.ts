@@ -168,7 +168,7 @@ const isTrueAchievementsPicture = (url: URL): boolean =>
   url.hostname === 'ip.trueachievements.com' || trueAchievementsImagePath.test(url.pathname);
 
 // A guide's pictures made absolute to its guide site (baseUrl), and its site's buttons and smilies TrueAchievements'
-// own (guideSiteImages). Run when a guide is read and again when it's shown, for guides read by an older version.
+// own (guideSiteImages). Run when a guide is read and again when it's shown, as its cleaning is
 export const swapInTrueAchievementsImages = (guide: Element, baseUrl: string): void => {
   guide.querySelectorAll('img[src]').forEach((image) => {
     const src = image.getAttribute('src') ?? '';

@@ -10,7 +10,7 @@ import type { Editor } from './editor-loaded';
 
 const { leaveTableColorsEmpty } = settings.staff.walkthrough.editWalkthroughPage;
 
-// The text colour grid's colours, as swatches in the same rows as the grid
+// The text colours on offer (text-color-buttons.ts), as the picker's swatches
 const palette = textColors;
 
 // TinyMCE's dialogs with Border color and Background color fields
@@ -75,7 +75,7 @@ const addColorPickers = (Picker: typeof JsColor, dialog: HTMLElement): void => {
   mutationObserver.onElementRemoved(dialog, () => Picker.hide());
 };
 
-// The grid's last cell, No color, as a clear swatch in the same place: the page catches its click (text-color-buttons.ts)
+// TinyMCE's No color, as a clear swatch in the last place: the page catches its click (text-color-buttons.ts)
 const textColorPalette = [...palette, 'rgba(0,0,0,0)'];
 
 // A swatch's click picks it (jscolor's own listener); Enter and Space do the same, as on a button
@@ -134,7 +134,7 @@ const addTextColorPicker = (Picker: typeof JsColor, field: HTMLInputElement): vo
     shadow: false
   });
 
-  // Focus goes into the panel, onto its first swatch, as it did to the grid: the keyboard can pick from there, and
+  // Focus goes into the panel, onto its first swatch: the keyboard can pick from there, and
   // Escape reaches the panel and closes it
   const show = (): void => {
     if (panel.style.display !== 'none') {

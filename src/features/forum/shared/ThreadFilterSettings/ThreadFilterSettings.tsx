@@ -2,7 +2,7 @@ import { ListSetting, ToggleGroup } from '@ta-x-ui';
 
 import type { Setting } from '@ta-x-storage';
 
-export interface ThreadFilterSettingsProps {
+interface ThreadFilterSettingsProps {
   // A group with its own filter (My Threads, a game's forum) shows it only while its override of the forums' is on
   override?: Setting<boolean>;
   threadFilter: Setting<boolean>;

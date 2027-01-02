@@ -103,8 +103,7 @@ export const getOwnerProgress = async (url: string): Promise<OwnerProgress | nul
 };
 
 // A published walkthrough lists its gamers involved; an unpublished one has nothing to show, so the section asks for a
-// link. Only a page of this site is read: a link remembered by an older version may lead anywhere, and its page's links
-// are shown as they are
+// link. Only a page of this site is read, wherever its link came from, as its page's links are shown as they are
 const findOwnerProgress = async (url: string): Promise<OwnerProgress | null> => {
   if (!onThisSite(url)) {
     return null;

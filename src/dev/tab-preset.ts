@@ -13,9 +13,9 @@ export const tabPresetKey = 'ta-x-preset';
 
 const bases = ['off', 'saved', 'all'] as const;
 
-export type Base = (typeof bases)[number];
+type Base = (typeof bases)[number];
 
-export interface TabPreset {
+interface TabPreset {
   scriptOff: boolean;
   capture: boolean;
   settings?: { base: Base; set: Record<string, unknown> };

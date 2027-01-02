@@ -125,7 +125,7 @@ export const EmojiPicker = ({ textareaId, groups, siteButtons = [] }: EmojiPicke
       <div class={`smileydropdown dropdownbuttonpanel ${styles.jsEmojiDropdown}`} style={{ display: 'none' }}>
         <TabBar tabs={tabBar} selected={tabs.selected} onSelect={tabs.select} tabGroupId={tabs.tabGroupId} />
         <TabContent {...panel('trueachievements')}>{items.smileys}</TabContent>
-        {/* Built when the tab is first opened, or its 40 pictures would load on every page with a reply box */}
+        {/* Built when the tab is first opened, or its pictures would load on every page with a reply box */}
         <TabContent {...panel('controller')} lazy>
           {() => items.controllerButtons}
         </TabContent>

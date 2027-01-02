@@ -2,38 +2,8 @@ import { mount } from '@ta-x-page';
 
 import { postbackId, walkthroughMarkup } from '../shared';
 
-// The order dropdown the site gives each Pages row when no page is open. Its handler and the row's own place are
-// attributes, as the site's are: the handler so the Postback runs in the page's context
-const PageOrderCell = ({ pageId, order, pages }: { pageId: string; order: number; pages: number }) => (
-  <td class="reorder">
-    <select
-      id={`lstWalkthroughPagesOrder_${pageId}`}
-      name={`lstWalkthroughPagesOrder_${pageId}`}
-      class=" dropdown cs-n"
-      ref={(select) => {
-        if (!select) {
-          return;
-        }
-        select.setAttribute('onchange', `javascript:Postback('lstWalkthroughPagesL', '${pageId}')`);
-        select.options[order]?.setAttribute('selected', 'selected');
-      }}
-    >
-      <option />
-      {Array.from({ length: pages }, (_, index) => (
-        <option key={index + 1} value={index + 1}>
-          {index + 1}
-        </option>
-      ))}
-    </select>
-  </td>
-);
-
-// The delete link the site gives each Pages row when no page is open: the `true` has Postback ask to confirm first
-const PageDeleteLink = ({ pageId }: { pageId: string }) => (
-  <a href={`javascript:Postback('lstWalkthroughPagesD','${pageId}',true)`}>
-    <img src="/images/Delete.gif" alt="Delete Item" />
-  </a>
-);
+import { PageDeleteLink } from './PageDeleteLink';
+import { PageOrderCell } from './PageOrderCell';
 
 // While a page is open the site sends the Pages rows without their order dropdown and with an empty delete cell. Puts
 // both back, as the rows have them with no page open, on an In progress walkthrough only: a published one's rows have

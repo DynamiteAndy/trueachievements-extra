@@ -28,7 +28,7 @@ const addUp = (prices: Price[]): string => {
 
 const readable = (price: Price | null): price is Price => price !== null;
 
-export interface Totals {
+interface Totals {
   total: string;
   // '' when nothing has an old price
   saved: string;

@@ -85,7 +85,7 @@ class MutationObserverServiceImpl {
   /**
    * Fires `callback` once, with the first match for `selector` under `root`, when next something is added to the page
    * and there is one. `root` is asked once per batch of changes rather than each added element being checked: a long
-   * page adds tens of thousands while it loads. Returns an unregister function. `waitForElement` uses this.
+   * page adds a great many while it loads. Returns an unregister function. `waitForElement` uses this.
    */
   onElementFound(selector: string, callback: ElementCallback, root: Document | Element = document): () => void {
     return this.register({ kind: 'found', selector, root, once: true, callback });

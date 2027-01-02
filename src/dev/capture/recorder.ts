@@ -4,6 +4,7 @@
 // saves what it heard as <name>.json, the signed-in gamer taken out as in a fixture (gamer.ts).
 import { httpIntercept } from '@ta-x-fetch';
 
+import { shortenLongValue } from './condense';
 import { blankGamer, checkNoGamer, readGamer, readScore, replaceGamer } from './gamer';
 import { loremMarkup } from './prose';
 
@@ -84,7 +85,6 @@ const secretsOf = (page: Document): ((text: string) => string) => {
 // fixture is (condense.ts, gamer.ts): long hidden values such as the view state written as the input's name, the
 // signed-in gamer's panel, score and picture blanked. Written back only if something changed, so other markup stays
 // as it came
-const longValue = 300;
 const scrubMarkup = (body: string, signedIn: boolean): string => {
   const trimmed = body.trimStart();
   if (!/^<[!a-z]/i.test(trimmed)) {
@@ -95,11 +95,7 @@ const scrubMarkup = (body: string, signedIn: boolean): string => {
   const root = whole ? page : (page.querySelector('template') as HTMLTemplateElement).content;
   let changed = false;
   for (const input of root.querySelectorAll('input[type="hidden"]')) {
-    const name = input.getAttribute('name') ?? '';
-    if ((input.getAttribute('value') ?? '').length > longValue) {
-      input.setAttribute('value', name);
-      changed = true;
-    }
+    changed = shortenLongValue(input) || changed;
   }
   changed = (signedIn && blankGamer(root)) || changed;
   if (!changed) {

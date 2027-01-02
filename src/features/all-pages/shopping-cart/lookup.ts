@@ -10,7 +10,7 @@ import { pagePriceLink, readProductPage } from './product-page';
 import type { CartItem, CartLookup } from './types';
 
 // Reading a product's details from the site: from its own page, or a search of the sales list. What was read is kept
-// for an hour (the products alone, not the page), so another edition of a game searched for costs nothing
+// for a while (the products alone, not the page), so another edition of a game searched for costs nothing
 
 export const salesListPath = '/products/xbox-sales';
 
@@ -90,7 +90,7 @@ const kept = async (key: string): Promise<CartItem[] | null> => {
 const keep = (key: string, products: CartItem[]): Promise<void> =>
   memoizedFetches.set(key, JSON.stringify(products), fromNow({ value: 1, period: 'hours' })).catch(() => undefined);
 
-export interface LookupOptions {
+interface LookupOptions {
   // For a refresh: asks the site even when its last answer is kept
   fresh?: boolean;
   // Asked just before a request is made, however long it waited its turn

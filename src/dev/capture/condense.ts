@@ -20,10 +20,20 @@ export type CondenseOptions = {
 
 // Our own class names: ta-x-, and the js- and mce- (TinyMCE) forms of it. Matched by whole class, so a site class
 // that only contains the letters (meta-xbox) stays
-const ours = /^(js-|mce-)?ta-x-/;
+export const ourClass = /^(js-|mce-)?ta-x-/;
 
 // Attribute values longer than this are dropped (tracking data, inline images, encoded state)
 const longValue = 300;
+
+// Shortens a hidden input's long value (the view state) to the input's name, for a fixture and a recorded answer alike.
+// Whether it had one
+export const shortenLongValue = (input: Element): boolean => {
+  const long = (input.getAttribute('value') ?? '').length > longValue;
+  if (long) {
+    input.setAttribute('value', input.getAttribute('name') ?? '');
+  }
+  return long;
+};
 
 // A data attribute holding a query or address (a=1&b=2, /page?id=3): a ?, & or = with no spaces. Text the site shows
 // from one (a progress bar's "TA Ratio = 2.72") has spaces and stays
@@ -58,13 +68,13 @@ const sanitise = (root: Element, keepHidden: string[], keepQuery: string[], keep
     const name = input.getAttribute('name') ?? '';
     if (!keepHidden.includes(name)) {
       input.remove();
-    } else if ((input.getAttribute('value') ?? '').length > longValue) {
-      input.setAttribute('value', name);
+    } else {
+      shortenLongValue(input);
     }
   }
   const keptAttributes = new Set<string>();
   for (const element of root.querySelectorAll('[class]')) {
-    if ([...element.classList].some((name) => ours.test(name))) {
+    if ([...element.classList].some((name) => ourClass.test(name))) {
       element.remove();
     }
   }

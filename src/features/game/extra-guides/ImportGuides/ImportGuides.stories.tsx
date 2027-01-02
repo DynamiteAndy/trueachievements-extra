@@ -355,7 +355,7 @@ const pages = {
   // G-Force's G-Force Agent: won, no solutions
   playedNoGuide: { html: gForceAgentPage, guides: gForceGuides },
   // LEGO Pirates of the Caribbean's Did everybody see that?: won, with solutions, and a guide on every guide site.
-  // Gamertag Nation's was captured before votes were read, so it shows as one an older version imported
+  // Gamertag Nation's is stored here without votes, so it shows none
   playedWithGuides: { html: didEverybodySeeThatPage, guides: legoPiratesGuides },
   // Age of Empires II's Persian Victory: its Return of Rome DLC's shares its title, and XboxAchievements lists both
   titleShared: { html: persianVictoryPage, guides: ageOfEmpiresGuides, noGuide: 'playstationTrophiesAgeOfEmpires' },
@@ -747,7 +747,7 @@ const meta = {
       'Page',
       {
         playedWithGuides:
-          "LEGO Pirates, Did everybody see that?: won, with solutions; a guide on every site, Gamertag Nation's as an older version imported it (no votes)",
+          "LEGO Pirates, Did everybody see that?: won, with solutions; a guide on every site, Gamertag Nation's without votes",
         playedNoGuide: 'G-Force, G-Force Agent: won, no solutions of its own; nothing on PSNProfiles',
         notPlayedWithGuides:
           'Age of Empires II, Aztec Victory: not played, with solutions; no guide on PlaystationTrophies',

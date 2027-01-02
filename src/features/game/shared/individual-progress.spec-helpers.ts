@@ -12,7 +12,7 @@ export const progressHeaders = (): { baseGame: HTMLElement | null; dlc: HTMLElem
   dlc: document.querySelector<HTMLElement>(dlcGroupHeader)
 });
 
-export type Progress = { trueAchievement: string; gamerscore: string; achievements: string };
+type Progress = { trueAchievement: string; gamerscore: string; achievements: string };
 
 // A header's three stats as shown, or null for a header the page doesn't have (so a table row expecting none can't
 // pass whatever the feature did)

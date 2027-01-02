@@ -90,17 +90,14 @@ describe('staff/walkthrough/edit-walkthrough-page/tinymce/addToggleThemeButton',
     expect(document.body.getAttribute(attributes.theme)).toBe('');
   });
 
-  test.each(['normal', 'light'])(
-    "should take a saved '%s' (the site's light, as an older version saved it) as light",
-    async (saved) => {
-      setSettings({ 'staff.walkthrough.editWalkthroughPage.tinymceTheme': saved });
+  test.each(['normal', 'light'])("should take a saved '%s' (the site's names for light) as light", async (saved) => {
+    setSettings({ 'staff.walkthrough.editWalkthroughPage.tinymceTheme': saved });
 
-      await addToggleThemeButton(editor);
+    await addToggleThemeButton(editor);
 
-      expect(document.body.getAttribute(attributes.theme)).toBe('');
-      expect(find('#ta-x-toggle-theme-command').textContent).not.toContain(saved);
-    }
-  );
+    expect(document.body.getAttribute(attributes.theme)).toBe('');
+    expect(find('#ta-x-toggle-theme-command').textContent).not.toContain(saved);
+  });
 
   test("should keep the toggle in step with the site's theme afterwards", async () => {
     await addToggleThemeButton(editor);

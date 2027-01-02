@@ -18,7 +18,7 @@ export const setCopiedReviewCount = (site: ReviewSiteId, count: number): void =>
 
 // What a site's pages copy into the main column, one at a time: each staff review, and each player's review on a
 // players' reviews page
-export type CopiedEntry = { link: ReviewLink; player?: PlayerReview };
+type CopiedEntry = { link: ReviewLink; player?: PlayerReview };
 
 export const copiedEntries = (links: ReviewLink[]): CopiedEntry[] =>
   links.flatMap((link) => {

@@ -23,7 +23,7 @@ export const PlacedParts = ({ parts }: { parts: PlacedPart[] }) => (
 );
 
 // One root for a part in each row of a long list, each portalled into its row: Preact DevTools reads every root, so one
-// for each of a sale article's two thousand rows took the page many seconds. It has a root only while it shows something
+// for each of a sale article's rows would hold the page up. It has a root only while it shows something
 export const partsRoot = (): PartsRoot => {
   const root = rootSlot();
 

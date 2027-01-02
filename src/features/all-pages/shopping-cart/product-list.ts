@@ -16,7 +16,7 @@ import {
 
 import type { CartItem } from './types';
 
-export interface ListedProduct {
+interface ListedProduct {
   buyLink: HTMLAnchorElement;
   item: CartItem;
 }

@@ -24,15 +24,13 @@ export const readFixture = (path: string): string => fs.readFileSync(pathOf(path
 
 // The site's answers to its own requests, as capture mode's recorder saved them (`@ta-x-test-views/….json`), in the
 // order they came: each the request's method, address and body, and the answer's status, type and body
-export type RecordedAnswer = Recorded;
-
-export const readRecording = (path: string): RecordedAnswer[] => JSON.parse(readFixture(path)) as RecordedAnswer[];
+export const readRecording = (path: string): Recorded[] => JSON.parse(readFixture(path)) as Recorded[];
 
 // A recorded answer as the Response the site's fetch gave, and the request's full address
-export const recordedResponse = ({ status, contentType, body }: RecordedAnswer): Response =>
+export const recordedResponse = ({ status, contentType, body }: Recorded): Response =>
   new Response(body, { status, headers: { 'Content-Type': contentType } });
 
-export const recordedUrl = ({ url }: RecordedAnswer): string => new URL(url, 'https://www.trueachievements.com').href;
+export const recordedUrl = ({ url }: Recorded): string => new URL(url, 'https://www.trueachievements.com').href;
 
 // A captured page parsed on its own, off the page under test: a page our script reads after fetching it (a guide site's
 // page), or the site's own markup to compare with. A fixture that's only a fragment ends up in its <body>

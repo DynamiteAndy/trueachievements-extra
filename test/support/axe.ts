@@ -4,10 +4,10 @@ import { testStylesAttribute } from './document';
 // rules, bar colour contrast, which needs layout and rendering happy-dom doesn't do. Page-wide rules (a <title>, a
 // lang) don't apply to a part. Load the page with setHtml's `styles` so what CSS hides counts: a link whose only text
 // a rule hides has no name. Imported when first used, as axe is large and few specs need it.
-export type Violation = { rule: string; elements: string[] };
+type Violation = { rule: string; elements: string[] };
 
 // What the site's own page already fails, by rule, element by element (siteViolations)
-export type SiteViolations = Map<string, Set<Element>>;
+type SiteViolations = Map<string, Set<Element>>;
 
 const run = async (part: Element): Promise<{ rule: string; nodes: { element: Element; target: string }[] }[]> => {
   const { default: axe } = await import('axe-core');

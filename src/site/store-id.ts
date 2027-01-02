@@ -4,7 +4,7 @@ import { siteUrl } from './urls';
 const storeIdPart = /^[a-z0-9]{12}$/i;
 
 // Where a buy link goes: the link's own address, the store address in it as written and parsed, and the product's id
-export interface StoreLink {
+interface StoreLink {
   id: string;
   url: string;
   link: URL;

@@ -11,8 +11,8 @@ export type MemoizedFetchOptions = {
   cacheKey?: string;
 };
 
-// When a fetched page should be fetched again: `deleteAfter` from now (a day by default, so counts and lists the
-// script reads from other pages stay current)
+// When a fetched page should be fetched again: `deleteAfter` from now. The default is short enough that counts and
+// lists the script reads from other pages stay current
 const expiryTime = ({ deleteAfter = { value: 1, period: 'days' } }: MemoizedFetchOptions = {}): Date =>
   fromNow(deleteAfter);
 
