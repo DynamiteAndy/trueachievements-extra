@@ -1,18 +1,18 @@
 import { readFixture, setHtml } from '@ta-x-test';
 
+import { readGameAchievements } from './game-achievements';
 import {
   readAchievementRows,
   readManagedPages,
   readRowAchievementIds,
   repeatedNames,
   sharedNames
-} from './achievement-ids';
-import { answerPagePreviews } from './achievement-ids.spec-helpers';
-import { readGameAchievements } from './game-achievements';
+} from './row-achievements';
+import { answerPagePreviews } from './row-achievements.spec-helpers';
 
 // Area 86's walkthrough (4543): the game names two achievements "Inside the Converter" (309445 on page 2, 309449 on
 // page 3), and First Steps (309453) is on pages 2 and 3
-describe('staff/walkthrough/shared/achievement-ids', () => {
+describe('staff/walkthrough/shared/row-achievements', () => {
   const rows = (): HTMLTableRowElement[] => [
     ...document.querySelectorAll<HTMLTableRowElement>('#scrolllstWalkthroughAchievementID tbody tr')
   ];

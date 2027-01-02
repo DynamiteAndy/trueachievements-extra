@@ -3,10 +3,11 @@ import { mount } from '@ta-x-page';
 import { Warning } from '@ta-x-ui';
 import { useLayoutEffect } from 'preact/hooks';
 
+import { matchPages, rowAchievement, shownGuides } from './guide-matches';
 import { hasContent, type GuideAchievement, type SharedTitles } from './guide-matching';
-import { matchPages, rowAchievement, shownGuides, type LinkedPage } from './guide-site-links';
 import styles from './styles';
 
+import type { LinkedPage } from './guide-site-links';
 import type { PickedGuides } from './picked-guides';
 
 // The site's guide link in an achievement's row, as site-quirks.md describes it

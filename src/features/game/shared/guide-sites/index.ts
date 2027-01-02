@@ -1,4 +1,4 @@
-export * from './guide-links';
+export * from './linked-pages';
 export * from './site-pages';
 export * from './GuideSiteLogo';
 export * from './handed-over-pages';
@@ -14,7 +14,7 @@ export * from './SiteVotes';
 export * from './SitePagination';
 export * from './SitePost';
 export * from './PostList';
-export * from './site-links';
+export * from './use-site-links';
 export * from './site-tabs';
 export * from './shown-posts';
 export * from './SiteSection';

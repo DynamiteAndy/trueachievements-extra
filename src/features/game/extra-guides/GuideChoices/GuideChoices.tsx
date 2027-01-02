@@ -7,7 +7,7 @@ import type { ComponentChildren, MouseEventHandler } from 'preact';
 import { hasContent, type GuideAchievement } from '../guide-matching';
 import styles from '../styles';
 
-import type { PageMatch } from '../guide-site-links';
+import type { PageMatch } from '../guide-matches';
 import type { ImportedGuide } from '../imported-guide';
 
 interface GuideChoicesProps {

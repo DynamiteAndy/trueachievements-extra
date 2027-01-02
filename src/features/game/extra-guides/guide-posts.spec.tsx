@@ -8,7 +8,7 @@ import { guideSolutionPost, shownGuidePost, solutionsList, type GuidePostProps }
 import { guideSites, type GuideSite } from './guide-sites';
 import styles from './styles';
 
-import type { ShownGuide } from './guide-site-links';
+import type { ShownGuide } from './guide-matches';
 
 describe('game/extra-guides/guide-posts', () => {
   // A guide as the section shows it: its post laid out as one of the site's solutions

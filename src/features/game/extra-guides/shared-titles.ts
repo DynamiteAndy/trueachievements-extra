@@ -3,8 +3,9 @@ import { logger } from '@ta-x-lib';
 import { whenParsed } from '@ta-x-page';
 import { allAchievementsShown, GamesRegex, pageParam, siteUrl } from '@ta-x-site';
 
+import { rowAchievement } from './guide-matches';
 import { hasContent, type GuideAchievement, type SharedTitles } from './guide-matching';
-import { getGameName, rowAchievement, type LinkedPage } from './guide-site-links';
+import { getGameName, type LinkedPage } from './guide-site-links';
 
 // The achievements on a game's achievements page that share their title with another (a game's and its DLC's); null on
 // a page that can't say, as it lists none, or only some: the DLC choice saved to the account (Owned or None, not All)

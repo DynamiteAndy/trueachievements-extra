@@ -16,6 +16,7 @@ import { act } from 'preact/test-utils';
 import { setGuideLinks } from '../shared';
 import { guideLinkSelectors } from '../shared/guide-sites/guide-links.spec-helpers';
 
+import * as guideMatches from './guide-matches';
 import { getGamertagNationGuides, getReseroGuides } from './guide-pages';
 import * as guideSiteLinks from './guide-site-links';
 import { guideSitePanel, guideSiteTabPanel, stubSharedTitles } from './guide-site-panel.spec-helpers';
@@ -134,7 +135,7 @@ describe('game/extra-guides/guide-counts', () => {
 
   // Most games have no copied guides: their rows aren't read before the page shows
   test("should read no row while no site that's on has a guide with content", async () => {
-    const rows = vi.spyOn(guideSiteLinks, 'rowAchievement');
+    const rows = vi.spyOn(guideMatches, 'rowAchievement');
     linkXboxGuides([guide('Punch in the face', '')]);
     await open('game-achievements/won-with-dlc', { showXboxAchievementGuides: true });
 

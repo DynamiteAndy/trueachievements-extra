@@ -89,7 +89,8 @@ import { useLayoutEffect } from 'preact/hooks';
 import type { Meta, StoryObj } from 'storybook-preact-rsbuild';
 
 import { pageKey, setGuideLinks, type GuideSiteId } from '../../shared';
-import { gameLink, loadGuideSite, rowAchievement, type LoadedGuideSite } from '../guide-site-links';
+import { rowAchievement } from '../guide-matches';
+import { gameLink, loadGuideSite, type LoadedGuideSite } from '../guide-site-links';
 import { guideSites } from '../guide-sites';
 import { handOverImportedGuides, importedGuides, importedGuidesKey } from '../imported-guides';
 import { forgetPickedGuides } from '../picked-guides';

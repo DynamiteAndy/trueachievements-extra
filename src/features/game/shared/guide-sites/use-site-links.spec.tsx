@@ -2,12 +2,12 @@ import { settings } from '@ta-x-storage';
 import { mountForTest, setSettings } from '@ta-x-test';
 import { act } from 'preact/test-utils';
 
-import { useSiteLinks, type SectionSite, type SiteLinks } from './site-links';
 import { guideSiteDetails } from './site-pages';
+import { useSiteLinks, type SectionSite, type SiteLinks } from './use-site-links';
 
 import type { GuideLink } from './GuideLinks';
 
-describe('game/shared/guide-sites/site-links', () => {
+describe('game/shared/guide-sites/use-site-links', () => {
   const site: SectionSite = {
     ...guideSiteDetails['xbox-achievements'],
     enabled: settings.game.extraReviews.showXboxAchievementsReviews

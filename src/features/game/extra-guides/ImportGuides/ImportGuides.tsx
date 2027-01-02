@@ -10,8 +10,9 @@ import {
   type GuideSiteId
 } from '../../shared';
 import { GuideCounts, type CountedSite } from '../guide-counts';
+import { matchPages, shownGuides } from '../guide-matches';
 import { shownGuidePost, solutionsList } from '../guide-posts';
-import { linkGuidePage, matchPages, readPages, shownGuides, unlinkGuidePage } from '../guide-site-links';
+import { linkGuidePage, readPages, unlinkGuidePage } from '../guide-site-links';
 import { guideTabOrder } from '../guide-site-list';
 import { GuideChoices } from '../GuideChoices';
 import { forgetImportedGuides, getImportedGuides, importedGuidesKey, importGuidesFrom } from '../imported-guides';
@@ -20,8 +21,9 @@ import { useRelatedTabs } from '../related-tabs';
 import { loadSharedTitles, needsSharedTitles } from '../shared-titles';
 import styles from '../styles';
 
+import type { PageMatch } from '../guide-matches';
 import type { GuideAchievement, SharedTitles } from '../guide-matching';
-import type { LinkedPage, LoadedGuideSite, PageMatch } from '../guide-site-links';
+import type { LinkedPage, LoadedGuideSite } from '../guide-site-links';
 import type { GuideSite } from '../guide-sites';
 import type { ImportedGuide } from '../imported-guide';
 import type { RelatedRow } from '../related-guides';

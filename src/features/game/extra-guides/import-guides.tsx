@@ -5,7 +5,8 @@ import { reloadOnReturn } from '@ta-x-storage';
 
 import { guideLinkKeys, type GuideSiteId } from '../shared';
 
-import { gameLink, getAchievement, loadGuideSite, type LoadedGuideSite } from './guide-site-links';
+import { getAchievement } from './guide-matches';
+import { gameLink, loadGuideSite, type LoadedGuideSite } from './guide-site-links';
 import { guideSites } from './guide-sites';
 import { ImportGuides } from './ImportGuides';
 import { pickedGuidesKey } from './picked-guides';

@@ -1,6 +1,6 @@
 import { ExternalRegex } from '@ta-x-site';
 
-import type { GuideLinkSetting } from './guide-links';
+import type { GuideLinkSetting } from './linked-pages';
 
 // The guide sites, by their tab id
 export type GuideSiteId = 'xbox-achievements' | 'playstation-trophies' | 'gamertag-nation' | 'psnprofiles';

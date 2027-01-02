@@ -2,8 +2,8 @@ import { settings } from '@ta-x-storage';
 import { click, find, findByText, mountForTest, setHtml, setSettings } from '@ta-x-test';
 import { act } from 'preact/test-utils';
 
-import { useSiteLinks, type SectionSite } from '../site-links';
 import { guideSiteDetails } from '../site-pages';
+import { useSiteLinks, type SectionSite } from '../use-site-links';
 
 import type { GuideLink } from '../GuideLinks';
 import type { SectionPost } from '../PostList';

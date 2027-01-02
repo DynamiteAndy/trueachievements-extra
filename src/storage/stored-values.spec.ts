@@ -15,27 +15,27 @@ const declared: { key: string; prefix?: true; owner: string; holds: string }[] =
   })),
   {
     key: 'gameAchievementsXboxAchievementsGuideUrl',
-    owner: 'features/game/shared/guide-sites/guide-links.ts',
+    owner: 'features/game/shared/guide-sites/linked-pages.ts',
     holds: "each game's linked XboxAchievements guide pages"
   },
   {
     key: 'gameAchievementsPlaystationTrophiesGuideUrl',
-    owner: 'features/game/shared/guide-sites/guide-links.ts',
+    owner: 'features/game/shared/guide-sites/linked-pages.ts',
     holds: "each game's linked PlayStationTrophies guide pages"
   },
   {
     key: 'gameAchievementsGamertagNationGuideUrl',
-    owner: 'features/game/shared/guide-sites/guide-links.ts',
+    owner: 'features/game/shared/guide-sites/linked-pages.ts',
     holds: "each game's linked GamertagNation guide pages"
   },
   {
     key: 'gameAchievementsPsnProfilesGuideUrl',
-    owner: 'features/game/shared/guide-sites/guide-links.ts',
+    owner: 'features/game/shared/guide-sites/linked-pages.ts',
     holds: "each game's linked PSNProfiles trophy guides"
   },
   {
     key: 'gameAchievementsRelatedGuideUrl',
-    owner: 'features/game/shared/guide-sites/guide-links.ts',
+    owner: 'features/game/shared/guide-sites/linked-pages.ts',
     holds: "each game's sister site achievement pages (Related Achievements and Trophies) the user imported guides from"
   },
   {

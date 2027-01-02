@@ -6,7 +6,7 @@ import { CopiedBody, isWebAddress, type PlacedList, type SectionPost } from '../
 
 import styles from './styles';
 
-import type { ShownGuide } from './guide-site-links';
+import type { ShownGuide } from './guide-matches';
 import type { GuideSite } from './guide-sites';
 
 export interface GuidePostProps {

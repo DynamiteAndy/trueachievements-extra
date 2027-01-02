@@ -15,7 +15,7 @@ import {
   useFakeTimers
 } from '@ta-x-test';
 
-import { answerPagePreviews, area86Pages } from '../../shared/achievement-ids.spec-helpers';
+import { answerPagePreviews, area86Pages } from '../../shared/row-achievements.spec-helpers';
 import { ManageWalkthrough } from '../ManageWalkthrough';
 import styles from '../styles';
 

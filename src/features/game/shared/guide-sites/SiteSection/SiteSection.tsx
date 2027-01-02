@@ -8,8 +8,8 @@ import { useShownPosts } from '../shown-posts';
 import { useSiteTabs } from '../site-tabs';
 import { TabbedSection } from '../TabbedSection';
 
-import type { SectionSite, SiteLinks } from '../site-links';
 import type { TabSite } from '../site-tabs';
+import type { SectionSite, SiteLinks } from '../use-site-links';
 
 // A site's list of links as its feature words it
 type SiteLinksList<Link extends SiteLink> = Pick<

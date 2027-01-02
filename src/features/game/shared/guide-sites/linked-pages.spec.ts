@@ -1,6 +1,6 @@
-import { getGuideLinks, isGuidePageLinked, linkedGuidePages, setGuideLinks } from './guide-links';
+import { getGuideLinks, isGuidePageLinked, linkedGuidePages, setGuideLinks } from './linked-pages';
 
-describe('game/shared/guide-sites/guide-links', () => {
+describe('game/shared/guide-sites/linked-pages', () => {
   const site = 'gameAchievementsPlaystationTrophiesGuideUrl';
   const mgs2 = 'https://www.playstationtrophies.org/game/metal-gear-solid-2-hd/guide/';
   const mgs3 = 'https://www.playstationtrophies.org/game/metal-gear-solid-3-snake-eater-hd/guide/';
