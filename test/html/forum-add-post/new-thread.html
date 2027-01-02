@@ -1,0 +1,297 @@
+<!--
+  https://www.trueachievements.com/forum/post.aspx?messageboardid=2699, captured 2026-12-23.
+  The Create Thread page of the Welcome forum, signed in, nothing typed, for the emoji picker's story: main whole (the forum tabs and the post form with its toolbar and the Signature box). Pass 1 read our CSS with the picker closed, then open on the site's smileys, Controller and the first emoji group.
+  For a story: CSS kept for our components too, by the 25 site selectors they use, read in a tab with the script running.
+  Site CSS: the 158 of its 3154 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 13 selectors kept for our components. 1 selector that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Forum signatures replaced with "Signature".
+  Gamers' pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+input[type="text"].readonly { color: rgb(153, 153, 153); background: rgb(252, 252, 252); border: 1px solid rgb(204, 204, 204); cursor: not-allowed; }
+@media (min-width: 576px) {
+  input[type="text"] { max-width: 250px; }
+  input[type="text"].cs-vl { max-width: 400px; }
+}
+.page[data-theme="dark"] input { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+.button img { margin-right: 3px; position: relative; top: -1px; }
+div.buttons { padding-top: 5px; margin-bottom: 10px; display: block; text-align: right; }
+div.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+div.information { border-radius: 4px; }
+div.information { background-color: rgb(255, 243, 196); color: rgb(62, 76, 89); border-color: rgb(250, 219, 95) !important; }
+.page[data-theme="dark"] div.information { background-color: rgb(0, 107, 178); color: rgb(255, 255, 255); text-shadow: none; border-color: rgb(0, 107, 178) !important; }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+.readonly { background-color: rgb(255, 247, 229); }
+main > div.tabs > ul > li:hover.tab_pink > a { border-color: rgb(196, 45, 120); }
+main > div.tabs > ul > li:hover.tab_red > a { border-color: rgb(207, 24, 18); }
+main > div.tabs > ul > li:hover.tab_blue > a { border-color: rgb(40, 113, 164); }
+main > div.tabs > ul > li:hover.tab_green > a { border-color: rgb(88, 187, 18); }
+main > div.tabs > ul > li:hover.tab_purple > span, main > div.tabs > ul > li.selected.tab_purple > span { border-color: rgb(155, 48, 255); }
+h1 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1 { color: rgb(211, 211, 211); }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-bold::before { content: ""; }
+.fa-italic::before { content: ""; }
+.fa-eye-slash::before { content: ""; }
+.fa-strikethrough::before { content: ""; }
+.fa-underline::before { content: ""; }
+.fa-quote-right::before { content: ""; }
+.fa-smile-o::before { content: ""; }
+.fa-gamepad::before { content: ""; }
+.fa-superscript::before { content: ""; }
+.adv_editbox { width: 100%; }
+.adv_editbox .toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; background: rgb(236, 240, 241); border: 1px solid rgb(204, 204, 204); border-radius: 3px 3px 0px 0px; position: relative; box-sizing: border-box; }
+.page[data-theme="dark"] .adv_editbox .toolbar { background: rgb(34, 34, 34); border-color: rgb(85, 85, 85); }
+.adv_editbox .formatbuttons { display: flex; flex-wrap: wrap; }
+.adv_editbox .formatbuttons > span, .adv_editbox .formatbuttons > div > span, .adv_editbox .formatbuttons > div > a { display: inline-block; padding: 7px 12px; margin: 1px; color: rgb(0, 0, 0); text-align: center; font-size: 1.35rem; cursor: pointer; }
+.adv_editbox .formatbuttons > span:last-child { border-right: 0px; }
+.page[data-theme="dark"] .adv_editbox .formatbuttons > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > a { color: rgb(204, 204, 204); }
+.adv_editbox > div { width: 100%; }
+.adv_editbox .dropdownbuttonpanel { background: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); padding: 1rem; border-radius: 5px; z-index: 5; left: 0px !important; top: auto !important; }
+.page[data-theme="dark"] .adv_editbox .dropdownbuttonpanel { background: rgb(17, 17, 17); border-color: rgb(34, 34, 34); }
+.adv_editbox .dropdownbuttonpanel > span { padding: 0.5rem; cursor: pointer; }
+.adv_editbox .toolbar :not(.mainbuttons) a:hover { background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .adv_editbox .toolbar :not(.mainbuttons) a:hover { background: rgb(17, 17, 17); }
+.adv_editbox .toolbar + .aeb_wrap { border-top-left-radius: 0px; border-top-right-radius: 0px; }
+.adv_editbox .toolbar + .aeb_wrap textarea { border-top: 0px; box-sizing: border-box; }
+.adv_editbox .aeb_wrap textarea { min-width: 100%; display: block; padding: 0.5rem; }
+.page[data-theme="dark"] .adv_editbox .aeb_wrap textarea { background: rgb(68, 68, 68); color: rgb(187, 187, 187); }
+@media (min-width: 576px) {
+  .adv_editbox .dropdownbuttonpanel { max-width: 290px; left: auto !important; right: 0px !important; }
+}
+body { padding-top: 0px !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+img { border-style: none; }
+input, textarea { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+textarea { overflow: auto; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, textarea { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+.readonly { background-color: rgb(255, 247, 229); }
+div.tabs > ul > li > a, div.tabs > ul > li.selected > span { height: 25px; max-width: 90%; display: flex !important; }
+@media (min-width: 576px) {
+  div.tabs > ul > li > a, div.tabs > ul > li > span { max-width: 100% !important; }
+}
+main > div.tabs { display: block; background: rgb(217, 226, 236); }
+.page[data-theme="dark"] main > div.tabs { background: rgb(34, 34, 34); }
+main > div.tabs > ul { box-sizing: border-box; margin-bottom: 0.7rem; height: 3.6rem; max-height: 3.6rem; overflow: hidden; position: relative; font-weight: 600; }
+main > div.tabs > ul > li { display: block; padding: 0.6rem 0.75rem; height: 3.6rem; box-sizing: border-box; }
+main > div.tabs > ul > li > span, main > div.tabs > ul > li > a { display: block; color: rgb(66, 66, 66); }
+.page[data-theme="dark"] main > div.tabs > ul > li > span, .page[data-theme="dark"] main > div.tabs > ul > li > a { color: rgb(221, 221, 221); }
+main > div.tabs > ul > li:hover { background: rgb(84, 84, 84); }
+main > div.tabs > ul > li:hover > a { color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main > div.tabs > ul > li:hover > a { color: rgb(221, 221, 221); }
+main > div.tabs > ul > li.selected { position: absolute; top: 0px; left: 0px; right: 0px; background: rgb(219, 219, 219); }
+.page[data-theme="dark"] main > div.tabs > ul > li.selected { background: rgb(34, 34, 34); }
+.page[data-theme="dark"] main > div.tabs > ul > li.selected span { color: rgb(255, 254, 254) !important; }
+main > div.tabs > ul > li.f { margin-top: 3.6rem; }
+main > div.tabs + .pagetitle { margin-top: 1.5rem; }
+@media (min-width: 576px) {
+  main > div.tabs { margin: -0.5rem -0.5rem 0px; padding-top: 0.5rem; }
+  main > div.tabs ul { display: flex; flex-wrap: wrap; background: linear-gradient(rgb(232, 232, 232), rgb(232, 232, 232)) 0px 3.6rem no-repeat; box-sizing: border-box; padding-right: 30px; }
+  .page[data-theme="dark"] main > div.tabs ul { background: linear-gradient(rgb(17, 17, 17), rgb(17, 17, 17)) 0px 3.6rem no-repeat; }
+  main > div.tabs ul li { border-top-right-radius: 3px; border-top-left-radius: 3px; line-height: normal; flex-grow: 0; }
+  main > div.tabs ul li:hover { background: none; }
+  main > div.tabs ul li:hover > a { color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li:hover > a { color: rgb(255, 254, 254); }
+  main > div.tabs ul li:hover > span, main > div.tabs ul li:hover > a { border-bottom: 2px solid rgb(0, 0, 0); }
+  main > div.tabs ul li.selected { background: rgb(255, 255, 255); position: relative; color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li.selected { background: rgb(40, 40, 40); color: rgb(255, 254, 254); }
+  main > div.tabs ul li.selected > span { border-bottom: 2px solid; }
+  main > div.tabs ul li.selected > span { color: rgb(54, 54, 54); }
+  .page[data-theme="dark"] main > div.tabs ul li.selected > span { color: rgb(255, 254, 254); }
+  main > div.tabs ul li.f { margin: 0px; }
+  .page[data-theme="dark"] main > div.tabs ul li a { color: rgb(185, 185, 185); }
+}
+@media (min-width: 768px) {
+  main > div.tabs { margin: -1rem -1rem 0px; }
+}
+@media (min-width: 900px) {
+  main > div.tabs { margin: -1.5rem -1.5rem 0px; }
+}
+h1 { font-weight: bold; margin: 0px; padding: 0px; }
+h1 { font-size: 2.1rem; line-height: 2.5rem; }
+.pagetitle { font-weight: bold; font-size: 1.8rem; margin: 0px 0px 1rem; padding: 0px 0px 2px; border-bottom: 5px solid rgb(225, 225, 225); line-height: 1.2; }
+.pagetitle { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pagetitle { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.pagetitle { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+@media (min-width: 768px) {
+  .pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+@media (min-width: 768px) {
+  h1.pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+div.information { padding: 1rem; margin: 1rem 0px; border: 1px solid rgb(0, 0, 0); }
+.inputform { background: rgb(237, 239, 242); padding: 1rem; }
+.page[data-theme="dark"] .inputform { background-color: rgb(40, 40, 40); }
+.inputform .frm-grp label { min-width: 125px; }
+textarea { width: 100%; box-sizing: border-box; border: 1px solid rgb(204, 204, 204); border-radius: 0px 0px 3px 3px; padding: 1rem; min-height: 60px; resize: vertical; }
+.page[data-theme="dark"] textarea { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+:not(.frm-col) .frm-grp + .frm-grp { margin-top: 0.5rem; }
+.inputform .innerform > div, .frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.inputform .innerform > div label, .frm-grp label { min-width: 110px; }
+.inputform .innerform > div { margin: 0px 0px 1rem; }
+.inputform .innerform > div label { min-width: 170px; }
+.inputform .innerform > div.buttons { flex-flow: wrap; justify-content: flex-end; }
+.inputform .innerform > div.buttons .button { margin-bottom: 0.5rem; }
+@media (min-width: 576px) {
+  .inputform { padding: 2rem; }
+  .inputform .innerform > div, .frm-grp { flex-direction: row; align-items: center; }
+  .inputform .innerform > div label, .frm-grp label { padding-right: 1rem; }
+  .inputform .innerform > div.frm-a-top, .frm-grp.frm-a-top { align-items: flex-start; }
+  .inputform .innerform > div label { max-width: 170px; }
+  .inputform .innerform > div.buttons { align-items: flex-end; }
+}
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/forum/post.aspx" id="frm"><div class="page ta" data-pt="forumpost" data-theme="dark" data-ach="accentuate"><div class="main middle"><main>
+<div class="tabs page-middle" id="divTabs">
+<ul><li class="tab_blue f"><a href="/forum/forums.aspx" data-no-hover="">Forums</a></li>
+<li class="tab_green"><a href="/forum/viewthreads.aspx" data-no-hover="">My Threads</a></li>
+<li class="tab_pink"><a href="/forum/newthreads.aspx" data-no-hover="">New Threads</a></li>
+<li class="tab_red"><a href="/forum/search.aspx" data-no-hover="" rel="nofollow">Search</a></li>
+<li class="tab_purple selected"><span>Post</span></li>
+</ul></div><h1 id="oPageTitle" class="pagetitle">Create Thread</h1>
+              
+              <div class="information">
+                Note: Please only use plain text in your messages
+              </div>
+              <div class="inputform" id="oPostForm">
+                <div class="innerform">
+                   <div id="divTitle" class="frm-grp">
+                        <label>Subject *</label>
+                        <input type="text" name="txtMessageTitle" id="txtMessageTitle" value="" class="textbox cs-vl" maxlength="100">
+                   </div>                  
+                   
+                    <div class="frm-grp">
+                        <label>Forum</label>
+                        <input type="text" name="txtForum" id="txtForum" value="Welcome" class="textbox cs-vl readonly" readonly="readonly">
+                    </div>
+
+                   <div class="adv_editbox frm-grp frm-a-top" id="aeb_aebMessageBody"><label class="" for="aebMessageBody">Message *</label><div><div class="toolbar">
+<div class="formatbuttons">
+<span class="format_bold" tabindex="0" title="Insert pair of bold tags (Alt + B)"><i class="fa fa-bold"></i></span><span class="format_underline" tabindex="0" title="Insert pair of underline tags (Alt + U)"><i class="fa fa-underline"></i></span><span class="format_italic" tabindex="0" title="Insert pair of italic tags (Alt + I)"><i class="fa fa-italic"></i></span><span class="format_strikethrough" tabindex="0" title="Insert pair of strikethrough tags (Alt + R)"><i class="fa fa-strikethrough"></i></span><span class="format_superscript" tabindex="0" title="Insert pair of superscript tags"><i class="fa fa-superscript"></i></span><span class="format_quote" tabindex="0" title="Insert pair of quote tags (Alt + Q)"><i class="fa fa-quote-right"></i></span><span class="format_spoiler" tabindex="0" title="Insert pair of spoiler tags (Alt + S)"><i class="fa fa-eye-slash"></i></span></div>
+<div class="formatbuttons"><div><span tabindex="0" title="Insert emoticons"><i class="fa fa-smile-o"></i></span><div style="display:none" class="smileydropdown dropdownbuttonpanel"><span tabindex="0"><img src="/images/smiley/smile.gif" alt="smile" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/laugh.gif" alt="laugh" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/wink.gif" alt="wink" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/redface.gif" alt="redface" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/angry.gif" alt="angry" width="18" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/cry.gif" alt="cry" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/roll.gif" alt="roll" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/shock.gif" alt="shock" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/warning.gif" alt="warning" width="22" height="19"></span>
+<span tabindex="0"><img src="/images/smiley/clap.gif" alt="clap" width="30" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/dance.gif" alt="dance" width="25" height="29"></span>
+<span tabindex="0"><img src="/images/smiley/music.gif" alt="music" width="32" height="25"></span>
+<span tabindex="0"><img src="/images/smiley/wave.gif" alt="wave" width="25" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/sleep.gif" alt="sleep" width="45" height="18"></span>
+<span tabindex="0"><img src="/images/smiley/headspin.gif" alt="headspin" width="37" height="23"></span>
+<span tabindex="0"><img src="/images/smiley/facepalm.gif" alt="facepalm" width="22" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/compute.gif" alt="compute" width="40" height="20"></span>
+<span tabindex="0"><img src="/images/smiley/toast.gif" alt="toast" width="57" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/dive.gif" alt="dive" width="34" height="33"></span>
+<span tabindex="0"><img src="/images/smiley/rock.gif" alt="rock" width="29" height="25"></span>
+</div></div><div><span tabindex="0" title="Insert controller icons"><i class="fa fa-gamepad"></i></span><div style="display:none" class="controllerbuttondropdown dropdownbuttonpanel">
+<span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_A.png" alt="cn_A" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_B.png" alt="cn_B" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_X.png" alt="cn_X" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_Y.png" alt="cn_Y" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LB.png" alt="cn_LB" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RB.png" alt="cn_RB" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LT.png" alt="cn_LT" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RT.png" alt="cn_RT" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_up.png" alt="cn_up" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_down.png" alt="cn_down" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_left.png" alt="cn_left" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_right.png" alt="cn_right" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_upleft.png" alt="cn_upleft" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_upright.png" alt="cn_upright" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_downleft.png" alt="cn_downleft" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_downright.png" alt="cn_downright" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSu.png" alt="cn_LSu" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSd.png" alt="cn_LSd" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSl.png" alt="cn_LSl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSr.png" alt="cn_LSr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSul.png" alt="cn_LSul" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSur.png" alt="cn_LSur" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSdl.png" alt="cn_LSdl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSdr.png" alt="cn_LSdr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSu.png" alt="cn_RSu" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSd.png" alt="cn_RSd" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSl.png" alt="cn_RSl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSr.png" alt="cn_RSr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSul.png" alt="cn_RSul" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSur.png" alt="cn_RSur" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSdl.png" alt="cn_RSdl" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSdr.png" alt="cn_RSdr" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_dpad.png" alt="cn_dpad" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LSc.png" alt="cn_LSc" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RSc.png" alt="cn_RSc" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_LS.png" alt="cn_LS" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_RS.png" alt="cn_RS" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_back.png" alt="cn_back" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_start.png" alt="cn_start" height="18" width="18"></span><span tabindex="0"><img src="/images/controllerbuttons/Xbox%20One/cn_guide.png" alt="cn_guide" height="18" width="18"></span></div></div></div>
+</div><div class="aeb_wrap">
+<textarea id="aebMessageBody" name="aebMessageBody" rows="10" class=" textarea expandable" style="height: 260px;"></textarea></div></div></div><div id="divSignature" class="frm-grp frm-a-top">                 
+                <label>Signature</label>
+                <textarea id="txtSignature" name="txtSignature" rows="2" cols="65" class="textbox cs-vl textarea textarea expandable" maxlength="150" style="height: 78px;">Signature</textarea>
+            </div> 
+
+            <div class="buttons">                    
+                <a class="button " href="#" id="btnCancel" title="Cancel"><img src="/images/icons/cancel.png" alt="Cancel" title="Cancel" width="16" height="16">Cancel</a><a class="button " href="#" id="btnPreviewPost" title="Preview post"><img src="/images/icons/postquote.png" alt="Preview post" title="Preview post" width="16" height="16">Preview post</a><a class="button " href="#" id="btnSavePost" title="Create post"><img src="/images/icons/postadd.png" alt="Create post" title="Create post" width="16" height="16">Create post</a>            
+            </div>
+                  
+                    
+                  
+            </div>
+             </div>              
+              
+            </main></div></div></form>
+  </body>
+</html>

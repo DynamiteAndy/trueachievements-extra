@@ -1,0 +1,10 @@
+[
+  {
+    "method": "POST",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "url": "/true-api/livehtml/gamerheader",
+    "requestBody": "{\"key\":\"0_1_3_18\",\"initial\":true,\"extra\":{}}",
+    "body": "{\"key\":\"0_1_3_18\",\"is_value\":false,\"expiry\":\"2026-12-20T17:19:56.7576599+00:00\",\"nodes\":[{\"selector\":\"\",\"html\":\"localStorage.setItem('lh_abto', 0)\",\"action\":\"InlineScript\",\"ready\":\"\",\"store\":false}]}"
+  }
+]

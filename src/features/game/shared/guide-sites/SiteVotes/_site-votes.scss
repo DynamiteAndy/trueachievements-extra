@@ -1,0 +1,10 @@
+@use 'variables';
+
+body {
+  &.trueachievement-extras {
+    // Our icons in the site's vote and comment buttons, at its glyphs' size, in the button's text colour
+    .ta-x-site-icon {
+      @include variables.icon-at-text-size;
+    }
+  }
+}

@@ -1,0 +1,699 @@
+<!--
+  https://www.trueachievements.com/gamer/Gamertag/achievements, captured 2026-12-17.
+  A gamer's achievement list for GroupByGameButton's story: the search and filter bar and the list with its header row plus six rows from three games, Metal Gear Solid HD Collection's split by an Area 86 row, so grouping by game moves rows. Pass 1 had the list grouped by game.
+  For a story: CSS kept for our components too, by the 15 site selectors they use, read in a tab with the script running.
+  Site CSS: the 240 of its 4079 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 9 selectors kept for our components. 4 selectors that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Gamers' pictures replaced with the site's placeholder.
+  Game, achievement and article pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+.listholder.ajax { display: block; position: relative; min-height: 425px; }
+.listholder .divLoading { position: absolute; inset: 0px; font-size: 3.5rem; text-align: center; color: rgb(128, 128, 128); z-index: 2; padding-top: 120px; background: rgba(255, 255, 255, 0.7); height: auto !important; }
+.page[data-theme="dark"] .listholder .divLoading { background: rgba(0, 0, 0, 0.7); }
+.listholder .listcontent { min-height: 425px; }
+div.pagination { display: flex; align-items: stretch; justify-content: space-between; }
+ul.pagination { margin: 1rem -3px; font-size: 14px; display: flex; flex-wrap: wrap; justify-content: flex-end; width: 100%; }
+ul.pagination > li { display: inline-block; background: rgb(247, 247, 247); border: 1px solid rgb(217, 226, 236); margin: 3px 0px 3px -1px; }
+.page[data-theme="dark"] ul.pagination > li { background: rgb(34, 34, 34); border-color: rgb(85, 85, 85); }
+ul.pagination > li:first-child { border-bottom-left-radius: 3px; border-top-left-radius: 3px; }
+ul.pagination > li:last-child { border-top-right-radius: 3px; border-bottom-right-radius: 3px; }
+ul.pagination > li.goto { position: relative; border-radius: 3px; margin-left: 3px !important; }
+ul.pagination > li .gotopage { position: absolute; inset: 0px; }
+ul.pagination > li input[type="text"] { width: 100%; height: 100%; box-sizing: border-box; padding: 0.5rem; }
+ul.pagination > li.ellip { width: 3px; background: rgb(217, 226, 236); cursor: default !important; }
+ul.pagination > li.ellip span { background: rgb(217, 226, 236) !important; }
+.page[data-theme="dark"] ul.pagination > li.ellip span { background: rgb(85, 85, 85) !important; }
+ul.pagination > li.ellip ~ li { display: none; }
+ul.pagination > li.current { display: inline-block !important; }
+ul.pagination > li.current + li { display: inline-block; }
+ul.pagination > li.l, ul.pagination > li.c-n, ul.pagination > li.prevnext, ul.pagination > li.ellip { display: inline-block !important; }
+ul.pagination > li.l + .prevnext { border-radius: 0px 3px 3px 0px; }
+ul.pagination > li > a, ul.pagination > li > span { display: block; padding: 0.8rem 1.3rem; font-size: 1.5rem; box-sizing: border-box; height: 100%; white-space: nowrap; }
+ul.pagination > li:hover, ul.pagination > li.current { background: rgb(14, 88, 20); border-color: rgb(14, 88, 20); }
+ul.pagination > li:hover > a, ul.pagination > li.current > a { color: rgb(255, 255, 255); }
+.page[data-theme="dark"] ul.pagination > li:hover, .page[data-theme="dark"] ul.pagination > li.current { background: rgb(68, 68, 68); }
+ul.pagination > li.ellip:hover { border-color: rgb(217, 226, 236); overflow: hidden; }
+.page[data-theme="dark"] ul.pagination > li.ellip:hover { border-color: rgb(85, 85, 85); }
+ul.pagination > li > span { background: rgb(247, 247, 247) !important; }
+.page[data-theme="dark"] ul.pagination > li > span { background: rgb(34, 34, 34) !important; }
+@media (min-width: 576px) {
+  ul.pagination > li a, ul.pagination > li span { padding: 0.6rem 1.2rem; }
+}
+@media (min-width: 576px) {
+  ul.pagination > li { display: inline-block !important; }
+}
+.selectize-control { margin-bottom: 1rem; width: 100%; box-sizing: border-box; position: relative; }
+.filterbutton .selectize-control { top: 5px; }
+.selectize-input { background: rgb(255, 255, 255); cursor: text; display: inline-block; }
+.page[data-theme="dark"] .selectize-input { background: rgb(68, 68, 68); }
+.selectize-input { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+.page[data-theme="dark"] .selectize-input { border-color: rgb(85, 85, 85); }
+.selectize-input > * { vertical-align: baseline; display: inline-block; zoom: 1; }
+.selectize-input > input { display: inline-block !important; padding: 0px !important; min-height: 0px !important; max-height: none !important; max-width: 100% !important; margin: 0px 2px 0px 0px !important; text-indent: 0px !important; border: 0px !important; background: none !important; line-height: inherit !important; user-select: initial !important; box-shadow: none !important; }
+.selectize-input > input:focus { outline: 0px !important; }
+.selectize-dropdown { position: absolute; z-index: 5; background: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); padding: 0.5rem; box-sizing: border-box; border-radius: 3px; margin-top: 0.5rem; top: 100% !important; width: 100% !important; }
+.page[data-theme="dark"] .selectize-dropdown { background: rgb(68, 68, 68); }
+.selectize-dropdown-content { overflow-y: auto; max-height: 200px; }
+table.maintable { margin: 10px 0px; width: 100%; }
+table.maintable td { padding: 7px 4px; text-align: center; vertical-align: middle; font-size: 1.4rem; }
+table.maintable th { text-align: center; border-bottom: 1px solid rgb(233, 233, 233); text-decoration: none; font-weight: normal; letter-spacing: 1px; text-transform: uppercase; color: rgb(205, 205, 205); background-color: rgb(61, 60, 60); padding: 4px; font-size: 1.2rem; }
+table.maintable th a { color: rgb(205, 205, 205); }
+table.maintable tr.even td { background-color: rgb(245, 247, 250); border-bottom: 1px solid rgb(255, 255, 255); }
+table.maintable tr.odd td { background-color: rgb(252, 252, 253); border-bottom: 1px solid rgb(255, 255, 255); }
+.page[data-theme="dark"] table.maintable th { background-color: rgb(68, 68, 68); }
+.page[data-theme="dark"] table.maintable tr.odd td { background-color: rgb(34, 34, 34); border-bottom: 0px; }
+.page[data-theme="dark"] table.maintable tr.even td { background-color: rgb(51, 51, 51); border-bottom: 0px; }
+table.maintable img.smallicon { padding: 0px; border-radius: 3px; border: 2px solid rgb(255, 255, 255); }
+.page[data-theme="dark"] table.maintable img.smallicon { border-color: rgb(68, 68, 68); }
+table.maintable td.wideachievement { text-align: left; }
+table.maintable td.gamethumb img { max-width: 116px; border-radius: 3px; border: 2px solid rgb(255, 255, 255); }
+table.maintable td.wideachievement a { display: block; font-weight: 500; }
+table.maintable td.date { white-space: nowrap; }
+table.maintable td.achthumb img { border-radius: 5px; }
+.flipreverseit { margin: 0px 0.8rem 0px 1rem; }
+.page[data-theme="dark"] .flipreverseit { color: rgb(238, 238, 238); }
+.flipreverseit.flip { transform: scaleY(-1); }
+.fp .frm-grp.frm-rad + .frm-grp.frm-rad { margin-top: 0px; }
+.search-and-filter { display: flex; flex-wrap: wrap; align-items: flex-start; position: relative; justify-content: space-between; }
+.search-and-filter > .btn-ctr { width: 100%; box-sizing: border-box; margin-top: 1rem; }
+.search-and-filter .menubutton { width: 100%; box-sizing: border-box; margin-left: auto; }
+.search-and-filter > .clear { display: none; }
+@media (min-width: 576px) {
+  .search-and-filter > .btn-ctr { width: auto; margin-top: 0px; }
+}
+td.wideachievement .achgamename { font-size: 1.3rem; font-weight: 500; color: rgb(105, 105, 105); }
+@keyframes circle-chart-fill { 100% { stroke-dasharray: 0, 100; } }
+select, input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  select { max-width: 350px; }
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input, .page[data-theme="dark"] select { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] { background: rgb(255, 255, 255); z-index: 9000; padding: 1rem; box-sizing: border-box; overflow-y: auto; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 0px 10rem; margin: 2rem; text-align: left; }
+.page[data-theme="dark"] ul[id$="_Options"] { background: rgb(40, 40, 40); }
+ul[id$="_Options"] > div { width: 100%; }
+ul[id$="_Options"].filterbutton { width: auto; z-index: 9100; }
+ul[id$="_Options"] li .frm-sel, ul[id$="_Options"] li select { width: 100%; }
+ul[id$="_Options"] .frm-sel-srt { display: flex; width: 100%; align-items: center; }
+ul[id$="_Options"] .frm-flex { display: flex; }
+ul[id$="_Options"] .filter-won-notwon { width: 100px; box-sizing: border-box; border-radius: 5px; justify-content: space-around; margin-top: 0.4rem; margin-bottom: 1rem !important; }
+ul[id$="_Options"] .filter-won-notwon.frm-row { margin: 0px; flex-flow: row; align-items: center; width: 100%; }
+ul[id$="_Options"] .filter-won-notwon.frm-row .frm-grp { flex-grow: 1; flex-basis: auto; }
+ul[id$="_Options"] .filter-won-notwon.frm-row .frm-grp label { display: block; padding: 0.5rem; }
+ul[id$="_Options"] .filter-won-notwon.frm-chk-grp input[type="radio"] + label { font-weight: 400; border-right-width: medium !important; border-right-style: none !important; border-right-color: currentcolor !important; }
+ul[id$="_Options"] .filter-won-notwon > .frm-grp label > i { margin-right: 0.5rem; margin-top: 0.1rem; }
+ul[id$="_Options"] .filter-won-notwon.frm-chk-grp { border: 0px; outline: 2px solid rgb(10, 85, 140); }
+ul[id$="_Options"] .filter-won-notwon span { margin-top: 0.2rem; }
+ul[id$="_Options"] .filter-won-notwon > div { display: flex; }
+ul[id$="_Options"] li.fp { position: relative; border: 1px dashed rgb(224, 217, 203); }
+.page[data-theme="dark"] ul[id$="_Options"] li.fp { border-color: rgb(34, 34, 34); }
+ul[id$="_Options"] li.fp { border-radius: 3px; padding: 1.5rem 1rem 1rem; margin: 3rem 0.5rem 1.5rem; }
+ul[id$="_Options"] li.fp > .title { position: absolute; background: rgb(255, 255, 255); }
+.page[data-theme="dark"] ul[id$="_Options"] li.fp > .title { background: rgb(40, 40, 40); }
+ul[id$="_Options"] li.fp > .title { padding: 0px 5px; display: flex; flex-direction: row; top: -15px; width: auto; font-weight: bold; }
+ul[id$="_Options"] li.fp > .title > a { margin-left: 10px; }
+ul[id$="_Options"] li.fp > div { font-size: 16px; margin-bottom: 10px; display: flex; flex-flow: column wrap; align-items: flex-start; }
+ul[id$="_Options"] li.fp > div .dd-range { display: flex; gap: 5px; align-items: center; }
+ul[id$="_Options"] li.fp > div i.blue { color: rgb(66, 153, 225); }
+ul[id$="_Options"] li.fp > div .frm-grp { flex-shrink: 1; }
+ul[id$="_Options"] li.fp > div .frm-grp label { min-width: 0px; }
+ul[id$="_Options"] li.fp > div > span { display: inline-block; }
+@media (max-width: 576px) {
+  ul[id$="_Options"] { position: fixed !important; inset: 0px !important; }
+}
+@media (min-width: 495px) {
+  ul[id$="_Options"] .filter-won-notwon.frm-row span { display: inline !important; }
+}
+@media (min-width: 576px) {
+  ul[id$="_Options"].rightaligned { left: auto !important; right: 0px; }
+  ul[id$="_Options"] { overflow-y: hidden; padding: 1rem; box-shadow: none; margin: 0px; border: 1px solid rgb(204, 204, 204); position: absolute !important; }
+  .page[data-theme="dark"] ul[id$="_Options"] { border-color: rgb(85, 85, 85); }
+  ul[id$="_Options"] { border-radius: 5px; min-width: 175px; }
+  ul[id$="_Options"].filterbutton { width: 420px; overflow: visible; }
+  ul[id$="_Options"] li.fp { display: flex; flex-wrap: wrap; }
+  ul[id$="_Options"] li.fp:first-child { margin-top: 1rem; }
+  ul[id$="_Options"] li.fp > div { font-size: 14px; flex-flow: row; width: 100%; align-items: center; margin-bottom: 0px; }
+  ul[id$="_Options"] li.fp > div select { margin: 0.5rem 0px; }
+  ul[id$="_Options"] li.fp > div > div { display: flex; }
+  ul[id$="_Options"] li.fp > div > div > .frm-grp { margin: 0.5rem 0px 0.5rem 3rem; }
+  ul[id$="_Options"] li.fp > div > div > .frm-grp:first-child { margin-left: 0px; }
+  ul[id$="_Options"] li.fp > div.title { top: -10px; }
+  ul[id$="_Options"] li.fp > div > span { flex-basis: 30%; flex-shrink: 0; }
+  ul[id$="_Options"] li.fp > div .frm-sel, ul[id$="_Options"] li.fp > div > select { flex-grow: 1; }
+  ul[id$="_Options"] li.fp > div .frm-sel { max-width: none; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+@media (min-width: 576px) {
+  .fp input[type="radio"], .fp input[type="checkbox"] { height: auto; width: auto; }
+}
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+img.smallicon { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+img.smallicon { width: 32px; height: 32px; }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+span.small { font-size: 70%; }
+a, .maintable a { color: rgb(41, 84, 104); text-decoration: none; }
+.maintable a:hover { color: rgb(41, 84, 104); text-decoration: none; }
+.fa-spin { animation: 2s linear 0s infinite normal none running fa-spin; }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-repeat::before { content: ""; }
+.fa-question-circle::before { content: ""; }
+.fa-trophy::before { content: ""; }
+.fa-sort-amount-desc::before { content: ""; }
+body { padding-top: 0px !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+a { background-color: transparent; }
+img { border-style: none; }
+input, select { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+select { text-transform: none; }
+[type="checkbox"], [type="radio"] { box-sizing: border-box; padding: 0px; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+@media only screen and (max-width: 576px) {
+  .hwrs { display: none; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, select { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+table { margin: 0px; width: 100%; border-collapse: collapse; border-spacing: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+span.small { font-size: 70%; }
+.clear { clear: both; }
+div.tab-w { width: 100%; overflow-x: auto; }
+@media (min-width: 900px) {
+  main:not(.no-aside) div.tab-w { max-width: calc(-360px + 100vw); }
+}
+table.maintable .left { text-align: left; }
+.displaynone { display: none !important; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+div.btn-ctr { position: relative; display: inline-block; }
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+img.smallicon { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+img.smallicon { width: 32px; height: 32px; }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+span.small { font-size: 70%; }
+a, .maintable a { color: rgb(41, 84, 104); text-decoration: none; }
+.maintable a:hover { color: rgb(41, 84, 104); text-decoration: none; }
+input[type="radio"], input[type="checkbox"] { height: 16px; width: 16px; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+:not(.frm-col) .frm-grp + .frm-grp { margin-top: 0.5rem; }
+.frm-row { display: flex; flex-direction: row; margin-bottom: 1rem; flex-basis: 100%; }
+.frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.frm-grp label { min-width: 110px; }
+.frm-grp.frm-rad, .frm-grp.frm-chk { flex-direction: row; align-items: center; }
+.frm-grp.frm-rad input[type="radio"], .frm-grp.frm-chk input[type="checkbox"] { flex-shrink: 0; }
+.frm-chk-grp { border: 2px solid rgb(10, 85, 140); border-radius: 5px; margin-bottom: 1rem; }
+.frm-chk-grp .frm-grp { flex-basis: 100%; font-size: 1.5rem; margin: 0px !important; }
+.frm-chk-grp .frm-grp input[type="radio"] { display: none; }
+.frm-chk-grp .frm-grp input[type="radio"] + label { display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; padding: 0.4rem; border-right: 2px solid rgb(10, 85, 140); box-sizing: border-box; min-width: 0px; text-transform: capitalize; text-align: center; cursor: pointer; }
+.frm-chk-grp .frm-grp input[type="radio"] + label span { display: none; }
+.frm-chk-grp .frm-grp:last-child input[type="radio"] + label { border: 0px; }
+.frm-chk-grp .frm-grp input[type="radio"]:checked + label { color: rgb(255, 255, 255); background: rgb(10, 85, 140); font-weight: 600; border: 0px; }
+.frm-chk, .frm-rad { margin-right: 3rem; }
+.frm-chk:last-child, .frm-rad:last-child { margin-right: 0px; }
+.frm-chk input[type="checkbox"], .frm-rad input[type="radio"] { display: none; }
+.frm-chk label, .frm-rad label { position: relative; min-height: 22px; cursor: pointer; margin: 0.25rem 0px; padding-left: 30px !important; padding-right: 0px !important; min-width: 0px !important; }
+.frm-chk.alg-r label { padding-left: 0px !important; padding-right: 30px !important; }
+.frm-chk label::before, .frm-rad label::before { content: ""; position: absolute; display: block; height: 18px; width: 18px; top: 3px; left: 0px; border-radius: 50%; background: rgb(160, 174, 192); }
+.page[data-theme="dark"] .frm-chk label::before, .page[data-theme="dark"] .frm-rad label::before { background: rgb(98, 113, 127); }
+.frm-chk.alg-r label::before { left: auto !important; right: 0px; }
+.frm-chk input[disabled] + label { opacity: 0.5; cursor: not-allowed; }
+.frm-chk input:checked + label::before, .frm-rad input:checked + label::before { background: rgb(66, 153, 225); }
+.page[data-theme="dark"] .frm-chk input:checked + label::before, .page[data-theme="dark"] .frm-rad input:checked + label::before { background: rgb(66, 153, 225); }
+.frm-chk input + label::after, .frm-rad input + label::after { content: ""; position: absolute; height: 12px; width: 12px; left: 5px; top: 5px; border-radius: 50%; }
+.frm-chk.alg-r input + label::after { left: auto; right: 5px; }
+.frm-chk input:checked + label::after, .frm-rad input:checked + label::after { background: rgb(255, 255, 255); }
+.frm-rad input:checked + label::after { width: 10px; height: 10px; left: 4px; top: 7px; }
+.frm-chk label::before { border-radius: 5px; }
+.frm-chk input:checked + label::after { content: ""; font-family: FontAwesome; font-size: 1.4rem; color: rgb(255, 255, 255); background: none; left: 2px; top: 2px; }
+.frm-chk.alg-r input:checked + label::after { left: auto; right: 4px; }
+.frm-sel { position: relative; width: 100%; min-width: 100px; }
+.frm-sel select { background: rgb(255, 255, 255); appearance: none; padding-right: 2.5rem; box-sizing: border-box; }
+.frm-sel::after { content: ""; position: absolute; display: flex; top: 0px; bottom: 0px; right: 1rem; align-items: center; font-family: FontAwesome; color: rgb(160, 174, 192); z-index: 2; pointer-events: none; }
+@media (min-width: 576px) {
+  .frm-sel, select { max-width: 350px; }
+  .frm-grp { flex-direction: row; align-items: center; }
+  .frm-grp label { padding-right: 1rem; }
+}
+@media (min-width: 768px) {
+  input[type="radio"], input[type="checkbox"] { height: auto; width: auto; }
+}
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/gamer/Gamertag/achievements" id="frm"><div class="page ta" data-pt="myachievements" data-theme="dark" data-ach="accentuate"><div class="main middle"><main><div class="search-and-filter ajaxlistfilter">
+                    <input type="text" name="txtSearchString" id="txtSearchString" value="" class="textbox cs-n" placeholder="Search achievements and games..."><div class="btn-ctr"><a class="button  menubutton" href="#" id="btnAchievementList_Filter" title="More filter options"><span class="icon-button-arrow-down droparrow" id="btnAchievementList_Filter_DropArrow"></span>More filter options</a><ul id="btnAchievementList_Filter_Options" style="display:none" class="menuitems rightaligned filterbutton ajaxlistfilter">
+<div class="baseoptions">
+<li class="fp">
+<div class="title">Page view<a href="#" title="Save as default options"><img src="/images/icons/save.png" alt="Save as default options" width="16" height="16"></a><a href="#" title="Clear filters"><img src="/images/icons/refresh.png" alt="Clear filter" width="16" height="16"></a></div><div><span class="large">View</span><div class="frm-flex"><div class="frm-grp frm-rad"><input type="radio" name="GameView" id="optImageView" value="optImageView" class="radiobutton" data-default="True"><label for="optImageView">Details view</label></div><div class="frm-grp frm-rad"><input type="radio" name="GameView" id="optListView" value="optListView" class="secondoption" checked="checked" data-default="False"><label for="optListView">List view</label></div></div></div><div><span class="large">Sort by</span><div class="frm-sel-srt"><div class="frm-sel"><select id="ddlSortBy" name="ddlSortBy" class=" dropdown cs-n" data-saveddefault="WonTimeStamp" data-default="WonTimeStamp">
+<option value="WonTimeStamp" selected="selected" data-direction="desc">Unlock date</option>
+<option value="DisplayName">Game name</option>
+<option value="AchievementName">Achievement name</option>
+<option value="TARatio">TA ratio</option>
+<option value="TrueAchievement" data-direction="desc">TrueAchievement</option>
+<option value="Gamerscore" data-direction="desc">Gamerscore</option>
+<option value="GamerscoreAndRatio" data-direction="desc">Gamerscore and ratio</option>
+<option value="TADifference" data-direction="desc">TA difference</option>
+<option value="TrophyCaseOrder">Trophy case order</option>
+<option value="ToDoListID" class="displaynone">To do list order</option>
+<option value="Progress" class="displaynone" data-direction="desc">Achievement progress</option>
+</select>
+</div><a href="#" class="flipreverseit flip"><i class="fa fa-sort-amount-desc"></i></a></div></div><div><span class="large">DLC type</span><div class="frm-sel"><select id="ddlDLCFilter" name="ddlDLCFilter" class=" dropdown cs-n" data-default="Include DLC">
+<option value="Include DLC">Include DLC</option>
+<option value="Exclude DLC">Exclude DLC</option>
+<option value="Exclude DLC I don't own">Exclude DLC I don't own</option>
+<option value="Only DLC I own">Only DLC I own</option>
+<option value="Only DLC">Only DLC</option>
+</select>
+</div></div><div><div class="frm-grp frm-chk alg-r v1 filter-collection displaynone"><input type="checkbox" class="checkbox" name="chkIncludeCollectionGames" id="chkIncludeCollectionGames" value="True" data-default="False"><label class="checkboxcaption" for="chkIncludeCollectionGames">Include games from my collection </label></div></div><div><div class="frm-grp frm-chk v1 alg-r filter-secret displaynone"><input type="checkbox" class="checkbox" name="chkShowSecretAchievements" id="chkShowSecretAchievements" value="True" checked=""><label class="checkboxcaption" for="chkShowSecretAchievements">Show secret achievement details </label></div></div><div><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkShowAchievementScoreDifference" id="chkShowAchievementScoreDifference" value="True"><label class="checkboxcaption" for="chkShowAchievementScoreDifference">Show TA difference <i class="fa fa-question-circle hastooltip blue" title="TrueAchievement difference (TAD) is the difference between the TrueAchievement score and the Gamerscore"></i></label></div></div><div><div class="frm-grp frm-chk alg-r list-only"><input type="checkbox" class="checkbox" name="chkShowGameName" id="chkShowGameName" value="True" checked="" data-default="False"><label class="checkboxcaption" for="chkShowGameName">Show game name</label></div></div></li><li class="fp">
+<div class="title">Filters</div><div class="filter-won-notwon frm-row frm-chk-grp"><div class="frm-grp"><input type="radio" name="AchievementFilter" id="rdoAchievementsIHave" value="rdoAchievementsIHave" class="radiobutton" checked="checked"><label class="" for="rdoAchievementsIHave"><i class="fa fa-trophy"></i><span>Achievements</span> won</label></div><div class="frm-grp"><input type="radio" name="AchievementFilter" id="rdoAchievementsIDontHave" value="rdoAchievementsIDontHave" class="radiobutton"><label class="" for="rdoAchievementsIDontHave"><i class="fa fa-trophy"></i><span>Achievements</span> not won</label></div></div><div><span class="large">Platform(s)</span><select id="ddlPlatformIDs" name="ddlPlatformIDs" class="funkydropdown dropdown cs-n selectized" multiple="multiple" data-placeholder="All platforms" tabindex="-1" style="display: none;"></select><div class="selectize-control funkydropdown dropdown cs-n multi" style=""><div class="selectize-input items not-full has-options"><input type="text" autocomplete="off" tabindex="" id="ddlPlatformIDs-selectized" placeholder="All platforms" style="width: 94px;"></div><div class="selectize-dropdown multi funkydropdown dropdown cs-n" style="display: none;"><div class="selectize-dropdown-content"></div></div></div>
+</div><div><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkJustThesePlatforms" id="chkJustThesePlatforms" value="True" disabled="disabled"><label class="checkboxcaption" for="chkJustThesePlatforms">Just these platforms</label></div></div><div><span class="large">Genre or Theme</span><select id="ddlGenreIDs" name="ddlGenreIDs" class="funkydropdown dropdown cs-n selectized" multiple="multiple" data-placeholder="All genres and themes" data-maxitems="3" tabindex="-1" style="display: none;"></select><div class="selectize-control funkydropdown dropdown cs-n multi" style=""><div class="selectize-input items not-full has-options"><input type="text" autocomplete="off" tabindex="" id="ddlGenreIDs-selectized" placeholder="All genres and themes" style="width: 161px;"></div><div class="selectize-dropdown multi funkydropdown dropdown cs-n" style="display: none;"><div class="selectize-dropdown-content"></div></div></div>
+</div><div><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkJustTheseGenres" id="chkJustTheseGenres" value="True" disabled="disabled"><label class="checkboxcaption" for="chkJustTheseGenres">Just these genres</label></div></div><div><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkAnyOfTheseGenres" id="chkAnyOfTheseGenres" value="True" disabled="disabled"><label class="checkboxcaption" for="chkAnyOfTheseGenres">Any of these genres</label></div></div><div><span class="large">Achievement type</span><select id="ddlFlagIDs" name="ddlFlagIDs" class="funkydropdown dropdown cs-n selectized" multiple="multiple" data-placeholder="All flags" tabindex="-1" style="display: none;"></select><div class="selectize-control funkydropdown dropdown cs-n multi" style=""><div class="selectize-input items not-full has-options"><input type="text" autocomplete="off" tabindex="" id="ddlFlagIDs-selectized" placeholder="All flags" style="width: 60px;"></div><div class="selectize-dropdown multi funkydropdown dropdown cs-n" style="display: none;"><div class="selectize-dropdown-content"></div></div></div>
+</div><div><span class="large">Gamerscore</span><div class="frm-sel"><select id="ddlGamerScore" name="ddlGamerScore" class=" dropdown cs-n">
+<option value="-1" selected="">Any</option>
+<option value="-5">Not divisible by 5</option>
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14">14</option>
+<option value="15">15</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="19">19</option>
+<option value="20">20</option>
+<option value="21">21</option>
+<option value="22">22</option>
+<option value="23">23</option>
+<option value="24">24</option>
+<option value="25">25</option>
+<option value="26">26</option>
+<option value="27">27</option>
+<option value="28">28</option>
+<option value="29">29</option>
+<option value="30">30</option>
+<option value="31">31</option>
+<option value="32">32</option>
+<option value="33">33</option>
+<option value="34">34</option>
+<option value="35">35</option>
+<option value="36">36</option>
+<option value="37">37</option>
+<option value="38">38</option>
+<option value="39">39</option>
+<option value="40">40</option>
+<option value="41">41</option>
+<option value="42">42</option>
+<option value="43">43</option>
+<option value="44">44</option>
+<option value="45">45</option>
+<option value="47">47</option>
+<option value="48">48</option>
+<option value="49">49</option>
+<option value="50">50</option>
+<option value="51">51</option>
+<option value="52">52</option>
+<option value="53">53</option>
+<option value="55">55</option>
+<option value="56">56</option>
+<option value="57">57</option>
+<option value="59">59</option>
+<option value="60">60</option>
+<option value="64">64</option>
+<option value="65">65</option>
+<option value="66">66</option>
+<option value="67">67</option>
+<option value="68">68</option>
+<option value="69">69</option>
+<option value="70">70</option>
+<option value="71">71</option>
+<option value="72">72</option>
+<option value="73">73</option>
+<option value="75">75</option>
+<option value="76">76</option>
+<option value="79">79</option>
+<option value="80">80</option>
+<option value="85">85</option>
+<option value="88">88</option>
+<option value="90">90</option>
+<option value="95">95</option>
+<option value="99">99</option>
+<option value="100">100</option>
+<option value="105">105</option>
+<option value="110">110</option>
+<option value="111">111</option>
+<option value="115">115</option>
+<option value="120">120</option>
+<option value="125">125</option>
+<option value="130">130</option>
+<option value="135">135</option>
+<option value="140">140</option>
+<option value="145">145</option>
+<option value="150">150</option>
+<option value="160">160</option>
+<option value="170">170</option>
+<option value="175">175</option>
+<option value="180">180</option>
+<option value="188">188</option>
+<option value="190">190</option>
+<option value="199">199</option>
+<option value="200">200</option>
+<option value="220">220</option>
+<option value="250">250</option>
+<option value="300">300</option>
+<option value="321">321</option>
+<option value="350">350</option>
+<option value="370">370</option>
+<option value="400">400</option>
+<option value="490">490</option>
+<option value="500">500</option>
+</select>
+</div></div><div class="displaynone"><span class="large">TAD range <i class="fa fa-question-circle hastooltip blue" title="TrueAchievement difference (TAD) is the difference between the TrueAchievement score and the Gamerscore"></i></span><div id="diff-range" class="dd-range"><div class="frm-sel"><select id="ddlMinimumAchievementScoreDifference" name="ddlMinimumAchievementScoreDifference" class=" dropdown cs-n">
+<option value="0" selected="">No Min</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14">14</option>
+<option value="15">15</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="19">19</option>
+<option value="20">20</option>
+<option value="21">21</option>
+<option value="22">22</option>
+<option value="23">23</option>
+<option value="24">24</option>
+<option value="25">25</option>
+<option value="26">26</option>
+<option value="27">27</option>
+<option value="28">28</option>
+<option value="29">29</option>
+<option value="30">30</option>
+<option value="31">31</option>
+<option value="32">32</option>
+<option value="33">33</option>
+<option value="34">34</option>
+<option value="35">35</option>
+<option value="36">36</option>
+<option value="37">37</option>
+<option value="38">38</option>
+<option value="39">39</option>
+<option value="40">40</option>
+<option value="41">41</option>
+<option value="42">42</option>
+<option value="43">43</option>
+<option value="44">44</option>
+<option value="45">45</option>
+<option value="46">46</option>
+<option value="47">47</option>
+<option value="48">48</option>
+<option value="49">49</option>
+<option value="50">50</option>
+</select>
+</div> <div>to</div> <div class="frm-sel"><select id="ddlMaximumAchievementScoreDifference" name="ddlMaximumAchievementScoreDifference" class=" dropdown cs-n">
+<option value="0" selected="">No Max</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14">14</option>
+<option value="15">15</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="19">19</option>
+<option value="20">20</option>
+<option value="21">21</option>
+<option value="22">22</option>
+<option value="23">23</option>
+<option value="24">24</option>
+<option value="25">25</option>
+<option value="26">26</option>
+<option value="27">27</option>
+<option value="28">28</option>
+<option value="29">29</option>
+<option value="30">30</option>
+<option value="31">31</option>
+<option value="32">32</option>
+<option value="33">33</option>
+<option value="34">34</option>
+<option value="35">35</option>
+<option value="36">36</option>
+<option value="37">37</option>
+<option value="38">38</option>
+<option value="39">39</option>
+<option value="40">40</option>
+<option value="41">41</option>
+<option value="42">42</option>
+<option value="43">43</option>
+<option value="44">44</option>
+<option value="45">45</option>
+<option value="46">46</option>
+<option value="47">47</option>
+<option value="48">48</option>
+<option value="49">49</option>
+<option value="50">50</option>
+</select>
+</div></div></div><div><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkNoSolution" id="chkNoSolution" value="True"><label class="checkboxcaption" for="chkNoSolution">No solutions</label></div></div><div><div class="frm-grp frm-chk alg-r v1"><input type="checkbox" class="checkbox" name="chkExcludeDoneWith" id="chkExcludeDoneWith" value="True" checked=""><label class="checkboxcaption" for="chkExcludeDoneWith">Exclude done with/no longer have </label></div></div><div><div class="frm-grp frm-chk alg-r v1"><input type="checkbox" class="checkbox" name="chkExcludeNotForContests" id="chkExcludeNotForContests" value="True"><label class="checkboxcaption" for="chkExcludeNotForContests">Exclude not for contests</label></div></div><div><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkIncludeApps" id="chkIncludeApps" value="True"><label class="checkboxcaption" for="chkIncludeApps">Include apps</label></div></div></li>
+</div>
+</ul>
+</div>
+                    <div class="clear"></div>
+                </div><div id="oAchievementListHolder" class="listholder ajax">
+<div class="divLoading" id="oAchievementList_Loading" style="height: 425px; display: none;"><i class="fa fa-repeat fa-spin"></i></div><span class="ajaxlistfilter">
+</span>
+<div id="oAchievementListContent" class="listcontent"><div class="pagination toplinks">
+<ul class="pagination">
+<li class="current"><a href="#">1</a></li><li class="c-n"><a href="#">2</a></li><li><a href="#">3</a></li><li class="ellip"><span>...</span></li><li class="l"><a href="#">12</a></li><li class="prevnext"><a href="#">&gt;</a></li><li class="goto"><a href="#">go to</a><div class="gotopage" style="display:none"><input type="text" class="oAchievementList"></div></li></ul>
+</div>
+<div class="tab-w"><table class="maintable leaderboard" id="oAchievementList">
+<tbody><tr nodrop="1" class="NoDrop">
+<th class="left hwrs"><a href="#">Game</a></th>
+<th class="left" colspan="2"><a href="#">Achievement</a></th>
+<th class="score"><a href="#">TA</a></th>
+<th class="score"><a href="#">GS</a></th>
+<th><a href="#">Ratio</a></th>
+<th class="date"><a href="#">Won</a></th>
+<th><a title="Order by Trophy Case" href="#"><img src="/images/icons/cleartrophycase.png"></a></th>
+<th><a href="#"><img src="/images/icons/helper.png" alt="Gamers needing help" title="Gamers needing help" width="16" height="16"></a></th>
+</tr>
+
+
+
+
+
+
+<tr class="even">
+<td class="gamethumb hwrs"><a href="/game/RuneScape-Dragonwilds/achievements"><img src="/images/placeholder/thumb-ta.svg" alt="RuneScape: Dragonwilds" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="achthumb"><a href="/a663654/stab-slash-crush-achievement#0"><img src="/images/placeholder/thumb-ta.svg" alt="Stab, Slash, Crush!" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="wideachievement"><a href="/a663654/stab-slash-crush-achievement#0">Stab, Slash, Crush!</a><div><a href="/game/RuneScape-Dragonwilds/achievements"><span class="achgamename">in RuneScape: Dragonwilds</span></a></div> <span>Construct a Weapon</span></td>
+<td>10</td>
+<td><span class="small">(10)</span></td>
+<td>1.01</td>
+<td class="date">14 Dec 26</td><td class="smallbutton"><a id="tc663654" href="#"><img src="/images/icons/addtotrophycasesmall.png" alt="Add to your Trophy Case" title="Add to your Trophy Case" width="16" height="16"></a></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td class="gamethumb hwrs"><a href="/game/Metal-Gear-Solid-HD-Collection/achievements"><img src="/images/placeholder/thumb-ta.svg" alt="Metal Gear Solid HD Edition: 2 &amp; 3" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="achthumb"><a href="/a158248/the-end-achievement#0"><img src="/images/placeholder/thumb-ta.svg" alt="The End" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="wideachievement"><a href="/a158248/the-end-achievement#0">The End</a><div><a href="/game/Metal-Gear-Solid-HD-Collection/achievements"><span class="achgamename">in Metal Gear Solid HD Edition: 2 &amp; 3</span></a></div> <span>Defeat The End</span></td>
+<td>15</td>
+<td><span class="small">(10)</span></td>
+<td>1.54</td>
+<td class="date">07 Dec 26</td><td class="smallbutton"><a id="tc158248" href="#"><img src="/images/icons/addtotrophycasesmall.png" alt="Add to your Trophy Case" title="Add to your Trophy Case" width="16" height="16"></a></td>
+<td></td>
+</tr>
+
+<tr class="odd">
+<td class="gamethumb hwrs"><a href="/game/Metal-Gear-Solid-HD-Collection/achievements"><img src="/images/placeholder/thumb-ta.svg" alt="Metal Gear Solid HD Edition: 2 &amp; 3" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="achthumb"><a href="/a158246/pain-relief-achievement#0"><img src="/images/placeholder/thumb-ta.svg" alt="Pain Relief" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="wideachievement"><a href="/a158246/pain-relief-achievement#0">Pain Relief</a><div><a href="/game/Metal-Gear-Solid-HD-Collection/achievements"><span class="achgamename">in Metal Gear Solid HD Edition: 2 &amp; 3</span></a></div> <span>Defeat The Pain</span></td>
+<td>14</td>
+<td><span class="small">(10)</span></td>
+<td>1.43</td>
+<td class="date">07 Dec 26</td><td class="smallbutton"><a id="tc158246" href="#"><img src="/images/icons/addtotrophycasesmall.png" alt="Add to your Trophy Case" title="Add to your Trophy Case" width="16" height="16"></a></td>
+<td></td>
+</tr>
+<tr class="even">
+<td class="gamethumb hwrs"><a href="/game/Area-86/achievements"><img src="/images/placeholder/thumb-ta.svg" alt="Area 86" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="achthumb"><a href="/a309457/how-fast-achievement#0"><img src="/images/placeholder/thumb-ta.svg" alt="How fast?" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="wideachievement"><a href="/a309457/how-fast-achievement#0">How fast?</a><div><a href="/game/Area-86/achievements"><span class="achgamename">in Area 86</span></a></div> <span>Reach the maximum movement speed</span></td>
+<td>10</td>
+<td><span class="small">(10)</span></td>
+<td>1.00</td>
+<td class="date">07 Dec 26</td><td class="smallbutton"><a id="tc309457" href="#"><img src="/images/icons/addtotrophycasesmall.png" alt="Add to your Trophy Case" title="Add to your Trophy Case" width="16" height="16"></a></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td class="gamethumb hwrs"><a href="/game/Metal-Gear-Solid-HD-Collection/achievements"><img src="/images/placeholder/thumb-ta.svg" alt="Metal Gear Solid HD Edition: 2 &amp; 3" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="achthumb"><a href="/a158262/problem-solved-series-over-achievement#0"><img src="/images/placeholder/thumb-ta.svg" alt="Problem Solved, Series Over" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="wideachievement"><a href="/a158262/problem-solved-series-over-achievement#0">Problem Solved, Series Over</a><div><a href="/game/Metal-Gear-Solid-HD-Collection/achievements"><span class="achgamename">in Metal Gear Solid HD Edition: 2 &amp; 3</span></a></div> <span>Create the Ocelot Time Paradox</span></td>
+<td>17</td>
+<td><span class="small">(10)</span></td>
+<td>1.74</td>
+<td class="date">22 Nov 26</td><td class="smallbutton"><a id="tc158262" href="#"><img src="/images/icons/addtotrophycasesmall.png" alt="Add to your Trophy Case" title="Add to your Trophy Case" width="16" height="16"></a></td>
+<td></td>
+</tr>
+<tr class="even">
+<td class="gamethumb hwrs"><a href="/game/Metal-Gear-Solid-HD-Collection/achievements"><img src="/images/placeholder/thumb-ta.svg" alt="Metal Gear Solid HD Edition: 2 &amp; 3" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="achthumb"><a href="/a158245/young-gun-achievement#0"><img src="/images/placeholder/thumb-ta.svg" alt="Young Gun" class="smallicon" width="32" height="32" loading="lazy"></a></td>
+<td class="wideachievement"><a href="/a158245/young-gun-achievement#0">Young Gun</a><div><a href="/game/Metal-Gear-Solid-HD-Collection/achievements"><span class="achgamename">in Metal Gear Solid HD Edition: 2 &amp; 3</span></a></div> <span>Submit Ocelot</span></td>
+<td>12</td>
+<td><span class="small">(10)</span></td>
+<td>1.23</td>
+<td class="date">22 Nov 26</td><td class="smallbutton"><a id="tc158245" href="#"><img src="/images/icons/addtotrophycasesmall.png" alt="Add to your Trophy Case" title="Add to your Trophy Case" width="16" height="16"></a></td>
+<td></td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div><div class="pagination bottomlinks">
+<ul class="pagination">
+<li class="current"><a href="#">1</a></li><li class="c-n"><a href="#">2</a></li><li><a href="#">3</a></li><li class="ellip"><span>...</span></li><li class="l"><a href="#">12</a></li><li class="prevnext"><a href="#">&gt;</a></li><li class="goto"><a href="#">go to</a><div class="gotopage" style="display:none"><input type="text" class="oAchievementList"></div></li></ul>
+</div>
+</div>
+</div></main></div></div></form>
+  </body>
+</html>

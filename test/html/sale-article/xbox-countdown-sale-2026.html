@@ -1,0 +1,2952 @@
+<!--
+  https://www.trueachievements.com/news/xbox-countdown-sale-2026, captured 2026-12-20.
+  A sale article with four platform groups, for the sales stories (collapsible groups, wishlist pills): five of its games are on the gamer's wishlist (gamer-wishlist/countdown-sale.html). Rows cut to a few per table, the wishlisted ones kept (Monster Hunter Stories 3, Starsand Island, Rebel Galaxy, Scott Pilgrim EX, Star Wars Episode I: Jedi Power Battles).
+  For a story: CSS kept for our components too, by the 83 site selectors they use, read in a tab with the script running.
+  Site CSS: the 323 of its 4245 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 24 selectors kept for our components. 1 selector that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Other gamers given stand-ins throughout (Gamer 1 to Gamer 17).
+  People's writing replaced with lorem ipsum, each word the same length (21 passages).
+  Gamers' pictures replaced with the site's placeholder.
+  Game, achievement and article pictures replaced with the site's placeholder.
+  The article's author block put back with a stand-in name and picture, and its rules from the live page.
+  Two more of its rows added from the live page, games with unobtainable achievements (Fight Night Champion, Gears of War 2).
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+.thread-simple .links { display: flex; justify-content: space-between; }
+.thread-simple .messages { background: rgb(247, 250, 252); border-radius: 3px; overflow: hidden; box-sizing: border-box; }
+.page[data-theme="dark"] .thread-simple .messages { background: rgb(68, 68, 68); }
+.thread-simple.light .messages { background: none !important; }
+.thread-simple.light .messages > div { display: grid; grid-template-columns: min-content auto; grid-template-rows: min-content auto; background: linear-gradient(rgb(226, 232, 240) 46px, rgb(247, 250, 252) 46px); border: 1px solid rgb(226, 232, 240); margin: 1rem 0px 1.5rem; border-radius: 3px; }
+.page[data-theme="dark"] .thread-simple.light .messages > div { background: linear-gradient(rgb(34, 34, 34) 46px, rgb(40, 40, 40) 46px); }
+.thread-simple.light .messages > div > img { grid-row: 1 / 3; margin: -0.25rem 1rem 0.25rem 0.25rem; box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }
+.thread-simple.light .messages > div > div { grid-column: 2; margin: 0.75rem 0px 0px; color: rgb(26, 32, 44); overflow-wrap: break-word; word-break: break-word; font-size: 1.4rem; }
+.page[data-theme="dark"] .thread-simple.light .messages > div > div { color: rgb(221, 221, 221); }
+.thread-simple.light .messages > div .con { grid-column: 1 / 3; line-height: 1.66667; padding: 0.5rem; }
+.thread-simple.light .messages > div > img + div { display: flex; justify-content: space-between; border-radius: 3px; margin: -0.25rem 0.1rem 0px 0px; color: rgb(74, 85, 104); align-items: center; font-weight: 500; font-size: 1.3rem; }
+.page[data-theme="dark"] .thread-simple.light .messages > div > img + div { color: rgb(221, 221, 221); }
+.thread-simple.light .messages > div > img + div > span > span { display: block; font-size: 1.1rem; font-weight: 400; }
+.thread-simple.light .messages > div .btns { display: flex; }
+.thread-simple.light .messages > div .btns > a { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 2px; background: rgb(203, 213, 224); margin-left: 3px; }
+.page[data-theme="dark"] .thread-simple.light .messages > div .btns > a { background: rgb(74, 85, 104); }
+.thread-simple.light .messages > div .btns > a:hover { background: rgb(160, 174, 192); }
+.page[data-theme="dark"] .thread-simple.light .messages > div .btns > a:hover { background: rgb(22, 22, 22); }
+@media (min-width: 576px) {
+  .thread-simple.light .messages > div { background: linear-gradient(rgb(226, 232, 240) 30px, rgb(247, 250, 252) 30px); }
+  .page[data-theme="dark"] .thread-simple.light .messages > div { background: linear-gradient(rgb(34, 34, 34) 30px, rgb(40, 40, 40) 30px); }
+  .thread-simple.light .messages > div > img { margin: 0px 1.75rem 0px 1rem; width: 42px; height: 42px; }
+  .thread-simple.light .messages > div .con { grid-column: 2; margin-top: 1rem; margin-right: 2rem; padding: 0px; }
+  .thread-simple.light .messages > div > img + div { margin: -0.25rem -0.25rem 2px 0px; }
+  .thread-simple.light .messages > div > img + div > span > span { display: inline; margin-left: 4px; }
+  .thread-simple.light .messages > div .btns > a { width: 20px; height: 20px; }
+}
+@media (min-width: 768px) {
+  .thread-simple.light .messages > div .con { margin-right: 5rem; }
+}
+.thread-simple .messages > div:not(.no-style) { padding: 0.75rem; align-items: flex-start; font-size: 1.4rem; border-bottom: 1px solid rgb(237, 242, 247); box-sizing: border-box; }
+.page[data-theme="dark"] .thread-simple .messages > div:not(.no-style) { border-color: rgb(34, 34, 34); }
+.thread-simple .messages > div:not(.no-style) > img { flex-grow: 0; flex-shrink: 0; border-radius: 50%; border: 2px solid rgb(255, 255, 255); width: 32px; height: 32px; margin-right: 1rem; }
+.page[data-theme="dark"] .thread-simple .messages > div:not(.no-style) > img { border-color: rgb(34, 34, 34); }
+.thread-simple .messages > div:not(.no-style) > div { align-self: center; flex-grow: 1; margin-right: 1rem; }
+.thread-simple .messages > div:not(.no-style) .quoteby { font-size: 1.2rem; margin-bottom: 3px; }
+.thread-simple .messages > div:not(.no-style) .quote { padding: 0.5rem 0.75rem; border-radius: 5px; background: rgb(235, 235, 235); margin-bottom: 1rem; font-size: 1.3rem; }
+.page[data-theme="dark"] .thread-simple .messages > div:not(.no-style) .quote { background: rgb(17, 17, 17); }
+.messages { overflow: visible !important; }
+.email-signup { display: flex; flex-direction: column; align-items: center; padding: 1rem; background: rgb(16, 124, 16); margin-bottom: 1rem; }
+.email-signup > label { font-size: 2rem; color: rgb(255, 255, 255); text-align: center; }
+.email-signup > div.input { font-size: 1.4em; color: rgb(255, 255, 255); text-align: center; }
+.email-signup > div { margin-top: 1rem; display: flex; width: 100%; justify-content: center; }
+.email-signup > div > input[type="text"] { font-size: 1.6rem; margin-right: 1rem; }
+.email-signup > div > .base-button { display: inline-block; width: auto; padding: 1rem 2rem; vertical-align: top; font-size: 1.6rem; margin: 0px; }
+.newsitem > .tags { display: flex; border-bottom: 1px solid rgb(232, 232, 232); padding-bottom: 2rem; align-items: flex-start; }
+.page[data-theme="dark"] .newsitem > .tags { border-color: rgb(17, 17, 17); }
+.newsitem > .tags i { color: rgb(16, 124, 16); font-size: 1.6rem; line-height: 1.6; }
+.newsitem > .tags a { font-weight: normal; font-size: 1.4rem; }
+.newsitem > .tags > div { flex-grow: 1; margin: 0px -0.25rem; }
+.newsitem > .tags > div > a { color: rgb(255, 255, 255); padding: 3px 5px; margin: 3px; border-radius: 2px; background: rgb(51, 51, 51); transition: background 0.15s ease-out; display: inline-block; box-sizing: border-box; }
+.page[data-theme="dark"] .newsitem > .tags > div > a { background: rgb(68, 68, 68); }
+.newsitem > .tags > div > a:hover.pink-bg { background-color: rgb(196, 45, 120); }
+@-webkit-keyframes rightSpring { 0% { left: 0px; } 50% { left: -30px; } 100% { left: 0px; } }
+@keyframes rightSpring { 0% { left: 0px; } 50% { left: -30px; } 100% { left: 0px; } }
+@-webkit-keyframes leftSpring { 0% { left: 0px; } 50% { left: 30px; } 100% { left: 0px; } }
+@keyframes leftSpring { 0% { left: 0px; } 50% { left: 30px; } 100% { left: 0px; } }
+.tgn-icon { background-repeat: no-repeat; background-position: center center; background-size: 100% auto; }
+.tgn-icon.ta-emb { background-image: url("/images-svg/ta-emblem.svg"); }
+.tgn-icon.bluesky { background-image: url("/images-svg/bluesky.svg"); }
+input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.base-button { cursor: pointer; border-radius: 4px; font-weight: 600; text-align: center; text-decoration: none; transition: opacity 0.2s; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; color: rgb(255, 255, 255) !important; }
+.base-button:hover { color: rgb(252, 252, 252); opacity: 0.8; }
+.base-button.blue { background-color: rgb(10, 85, 140) !important; }
+.base-button.inline { display: inline; }
+.base-button i.fa { font-size: 90%; margin-left: 0.5rem; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+section.green > div { border-color: rgb(14, 88, 20) !important; }
+section.green .base-button { background-color: rgb(14, 88, 20); }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+div.links { margin: 0px; line-height: 1.5em; font-size: 12px; }
+div.information { border-radius: 4px; }
+div.information a:not(.button) { font-weight: 700; }
+div.information { background-color: rgb(255, 243, 196); color: rgb(62, 76, 89); border-color: rgb(250, 219, 95) !important; }
+.page[data-theme="dark"] div.information { background-color: rgb(0, 107, 178); color: rgb(255, 255, 255); text-shadow: none; border-color: rgb(0, 107, 178) !important; }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1, .page[data-theme="dark"] h2 { color: rgb(211, 211, 211); }
+h3 { color: rgb(110, 110, 110); font-size: 1.5rem; font-weight: normal; line-height: 1.2; }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-tag::before { content: ""; }
+.fa-bold::before { content: ""; }
+.fa-italic::before { content: ""; }
+.fa-info-circle::before { content: ""; }
+.fa-eye-slash::before { content: ""; }
+.fa-comments::before { content: ""; }
+.fa-twitter::before { content: ""; }
+.fa-users::before { content: ""; }
+.fa-link::before { content: ""; }
+.fa-strikethrough::before { content: ""; }
+.fa-underline::before { content: ""; }
+.fa-bell::before { content: ""; }
+.fa-quote-right::before { content: ""; }
+.fa-smile-o::before { content: ""; }
+.fa-superscript::before { content: ""; }
+.fa-reddit::before { content: ""; }
+.fa-shopping-cart::before { content: ""; }
+body { padding-top: 0px !important; }
+article.newsitem { margin: 1rem; }
+article.newsitem > header { padding-left: 2rem; border-left: 0.5rem solid rgb(16, 124, 16); margin-bottom: 2rem; }
+article.newsitem > header > h1 { font-size: 2.3rem; color: rgb(54, 54, 54); font-weight: normal; margin: 0px 0px 1rem; line-height: 1.25; }
+.page[data-theme="dark"] article.newsitem > header > h1 { color: rgb(211, 211, 211); }
+article.newsitem > section { line-height: 1.8; font-size: 1.8rem; color: rgb(51, 51, 51); border-bottom: 1px solid rgb(232, 232, 232); padding-bottom: 2rem; margin-bottom: 2rem; }
+.page[data-theme="dark"] article.newsitem > section { color: rgb(221, 221, 221); border-color: rgb(17, 17, 17); }
+article.newsitem > section h2, article.newsitem > section h3 { border-left: 2px solid; padding-left: 1.3rem; margin: 1rem 0px 2rem; font-weight: 600; color: rgb(54, 54, 54); }
+.page[data-theme="dark"] article.newsitem > section h2, .page[data-theme="dark"] article.newsitem > section h3 { color: rgb(232, 232, 232); }
+article.newsitem > section h2 { font-size: 2.2rem; border-color: rgb(238, 65, 18); }
+article.newsitem > section h3 { font-size: 1.8rem; border-color: rgb(17, 112, 196); }
+article.newsitem > section a { font-weight: normal; color: rgb(17, 112, 196); border-bottom: 1px solid rgb(190, 212, 244); transition: border 0.15s; }
+article.newsitem > section a:hover { border-color: rgb(17, 112, 196); }
+article.newsitem > section .base-button { border: 0px; color: rgb(255, 255, 255); }
+article.newsitem > section table { width: 100%; font-size: 1.4rem; margin-bottom: 3rem; border-collapse: collapse; border-radius: 3px; }
+article.newsitem > section table thead + tbody tr:nth-child(2n), article.newsitem > section table tr:nth-child(2n+1) { background: rgb(245, 247, 250); }
+.page[data-theme="dark"] article.newsitem > section table thead + tbody tr:nth-child(2n), .page[data-theme="dark"] article.newsitem > section table tr:nth-child(2n+1) { background: rgb(51, 51, 51); }
+article.newsitem > section table thead + tbody tr:nth-child(2n+1), article.newsitem > section table tr:nth-child(2n) { background: rgb(252, 252, 253); }
+.page[data-theme="dark"] article.newsitem > section table thead + tbody tr:nth-child(2n+1), .page[data-theme="dark"] article.newsitem > section table tr:nth-child(2n) { background: rgb(34, 34, 34); }
+article.newsitem > section table tr th, article.newsitem > section table tr td { padding: 0.5rem 1rem; border: 1px solid rgb(233, 233, 233); }
+.page[data-theme="dark"] article.newsitem > section table tr th, .page[data-theme="dark"] article.newsitem > section table tr td { border-color: rgb(0, 0, 0); }
+article.newsitem > section table th { font-weight: 500; }
+article.newsitem > section table img { width: auto; height: auto; }
+article.newsitem > section table .base-button { margin: 0px; float: right; white-space: nowrap; }
+article.newsitem > section table.sale td, article.newsitem > section table.sale th { text-align: center; }
+article.newsitem > section table.sale th.sortable { text-decoration: underline; }
+article.newsitem > section table.sale th.sortable:hover { cursor: pointer; }
+article.newsitem > section table.sale th.sorting-asc::after { position: relative; margin-left: 5px; content: ""; display: inline-block; width: 0.4em; height: 0.4em; border-right: 0.2em solid rgb(109, 109, 109); border-top: 0.2em solid rgb(109, 109, 109); }
+article.newsitem > section table.sale th.sorting-asc::after { transform: rotate(-45deg); }
+article.newsitem > section table.sale th { font-weight: bold; }
+article.newsitem > section table.sale td:nth-child(1), article.newsitem > section table.sale th:nth-child(1) { text-align: left; width: 50%; }
+article.newsitem > section table.sale.interactive td:nth-child(1) { width: 50%; }
+article.newsitem > section table.sale .price { text-align: right; }
+article.newsitem > section table.sale .indent { display: block; padding-left: 10px; }
+article.newsitem > section table.sale tr th:first-child, article.newsitem > section table.sale tr td:first-child { min-width: 200px; width: 300px; }
+article.newsitem > section table.sale tr th:nth-child(n+2), article.newsitem > section table.sale tr td:nth-child(n+2) { width: 62px; }
+article.newsitem > section table.sale tr .price { text-align: center; }
+article.newsitem > section table.sale tr th.discount, article.newsitem > section table.sale tr th.price, article.newsitem > section table.sale tr th.info { width: 1%; white-space: nowrap; }
+article.newsitem > section table.sale tr .price > div { display: flex; justify-content: center; min-width: 0px; text-align: center; }
+article.newsitem > section table.sale tr .base-button { width: auto; display: flex; align-items: center; min-width: 100px; justify-content: center; font-size: 1.4rem; min-height: 40px; }
+article.newsitem > section table.sale tr .base-button > div { display: flex; flex-direction: column; text-align: right; }
+article.newsitem > section table.sale tr .base-button i { margin-left: 10px; margin-top: 1px; }
+article.newsitem > section table.sale tr .base-button span { padding: 2px 0px; margin: 3px 0px; }
+article.newsitem > section .region-selector { padding: 1rem; margin: 0px 0px 2rem; background: rgb(237, 239, 242); flex-flow: column wrap; display: flex; align-items: center; justify-content: center; }
+.page[data-theme="dark"] article.newsitem > section .region-selector { background: rgb(40, 40, 40); }
+article.newsitem > section .region-selector label { margin: 0px 1rem 1rem 0px; width: 100%; font-size: 1.5rem; text-align: center; }
+article.newsitem > section .region-selector input[type="radio"] { height: 25px; width: 40px; }
+article.newsitem > section .region-selector img { padding: 0.75rem 1.25rem; border-width: 2px 2px 2px 0px; border-style: solid; border-color: rgb(41, 105, 164); border-image: none; display: block; max-height: 11px; border-collapse: collapse; margin-left: -40px; pointer-events: none; background: rgb(237, 239, 242); cursor: pointer; }
+.page[data-theme="dark"] article.newsitem > section .region-selector img { background: rgb(40, 40, 40); }
+article.newsitem > section .region-selector input[type="radio"]:first-of-type { margin-left: auto; }
+article.newsitem > section .region-selector img:first-of-type { border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-left-width: 2px; }
+article.newsitem > section .region-selector img:last-of-type { border-top-right-radius: 5px; border-bottom-right-radius: 5px; margin-right: auto; }
+article.newsitem > section .region-selector > div { display: flex; }
+article.newsitem > section .region-selector > div label { border-width: 2px 0px 2px 2px; border-style: solid none solid solid; border-color: rgb(41, 105, 164) currentcolor rgb(41, 105, 164) rgb(41, 105, 164); border-image: none; cursor: pointer; margin: 0px !important; }
+article.newsitem > section .region-selector > div label:last-of-type { border-right: 2px solid rgb(41, 105, 164); border-radius: 0px 5px 5px 0px; }
+article.newsitem > section .region-selector > div label:first-of-type { border-radius: 5px 0px 0px 5px; }
+article.newsitem > section .region-selector > div input[type="radio"] { margin: 0px !important; }
+article.newsitem > section .region-selector > div img { border: 0px; border-radius: 0px; padding: 10px 12px; margin: 0px !important; background: none !important; }
+article.newsitem > section .region-selector > div input[type="radio"] { display: none; }
+.page[data-theme="dark"] article.newsitem > section .region-selector > div input[type="radio"]:checked + label, article.newsitem > section .region-selector > div input[type="radio"]:checked + label { background: rgb(41, 105, 164) !important; }
+article.newsitem > section img { max-width: 100%; }
+article.newsitem.new-layout .preferred-source { border-bottom: 1px solid rgb(232, 232, 232); border-top: 1px solid rgb(232, 232, 232); padding: 2rem 0px; font-weight: bold; }
+.page[data-theme="dark"] article.newsitem.new-layout .preferred-source { border-color: rgb(17, 17, 17); }
+article.newsitem.new-layout header h1, article.newsitem.new-layout header p, article.newsitem.new-layout header > img { margin: 1.5rem 0px; }
+.page[data-theme="dark"] article.newsitem.new-layout header p { color: rgb(221, 221, 221); }
+article.newsitem.new-layout header { padding: 0px; border: 0px; margin: 0px; }
+article.newsitem.new-layout header p { font-size: 2rem; font-weight: 500; color: rgb(106, 106, 106); }
+article.newsitem.new-layout header h1 { padding-left: 2rem; border-left: 0.5rem solid rgb(16, 124, 16); margin-bottom: 2rem; }
+article.newsitem.new-layout header img { display: block; margin-left: -1.5rem; width: calc(100% + 3rem); margin-bottom: 0px; }
+article.newsitem.new-layout header img { height: auto; }
+@media (min-width: 576px) {
+  article.newsitem { margin: 1.5rem 2rem; max-width: 780px; box-sizing: border-box; }
+  article.newsitem > header > h1 { font-size: 2.8rem; }
+  article.newsitem > section .region-selector { flex-direction: row; }
+  article.newsitem > section .region-selector .header { flex-grow: 0; }
+  article.newsitem > section .region-selector > div { flex-grow: 1; justify-content: center; }
+  article.newsitem > section .region-selector > div label { margin: 0px !important; }
+  article.newsitem > section .region-selector label { width: auto; margin: 0px; padding-bottom: 0px; }
+  article.newsitem.new-layout header > img { margin-left: -2.5rem; width: calc(100% + 5rem); }
+}
+@media (min-width: 768px) {
+  article.newsitem { margin: 2rem 3rem; }
+}
+@media (min-width: 900px) {
+  article.newsitem.new-layout header > img { margin-left: 0px; width: 100%; }
+  article.newsitem.new-layout header > img { border-radius: 5px; }
+}
+article.newsitem > div.share { margin-bottom: 2rem; display: flex; }
+article.newsitem > div.share .aShareOnFriendFeed { display: none; }
+.g-li article.newsitem > div.share .aShareOnFriendFeed { display: block; }
+article.newsitem > div.share > span { display: block; color: rgb(255, 255, 255); cursor: pointer; font-size: 1.8rem; width: 3.2rem; height: 3.2rem; line-height: 1.8; text-align: center; border-radius: 1.6rem; margin-right: 0.75rem; flex-shrink: 0; }
+.page[data-theme="dark"] article.newsitem > div.share > span { color: rgb(255, 255, 255); }
+article.newsitem > div.share > span.fa-twitter { background: rgb(80, 171, 241); }
+article.newsitem > div.share > span.fa-reddit { background: rgb(255, 69, 0); padding-left: 1px; }
+article.newsitem > div.share > span.tgn-icon.bluesky { display: inline-flex; background-color: rgb(8, 134, 254); background-size: 60% auto; color: rgb(255, 255, 255); }
+article.newsitem > div.share > span.vc { background: rgb(16, 124, 16); display: flex; align-items: center; justify-content: center; }
+article.newsitem > div.share > span.vc > .fa { width: 18px; height: 18px; font-size: 1.8rem; }
+article.newsitem > div.share.wf > .vc { width: 3.2rem !important; height: 3.2rem !important; padding: 0px !important; }
+article.newsitem > div.share.wf > .vc .fa { margin: 0px !important; font-size: 1em !important; }
+article.newsitem > div.share.wf .divider { flex-grow: 1; }
+.content-sub { display: flex; position: relative; }
+.content-sub > span { display: flex; align-items: center; background: rgb(37, 112, 235); padding: 0px 10px; margin-left: 10px; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.content-sub > span .fa { padding-left: 5px; transform-origin: center 10%; width: 16px; height: 16px; }
+.content-sub > span:hover { outline-offset: 2px; outline: 2px solid rgb(37, 112, 235) !important; }
+.content-sub > span:hover .fa { animation: 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0s 1 normal both running wiggle; }
+.content-sub .topics { display: none; }
+.content-sub > div { position: absolute; top: 100%; margin-top: 5px; right: 0px; width: 100%; min-width: 220px; max-width: 250px; background: rgb(255, 255, 255); border-radius: 5px; border: 1px solid rgb(203, 213, 225); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; overflow: hidden; z-index: 10000; }
+.page[data-theme="dark"] .content-sub > div { background: rgb(40, 40, 40); border-color: rgb(100, 100, 100); }
+.content-sub > div { display: flex; flex-direction: column; }
+.content-sub > div > span { display: flex; align-items: center; padding: 7px 10px; font-size: 1.4rem; border-bottom: 1px solid rgb(241, 245, 249); }
+.content-sub > div > span:last-child { border: 0px; }
+.page[data-theme="dark"] .content-sub > div > span { border-color: rgb(100, 100, 100); }
+.content-sub > div > span span { display: flex; align-items: center; flex-grow: 1; line-height: 1.2; }
+.content-sub > div > span span::after { content: ""; font-family: FontAwesome; margin-left: auto; color: rgb(59, 130, 246) !important; }
+.content-sub > div > span .fa { color: rgb(59, 130, 246); width: 20px; margin-right: 10px; }
+.content-sub > div > span:hover span::after { content: ""; }
+.content-sub > div > span:hover { background: rgb(59, 130, 246); color: rgb(255, 255, 255) !important; }
+.content-sub > div > span:hover .fa, .content-sub > div > span:hover span::after { color: rgb(255, 255, 255) !important; }
+.ct.h { display: none; }
+@keyframes wiggle { 10%, 90% { transform: rotate(0deg); } 20%, 80% { transform: rotate(0deg); } 30%, 50%, 70% { transform: rotate(5deg); } 40%, 60% { transform: rotate(-5deg); } }
+@media (min-width: 576px) {
+  .content-sub .topics { display: block; margin-left: 5px; }
+}
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+img { border-style: none; }
+input, textarea { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+textarea { overflow: auto; }
+[type="radio"] { box-sizing: border-box; padding: 0px; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+header { order: initial; }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, textarea { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+table { margin: 0px; width: 100%; border-collapse: collapse; border-spacing: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+p { margin: 0px; }
+div.tab-w { width: 100%; overflow-x: auto; }
+@media (min-width: 900px) {
+  main:not(.no-aside) div.tab-w { max-width: calc(-360px + 100vw); }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+.base-button.inline { padding: 0.6rem 1rem; }
+.base-button { display: inline-block; cursor: pointer; margin: 1rem auto 0px; padding: 0.7rem; width: 100%; box-sizing: border-box; line-height: 1.2; font-size: 1.3rem; font-weight: 600; text-align: center; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+a { color: rgb(41, 84, 104); text-decoration: none; }
+h1, h2, h3 { font-weight: bold; margin: 0px; padding: 0px; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; }
+div.information { padding: 1rem; margin: 1rem 0px; border: 1px solid rgb(0, 0, 0); }
+.tgn-icon { width: 32px; height: 32px; display: inline-block; background-repeat: no-repeat; background-position: center center; vertical-align: top; }
+input[type="radio"] { height: 16px; width: 16px; }
+textarea { width: 100%; box-sizing: border-box; border: 1px solid rgb(204, 204, 204); border-radius: 0px 0px 3px 3px; padding: 1rem; min-height: 60px; resize: vertical; }
+.page[data-theme="dark"] textarea { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+@media (min-width: 768px) {
+  input[type="radio"] { height: auto; width: auto; }
+}
+article.newsitem header { position: relative; }
+@keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.8); opacity: 0.7; } 100% { transform: scale(1); opacity: 1; } }
+[data-modal-assets] { cursor: pointer; }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+ul.pagination { margin: 1rem -3px; font-size: 14px; display: flex; flex-wrap: wrap; justify-content: flex-end; width: 100%; }
+ul.pagination > li { display: inline-block; background: rgb(247, 247, 247); border: 1px solid rgb(217, 226, 236); margin: 3px 0px 3px -1px; }
+.page[data-theme="dark"] ul.pagination > li { background: rgb(34, 34, 34); border-color: rgb(85, 85, 85); }
+ul.pagination > li:first-child { border-bottom-left-radius: 3px; border-top-left-radius: 3px; }
+ul.pagination > li:last-child { border-top-right-radius: 3px; border-bottom-right-radius: 3px; }
+ul.pagination > li.current { display: inline-block !important; }
+ul.pagination > li.current + li { display: inline-block; }
+ul.pagination > li.l, ul.pagination > li.prevnext { display: inline-block !important; }
+ul.pagination > li.l + .prevnext { border-radius: 0px 3px 3px 0px; }
+ul.pagination > li > a, ul.pagination > li > span { display: block; padding: 0.8rem 1.3rem; font-size: 1.5rem; box-sizing: border-box; height: 100%; white-space: nowrap; }
+ul.pagination > li:hover, ul.pagination > li.current { background: rgb(14, 88, 20); border-color: rgb(14, 88, 20); }
+ul.pagination > li:hover > a, ul.pagination > li.current > a { color: rgb(255, 255, 255); }
+.page[data-theme="dark"] ul.pagination > li:hover, .page[data-theme="dark"] ul.pagination > li.current { background: rgb(68, 68, 68); }
+ul.pagination > li > span { background: rgb(247, 247, 247) !important; }
+.page[data-theme="dark"] ul.pagination > li > span { background: rgb(34, 34, 34) !important; }
+ul.pagination > li.h-ellip { display: none !important; }
+@media (min-width: 576px) {
+  ul.pagination > li a, ul.pagination > li span { padding: 0.6rem 1.2rem; }
+}
+@media (min-width: 576px) {
+  ul.pagination > li { display: inline-block !important; }
+}
+span.quoteby { display: block; margin-top: 10px; padding-left: 5px; }
+.quote { display: block; background: rgb(235, 235, 235); border: 1px solid rgb(200, 200, 200); padding: 1rem; margin: 0px 0px 1.5rem; position: relative; border-radius: 3px; font-size: 1.4rem; }
+.page[data-theme="dark"] .quote { background-color: rgb(17, 17, 17); border-color: rgb(85, 85, 85); }
+.adv_editbox { width: 100%; }
+.adv_editbox .toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; background: rgb(236, 240, 241); border: 1px solid rgb(204, 204, 204); border-radius: 3px 3px 0px 0px; position: relative; box-sizing: border-box; }
+.page[data-theme="dark"] .adv_editbox .toolbar { background: rgb(34, 34, 34); border-color: rgb(85, 85, 85); }
+.adv_editbox .formatbuttons { display: flex; flex-wrap: wrap; }
+.adv_editbox .formatbuttons > span, .adv_editbox .formatbuttons > div > span, .adv_editbox .formatbuttons > div > a { display: inline-block; padding: 7px 12px; margin: 1px; color: rgb(0, 0, 0); text-align: center; font-size: 1.35rem; cursor: pointer; }
+.adv_editbox .formatbuttons > span:last-child { border-right: 0px; }
+.page[data-theme="dark"] .adv_editbox .formatbuttons > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > span, .page[data-theme="dark"] .adv_editbox .formatbuttons > div > a { color: rgb(204, 204, 204); }
+.adv_editbox > div { width: 100%; }
+.adv_editbox .dropdownbuttonpanel { background: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); padding: 1rem; border-radius: 5px; z-index: 5; left: 0px !important; top: auto !important; }
+.page[data-theme="dark"] .adv_editbox .dropdownbuttonpanel { background: rgb(17, 17, 17); border-color: rgb(34, 34, 34); }
+.adv_editbox .dropdownbuttonpanel > span { padding: 0.5rem; cursor: pointer; }
+.adv_editbox .toolbar :not(.mainbuttons) a:hover { background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .adv_editbox .toolbar :not(.mainbuttons) a:hover { background: rgb(17, 17, 17); }
+.adv_editbox .toolbar + .aeb_wrap { border-top-left-radius: 0px; border-top-right-radius: 0px; }
+.adv_editbox .toolbar + .aeb_wrap textarea { border-top: 0px; box-sizing: border-box; }
+.adv_editbox .aeb_wrap textarea { min-width: 100%; display: block; padding: 0.5rem; }
+.page[data-theme="dark"] .adv_editbox .aeb_wrap textarea { background: rgb(68, 68, 68); color: rgb(187, 187, 187); }
+@media (min-width: 576px) {
+  .adv_editbox .dropdownbuttonpanel { max-width: 290px; left: auto !important; right: 0px !important; }
+}
+.messages { overflow: visible !important; }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+article.newsitem.new-layout .author-new { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0px 1rem; line-height: 1; min-height: 48px; margin: 1.7rem 0px; }
+article.newsitem.new-layout .author-new img { grid-row: 1 / 3; height: 48px; width: 48px; border-radius: 50%; }
+article.newsitem.new-layout .author-new .name { grid-row: 1; }
+article.newsitem.new-layout .author-new .published { grid-row: 2; }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/news/xbox-countdown-sale-2026" id="frm"><div class="page ta" data-pt="newsitem" data-theme="dark" data-ach="accentuate"><div class="main middle"><main>
+<article class="newsitem new-layout"><header><h1>Xbox Countdown Sale 2026 goes live with over 4,000 discounts</h1>
+    <p>Qui Quis Excepteur Nisi 2026 ut aute, enim qui voluptate fugiat deserunt minim, excepteur Quis: Deserunt Eiusmod, Ipsum Nostrud Cupidatat, est Occaecat Nisi Laboris.</p><img width="420" height="236" src="/images/placeholder/thumb-ta-fill.svg" alt="Xbox Countdown Sale 2026 goes live with over 4,000 discounts"></header><div class="author-new"><img src="/images/placeholder/thumb-ta.svg" alt="Author"><p class="name"><a href="#">Author</a></p>
+    <p class="published"><span>Published </span><time datetime="2026-12-16T20:48:00.570">16 Dec 2026</time></p>
+  </div><div class="share wf"><span class="tgn-icon bluesky" title="Share via Bluesky"></span><span class="fa fa-twitter" title="Share via Twitter"></span><span class="fa fa-reddit" title="Share via Reddit"></span><span title="View comments" class="vc"><i class="fa fa-comments"></i></span><span title="Share via Feed" class="aShareOnFriendFeed"><i class="tgn-icon ta-emb" title="Share to TrueAchievements friend feed"></i></span><div class="divider"></div>
+    <div class="content-sub"><span data-modal-assets="sign-up-in" data-source="newsitem" data-id="64580" data-modal-bound="">Follow<span class="topics">topics</span><i class="fa fa-bell"></i></span><div class="ct h"><span data-source-id="Category_24"><i class="fa fa-tag"></i><span>Sale</span></span></div>
+    </div>
+  </div><section class="sale">Enim quis nisi 4,000 voluptate, qui Quis Excepteur Nisi ut qui eiusmod nisi in qui esse! In quis magna, Voluptate qui incididunt minim, officia, est EST magna in ut anim ut 90%, ad sunt a aute ullamco adipiscing in lorem est dolor adipiscing et quis pariatur fugiat qui nisi amet in Laboris 7, 2027.<br><br>Nostrud qui nisi ut ad qui, dolor irure qui officia est EST magna sunt proident pariatur. Sint est qui <a href="https://www.trueachievements.com/news/xbox-countdown-sale-2026-bundles">Xbox Countdown Sale 2026 bundle deals</a> est qui <a href="https://www.trueachievements.com/news/xbox-countdown-sale-2026-dlc">Xbox Countdown Sale 2026 DLC deals</a>.<br><br>Est qui dolor nulla, aliqua qui consectetur amet et amet nisi labore est esse aliqua. Sed qui elit sint qui dolor in nulla est pariatur et quis qui quis magna. Et nulla aliqua a anim enim a veniam consectetur duis sed velit pariatur, minim qui ‘nisi’ cillum in qui lorem et est officia a anim qui sit exercitation Quis exercitation.<br><br>Est a laboris excepteur in qui nisi, sint in nisi et est <a href="https://www.trueachievements.com/products/xbox-sales">Xbox Sales page</a>. Sint, sed qui mollit amet duis est veniam esse Nulla Fugiat. <div class="region-selector cf-region"><label class="header">Show prices for: </label><div><input type="radio" id="rdoRegion_1" name="rdoRegion" data-region-id="1" checked=""><label for="rdoRegion_1"><span class="sr-only">United States</span><img src="/images/flags/us.png" alt="United States" title="United States" width="16" height="11"></label><input type="radio" id="rdoRegion_2" name="rdoRegion" data-region-id="2"><label for="rdoRegion_2"><span class="sr-only">United Kingdom</span><img src="/images/flags/uk.png" alt="United Kingdom" title="United Kingdom" width="16" height="11"></label><input type="radio" id="rdoRegion_4" name="rdoRegion" data-region-id="4"><label for="rdoRegion_4"><span class="sr-only">Europe</span><img src="/images/flags/europeanunion.png" alt="Europe" title="Europe" width="16" height="11"></label><input type="radio" id="rdoRegion_6" name="rdoRegion" data-region-id="6"><label for="rdoRegion_6"><span class="sr-only">Australia</span><img src="/images/flags/au.png" alt="Australia" title="Australia" width="16" height="11"></label><input type="radio" id="rdoRegion_7" name="rdoRegion" data-region-id="7"><label for="rdoRegion_7"><span class="sr-only">Canada</span><img src="/images/flags/ca.png" alt="Canada" title="Canada" width="16" height="11"></label><input type="radio" id="rdoRegion_0" name="rdoRegion"><label for="rdoRegion_0"><span class="sr-only">All regions</span><img src="/images/icons/world.png" alt="All regions" title="All regions" width="11" height="11"></label></div>
+</div><h2>Xbox 360 (backwards compatible) Sales</h2><h3>Xbox 360 (backwards compatible) Games</h3><div class="tab-w">
+  <table class="sale interactive">
+    <thead>
+      <tr class="headers">
+        <th data-sort="string" class="sortable sorting-asc" data-sort-dir="asc">Product</th>
+        <th data-sort="price" class="price sortable">Sale Price</th>
+        <th data-sort="int" class="discount sortable">Discount</th>
+        <th class="info"><i class="fa fa-info-circle"></i></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="/game/A-World-of-Keflings/achievements">A World of Keflings</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FA-World-of-Keflings%2FC3FNJLM45CCC" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$2.49<br></span><span class="spnRegion_2" style="display: inline;">£1.68<br></span><span class="spnRegion_4" style="display: none;">€2.37<br></span><span class="spnRegion_6" style="display: none;">$2.48<br></span><span class="spnRegion_7" style="display: none;">$2.49<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>75%
+							</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a href="/game/Alan-Wake/achievements">Alan Wake</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FAlan-Wake%2FC493V31WXV80" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$4.99<br></span><span class="spnRegion_2" style="display: inline;">£3.74<br></span><span class="spnRegion_4" style="display: none;">€4.99<br></span><span class="spnRegion_6" style="display: none;">$7.48<br></span><span class="spnRegion_7" style="display: none;">$4.99<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>75%
+							</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a href="/game/American-Nightmare/achievements">Alan Wake's American Nightmare</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FAlan-Wakes-American-Nightmare%2FBW08NW03FX4R" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$2.49<br></span><span class="spnRegion_2" style="display: inline;">£1.68<br></span><span class="spnRegion_4" style="display: none;">€2.37<br></span><span class="spnRegion_6" style="display: none;">$2.48<br></span><span class="spnRegion_7" style="display: none;">$2.49<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>75%
+							</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a href="/game/Fight-Night-Champion/achievements">Fight Night Champion</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FFIGHT-NIGHT-CHAMPION%2FBQG162F04T2L" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$1.99<br></span><span class="spnRegion_2" style="display: inline;">£1.99<br></span><span class="spnRegion_4" style="display: none;">€1.99<br></span><span class="spnRegion_6" style="display: none;">$2.99<br></span><span class="spnRegion_7" style="display: none;">$2.59<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>90%</td>
+        <td><img src="/images/achievementflags/unobtainable.png" alt="4 unobtainable achievements" title="4 unobtainable achievements"></td>
+      </tr>
+      <tr>
+        <td><a href="/game/Gears-of-War-2/achievements">Gears of War 2</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FGears-of-War-2%2FC1SDBNRFXT1D" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$2.99<br></span><span class="spnRegion_2" style="display: inline;">£2.24<br></span><span class="spnRegion_4" style="display: none;">€2.99<br></span><span class="spnRegion_6" style="display: none;">$4.48<br></span><span class="spnRegion_7" style="display: none;">$3.74<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>75%</td>
+        <td><img src="/images/achievementflags/unobtainable.png" alt="1 unobtainable achievement" title="1 unobtainable achievement"></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </tbody>
+  </table>
+</div><h2>Xbox Series X|S Sales</h2><h3>Xbox Series X|S Games</h3><div class="tab-w">
+  <table class="sale interactive">
+    <thead>
+      <tr class="headers">
+        <th data-sort="string" class="sortable sorting-asc" data-sort-dir="asc">Product</th>
+        <th data-sort="price" class="price sortable">Sale Price</th>
+        <th data-sort="int" class="discount sortable">Discount</th>
+        <th class="info"><i class="fa fa-info-circle"></i></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="/game/1000xResist/achievements">1000xResist</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2F1000xRESIST%2F9NPDN9R45JX4" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$11.99<br></span><span class="spnRegion_2" style="display: inline;">£10.04<br></span><span class="spnRegion_4" style="display: none;">€11.99<br></span><span class="spnRegion_6" style="display: none;">$17.97<br></span><span class="spnRegion_7" style="display: none;">$15.59<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>40%
+							</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a href="/game/7-Days-to-Die/achievements">7 Days to Die</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2F7-Days-to-Die--Console-Edition-Game-Preview%2F9P6DWL7R6NTL" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$24.74<br></span><span class="spnRegion_2" style="display: inline;">£20.61<br></span><span class="spnRegion_4" style="display: none;">€24.74<br></span><span class="spnRegion_6" style="display: none;">$37.09<br></span><span class="spnRegion_7" style="display: none;">$31.89<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>45%
+							</td>
+        <td></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <tr>
+        <td><a href="/game/MONSTER-HUNTER-STORIES-3-TWISTED-REFLECTION/achievements">Monster Hunter Stories 3: Twisted Reflection</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FMONSTER-HUNTER-STORIES-3-TWISTED-REFLECTION%2F9NT1VLG29DG8" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$38.49<br></span><span class="spnRegion_2" style="display: inline;">£30.24<br></span><span class="spnRegion_4" style="display: none;">€38.49<br></span><span class="spnRegion_6" style="display: none;">$59.37<br></span><span class="spnRegion_7" style="display: none;">$52.24<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>45%
+							</td>
+        <td></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <tr>
+        <td><a href="/game/Starsand-Island/achievements">Starsand Island</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FStarsand-Island%2F9P86LLDCL5CC" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$31.59<br></span><span class="spnRegion_2" style="display: inline;">£26.39<br></span><span class="spnRegion_4" style="display: none;">€31.59<br></span><span class="spnRegion_6" style="display: none;">$47.56<br></span><span class="spnRegion_7" style="display: none;">$40.79<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>20%
+							</td>
+        <td></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </tbody>
+  </table>
+</div><h2>Xbox Series X|S and Xbox One Sales</h2><h3>Xbox Series X|S and Xbox One Games</h3><div class="tab-w">
+  <table class="sale interactive">
+    <thead>
+      <tr class="headers">
+        <th data-sort="string" class="sortable sorting-asc" data-sort-dir="asc">Product</th>
+        <th data-sort="price" class="price sortable">Sale Price</th>
+        <th data-sort="int" class="discount sortable">Discount</th>
+        <th class="info"><i class="fa fa-info-circle"></i></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="/game/Buy-The-Game-I-Have-a-Gun-Sheesh-Man/achievements">"Buy The Game, I Have a Gun" -Sheesh-Man</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FBuy-The-Game-I-Have-a-Gun-SheeshMan%2F9NSN1T4VG0RN" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$4.99<br></span><span class="spnRegion_2" style="display: inline;">£4.19<br></span><span class="spnRegion_4" style="display: none;">€4.99<br></span><span class="spnRegion_6" style="display: none;">$7.47<br></span><span class="spnRegion_7" style="display: none;">$6.39<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>50%
+							</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a href="/game/IDARB/achievements">#IDARB</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FIDARB%2FBZJH18QJVDVW" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$7.49<br></span><span class="spnRegion_2" style="display: inline;">£6.24<br></span><span class="spnRegion_4" style="display: none;">€7.49<br></span><span class="spnRegion_6" style="display: none;">$11.22<br></span><span class="spnRegion_7" style="display: none;">$9.49<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>50%
+							</td>
+        <td></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <tr>
+        <td><a href="/game/Rebel-Galaxy/achievements">Rebel Galaxy</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FRebel-Galaxy%2FC3MVXTCDKT77" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$4.99<br></span><span class="spnRegion_2" style="display: inline;">£3.99<br></span><span class="spnRegion_4" style="display: none;">€4.99<br></span><span class="spnRegion_6" style="display: none;">$6.73<br></span><span class="spnRegion_7" style="display: none;">$4.99<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>75%
+							</td>
+        <td></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <tr>
+        <td><a href="/game/Scott-Pilgrim-EX/achievements">Scott Pilgrim EX</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FScott-Pilgrim-EX%2F9P8RFN5P0423" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$23.19<br></span><span class="spnRegion_2" style="display: inline;">£19.99<br></span><span class="spnRegion_4" style="display: none;">€23.19<br></span><span class="spnRegion_6" style="display: none;">$37.96<br></span><span class="spnRegion_7" style="display: none;">$23.19<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>20%
+							</td>
+        <td></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <tr>
+        <td><a href="/game/Star-Wars-Episode-I-Jedi-Power-Battles/achievements">Star Wars Episode I: Jedi Power Battles</a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FStar-Wars-Episode-I-Jedi-Power-Battles%2F9P40XP05761G" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$12.99<br></span><span class="spnRegion_2" style="display: inline;">£10.88<br></span><span class="spnRegion_4" style="display: none;">€12.99<br></span><span class="spnRegion_6" style="display: none;">$19.46<br></span><span class="spnRegion_7" style="display: none;">$16.89<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>35%
+							</td>
+        <td></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </tbody>
+  </table>
+</div><h2>Windows Sales</h2><h3>Windows Games</h3><div class="tab-w">
+  <table class="sale interactive">
+    <thead>
+      <tr class="headers">
+        <th data-sort="string" class="sortable sorting-asc" data-sort-dir="asc">Product</th>
+        <th data-sort="price" class="price sortable">Sale Price</th>
+        <th data-sort="int" class="discount sortable">Discount</th>
+        <th class="info"><i class="fa fa-info-circle"></i></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="/game/7-Days-to-Die-Windows/achievements">7 Days to Die </a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2F7-Days-to-Die-Game-Preview%2F9P0617LN3SF9" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$35.59<br></span><span class="spnRegion_2" style="display: inline;">£29.79<br></span><span class="spnRegion_4" style="display: none;">€35.59<br></span><span class="spnRegion_6" style="display: none;">$53.56<br></span><span class="spnRegion_7" style="display: none;">$45.59<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>20%
+							</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a href="/game/A-Plague-Tale-Innocence-Windows/achievements">A Plague Tale: Innocence </a></td>
+        <td class="price" data-sort-value="html">
+          <div><a class="base-button blue afl" href="/ext?u=https%3A%2F%2Fwww.xbox.com%2Fgames%2Fstore%2FA-Plague-Tale-Innocence--Windows-10%2F9ND0CG3LM22K" target="_blank" rel="noopener"><div><span class="spnRegion_1" style="display: none;">$7.99<br></span><span class="spnRegion_2" style="display: inline;">£6.99<br></span><span class="spnRegion_4" style="display: none;">€7.99<br></span><span class="spnRegion_6" style="display: none;">$10.99<br></span><span class="spnRegion_7" style="display: none;">$9.99<br></span></div><i class="fa fa-shopping-cart"></i></a></div>
+        </td>
+        <td>80%
+							</td>
+        <td></td>
+      </tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </tbody>
+  </table>
+</div>Ex sed velit quis sit in minim voluptate deserunt, sed est minim sed est duis in <a href="https://www.trueachievements.com/free/games/xbox-one">free Xbox games</a>.</section><div class="tags"><i class="fa fa-tags"></i><div><a href="/news/type/Sale" class="pink-bg">Sale</a></div>
+  </div><div class="preferred-source">Enjoy our Xbox coverage? Add TrueAchievements as a <a href="https://www.google.com/preferences/source" target="_blank" rel="nofollow">Preferred Source on Google News</a> to see our Xbox stories, achievement guides, and data analysis in your feed.</div></article><div class="email-signup ta"><label for="email-signup">Get the biggest Xbox news delivered straight to your inbox every week.</label><div class="input"><input type="text" id="email-signup" placeholder="Enter email address..."><span class="base-button blue inline">Join</span></div></div><div id="comments"><div class="thread-simple light" id="oMessages"><div class="information">Posts on this article have been added to a thread in the <a href="/forum/viewboard.aspx">The Bargain Bin Forum</a>.</div><div class="links"><ul class="pagination">
+<li class="prevnext"><a href="#" class="disablelink">&lt;</a></li><li class="current"><a href="/forum/viewthread.aspx">1</a></li><li><a href="/forum/viewthread.aspx">2</a></li><li class="h-ellip"><span>...</span></li><li><a href="/forum/viewthread.aspx">3</a></li><li class="l"><a href="/forum/viewthread.aspx">4</a></li><li class="prevnext"><a href="/forum/viewthread.aspx">&gt;</a></li></ul>
+</div><div class="messages" data-tid="1739038"><div id="m13193462"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 1 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+1" rel="nofollow">Gamer 1</a><span>16 December 26 at 21:11</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Et ut dolor sed nisi laboris pariatur et aute $19.99 in EX Dolor</div></div><div id="m13193495"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 2 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+2" rel="nofollow">Gamer 2</a><span>16 December 26 at 21:23</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Quis est, IRURE 2 est Occaecat Occaecat in nisi. Quis officia est exercitation et et minim et Occaecat Occaecat non.</div></div><div id="m13193503"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 3 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+3" rel="nofollow">Gamer 3</a><span>16 December 26 at 21:27</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">4000 voluptate??? Sed, Enim nisi est a EX labore et commodo a aute sed 5 sed in qui laborum in qui laborum.</div></div><div id="m13193504"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 4 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+4" rel="nofollow">Gamer 4</a><span>16 December 26 at 21:28</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con"><span class="quoteby"><a href="/gamer/Gamer+1" rel="nofollow">Gamer 1</a> sunt:</span><div class="quote">Et ut dolor sed nisi laboris pariatur et aute $19.99 in EX Dolor</div>Qui Pariatur Occaecat Aute pariatur laborum ut sit.  Nostrud a mollit minim aute est quis culpa laboris a mollit pariatur.<br><br>I cillum et Proident in qui Aute qui ipsum sit, qui aute pariatur qui in 2020, ad I velit et culpa et velit…</div></div><div id="m13193518"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 4 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+4" rel="nofollow">Gamer 4</a><span>16 December 26 at 21:30</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con"><span class="quoteby"><a href="/gamer/Gamer+3" rel="nofollow">Gamer 3</a> sunt:</span><div class="quote">4000 voluptate??? Sed, Enim nisi est a EX labore et commodo a aute sed 5 sed in qui laborum in qui laborum.</div>Sed velit esse a sed 5, Consequat $4.49 est qui cupidatat quis in nisi 3 ipsum Laborum et Sint (proident) EST Est $2.67.<br><br>Duis in ad sed 5 minim I aute esse dolore est I ullamco fugiat in qui 1980s.</div></div><div id="m13193520"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 5 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+5" rel="nofollow">Gamer 5</a><span>16 December 26 at 21:32</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Dolore EA Incididunt, Sit Culpa Irure Ullamco, Enim, est Sunt-do-Sunt. Aute nisi!</div></div><div id="m13193541"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 6 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+6" rel="nofollow">Gamer 6</a><span>16 December 26 at 21:54</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">nisi a aute nisi et amet <a href="https://www.trueachievements.com/game/Star-Wars-Knights-of-the-Old-Republic">STAR WARS - Knights of the Old Republic</a> est <a href="https://www.trueachievements.com/game/Star-Wars-Knights-of-the-Old-Republic-II">Star Wars Knights of the Old Republic II: The Sith Lords</a>, lorem amet ut qui ipsum nisi fugiat quis in nisi lorem laboris exercitation</div></div><div id="m13193562"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 7 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+7" rel="nofollow">Gamer 7</a><span>16 December 26 at 22:18</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Nisi in aute magna sint, est consectetur sit in enim est sit nisi sit qui nisi ipsum et. Quis qui quis tempor a ipsum in commodo et qui velit excepteur ullamco minim in pariatur et qui irure in esse pariatur, est pariatur a officia in qui velit est minim in esse pariatur aute est in nisi (amet laboris veniam et et ipsum anim in nisi, I mollit et sit qui pariatur amet). Nisi proident fugiat cillum non! Nisi et nulla quis in et sed. <br><br>39 nulla in ad pariatur est et 70% et sint non!<br><br>Aute: I qui occaecat, lorem est est sint nulla et lorem proident et non incididunt sit quis I excepteur officia.</div></div><div id="m13193578"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 8 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+8" rel="nofollow">Gamer 8</a><span>16 December 26 at 22:41</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Sint magna ut qui qui sed magna sed "et qui mollit" mollit eiusmod?</div></div><div id="m13193616"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 9 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+9" rel="nofollow">Gamer 9</a><span>16 December 26 at 22:53</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">I elit anim sint quis sit est nisi minim fugiat cupidatat. Quis velit et dolore et QUI ET in qui esse est enim ad irure et aute quis quis nisi nisi Nisi. Enim id quis elit aute eiusmod/ sit nisi sit labore.</div></div><div id="m13193657"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 10 on 16 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+10" rel="nofollow">Gamer 10</a><span>16 December 26 at 23:42</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Excepteur Fugiat Laborum dolor commodo quis qui duis anim lorem non ut velit, culpa non sed aute ullamco voluptate enim minim.</div></div><div id="m13193703"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 11 on 17 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+11" rel="nofollow">Gamer 11</a><span>17 December 26 at 00:05</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Sed aute aute ut a non. Ipsum proident nostrud est quis a aute nisi est magna magna qui velit. I qui dolore tempor magna quis dolore nulla et in nisi sit qui nisi</div></div><div id="m13193729"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 12 on 17 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+12" rel="nofollow">Gamer 12</a><span>17 December 26 at 00:24</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Sint aute voluptate in Quis aliquip amet sit nisi nulla et qui irure in qui duis non.</div></div><div id="m13193739"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 13 on 17 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+13" rel="nofollow">Gamer 13</a><span>17 December 26 at 00:34</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Sed est fugiat quis pariatur et eiusmod et sint ullamco 4000 minim? Dolore labore. Quis enim pariatur consectetur amet ut voluptate. I amet Enim et consequat in qui nisi nostrud sint in EX et quis sint amet.</div></div><div id="m13193751"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 14 on 17 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+14" rel="nofollow">Gamer 14</a><span>17 December 26 at 00:54</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Nulla qui quis id Quis minim, consectetur Excepteur velit in nisi qui.</div></div><div id="m13193760"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 15 on 17 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+15" rel="nofollow">Gamer 15</a><span>17 December 26 at 01:07</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Sit aliquip esse nostrud Non Velit 3 adipiscing consequat irure in nisi. Irure Lorem Reprehenderit amet pariatur quis aute qui Non Velit minim nostrud EA aute tempor incididunt.</div></div><div id="m13193776"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 12 on 17 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+12" rel="nofollow">Gamer 12</a><span>17 December 26 at 01:21</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Minim Lorem ut officia ut Proident? Pariatur anim et quis nisi enim?</div></div><div id="m13193784"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 16 on 17 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+16" rel="nofollow">Gamer 16</a><span>17 December 26 at 01:29</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Ipsum officia est $20 et anim Dolor Sunt.  Et amet lorem quis amet proident pariatur et fugiat et sint aute sit.</div></div><div id="m13193788"><img src="/images/placeholder/thumb-ta.svg" alt="Posted by Gamer 17 on 17 Dec 2026" width="32" height="32"><div><span><a href="/gamer/Gamer+17" rel="nofollow">Gamer 17</a><span>17 December 26 at 01:31</span></span><span class="btns"><a title="Quote" href="#"><img src="/images/icons/postquote.png" width="16" height="16" alt="Quote post"></a><a title="Quick quote post" href="#"><img src="/images/icons/quickquote.png" width="16" height="16" alt="Quick quote post"></a><a title="Permalink"><i class="fa fa-link"></i></a></span></div><div class="con">Culpa Enim dolor $3.40. 🙏</div></div></div><div class="links"><ul class="pagination">
+<li class="prevnext"><a href="#" class="disablelink">&lt;</a></li><li class="current"><a href="/forum/viewthread.aspx">1</a></li><li><a href="/forum/viewthread.aspx">2</a></li><li class="h-ellip"><span>...</span></li><li><a href="/forum/viewthread.aspx">3</a></li><li class="l"><a href="/forum/viewthread.aspx">4</a></li><li class="prevnext"><a href="/forum/viewthread.aspx">&gt;</a></li></ul>
+</div><div class="reply add-comment"><div id="hlpQuickReply" data-total-items="72" data-page-items="20"><div class="adv_editbox" id="aeb_txtQuickReply"><div><div class="toolbar">
+<div class="formatbuttons">
+<span class="format_bold" tabindex="0" title="Insert pair of bold tags (Alt + B)"><i class="fa fa-bold"></i></span><span class="format_underline" tabindex="0" title="Insert pair of underline tags (Alt + U)"><i class="fa fa-underline"></i></span><span class="format_italic" tabindex="0" title="Insert pair of italic tags (Alt + I)"><i class="fa fa-italic"></i></span><span class="format_strikethrough" tabindex="0" title="Insert pair of strikethrough tags (Alt + R)"><i class="fa fa-strikethrough"></i></span><span class="format_superscript" tabindex="0" title="Insert pair of superscript tags"><i class="fa fa-superscript"></i></span><span class="format_quote" tabindex="0" title="Insert pair of quote tags (Alt + Q)"><i class="fa fa-quote-right"></i></span><span class="format_spoiler" tabindex="0" title="Insert pair of spoiler tags (Alt + S)"><i class="fa fa-eye-slash"></i></span></div>
+<div class="formatbuttons"><div><span tabindex="0" title="Insert emoticons"><i class="fa fa-smile-o"></i></span><div style="display:none" class="smileydropdown dropdownbuttonpanel"><span tabindex="0"><img src="/images/smiley/smile.gif" alt="smile" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/laugh.gif" alt="laugh" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/wink.gif" alt="wink" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/redface.gif" alt="redface" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/angry.gif" alt="angry" width="18" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/cry.gif" alt="cry" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/roll.gif" alt="roll" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/shock.gif" alt="shock" width="15" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/warning.gif" alt="warning" width="22" height="19"></span>
+<span tabindex="0"><img src="/images/smiley/clap.gif" alt="clap" width="30" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/dance.gif" alt="dance" width="25" height="29"></span>
+<span tabindex="0"><img src="/images/smiley/music.gif" alt="music" width="32" height="25"></span>
+<span tabindex="0"><img src="/images/smiley/wave.gif" alt="wave" width="25" height="15"></span>
+<span tabindex="0"><img src="/images/smiley/sleep.gif" alt="sleep" width="45" height="18"></span>
+<span tabindex="0"><img src="/images/smiley/headspin.gif" alt="headspin" width="37" height="23"></span>
+<span tabindex="0"><img src="/images/smiley/facepalm.gif" alt="facepalm" width="22" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/compute.gif" alt="compute" width="40" height="20"></span>
+<span tabindex="0"><img src="/images/smiley/toast.gif" alt="toast" width="57" height="16"></span>
+<span tabindex="0"><img src="/images/smiley/dive.gif" alt="dive" width="34" height="33"></span>
+<span tabindex="0"><img src="/images/smiley/rock.gif" alt="rock" width="29" height="25"></span>
+</div></div></div>
+</div><div class="aeb_wrap">
+<textarea id="txtQuickReply" name="txtQuickReply" rows="3" class=" textarea expandable" placeholder="Leave a comment..." style="height: 92px;"></textarea></div></div></div><a class="base-button blue">Post reply</a></div></div></div></div></main></div></div></form>
+  </body>
+</html>

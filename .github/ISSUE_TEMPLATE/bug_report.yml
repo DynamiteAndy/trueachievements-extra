@@ -1,0 +1,74 @@
+name: '🐛 Bug Report'
+description: Create a report to help us improve
+labels: ['bug']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+      description: What happened, and what you expected instead. You can drag screenshots in here.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      placeholder: |
+        1. Go to '...'
+        2. Click on '....'
+        3. Scroll down to '....'
+        4. See the problem
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Errors in the browser's console
+      description: On the page with the problem, press F12, choose Console and copy any red or yellow lines that mention TrueAchievements Extra.
+      render: text
+
+  # The settings menu's Raise a Bug link fills these four in, by their ids (bug-report-url.ts)
+  - type: input
+    id: version
+    attributes:
+      label: Script version
+      description: At the bottom of the settings menu, whose Raise a Bug button fills in this and the three below.
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and Tampermonkey version
+    validations:
+      required: true
+
+  - type: input
+    id: theme
+    attributes:
+      label: Site theme
+      placeholder: Light or dark
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings turned on
+      description: Remove anything you'd rather not share.
+
+  - type: input
+    id: signed-in
+    attributes:
+      label: Signed in to TrueAchievements?
+
+  - type: input
+    id: username
+    attributes:
+      label: TrueAchievements username
+      description: So we can get in touch if we need to know more, or ask you to test the fix.
+
+  - type: input
+    id: testing
+    attributes:
+      label: Would you like to help with testing?

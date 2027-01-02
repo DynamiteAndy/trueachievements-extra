@@ -1,0 +1,10 @@
+body {
+  &.trueachievement-extras {
+    // The height stands in for a table the browser hasn't drawn yet, so the scrollbar is about right: its rows, at the
+    // height most are. It remembers the real one after
+    .ta-x-sale-skip-off-screen {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto calc(var(--ta-x-sale-rows) * 56px);
+    }
+  }
+}

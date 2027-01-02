@@ -1,0 +1,586 @@
+<!--
+  https://www.trueachievements.com/game/LEGO-Pirates-of-the-Caribbean/achievements, captured 2026-12-20.
+  LEGO Pirates of the Caribbean's achievements list, its side column only (the late ?sbonly=1 part in place), for the Extra Guides story's list page beside lego-pirates.html's main.
+  For a story: CSS kept for our components too, by the 54 site selectors they use, read in a tab with the script running.
+  Site CSS: the 365 of its 4428 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 51 selectors kept for our components. 3 selectors that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Other gamers given stand-ins throughout (Gamer 1 to Gamer 34).
+  People's writing replaced with lorem ipsum, each word the same length (1 passage).
+  Gamers' pictures replaced with the site's placeholder.
+  Game, achievement and article pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+article.boxartdisplay { display: flex; flex-wrap: wrap; }
+article.boxartdisplay > div.wrap > div > a:not(.button)::before { content: ""; position: absolute; inset: 0px; z-index: 2; }
+article.boxartdisplay > div.wrap > div, article.boxartdisplay > div { width: 100%; position: relative; }
+article.boxartdisplay > div.wrap > div > a:not(.button) > img { width: 100%; height: auto; }
+article.boxartdisplay > div.wrap > div > div, article.boxartdisplay > div > div { display: flex; background: rgba(0, 0, 0, 0.8); color: rgb(255, 255, 255); justify-content: space-around; align-items: center; position: absolute; bottom: 0px; left: 0px; right: 0px; width: 100%; }
+article.boxartdisplay > div.wrap > div > div > div, article.boxartdisplay > div > div > div { display: flex; justify-content: center; align-items: center; flex-grow: 1; padding: 0.25rem; box-sizing: border-box; }
+article.boxartdisplay > div.wrap > div > div > div.prg { position: relative; padding: 0px; flex-shrink: 0; flex-grow: 0; height: 5rem; width: 5rem; }
+article.boxartdisplay > div.wrap > div > div > div.prg > p { font-size: 1.2rem; text-align: center; z-index: 1; }
+article.boxartdisplay > div.wrap > div > div > div.prg > div { position: absolute; background: rgb(16, 124, 16); width: 100%; bottom: 0px; left: 0px; }
+article.boxartdisplay > div.wrap > div .tgn-icon, article.boxartdisplay > div.wrap > div .fa, article.boxartdisplay > div .tgn-icon, article.boxartdisplay > div .fa { margin-right: 1rem; }
+article.boxartdisplay > div.wrap > div > div > div > .fa { font-size: 2rem; }
+article.boxartdisplay > div.wrap > div p, article.boxartdisplay > div p { font-size: 1.5rem; text-align: center; margin: 0px !important; }
+article.boxartdisplay > div.wrap > div p.b, article.boxartdisplay > div p.b { border-bottom: 1px solid rgb(255, 255, 255); }
+article.boxartdisplay > div.wrap > div p.s, article.boxartdisplay > div p.s { font-size: 1.3rem; }
+.gamers li::before { width: 2rem !important; text-align: right; }
+dl.game-info { clear: both; }
+dl.game-info dt { float: left; width: 35%; margin-bottom: 2rem; clear: left; }
+dl.game-info dd { margin-bottom: 2rem; margin-left: 35%; }
+.game-info-region { float: right; margin-top: 3px; }
+dt .fa { font-size: 1.4rem; color: rgb(66, 153, 225); }
+@media only screen and (min-width: 768px) {
+  dl.game-info dt, dl.game-info dd { margin-bottom: 0.4rem; }
+}
+ol.gamers span { margin-left: auto; }
+.sharepanel, section.sharepanel > article { display: flex; justify-content: space-around; }
+section.sharepanel > article > span { text-align: center; background: rgb(128, 128, 128); border-radius: 2px; max-width: 30%; cursor: pointer; color: rgb(255, 255, 255) !important; }
+section.sharepanel > article > span.twitter { background: rgb(80, 171, 241); }
+section.sharepanel > article > span.reddit { background: rgb(255, 69, 0); }
+section.sharepanel > article > span.email { background: rgb(85, 127, 169); }
+section.sharepanel > article > span.friendfeed { background: rgb(0, 0, 0); }
+section.sharepanel > article > span > span { display: none; }
+section.sharepanel > article > span.bluesky { background: rgb(17, 133, 254); }
+section.sharepanel { display: block; }
+section.sharepanel > article > span { font-size: 2.3rem; line-height: 4rem; }
+.sharepanel { align-items: center; }
+@media (min-width: 576px) {
+  .sharepanel { justify-content: flex-end; }
+  section.sharepanel > article > span { display: flex; flex-grow: 1; flex-basis: 100%; flex-direction: row-reverse; align-items: center; justify-content: center; font-size: 1.6rem; }
+  section.sharepanel > article > span .fa { margin-right: 1rem; }
+  section.sharepanel > article > span + span { margin-left: 1rem; }
+  section.sharepanel > article > span > span { display: inline-block; }
+}
+@media (min-width: 900px) {
+  section.sharepanel > article > span { font-size: 2rem; flex-grow: 0; }
+  section.sharepanel > article > span .fa { margin: 0px; }
+  section.sharepanel > article > span > span { display: none; }
+}
+.ct-label { fill: rgb(51, 51, 51); color: rgb(51, 51, 51); font-size: 13px; line-height: 1; }
+.ct-chart-line .ct-label { display: flex; }
+.ct-label.ct-horizontal.ct-end { align-items: flex-start; justify-content: flex-start; text-align: left; text-anchor: start; }
+.ct-label.ct-vertical.ct-start { align-items: flex-end; justify-content: flex-end; text-align: right; text-anchor: end; }
+.ct-grid { stroke: rgba(0, 0, 0, 0.2); stroke-width: 1px; stroke-dasharray: 2px; }
+.ct-point { stroke-width: 10px; stroke-linecap: round; }
+.ct-line { fill: none; stroke-width: 4px; }
+.ct-area { stroke: none; fill-opacity: 0.1; }
+.ct-bar { fill: none; stroke-width: 10px; }
+.ct-major-third { display: block; position: relative; width: 100%; }
+.ct-major-third::before { display: block; float: left; content: ""; width: 0px; height: 0px; padding-bottom: 80%; }
+.ct-major-third::after { content: ""; display: table; clear: both; }
+.ct-major-third > svg { display: block; position: absolute; top: 0px; left: 0px; }
+.ct-area, .ct-line { pointer-events: none; }
+.ct-lrg .ct-point { stroke-width: 10px; }
+.ct-point { stroke-width: 4px; }
+.ct-blue { stroke: rgb(69, 114, 167); fill: rgb(69, 114, 167); }
+.page[data-theme="dark"] .ct-label { fill: rgb(255, 254, 254); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] .ct-axis-title { fill: rgb(255, 254, 254); }
+.page[data-theme="dark"] .ct-grid { stroke: rgb(102, 102, 102); }
+.ct-label.ct-horizontal.ct-end:not(.ct-wrap) { white-space: nowrap; }
+.ct-series-1 .ct-point, .ct-series-1 .ct-line { stroke: rgb(215, 2, 6); }
+.ta-gs { background-image: url("/images-svg/ta-gamerscore.svg"); }
+.tgn-icon { background-repeat: no-repeat; background-position: center center; background-size: 100% auto; }
+.tgn-icon.ta-emb { background-image: url("/images-svg/ta-emblem.svg"); }
+.tgn-icon.bluesky { background-image: url("/images-svg/bluesky.svg"); }
+.tgn-icon.invt { filter: invert(100%); }
+input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.base-button { cursor: pointer; border-radius: 4px; font-weight: 600; text-align: center; text-decoration: none; transition: opacity 0.2s; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; color: rgb(255, 255, 255) !important; }
+.base-button:hover { color: rgb(252, 252, 252); opacity: 0.8; }
+.base-button.purple { background-color: rgb(66, 25, 135) !important; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] > li a.button { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+ul[id$="_Options"] > li.buttons.w-info .button { margin: 0px; }
+@media (min-width: 576px) {
+  ul[id$="_Options"] li.buttons .button { width: auto; }
+  ul[id$="_Options"] > li.buttons.w-info .button { margin: 0px; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+.button.menubutton[class*="dd-"] { display: inline-flex; align-items: center; justify-content: center; line-height: 1.5; }
+.button.menubutton[class*="dd-"] .fa { margin-right: 0px; }
+.button.menubutton[class*="dd-"] { border-radius: 50%; }
+.button.menubutton[class*="dd-"] .droparrow::before { content: ""; }
+.button.menubutton.dd-list .droparrow::before { content: ""; }
+aside > section:not(.ns) { background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] aside > section:not(.ns) { color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ol { list-style-type: none; }
+.page[data-theme="dark"] aside > section:not(.ns) ol li { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ol li { counter-increment: item 1; display: flex; }
+aside > section:not(.ns) ol li::before { content: counter(item); color: rgb(136, 136, 136); }
+.page[data-theme="dark"] aside > section:not(.ns) ol li::before { color: rgb(204, 204, 204); }
+aside > section:not(.ns) ol li::before { width: 1.5rem; flex-grow: 0; flex-shrink: 0; padding-right: 1rem; }
+aside > section:not(.ns) ol li a { flex-grow: 1; }
+aside > section:not(.ns) ul { list-style-type: none; }
+aside > section:not(.ns) ul li { border-bottom: 1px solid rgb(238, 238, 238); }
+.page[data-theme="dark"] aside > section:not(.ns) ul li { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) ul li::before { color: rgb(136, 136, 136); float: left; width: 1.5em; text-align: right; padding-right: 1rem; }
+aside > section:not(.ns) ul li:last-child { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+aside > section:not(.ns) > div { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] aside > section:not(.ns) > div { color: rgb(255, 254, 254); }
+aside > section:not(.ns) .panelimage { float: right; margin-left: 10px; }
+aside > section:not(.ns) a { font-weight: 600; }
+aside > section.ns { padding: 0px; margin-top: 1.5rem; }
+section.orange > div { border-color: rgb(245, 158, 11) !important; }
+section.orange .base-button { background-color: rgb(245, 158, 11); }
+section.green > div { border-color: rgb(14, 88, 20) !important; }
+section.green .base-button { background-color: rgb(14, 88, 20); }
+section.blue > div { border-color: rgb(10, 85, 140) !important; }
+section.blue .base-button { background-color: rgb(10, 85, 140); }
+section.navy > div { border-color: rgb(10, 85, 140) !important; }
+section.orange .base-button { color: rgb(101, 44, 11) !important; }
+ul.tl li { margin: 0.5rem 0px; overflow: hidden; text-overflow: ellipsis; font-size: 1.3rem; }
+ul.tl li > a { overflow: hidden; font-weight: 500; }
+ul.tl li p { font-size: 1.1rem; color: rgb(109, 109, 109); margin-bottom: 0px; padding-top: 0.25rem; }
+.page[data-theme="dark"] ul.tl li p { color: rgb(225, 224, 224); }
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button > .fa { margin-right: 0.5rem; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+li.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+.popular-content { background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .popular-content { background: rgb(51, 51, 51); }
+.popular-content .base-button { display: block; width: auto; }
+.popular-content.tabbed ul.tabs-nav { margin-bottom: 1rem; background: rgb(225, 225, 225); }
+.page[data-theme="dark"] .popular-content.tabbed ul.tabs-nav { background: rgb(34, 34, 34); }
+.popular-content.tabbed ul.tabs-nav li { display: flex; justify-content: center; flex-direction: column; text-align: center; background-color: rgb(102, 102, 102); }
+.page[data-theme="dark"] .popular-content.tabbed ul.tabs-nav li { background-color: rgb(22, 22, 22); }
+.popular-content.tabbed ul.tabs-nav li { color: rgb(255, 255, 255); cursor: pointer; transition: background-color 0.2s; }
+.popular-content.tabbed ul.tabs-nav li:last-child { margin-right: 0px; }
+.popular-content.tabbed ul.tabs-nav li:first-child { margin-left: 0px; }
+.popular-content.tabbed ul.tabs-nav li:hover { background-color: rgb(140, 139, 139); }
+.page[data-theme="dark"] .popular-content.tabbed ul.tabs-nav li:hover { background-color: rgb(84, 84, 84); color: rgb(255, 255, 255); }
+.popular-content.tabbed ul.tabs-nav li.active { border-top: 3px solid rgb(63, 103, 164); color: rgb(100, 100, 100); background: rgb(255, 255, 255); }
+.page[data-theme="dark"] .popular-content.tabbed ul.tabs-nav li.active { background-color: rgb(51, 51, 51); color: rgb(255, 255, 255); }
+.popular-content .tab-content { padding: 10px 10px 5px; }
+.popular-content .tab-content[data-tab]:not([data-tab="1"]) { display: none; }
+.popular-content .tab-content li { position: relative; }
+.popular-content .tab-content li > section { position: relative; border-radius: 10px; }
+.popular-content .tab-content li > section img { width: 100%; height: auto; min-height: 158px; display: block; }
+.popular-content .tab-content li > section article { position: absolute; display: flex; align-items: flex-end; inset: 0px; z-index: 1; }
+.popular-content .tab-content li > section article a { color: rgb(255, 255, 255); background: rgba(0, 0, 0, 0.8); padding: 0.5rem; display: block; width: 100%; }
+.popular-content .tab-content li > section article a::before { content: ""; position: absolute; inset: 0px; display: block; }
+.popular-content .tab-content .row { display: flex; border-bottom: 1px solid rgb(225, 225, 225); }
+.page[data-theme="dark"] .popular-content .tab-content .row { border-color: rgb(34, 34, 34); }
+.popular-content .tab-content .row span { display: flex; flex-direction: column; justify-content: space-around; font-size: 13px; line-height: 1.25; }
+.popular-content .tab-content .row span.num { font-size: 16px; font-weight: 600; padding: 10px 10px 10px 5px; }
+.popular-content .tab-content .row span.title { flex: 1 1 0%; padding-top: 2px; }
+.popular-content .tab-content li:last-child .row { border-bottom: 0px; }
+@media (min-width: 576px) {
+  .popular-content .tab-content li:first-child { width: 35%; min-width: 285px; float: left; margin-right: 1rem; }
+  .popular-content .tab-content li:first-child img { width: 100%; }
+  .popular-content .tab-content li:first-child > section { margin-bottom: 0.75rem; }
+  .popular-content .base-button { clear: both; }
+}
+@media (min-width: 900px) {
+  .popular-content .tab-content li:first-child { width: auto; min-width: 0px; float: none; margin: 0px; }
+}
+.ih { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] .ih { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+.ih { height: 64px; width: 64px; padding: 4px; display: block; text-decoration: none; }
+.page[data-theme="dark"] .ih { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-book::before { content: ""; }
+.fa-question-circle::before { content: ""; }
+.fa-trophy::before { content: ""; }
+.fa-twitter::before { content: ""; }
+.fa-envelope::before { content: ""; }
+.fa-gamepad::before { content: ""; }
+.fa-reddit::before { content: ""; }
+.fa-map-o::before { content: ""; }
+body { padding-top: 0px !important; }
+.ad-wrap, .pro-upgrade, #in-content_direct, #sidebar_1 { display: none !important; }
+.fa-difficulty-1 { color: rgb(63, 163, 77); }
+.page[data-theme="dark"] .fa-difficulty-1 { color: rgb(92, 196, 106); }
+.fa-difficulty-2 { color: rgb(232, 180, 0); }
+.page[data-theme="dark"] .fa-difficulty-2 { color: rgb(255, 216, 74); }
+.fa-difficulty-3 { color: rgb(240, 138, 0); }
+.page[data-theme="dark"] .fa-difficulty-3 { color: rgb(255, 163, 26); }
+.fa-difficulty-4 { color: rgb(224, 58, 47); }
+.page[data-theme="dark"] .fa-difficulty-4 { color: rgb(255, 90, 77); }
+.fa-difficulty-5 { color: rgb(163, 18, 47); }
+.page[data-theme="dark"] .fa-difficulty-5 { color: rgb(224, 64, 95); }
+aside > section.gd-right > div { font-weight: 800; }
+.gd-panel .gd-top { display: grid; grid-template-columns: 6.8rem 1fr; column-gap: 0.6rem; align-items: start; margin-bottom: 1rem; }
+.gd-panel .gd-avg-face { font-size: 4.4rem; line-height: 0.5; justify-self: center; }
+.gd-panel .gd-avg { font-size: 2.8rem; font-weight: 700; line-height: 1; }
+.gd-panel .gd-word { margin-right: 0.6rem; white-space: nowrap; }
+.gd-panel .gd-num { font-size: 1.9rem; font-weight: 600; }
+.gd-panel .gd-count-text { opacity: 0.7; font-size: 1.25rem; font-weight: 400; margin-left: 0.4rem; white-space: nowrap; }
+.gd-panel .gd-empty { display: none; grid-template-columns: 6.8rem 1fr; column-gap: 0.6rem; align-items: center; margin-bottom: 1rem; }
+.gd-panel .gd-empty .fa { grid-row: 1 / span 2; justify-self: center; font-size: 3.2rem; line-height: 1; color: rgb(154, 165, 177); }
+.gd-panel .gd-empty strong { grid-row: 1 / 3; align-self: center; font-size: 1.3rem; font-weight: 700; }
+.gd-panel .gd-row { display: grid; grid-template-columns: 6.8rem 1fr 3rem; align-items: center; gap: 0.6rem; font-size: 1.3rem; margin: 0.45rem 0px; }
+.gd-panel .gd-row .gd-lab { white-space: nowrap; }
+.gd-panel .gd-row .gd-bar { display: block; height: 1.5rem; background: rgb(240, 244, 248); border-radius: 3px; overflow: hidden; }
+.gd-panel .gd-row .gd-bar > span { display: block; height: 100%; background: rgb(69, 114, 167); border-radius: 3px; transition: width 0.3s; }
+.gd-panel .gd-row .gd-n { text-align: right; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.gd-panel .gd-vote-block { border-top: 1px solid rgb(231, 231, 231); margin-top: 1.1rem; padding-top: 1rem; }
+.gd-panel .gd-vote-block .gd-q { font-size: 1.3rem; margin-bottom: 0.7rem; }
+.gd-panel .gd-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+.gd-panel .gd-vote { font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; font-size: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; background: rgb(240, 244, 248); color: rgb(39, 36, 29); border: 1px solid rgb(188, 204, 220); border-radius: 4px; padding: 0.5rem 0.2rem 0.45rem; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.gd-panel .gd-vote .fa { font-size: 2.6rem; margin-bottom: 0.3rem; }
+.gd-panel .gd-vote span { font-size: 1.15rem; text-align: center; }
+.gd-panel .gd-vote:hover { border-color: rgb(69, 114, 167); }
+.gd-panel .gd-you { font-size: 1.25rem; margin-top: 0.6rem; display: flex; justify-content: space-between; gap: 1rem; }
+.gd-panel .gd-you a:last-child { margin-left: auto; }
+.gd-panel .gd-all { margin-top: 1.1rem; }
+.page[data-theme="dark"] .gd-panel .gd-row .gd-bar { background: rgb(61, 61, 61); }
+.page[data-theme="dark"] .gd-panel .gd-vote-block { border-color: rgb(34, 34, 34); }
+.page[data-theme="dark"] .gd-panel .gd-vote { background: rgb(61, 61, 61); color: rgb(238, 238, 238); border-color: rgb(102, 102, 102); }
+.page[data-theme="dark"] .gd-panel .gd-vote:hover { border-color: rgb(94, 165, 230); }
+.page[data-theme="dark"] .gd-panel .gd-empty .fa { color: rgb(127, 138, 150); }
+.ct-panel { --ct-accent: #00558a; --ct-accent-strong: #004470; }
+.ct-t1 { --tc: #d98e04; }
+.ct-t2 { --tc: #2f7fc9; }
+.ct-t3 { --tc: #0d9488; }
+aside > section.ct-right > div { font-weight: 800; }
+.ct-panel { --ct-gap: .6rem; }
+.ct-panel .ct-pills { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); grid-auto-rows: 1fr; gap: 0.5rem; margin-bottom: 1rem; }
+.ct-panel .ct-pill { display: grid; grid-template-columns: auto minmax(0px, 1fr); align-items: center; gap: 0.1rem 0.5rem; min-width: 0px; padding: 0.5rem 0.9rem; font-size: 1.25rem; line-height: 1.2; text-decoration: none; color: inherit; background: var(--ta-surface-alt, #f6f8fa); border: 1px solid var(--ta-card-line, #d0d7de); border-radius: 6px; cursor: pointer; }
+.ct-panel .ct-pill .fa { font-size: 1.4rem; color: var(--tc); }
+.ct-panel .ct-pill .ct-pn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-panel .ct-pill b { grid-column: 1 / -1; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ct-panel .ct-pill:hover { background: var(--ta-surface-alt, #eef2f6); }
+.ct-panel .ct-pill.on { background: var(--ta-select, #e5eef6); border-color: var(--ct-accent, #00558a); }
+.ct-panel .ct-off { display: none; }
+.ct-panel .ct-hist { display: grid; grid-template-columns: repeat(var(--ct-n), minmax(0, 1fr)); gap: var(--ct-gap); align-items: end; height: 13rem; padding: 2rem 1.6rem 0px; border-bottom: 2px solid var(--ta-card-line, #e7e7e7); }
+.ct-panel .ct-bar { position: relative; background: rgb(188, 214, 240); border-radius: 2px 2px 0px 0px; }
+.ct-panel .ct-bar.top { background: var(--tc); }
+.ct-panel .ct-bar.mine { outline: 2px solid rgba(0, 0, 0, 0.55); outline-offset: 1px; }
+.ct-panel .ct-bar-label { position: absolute; bottom: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 1.15rem; font-weight: 700; }
+.ct-panel .ct-axis { position: relative; height: 1.6rem; margin: 0.3rem 1.6rem 0.2rem; font-size: 1.05rem; opacity: 0.7; }
+.ct-panel .ct-axis span { position: absolute; top: 0px; transform: translateX(-50%); white-space: nowrap; left: calc(var(--ct-i)*(100% - (var(--ct-n) - 1)*var(--ct-gap))/var(--ct-n) + (var(--ct-i) - .5)*var(--ct-gap)); }
+.ct-panel .ct-axis-title { text-align: center; font-size: 1.05rem; opacity: 0.7; }
+.ct-panel .ct-sum { text-align: center; margin-top: 0.8rem; }
+.ct-panel .ct-sum b { display: block; font-size: 1.5rem; }
+.ct-panel .ct-sum small { display: block; opacity: 0.7; font-size: 1.15rem; }
+.ct-panel .ct-sum-line b, .ct-panel .ct-sum-line small { display: inline; }
+.ct-panel .ct-empty { display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0px 0.2rem; }
+.ct-panel .ct-empty .fa { font-size: 2.4rem; line-height: 1; color: var(--ta-muted, #9aa5b1); }
+.ct-panel .ct-empty strong { font-size: 1.3rem; font-weight: 700; }
+.ct-panel .ct-foot { display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem; }
+.ct-panel .ct-foot > * { flex: 1 1 0%; min-width: 0px; }
+.page[data-theme="dark"] .ct-panel { --ct-accent: #4a90c8; --ct-accent-strong: #7dbbff; }
+.page[data-theme="dark"] .ct-panel .ct-pill { background: rgb(61, 61, 61); border-color: rgb(102, 102, 102); }
+.page[data-theme="dark"] .ct-panel .ct-pill:hover { background: rgb(71, 71, 71); }
+.page[data-theme="dark"] .ct-panel .ct-pill.on { background: rgb(47, 74, 99); border-color: rgb(74, 144, 200); }
+.page[data-theme="dark"] .ct-panel .ct-hist { border-bottom-color: rgb(34, 34, 34); }
+.page[data-theme="dark"] .ct-panel .ct-bar { background: rgb(59, 88, 120); }
+.page[data-theme="dark"] .ct-panel .ct-bar.top { background: var(--tc); }
+.page[data-theme="dark"] .ct-panel .ct-bar.mine { outline-color: rgba(255, 255, 255, 0.65); }
+.gamer-social-comparison .ddl-btn.button { display: inline-block; margin: 0.8rem 0px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  .gamer-social-comparison .ddl-btn.button { display: none; }
+}
+.button.menubutton[class*="dd-"] { margin: 0px; line-height: 1.5; }
+.button.menubutton[class*="dd-"]:not(.dropped) { padding: 0px; height: 28px; width: 28px; border-radius: 50%; }
+.pnl-hd .options .button { background: rgb(242, 245, 250); box-shadow: rgb(0, 0, 0) 0px 0px 4px; opacity: 1; color: rgb(129, 142, 148) !important; }
+.pnl-hd .options .button::after { color: rgb(255, 255, 255); }
+.pnl-hd.game .options .button.menubutton.dd-ellipses:not(.dropped) { display: inline-flex; }
+@keyframes circle-chart-fill { 100% { stroke-dasharray: 0, 100; } }
+div.gh-btn .button.menubutton { display: inline-block; font-size: 1.4rem; line-height: 18px; text-align: center; }
+div.gh-btn .button.menubutton span { width: 12px; margin-right: 0.3rem; display: inline-block !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+a { background-color: transparent; }
+b, strong { font-weight: 600; }
+small { font-size: 80%; }
+img { border-style: none; }
+button, input { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+button, input { overflow: visible; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+aside { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; }
+aside > section { box-sizing: border-box; }
+aside > section.w-full, aside > section { width: 100%; }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > aside { min-height: 1px; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 576px) {
+  aside > section { width: 49%; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main > aside { width: 300px; box-sizing: border-box; display: block; margin-left: 1.5rem; margin-right: 1.5rem; grid-column: 2; }
+  aside { flex-direction: column; justify-content: start; }
+  aside > section { width: 100%; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+.ad-wrap { width: 100%; text-align: center; }
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+ul, ol, dl { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+p { margin: 0px; }
+.panelimage.rnd, .rnd img { border-radius: 50% !important; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+a.button.menubutton > span + span { display: none; }
+.base-button { display: inline-block; cursor: pointer; margin: 1rem auto 0px; padding: 0.7rem; width: 100%; box-sizing: border-box; line-height: 1.2; font-size: 1.3rem; font-weight: 600; text-align: center; }
+.button.menubutton[class*="dd-"] { padding: 0px; height: 28px; width: 28px; }
+.button.menubutton[class*="dd-"] .droparrow::before { margin-right: 0px; font-size: 2rem; }
+.button.menubutton.dd-list .droparrow::before { font-size: 1.4rem; margin-top: 0.475rem; height: 24px; }
+.button[class*="dd-"] { margin-left: 4px !important; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+aside > section { margin-top: 1.5rem; }
+aside > section:not(.ns) { font-size: 1.2rem; padding: 0.8rem 1rem; background-color: rgb(255, 255, 255); position: relative; }
+.page[data-theme="dark"] aside > section:not(.ns) { background-color: rgb(51, 51, 51); color: rgb(255, 254, 254); }
+.page[data-theme="dark"] aside > section:not(.ns) article { border-color: rgb(34, 34, 34); }
+aside > section:not(.ns) a { font-weight: 600; }
+aside > section:not(.ns) > div { font-size: 1.4rem; padding-left: 0.8rem; min-height: 1.6rem; line-height: 1.2; border-left: 3px solid rgb(51, 51, 51); margin-bottom: 7px; font-weight: 700; letter-spacing: 0.05rem; color: rgb(100, 100, 100); }
+.page[data-theme="dark"] aside > section:not(.ns) > div { color: rgb(255, 254, 254); }
+aside > section:not(.ns) > article { padding-top: 0.8rem; border-top: 1px solid rgb(231, 231, 231); }
+aside dl dt { float: left; width: 35%; }
+aside dl dd { margin-bottom: 0.4rem; margin-left: 35%; }
+.sharepanel article { display: flex; justify-content: space-around; margin: 0px -0.5rem; }
+.sharepanel article > span { height: 3.8rem; width: 3.8rem; flex-basis: 100%; margin: 0px 0.5rem; }
+aside > section:not(.ns) p { margin-top: 0px; margin-bottom: 0.9rem; }
+aside > section:not(.ns) ul li { padding: 2px 0px 5px; margin: 5px 0px; }
+aside > section:not(.ns) ul li:first-child { margin-top: 0px; }
+ul.tl li { font-size: 1.3rem; }
+ul.tl li p { margin-bottom: 0px; }
+ul.tl li > a { white-space: nowrap; }
+aside ul li, aside ol li { padding: 5px 0px; border-bottom: 1px solid rgb(238, 238, 238); }
+.popular-content { padding-bottom: 1rem !important; }
+.popular-content .tab-content[data-tab]:not([data-tab="1"]) { display: none; }
+.popular-content .tabs-nav { justify-content: center; display: flex; font-size: 14px; font-weight: 600; }
+.popular-content .tabs-nav li { border-top: 3px solid transparent; padding: 5px; flex-basis: 100%; margin: 0px 1px; }
+.popular-content .tabs-nav li.active { border-color: rgb(63, 103, 164); }
+.popular-content section { min-height: 160px; }
+.popular-content .row { font-size: 13px; line-height: 1.25; }
+.popular-content .num { font-size: 16px; font-weight: 600; padding: 10px 10px 10px 5px; }
+.popular-content li { border-bottom: 0px; }
+.popular-content .base-button { margin: 0px 10px; }
+aside .boxartdisplay > div.wrap { margin: 0.75rem 0px; }
+aside .boxartdisplay > div.wrap > div { max-height: 120px; }
+.ih { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] .ih { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+.ih { height: 64px; width: 64px; padding: 4px; display: block; text-decoration: none; }
+.page[data-theme="dark"] .ih { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+a { color: rgb(41, 84, 104); text-decoration: none; }
+.tgn-icon { width: 32px; height: 32px; display: inline-block; background-repeat: no-repeat; background-position: center center; vertical-align: top; }
+.tgn-icon.md { width: 24px; height: 24px; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+aside .ad-wrap > div { margin-top: 2rem; }
+.pro-upgrade { display: flex; font-size: 1.2rem; justify-content: center; min-height: 30px; align-items: center; border-radius: 3px; font-weight: 500; text-transform: uppercase; cursor: pointer; border: 0px !important; }
+.pro-upgrade:hover { text-decoration: underline; }
+@media only screen and (min-width: 900px) {
+  aside .ad-wrap { height: 630px; }
+  aside .ad-wrap > div { position: sticky; }
+  aside .ad-wrap > div { margin: 0px auto; }
+}
+@media screen and (min-width: 900px) {
+  .page > .main > aside { display: flex; flex-direction: column; }
+  aside .ad-wrap > div { height: 600px; align-items: flex-start; flex-grow: 0; width: 100%; }
+  aside .ad-wrap > div > * { position: sticky; top: 2rem; }
+  aside .ad-wrap:last-of-type > div { height: 100%; }
+}
+[data-modal-assets] { cursor: pointer; }
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/game/LEGO-Pirates-of-the-Caribbean/achievements" id="frm"><div class="page ta" data-pt="game" data-theme="dark" data-ach="accentuate"><div class="main middle"><aside>
+<div class="ad-wrap"> <span class="pro-upgrade" data-modal-assets="stripe|focus" data-modal-bound="">Hide ads</span> <div> <div id="in-content_direct"></div> </div></div><section class="orange sharepanel w-full" id="divSideShare">
+<div>Share Achievement list</div>
+<article>
+<span class="bluesky" title="Share via Bluesky"><span>Bluesky </span><i class="tgn-icon bluesky"></i></span><span class="twitter" title="Share via Twitter"><span>Twitter </span><i class="fa fa-twitter"></i></span><span class="reddit" title="Share via Reddit"><span>Reddit </span><i class="fa fa-reddit"></i></span><span class="email" title="Share via Email"><span>Email </span><i class="fa fa-envelope"></i></span><span class="friendfeed" title="Share via Feed"><span>Feed </span><i class="tgn-icon ta-emb" title="Share to TrueAchievements friend feed"></i></span></article>
+</section>
+<section class="navy gameinfo">
+<div><div class="game-info-region hastooltip region-uk" title="United Kingdom" alt="United Kingdom"></div>Game Information</div>
+<article>
+<dl class="game-info"><dt>Publisher</dt><dd><a href="/publisher/Disney-Interactive-Studios">Disney Interactive Studios</a></dd><dt>Developer</dt><dd><a href="/developer/TT-Games-Studios">TT Games Studios</a></dd><dt>Release</dt><dd><a href="/xbox-releases/may-2011#d13" rel="nofollow">13 May 2011</a></dd><dt>Platform</dt><dd><a href="/xbox-360/games">Xbox 360</a></dd><dt>Genre <a href="/game/LEGO-Pirates-of-the-Caribbean/genresubmission" class="genre-disagreement hastooltip" title="Disagree with these genres? Click this icon to discuss and vote"><i class="fa fa-question-circle"></i></a></dt><dd><a href="/genre/Action-Adventure">Action-Adventure</a></dd><dt>Themes <i class="fa fa-question-circle hastooltip" title="Themes are automatically assigned based on IGDB data."></i></dt><dd><a href="/theme/comedy" rel="nofollow">Comedy</a>, <a href="/theme/kids" rel="nofollow">Kids</a></dd><dt>Features</dt><dd><a href="/backwards-compatibility/games" title="Full list of Backwards Compatible games">Backwards Compatible</a></dd><dt>Medium</dt><dd>Physical and Digital</dd><dt>Size</dt><dd>7.02GB</dd><dt>Completion est</dt><dd><a href="/game/LEGO-Pirates-of-the-Caribbean/completiontime" title="View all time estimates for this game" data-no-hover="">20-25 hours</a></dd></dl></article>
+</section><section class="blue news">
+<div>Top Review</div>
+<article>
+<div class="ih panelimage rnd"><img src="/images/placeholder/thumb-ta.svg" alt="Gamer 7" class="bigicon" width="64" height="64" loading="lazy"></div>
+
+Laboris Elit ut anim..<div class="addedby">
+Minim in <a href="/gamer/Gamer+7" rel="nofollow">Gamer 7</a></div>
+<a href="/game/LEGO-Pirates-of-the-Caribbean/reviews" class="base-button" rel="ugc">Read full review</a>
+</article>
+</section><div class="ad-wrap"> <span class="pro-upgrade" data-modal-assets="stripe|focus" data-modal-bound="">Hide ads</span> <div> <div id="sidebar_1"></div>  </div></div><section class="blue ct-right">
+<div>Completion Estimates</div>
+<article>
+<div class="ct-panel" data-ct-game="3915" data-ct-gamer="0" data-ct-refresh="1"><div class="ct-pills"><a class="ct-pill ct-t1 on" href="#" rel="nofollow" data-ct-type="1" title="All achievements"><i class="fa fa-trophy"></i><span class="ct-pn">All achievements</span><b>20-25h</b></a><a class="ct-pill ct-t2" href="#" rel="nofollow" data-ct-type="2" title="Main storyline"><i class="fa fa-book"></i><span class="ct-pn">Story</span><b>-</b></a><a class="ct-pill ct-t3" href="#" rel="nofollow" data-ct-type="3" title="Main storyline + side missions"><i class="fa fa-map-o"></i><span class="ct-pn">Story + side</span><b>-</b></a></div><div class="ct-chart ct-t1" data-ct-type="1"><div class="ct-hist" style="--ct-n:7"><div class="ct-bar ct-in" style="height:7%" title="10-12 hours: 31 votes"></div><div class="ct-bar ct-in" style="height:13%" title="12-15 hours: 58 votes"></div><div class="ct-bar ct-in" style="height:36%" title="15-20 hours: 160 votes"></div><div class="ct-bar top mine ct-in" style="height:100%" title="20-25 hours: 445 votes"><span class="ct-bar-label">20-25</span></div><div class="ct-bar ct-in" style="height:51.5%" title="25-30 hours: 229 votes"></div><div class="ct-bar ct-in" style="height:23.8%" title="30-35 hours: 106 votes"></div><div class="ct-bar ct-in" style="height:19.3%" title="35-40 hours: 86 votes"></div></div><div class="ct-axis" style="--ct-n:7"><span style="--ct-i:0">10</span><span style="--ct-i:1">12</span><span style="--ct-i:2">15</span><span style="--ct-i:3">20</span><span style="--ct-i:4">25</span><span style="--ct-i:5">30</span><span style="--ct-i:6">35</span><span style="--ct-i:7">40</span></div><div class="ct-axis-title">hours to complete</div><div class="ct-sum ct-sum-line"><b>Most common: 20-25 hours</b><br><small>(1,293 votes, your time 20-25h)</small></div></div><div class="ct-chart ct-t2 ct-off" data-ct-type="2"><div class="ct-empty"><i class="fa fa-book"></i><strong>No main storyline estimates yet</strong></div></div><div class="ct-chart ct-t3 ct-off" data-ct-type="3"><div class="ct-empty"><i class="fa fa-map-o"></i><strong>No main storyline + side missions estimates yet</strong></div></div><div class="ct-foot"><a class="base-button ct-set" href="/game/LEGO-Pirates-of-the-Caribbean/completiontime/set" rel="nofollow">Set my times</a><a class="base-button ct-all ct-two" href="/game/LEGO-Pirates-of-the-Caribbean/completiontime" rel="nofollow">View all votes</a></div></div></article>
+</section><section class="blue gd-right">
+<div>Game Difficulty</div>
+<article>
+<div class="gd-panel" data-gd-game="3915" data-gd-dlc="0"><div class="gd-top"><i class="fa gd-avg-face fa-gamepad fa-difficulty-2"></i><div class="gd-avg"><span class="gd-word">Easy</span><span class="gd-num">2.0</span><span class="gd-count-text">(147 votes)</span></div></div><div class="gd-empty"><i class="fa fa-gamepad fa-difficulty-0"></i><strong>No difficulty votes yet</strong></div><div class="gd-chart"><div class="gd-row" data-step="1"><span class="gd-lab">Very Easy</span><span class="gd-bar"><span style="width:4.41%"></span></span><span class="gd-n">6</span></div><div class="gd-row" data-step="2"><span class="gd-lab">Easy</span><span class="gd-bar"><span style="width:100%"></span></span><span class="gd-n">136</span></div><div class="gd-row" data-step="3"><span class="gd-lab">Medium</span><span class="gd-bar"><span style="width:3.68%"></span></span><span class="gd-n">5</span></div><div class="gd-row" data-step="4"><span class="gd-lab">Hard</span><span class="gd-bar"><span style="width:0%"></span></span><span class="gd-n">0</span></div><div class="gd-row" data-step="5"><span class="gd-lab">Brutal</span><span class="gd-bar"><span style="width:0%"></span></span><span class="gd-n">0</span></div></div><div class="gd-vote-block"><div class="gd-q">Rate how challenging the gameplay is.</div><div class="gd-btns"><button type="button" class="gd-vote" data-step="1" title="Very Easy"><i class="fa fa-gamepad fa-difficulty-1"></i><span>Very Easy</span></button><button type="button" class="gd-vote" data-step="2" title="Easy"><i class="fa fa-gamepad fa-difficulty-2"></i><span>Easy</span></button><button type="button" class="gd-vote" data-step="3" title="Medium"><i class="fa fa-gamepad fa-difficulty-3"></i><span>Medium</span></button><button type="button" class="gd-vote" data-step="4" title="Hard"><i class="fa fa-gamepad fa-difficulty-4"></i><span>Hard</span></button><button type="button" class="gd-vote" data-step="5" title="Brutal"><i class="fa fa-gamepad fa-difficulty-5"></i><span>Brutal</span></button></div><div class="gd-you"><a href="#" class="gd-clear" rel="nofollow" style="display:none">Clear my vote</a><a href="/my-difficulty-votes" rel="nofollow">See all my difficulty votes</a></div></div><a class="base-button gd-all" href="/game/LEGO-Pirates-of-the-Caribbean/difficulty" rel="nofollow">View all votes for this game</a></div></article>
+</section><section class="popular-content tabbed ns w-full"><ul class="tabs-nav">
+    <li data-tab="1" class="active"><span>Latest</span></li>
+    <li data-tab="2" data-post-load="{ &quot;e&quot;: &quot;latestpopularnews?igameid=3915&amp;irows=5&amp;stype=&amp;itypeid=0&amp;snewstype=&amp;inewscategoryid=0&amp;inewsitemid=0&quot;, &quot;t&quot;: &quot;tab-2&quot;}" data-post-h=""><span>Popular</span></li>
+  </ul>
+  <div class="tab-content" data-tab="1">
+    <ol>
+      <li><section><div class="image"><img src="/images/placeholder/thumb-ta-fill.svg" alt="Xbox Stream Your Own Game update adds another 85 titles" title="Xbox Stream Your Own Game update adds another 85 titles" width="280" height="158" loading="lazy"></div><article><a href="/news/xbox-game-pass-stream-your-own-game-august-2026">Xbox Stream Your Own Game update adds another 85 titles</a></article></section></li>
+      <li>
+        <div class="row"><span class="num">2</span><span class="title"><a href="/news/xbox-360-title-ultimate-game-sale-2025" alt="Grab these brilliant Xbox 360 titles in the Ultimate Game Sale 2025">Grab these brilliant Xbox 360 titles in the Ultimate Game Sale 2025</a></span></div>
+      </li>
+      <li>
+        <div class="row"><span class="num">3</span><span class="title"><a href="/n29021/runbow-and-lego-pirates-of-the-caribbean-now-free-with-games-with-gold" alt="Runbow and LEGO Pirates of the Caribbean Now Free with Games with Gold">Runbow and LEGO Pirates of the Caribbean Now Free with Games with Gold</a></span></div>
+      </li>
+      <li>
+        <div class="row"><span class="num">4</span><span class="title"><a href="/n28771/julys-games-with-gold-titles-announced" alt="July's Games with Gold Titles Announced">July's Games with Gold Titles Announced</a></span></div>
+      </li>
+      <li>
+        <div class="row"><span class="num">5</span><span class="title"><a href="/n22150/initial-backwards-compatible-titles-revealed" alt="Initial Backwards Compatible Titles Revealed">Initial Backwards Compatible Titles Revealed</a></span></div>
+      </li>
+    </ol>
+  </div>
+  <div class="tab-content" data-tab="2" data-post-t="tab-2"></div><a class="base-button purple" href="/game/LEGO-Pirates-of-the-Caribbean/news">All LEGO Pirates of the Caribbean: The Video Game news</a></section>
+<section class="green">
+<div>My Friends' Scores</div>
+<article>
+<ol class="gamers">
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/112479" rel="nofollow">Gamer 13</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/8183" rel="nofollow">Gamer 14</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/566480" rel="nofollow">Gamer 15</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/133324" rel="nofollow">Gamer 16</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/55334" rel="nofollow">Gamer 17</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/61615" rel="nofollow">Gamer 18</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/311478" rel="nofollow">Gamer 19</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/15739" rel="nofollow">Gamer 20</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/15738" rel="nofollow">Gamer 21</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/21052" rel="nofollow">Gamer 22</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/331450" rel="nofollow">Gamer 23</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/312731" rel="nofollow">Gamer 6</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements" rel="nofollow">Gamertag</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/51381" rel="nofollow">Gamer 4</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/450479" rel="nofollow">Gamer 3</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/403897" rel="nofollow">Gamer 2</a><span>1,755</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/302057" rel="nofollow">Gamer 5</a><span>334</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/445301" rel="nofollow">Gamer 24</a><span>47</span></li>
+<li><a href="/game-comparison/LEGO-Pirates-of-the-Caribbean/0/449738" rel="nofollow">Gamer 1</a><span>27</span></li>
+</ol>
+<a class="base-button" href="/game/LEGO-Pirates-of-the-Caribbean/scores" title="View full friends leaderboard for LEGO Pirates of the Caribbean: The Video Game" rel="nofollow">View full friends leaderboard</a></article>
+</section><section class="blue seriesholder">
+<div>Series and Franchises for this game</div>
+<article class="boxartdisplay">
+<div class="wrap"><div><a href="/franchise/LEGO" title="LEGO Franchise"><img src="//static.trueachievements.com/boxart/GameGroupID_3_18.jpg" alt="LEGO Franchise" width="280" height="120" loading="lazy"></a><div><div><i class="tgn-icon ta-emb md"></i><div><p class="b">28,399</p>
+<p class="s">107,363</p>
+</div></div><div><i class="tgn-icon ta-gs invt md"></i><div><p class="b">15,550</p>
+<p class="s">54,445</p>
+</div></div><div><i class="fa fa-trophy"></i><div><p class="b">726</p>
+<p class="s">2,389</p>
+</div></div><div class="prg">
+<p>26%</p><div style="height:26.45%;"></div>
+</div>
+</div></div><a href="#" class="base-button">Add franchise to my homepage</a></div><div class="wrap"><div><a href="/franchise/Pirates-of-the-Caribbean" title="Pirates of the Caribbean Franchise"><img src="//static.trueachievements.com/boxart/GameGroupID_973_1.jpg" alt="Pirates of the Caribbean Franchise" width="280" height="120" loading="lazy"></a><div><div><i class="tgn-icon ta-emb md"></i><div><p class="b">3,455</p>
+<p class="s">3,455</p>
+</div></div><div><i class="tgn-icon ta-gs invt md"></i><div><p class="b">2,000</p>
+<p class="s">2,000</p>
+</div></div><div><i class="fa fa-trophy"></i><div><p class="b">70</p>
+<p class="s">70</p>
+</div></div><div class="prg">
+<p>100%</p><div style="height:100%;"></div>
+</div>
+</div></div><a href="#" class="base-button">Add franchise to my homepage</a></div><div class="wrap"><div><a href="/franchise/Disney" title="Disney Franchise"><img src="//static.trueachievements.com/boxart/GameGroupID_2154_13.jpg" alt="Disney Franchise" width="280" height="120" loading="lazy"></a><div><div><i class="tgn-icon ta-emb md"></i><div><p class="b">36,667</p>
+<p class="s">211,737</p>
+</div></div><div><i class="tgn-icon ta-gs invt md"></i><div><p class="b">19,000</p>
+<p class="s">84,290</p>
+</div></div><div><i class="fa fa-trophy"></i><div><p class="b">686</p>
+<p class="s">3,276</p>
+</div></div><div class="prg">
+<p>17%</p><div style="height:17.32%;"></div>
+</div>
+</div></div><a href="#" class="base-button">Add franchise to my homepage</a></div></article>
+</section><section class="orange">
+<div>Latest Game Threads</div>
+<article>
+<ul class="tl">
+<li><a href="/forum/viewthread.aspx" rel="nofollow ugc">Re: LEGO Pirates of the Caribbean - Achievement Flag submissions</a><p>by <a href="/gamer/Gamer+8" rel="nofollow">Gamer 8</a> on 23 Apr at 19:01</p></li>
+<li><a href="/forum/viewthread.aspx" rel=" ugc">100% Collectible Guide</a><p>by <a href="/gamer/Gamer+9" rel="nofollow">Gamer 9</a> on 25 Oct 24 at 18:13</p></li>
+<li><a href="/forum/viewthread.aspx" rel="nofollow ugc">Re: LEGO Pirates of the Caribbean - Game Info submissions</a><p>by <a href="/gamer/Gamer+10" rel="nofollow">Gamer 10</a> on 18 Sep 23 at 02:38</p></li>
+<li><a href="/forum/viewthread.aspx" rel=" ugc">Regarding the single player nature of the game</a><p>by <a href="/gamer/Gamer+11" rel="nofollow">Gamer 11</a> on 01 Apr 23 at 01:37</p></li>
+<li><a href="/forum/viewthread.aspx" rel=" ugc">Re: Glitchy game</a><p>by <a href="/gamer/Gamer+12" rel="nofollow">Gamer 12</a> on 23 Jul 22 at 22:41</p></li>
+</ul>
+<a href="/game/LEGO-Pirates-of-the-Caribbean/forum" class="base-button">View game forum</a>
+</article>
+</section><section class="orange">
+<div>Game Walkthrough</div>
+<article>
+Check out the <a href="/game/LEGO-Pirates-of-the-Caribbean/walkthrough" walkthrough"="">LEGO Pirates of the Caribbean Walkthrough</a> to find details of how to win <b>40 Achievements</b> from this game, worth a total of <b>1,755 TrueAchievement points (1,000 Gamerscore)</b></article>
+</section><section class="green"><div>Achievement Distribution
+        </div><article><p>This is the overall win distribution of the <b>LEGO Pirates of the Caribbean: The Video Game Achievements</b>:
+          </p>
+    <div class="ct-chart-achdist ct-major-third"><svg xmlns:ct="http://gionkunz.github.com/chartist-js/ct" width="100%" height="100%" class="ct-chart-line" style="width: 100%; height: 100%;"><g class="ct-grids"><line x1="40" x2="40" y1="15" y2="189" class="ct-grid ct-horizontal"></line><line x1="89.39024390243902" x2="89.39024390243902" y1="15" y2="189" class="ct-grid ct-horizontal"></line><line x1="138.78048780487805" x2="138.78048780487805" y1="15" y2="189" class="ct-grid ct-horizontal"></line><line x1="188.1707317073171" x2="188.1707317073171" y1="15" y2="189" class="ct-grid ct-horizontal"></line><line x1="237.5609756097561" x2="237.5609756097561" y1="15" y2="189" class="ct-grid ct-horizontal"></line><line y1="189" y2="189" x1="40" x2="265" class="ct-grid ct-vertical"></line><line y1="160" y2="160" x1="40" x2="265" class="ct-grid ct-vertical"></line><line y1="131" y2="131" x1="40" x2="265" class="ct-grid ct-vertical"></line><line y1="102" y2="102" x1="40" x2="265" class="ct-grid ct-vertical"></line><line y1="73" y2="73" x1="40" x2="265" class="ct-grid ct-vertical"></line><line y1="44" y2="44" x1="40" x2="265" class="ct-grid ct-vertical"></line><line y1="15" y2="15" x1="40" x2="265" class="ct-grid ct-vertical"></line></g><g><g ct:series-name="series-1" class="ct-series ct-blue"><path class="ct-area"></path><path class="ct-line"></path><line x1="40" y1="188.9942" x2="40.01" y2="188.9942" class="ct-point" ct:value="1" ct:meta="0"></line><line x1="45.48780487804878" y1="115.7344" x2="45.497804878048775" y2="115.7344" class="ct-point" ct:value="12632" ct:meta="1"></line><line x1="50.97560975609756" y1="48.4486" x2="50.98560975609756" y2="48.4486" class="ct-point" ct:value="24233" ct:meta="2"></line><line x1="56.463414634146346" y1="115.8504" x2="56.473414634146344" y2="115.8504" class="ct-point" ct:value="12612" ct:meta="3"></line><line x1="61.951219512195124" y1="159.478" x2="61.96121951219512" y2="159.478" class="ct-point" ct:value="5090" ct:meta="4"></line><line x1="67.4390243902439" y1="156.9376" x2="67.4490243902439" y2="156.9376" class="ct-point" ct:value="5528" ct:meta="5"></line><line x1="72.92682926829269" y1="148.5624" x2="72.9368292682927" y2="148.5624" class="ct-point" ct:value="6972" ct:meta="6"></line><line x1="78.41463414634147" y1="151.387" x2="78.42463414634148" y2="151.387" class="ct-point" ct:value="6485" ct:meta="7"></line><line x1="83.90243902439025" y1="160.0464" x2="83.91243902439025" y2="160.0464" class="ct-point" ct:value="4992" ct:meta="8"></line><line x1="89.39024390243902" y1="167.3602" x2="89.40024390243903" y2="167.3602" class="ct-point" ct:value="3731" ct:meta="9"></line><line x1="94.8780487804878" y1="173.1428" x2="94.88804878048781" y2="173.1428" class="ct-point" ct:value="2734" ct:meta="10"></line><line x1="100.3658536585366" y1="176.7214" x2="100.3758536585366" y2="176.7214" class="ct-point" ct:value="2117" ct:meta="11"></line><line x1="105.85365853658537" y1="177.516" x2="105.86365853658538" y2="177.516" class="ct-point" ct:value="1980" ct:meta="12"></line><line x1="111.34146341463415" y1="176.414" x2="111.35146341463415" y2="176.414" class="ct-point" ct:value="2170" ct:meta="13"></line><line x1="116.82926829268294" y1="174.38400000000001" x2="116.83926829268295" y2="174.38400000000001" class="ct-point" ct:value="2520" ct:meta="14"></line><line x1="122.31707317073172" y1="173.0036" x2="122.32707317073172" y2="173.0036" class="ct-point" ct:value="2758" ct:meta="15"></line><line x1="127.8048780487805" y1="173.8562" x2="127.8148780487805" y2="173.8562" class="ct-point" ct:value="2611" ct:meta="16"></line><line x1="133.2926829268293" y1="174.442" x2="133.30268292682928" y2="174.442" class="ct-point" ct:value="2510" ct:meta="17"></line><line x1="138.78048780487805" y1="176.2748" x2="138.79048780487804" y2="176.2748" class="ct-point" ct:value="2194" ct:meta="18"></line><line x1="144.26829268292684" y1="177.4232" x2="144.27829268292683" y2="177.4232" class="ct-point" ct:value="1996" ct:meta="19"></line><line x1="149.7560975609756" y1="178.9428" x2="149.7660975609756" y2="178.9428" class="ct-point" ct:value="1734" ct:meta="20"></line><line x1="155.2439024390244" y1="179.7548" x2="155.2539024390244" y2="179.7548" class="ct-point" ct:value="1594" ct:meta="21"></line><line x1="160.7317073170732" y1="180.0796" x2="160.74170731707318" y2="180.0796" class="ct-point" ct:value="1538" ct:meta="22"></line><line x1="166.21951219512198" y1="179.5982" x2="166.22951219512197" y2="179.5982" class="ct-point" ct:value="1621" ct:meta="23"></line><line x1="171.70731707317074" y1="179.2154" x2="171.71731707317073" y2="179.2154" class="ct-point" ct:value="1687" ct:meta="24"></line><line x1="177.19512195121953" y1="179.9694" x2="177.20512195121952" y2="179.9694" class="ct-point" ct:value="1557" ct:meta="25"></line><line x1="182.6829268292683" y1="180.5088" x2="182.6929268292683" y2="180.5088" class="ct-point" ct:value="1464" ct:meta="26"></line><line x1="188.1707317073171" y1="180.4392" x2="188.18073170731708" y2="180.4392" class="ct-point" ct:value="1476" ct:meta="27"></line><line x1="193.65853658536588" y1="180.358" x2="193.66853658536587" y2="180.358" class="ct-point" ct:value="1490" ct:meta="28"></line><line x1="199.14634146341464" y1="179.9462" x2="199.15634146341463" y2="179.9462" class="ct-point" ct:value="1561" ct:meta="29"></line><line x1="204.63414634146343" y1="179.5344" x2="204.64414634146343" y2="179.5344" class="ct-point" ct:value="1632" ct:meta="30"></line><line x1="210.1219512195122" y1="180.7408" x2="210.1319512195122" y2="180.7408" class="ct-point" ct:value="1424" ct:meta="31"></line><line x1="215.609756097561" y1="180.4044" x2="215.61975609756098" y2="180.4044" class="ct-point" ct:value="1482" ct:meta="32"></line><line x1="221.09756097560978" y1="181.3846" x2="221.10756097560977" y2="181.3846" class="ct-point" ct:value="1313" ct:meta="33"></line><line x1="226.58536585365854" y1="180.938" x2="226.59536585365854" y2="180.938" class="ct-point" ct:value="1390" ct:meta="34"></line><line x1="232.07317073170734" y1="180.9322" x2="232.08317073170733" y2="180.9322" class="ct-point" ct:value="1391" ct:meta="35"></line><line x1="237.5609756097561" y1="181.63400000000001" x2="237.5709756097561" y2="181.63400000000001" class="ct-point" ct:value="1270" ct:meta="36"></line><line x1="243.0487804878049" y1="182.5388" x2="243.05878048780488" y2="182.5388" class="ct-point" ct:value="1114" ct:meta="37"></line><line x1="248.53658536585368" y1="185.5084" x2="248.54658536585367" y2="185.5084" class="ct-point" ct:value="602" ct:meta="38"></line><line x1="254.02439024390245" y1="182.8752" x2="254.03439024390244" y2="182.8752" class="ct-point" ct:value="1056" ct:meta="39"></line><line x1="259.5121951219512" y1="15.21459999999999" x2="259.5221951219512" y2="15.21459999999999" class="ct-point" ct:value="29963" ct:meta="40"></line></g><g class="ct-series ct-series-1 ct-lrg"><path d="M259.512,15.215" class="ct-line"></path><line x1="259.5121951219512" y1="15.21459999999999" x2="259.5221951219512" y2="15.21459999999999" class="ct-point" ct:value="29963" ct:meta="40|Gamertag"></line></g></g><g class="ct-labels"><foreignObject style="overflow: visible;" x="40" y="194" width="5.487804878048781" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 5px; height: 20px;">0</span></foreignObject><foreignObject style="overflow: visible;" x="89.39024390243902" y="194" width="5.4878048780487845" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 5px; height: 20px;">9</span></foreignObject><foreignObject style="overflow: visible;" x="138.78048780487805" y="194" width="5.487804878048792" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 5px; height: 20px;">18</span></foreignObject><foreignObject style="overflow: visible;" x="188.1707317073171" y="194" width="5.487804878048792" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 5px; height: 20px;">27</span></foreignObject><foreignObject style="overflow: visible;" x="237.5609756097561" y="194" width="5.487804878048792" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 5px; height: 20px;">36</span></foreignObject><foreignObject style="overflow: visible;" y="160" x="0" height="29" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 29px; width: 30px;">0</span></foreignObject><foreignObject style="overflow: visible;" y="131" x="0" height="29" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 29px; width: 30px;">5.0k</span></foreignObject><foreignObject style="overflow: visible;" y="102" x="0" height="29" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 29px; width: 30px;">10.0k</span></foreignObject><foreignObject style="overflow: visible;" y="73" x="0" height="29" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 29px; width: 30px;">15.0k</span></foreignObject><foreignObject style="overflow: visible;" y="44" x="0" height="29" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 29px; width: 30px;">20.0k</span></foreignObject><foreignObject style="overflow: visible;" y="15" x="0" height="29" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 29px; width: 30px;">25.0k</span></foreignObject><foreignObject style="overflow: visible;" y="-15" x="0" height="30" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 30px; width: 30px;">30.0k</span></foreignObject></g></svg></div></article></section><section class="orange">
+<div>Game Leaderboard</div>
+<article>
+<ol class="gamers">
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 25</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 26</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 27</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 28</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 29</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 30</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 31</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 32</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 33</a><span>1,755</span></li>
+<li><a href="/game/LEGO-Pirates-of-the-Caribbean/achievements">Gamer 34</a><span>1,755</span></li>
+</ol>
+<a href="/game/LEGO-Pirates-of-the-Caribbean/gamers" class="base-button" title="Full LEGO Pirates of the Caribbean: The Video Game Leaderboard" rel="nofollow">View full leaderboard</a>
+</article>
+</section><div class="ad-wrap"> <span class="pro-upgrade" data-modal-assets="stripe|focus">Hide ads</span> <div> <div id="sidebar_3"></div>  </div></div></aside></div></div></form>
+  </body>
+</html>

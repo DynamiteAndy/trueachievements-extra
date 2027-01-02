@@ -1,0 +1,667 @@
+<!--
+  https://www.trueachievements.com/gamer/Gamertag/gamecollection, captured 2026-12-17.
+  The game collection searched for "Story", in multi edit with its Edit values menu open, for RemoveGames' stories: the top bar (search and filter, the multi game bar and menu, the selected games' ids field), the hidden field holding whose collection it is, and the list's header row plus three games: one started (Pocket League Story, 10 / 10) and two not started (Cafe Master Story, Dream Park Story). Pass 1 had the menu open and a removal toast up, its bar showing, then its end toast (the removal sent a made-up GameID, so nothing was removed).
+  For a story: CSS kept for our components too, by the 37 site selectors they use, read in a tab with the script running.
+  Site CSS: the 298 of its 3668 rules that match (both themes), each with only its selectors that match; fonts and animations whole. 28 selectors kept for our components. 1 selector that can't be matched left out.
+  The signed-in gamer's id and gamertag replaced throughout (0, Gamertag).
+  The signed-in gamer's panel emptied, their scores set to 0, their badges and picture left out.
+  Gamers' pictures replaced with the site's placeholder.
+  Game, achievement and article pictures replaced with the site's placeholder.
+-->
+<html>
+  <head>
+    <style data-ta-x-site-css>
+/* body class: "ta d g-li g-li" */
+.dd-select { border-radius: 2px; border: 1px solid rgb(204, 204, 204); position: relative; cursor: pointer; height: 53px; }
+.dd-selected { overflow: hidden; display: block; padding: 10px; font-weight: bold; }
+.dd-default { padding: 16px 10px 10px; }
+.dd-pointer { width: 0px; height: 0px; position: absolute; right: 10px; top: 50%; margin-top: -3px; }
+.dd-pointer-down { border-width: 5px; border-style: solid; border-color: rgb(0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0); border-image: none; margin-bottom: 12px; }
+.page[data-theme="dark"] .dd-pointer-down { border-top-color: rgb(221, 221, 221); }
+.dd-options { border-width: medium 1px 1px; border-style: none solid solid; border-color: currentcolor rgb(204, 204, 204) rgb(204, 204, 204); border-image: none; list-style: none; box-shadow: rgb(221, 221, 221) 0px 1px 5px; display: none; position: absolute; z-index: 2000; margin: 0px; padding: 0px; background: rgb(255, 255, 255); overflow: auto; }
+.page[data-theme="dark"] .dd-options { background: rgb(17, 17, 17); }
+.dd-container { position: relative; }
+.dd-enter-text { width: 100%; box-sizing: border-box; border: 1px solid rgb(204, 204, 204); line-height: 1.4em; padding: 5px; }
+.dd-autocomplete { padding: 12px 8px 13px; box-sizing: border-box; }
+.dd-options { max-height: 400px; overflow: hidden auto; }
+.dd-options { }
+.listholder.ajax { display: block; position: relative; min-height: 425px; }
+.listholder .divLoading { position: absolute; inset: 0px; font-size: 3.5rem; text-align: center; color: gray; z-index: 2; padding-top: 120px; background: rgba(255, 255, 255, 0.7); height: auto !important; }
+.page[data-theme="dark"] .listholder .divLoading { background: rgba(0, 0, 0, 0.7); }
+.listholder .listcontent { min-height: 425px; }
+div.pagination { display: flex; align-items: stretch; justify-content: space-between; }
+.selectize-control { margin-bottom: 1rem; width: 100%; box-sizing: border-box; position: relative; }
+.filterbutton .selectize-control { top: 5px; }
+.selectize-input { background: rgb(255, 255, 255); cursor: text; display: inline-block; }
+.page[data-theme="dark"] .selectize-input { background: rgb(68, 68, 68); }
+.selectize-input { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+.page[data-theme="dark"] .selectize-input { border-color: rgb(85, 85, 85); }
+.selectize-input > * { vertical-align: baseline; display: inline-block; zoom: 1; }
+.selectize-input > input { display: inline-block !important; padding: 0px !important; min-height: 0px !important; max-height: none !important; max-width: 100% !important; margin: 0px 2px 0px 0px !important; text-indent: 0px !important; border: 0px !important; background: none !important; line-height: inherit !important; user-select: initial !important; box-shadow: none !important; }
+.selectize-input > input:focus { outline: none !important; }
+.selectize-dropdown { position: absolute; z-index: 5; background: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); padding: 0.5rem; box-sizing: border-box; border-radius: 3px; margin-top: 0.5rem; top: 100% !important; width: 100% !important; }
+.page[data-theme="dark"] .selectize-dropdown { background: rgb(68, 68, 68); }
+.selectize-dropdown-content { overflow-y: auto; max-height: 200px; }
+table.maintable { margin: 10px 0px; width: 100%; }
+table tr.green td, table.maintable tr.green td { background-color: rgb(238, 255, 209); }
+table.maintable tr.green td { border-bottom: 1px solid rgb(255, 255, 255); }
+.page[data-theme="dark"] table.maintable tr.green td { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+table.maintable td { padding: 7px 4px; text-align: center; vertical-align: middle; font-size: 1.4rem; }
+table.maintable th { text-align: center; border-bottom: 1px solid rgb(233, 233, 233); text-decoration: none; font-weight: normal; letter-spacing: 1px; text-transform: uppercase; color: rgb(205, 205, 205); background-color: rgb(61, 60, 60); padding: 4px; font-size: 1.2rem; }
+table.maintable th a { color: rgb(205, 205, 205); }
+table.maintable tr.even td { background-color: rgb(245, 247, 250); border-bottom: 1px solid rgb(255, 255, 255); }
+.page[data-theme="dark"] table tr.green td, .page[data-theme="dark"] table.maintable tr.green td { background-color: rgb(51, 74, 43); }
+.page[data-theme="dark"] table.maintable th, .page[data-theme="dark"] .menuitems li:not(.fp, .baseoptions):hover { background-color: rgb(68, 68, 68); }
+.page[data-theme="dark"] table.maintable tr.even td { background-color: rgb(51, 51, 51); border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+table.maintable img.smallicon { padding: 0px; border-radius: 3px; border: 2px solid rgb(255, 255, 255); }
+.page[data-theme="dark"] table.maintable img.smallicon { border-color: rgb(68, 68, 68); }
+table.maintable td.smallgame { text-align: left; }
+table.maintable td.gamethumb img { max-width: 116px; border-radius: 3px; border: 2px solid rgb(255, 255, 255); }
+table.maintable td.date { white-space: nowrap; }
+.flipreverseit { margin: 0px 0.8rem 0px 1rem; }
+.page[data-theme="dark"] .flipreverseit { color: rgb(238, 238, 238); }
+.fp .frm-grp.frm-rad + .frm-grp.frm-rad { margin-top: 0px; }
+.search-and-filter { display: flex; flex-wrap: wrap; align-items: flex-start; position: relative; justify-content: space-between; }
+.search-and-filter > .btn-ctr { width: 100%; box-sizing: border-box; margin-top: 1rem; }
+.search-and-filter .menubutton { width: 100%; box-sizing: border-box; margin-left: auto; }
+@media (min-width: 576px) {
+  .search-and-filter > .btn-ctr { width: auto; margin-top: 0px; }
+}
+#btnMultiEditEdit_Options .information { background-color: rgb(255, 243, 196); border-radius: 3px; color: rgb(62, 76, 89); border: 1px solid rgb(250, 219, 95); }
+.page[data-theme="dark"] #btnMultiEditEdit_Options .information { background-color: rgb(0, 107, 178); color: rgb(255, 255, 255); }
+#btnMultiEditEdit_Options #divMultiEditOptions { display: grid !important; grid-template-columns: min-content 1fr; }
+#btnMultiEditEdit_Options #divMultiEditOptions label { margin-right: 1rem; }
+#oGameCollection { overflow-x: auto; }
+#btnGameCollectionFilter_Options li.baseoptions .grid > div { width: 100%; }
+#btnGameCollectionFilter_Options .frm-grp + .frm-grp { margin: 0px; }
+.flipreverseit { margin: 0px 0.8rem 0px 1rem; }
+.page[data-theme="dark"] .flipreverseit { color: rgb(238, 238, 238); }
+.gamercomparison { display: block !important; }
+.gamercomparison .gamerlist { border: 2px solid rgb(229, 232, 229); width: 100%; flex-direction: column !important; }
+.page[data-theme="dark"] .gamercomparison .gamerlist { border-color: rgb(68, 68, 68); }
+.gamercomparison .gamerlist > .gamer { display: flex; align-items: center; padding: 0.5rem; border: 1px solid rgb(229, 232, 229); }
+.page[data-theme="dark"] .gamercomparison .gamerlist > .gamer { border-color: rgb(68, 68, 68); }
+.gamercomparison .gamerlist > .gamer b { margin-right: 1rem; color: rgb(51, 51, 51); font-size: 1.6rem; padding: 0px 1rem; }
+.page[data-theme="dark"] .gamercomparison .gamerlist > .gamer b { color: rgb(238, 238, 238); }
+.gamercomparison .gamerlist > .gamer img.gamer { margin-right: 1rem; border-radius: 50%; border: 2px solid rgb(229, 232, 229); }
+.gamercomparison .dd-container { box-sizing: border-box; margin-bottom: 1rem; width: 100% !important; }
+.gamercomparison .dd-select { width: 100% !important; }
+.gamercomparison .dd-selected { font-weight: 500; }
+.gamercomparison .dd-enter-text, .gamercomparison .dd-default { padding: 1rem 1.5rem !important; }
+.gamercomparison .dd-select { height: auto !important; }
+.gamercomparison .dd-autocomplete { padding: 0px; }
+.gamercomparison .dd-options { width: 100% !important; }
+.gamercomparison .dd-pointer { border-top-color: rgb(160, 174, 192); }
+.columnfilter .columns { grid-template-columns: 1fr 1fr; grid-template-rows: auto; align-items: flex-start; display: grid !important; }
+.columnfilter .col-group-title { margin: 1.2rem 0px 0.8rem; padding-top: 1rem; border-top: 1px dashed rgb(201, 209, 218); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: rgb(107, 119, 133); }
+.page[data-theme="dark"] .columnfilter .col-group-title { border-top-color: rgba(255, 255, 255, 0.18); color: rgb(154, 165, 177); }
+.topbar { display: block; text-align: right; }
+.topbar .menubutton#btnMultiEditEdit { margin-left: 1rem; }
+.topbar #btnMultiEditEdit_Options { min-width: 200px; }
+.topbar .btn-ctr { display: inline-block; margin-top: 1rem; }
+.topbar .selected-count { display: block; background: rgb(255, 243, 196); border: 1px solid rgb(250, 219, 95); padding: 0.5rem 1rem; box-sizing: border-box; border-radius: 5px; text-align: center; font-size: 1.4rem; color: rgb(73, 80, 87); }
+.multi { display: flex; margin-top: 1rem; }
+.multi .selected-count { width: 100%; }
+@media (min-width: 576px) {
+  #btnGameCollectionFilter_Options .frm-rad + .frm-rad { margin-left: 2rem; }
+  .topbar .selected-count { max-width: 250px; }
+  .topbar .btn-ctr { margin-top: 0px; margin-left: auto; width: auto; }
+  .search-and-filter { flex-wrap: nowrap; align-items: center; }
+  .multi { align-items: center; justify-content: flex-end; }
+  #btnMultiEditEdit_Options { left: auto !important; right: 1rem !important; }
+  #btnGameCollectionFilter_Options li.baseoptions .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  #btnGameCollectionFilter_Options li.baseoptions .grid > div { margin: 0px; display: flex; align-items: center; }
+  #btnGameCollectionFilter_Options li.baseoptions .grid > div.wide { grid-column: 1 / 3; }
+  #btnGameCollectionFilter_Options li.baseoptions .grid select { margin: 0px; }
+  #btnGameCollectionFilter_Options li.baseoptions .grid .frm-sel { min-width: 0px; }
+  #btnGameCollectionFilter_Options li.baseoptions .grid span { margin-right: 0.5rem; min-width: 75px; }
+}
+@media (min-width: 768px) {
+  #txtSearchString { max-width: 300px; }
+  .topbar .btn-ctr { margin-top: 0px; margin-left: auto; width: auto; }
+}
+@media (min-width: 900px) {
+  #btnGameCollectionFilter_Options li.baseoptions { width: 50%; }
+  #btnGameCollectionFilter_Options { width: 800px; display: flex; }
+}
+select, input[type="text"] { padding: 0.75rem; border: 1px solid rgb(204, 204, 204); border-radius: 3px; width: 100%; box-sizing: border-box; }
+@media (min-width: 576px) {
+  select { max-width: 350px; }
+  input[type="text"] { max-width: 250px; }
+}
+.page[data-theme="dark"] input, .page[data-theme="dark"] select { background-color: rgb(68, 68, 68); border-color: rgb(85, 85, 85); color: rgb(187, 187, 187) !important; }
+.button.menubutton { white-space: nowrap; margin-left: 0px; }
+ul[id$="_Options"] { background: rgb(255, 255, 255); z-index: 9000; padding: 1rem; box-sizing: border-box; overflow-y: auto; box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 0px 10rem; margin: 2rem; text-align: left; }
+ul[id$="_Options"] .dd-close { position: sticky; top: -1rem; margin: -1rem -1rem 1rem; padding: 1rem; text-align: center; background: rgb(10, 85, 140); color: rgb(255, 255, 255); cursor: pointer; z-index: 1000; }
+ul[id$="_Options"] .dd-close::after { content: ""; font-family: FontAwesome; position: absolute; right: 10px; }
+.page[data-theme="dark"] ul[id$="_Options"] { background: rgb(40, 40, 40); }
+ul[id$="_Options"].filterbutton { width: auto; z-index: 9100; }
+ul[id$="_Options"] > li { display: flex; align-items: center; padding: 0.5rem; }
+ul[id$="_Options"] > li, ul[id$="_Options"] > li a { display: block; font-size: 1.4rem; font-weight: normal; }
+ul[id$="_Options"] > li a { color: rgb(10, 85, 140); }
+.page[data-theme="dark"] ul[id$="_Options"] > li a { color: rgb(76, 173, 219); }
+ul[id$="_Options"] > li > a { display: flex; align-items: flex-start; }
+ul[id$="_Options"] > li a.button { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+ul[id$="_Options"] > li a > img, ul[id$="_Options"] > li div > div:not(.frm-sel):not(.selectize-control):not(.selectize-input):not(.selectize-dropdown):not(.selectize-dropdown-content), ul[id$="_Options"] > li div > img, ul[id$="_Options"] > li a > .fa { margin-right: 1rem; }
+ul[id$="_Options"] > li a > .fa { margin-top: 0.5rem; color: inherit; }
+ul[id$="_Options"] > li a > img, ul[id$="_Options"] > li div > img { margin-top: 2px; }
+ul[id$="_Options"] > li div > span { display: inline-block; text-align: left; }
+ul[id$="_Options"] > li > div { display: flex; align-items: center; }
+ul[id$="_Options"] li .frm-sel, ul[id$="_Options"] li select { width: 100%; }
+ul[id$="_Options"] li.fp { position: relative; border: 1px dashed rgb(224, 217, 203); }
+.page[data-theme="dark"] ul[id$="_Options"] li.fp { border-color: rgb(34, 34, 34); }
+ul[id$="_Options"] li.fp { border-radius: 3px; padding: 1.5rem 1rem 1rem; margin: 3rem 0.5rem 1.5rem; }
+ul[id$="_Options"] li.fp > .title { position: absolute; background: rgb(255, 255, 255); }
+.page[data-theme="dark"] ul[id$="_Options"] li.fp > .title { background: rgb(40, 40, 40); }
+ul[id$="_Options"] li.fp > .title { padding: 0px 5px; display: flex; flex-direction: row; top: -15px; width: auto; font-weight: bold; }
+ul[id$="_Options"] li.fp > .title > a { margin-left: 10px; }
+ul[id$="_Options"] li.fp > div { font-size: 16px; margin-bottom: 10px; display: flex; flex-flow: column wrap; align-items: flex-start; }
+ul[id$="_Options"] li.fp > div .frm-grp { flex-shrink: 1; }
+ul[id$="_Options"] li.fp > div .frm-grp label { min-width: 0px; }
+ul[id$="_Options"] li.fp > div > span { display: inline-block; }
+@media (max-width: 576px) {
+  ul[id$="_Options"] { position: fixed !important; inset: 0px !important; }
+}
+@media (min-width: 576px) {
+  ul[id$="_Options"].rightaligned { left: auto !important; right: 0px; }
+  ul[id$="_Options"] { overflow-y: hidden; padding: 1rem; box-shadow: none; margin: 0px; border: 1px solid rgb(204, 204, 204); position: absolute !important; }
+  ul[id$="_Options"] .dd-close { display: none; }
+  .page[data-theme="dark"] ul[id$="_Options"] { border-color: rgb(85, 85, 85); }
+  ul[id$="_Options"] { border-radius: 5px; min-width: 175px; }
+  ul[id$="_Options"].filterbutton { width: 420px; overflow: visible; }
+  ul[id$="_Options"] > li { display: block; }
+  ul[id$="_Options"] > li .frm-sel { min-width: 170px; max-width: 170px; }
+  ul[id$="_Options"] li.fp { display: flex; flex-wrap: wrap; }
+  ul[id$="_Options"] li.fp:first-child { margin-top: 1rem; }
+  ul[id$="_Options"] li.fp > div { font-size: 14px; flex-flow: row; width: 100%; align-items: center; margin-bottom: 0px; }
+  ul[id$="_Options"] li.fp > div select { margin: 0.5rem 0px; }
+  ul[id$="_Options"] li.fp > div > div { display: flex; }
+  ul[id$="_Options"] li.fp > div > div > .frm-grp { margin: 0.5rem 0px 0.5rem 3rem; }
+  ul[id$="_Options"] li.fp > div > div > .frm-grp:first-child { margin-left: 0px; }
+  ul[id$="_Options"] li.fp > div.title { top: -10px; }
+  ul[id$="_Options"] li.fp > div > span { flex-basis: 30%; flex-shrink: 0; }
+  ul[id$="_Options"] li.fp > div .frm-sel, ul[id$="_Options"] li.fp > div > select { flex-grow: 1; }
+  ul[id$="_Options"] li.fp > div .frm-sel { max-width: none; }
+}
+.button.menubutton .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+.button.menubutton.dropped .droparrow::before { content: ""; display: inline-block; font-family: FontAwesome; margin-right: 0.3rem; }
+@media (min-width: 576px) {
+  .fp input[type="radio"], .fp input[type="checkbox"] { height: auto; width: auto; }
+}
+.button { display: inline-block; padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; vertical-align: middle; border-radius: 4px; cursor: pointer; margin-left: 0.3em; font-weight: normal; transition: opacity 0.2s; background-color: rgb(10, 85, 140); color: rgb(255, 255, 255) !important; }
+.button > .fa { margin-right: 0.5rem; }
+.button:hover { opacity: 0.9; border-bottom: 0px; }
+.button:hover { color: rgb(255, 255, 255) !important; border-bottom: 0px !important; }
+.button img { margin-right: 3px; position: relative; top: -1px; }
+div.buttons { padding-top: 5px; margin-bottom: 10px; display: block; text-align: right; }
+div.buttons .button { display: inline-block; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; }
+}
+img.smallicon { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+img.smallicon { width: 32px; height: 32px; }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+a, .maintable a { color: rgb(41, 84, 104); text-decoration: none; }
+.maintable a:hover { color: rgb(41, 84, 104); text-decoration: none; }
+.fade { opacity: 0; transition: opacity 0.3s; display: block !important; }
+.fade-in { opacity: 1; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; color: rgb(68, 68, 68); }
+.page[data-theme="dark"] h1 { color: rgb(211, 211, 211); }
+@media (min-width: 576px) {
+  .pagetitle > a { max-width: 40%; }
+}
+.fa-spin { animation: 2s linear 0s infinite normal none running fa-spin; }
+@-webkit-keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(359deg); } }
+@font-face { font-family: FontAwesome; src: url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.ttf") format("truetype"), url("/css/libs/font-awesome-4.7.0/fonts-custom-v17/ta-responsive-font.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+.fa { display: inline-block; font-style: normal; font-variant: normal; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: normal; font-stretch: normal; line-height: 1; font-family: FontAwesome; font-size: inherit; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.fa-download::before { content: ""; }
+.fa-repeat::before { content: ""; }
+.fa-sort-amount-desc::before { content: ""; }
+body { padding-top: 0px !important; }
+html { line-height: 1.15; text-size-adjust: 100%; }
+body { margin: 0px; }
+h1 { font-size: 2em; margin: 0.67em 0px; }
+a { background-color: transparent; }
+b { font-weight: 600; }
+img { border-style: none; }
+input, select { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+input { overflow: visible; }
+select { text-transform: none; }
+[type="checkbox"], [type="radio"] { box-sizing: border-box; padding: 0px; }
+[hidden] { display: none; }
+body { min-width: 320px; overflow-y: scroll; position: relative; }
+main { padding: 0.5rem; position: relative; background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] main { background-color: rgb(40, 40, 40); }
+.page { display: flex; flex-direction: column; min-height: 100vh; color: rgb(39, 36, 29); }
+.page > .main { display: flex; flex-grow: 1; flex-direction: column; justify-content: flex-start; min-height: 1px; background-color: rgb(217, 226, 236); }
+.page > .main > main { min-height: 1px; flex: 1 0 auto; align-self: stretch; box-sizing: border-box; max-width: 870px; }
+.page > .main > main.no-aside { overflow-x: auto; max-width: none; }
+.page[data-theme="dark"] { color: rgb(221, 221, 221); background-color: rgb(0, 0, 0); }
+.page[data-theme="dark"] > .main { background-color: rgb(34, 34, 34); }
+@media (min-width: 768px) {
+  main { padding: 1rem; }
+}
+@media (min-width: 900px) {
+  .page > .main { display: grid; grid-template-columns: 1fr 330px; }
+  .page > .main.no-aside { grid-template-columns: 1fr; }
+  .page > .main > main { display: block; grid-column: 1; }
+  main { padding: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  .middle { width: 1200px; margin: 0px auto; box-sizing: border-box; }
+}
+@media only screen and (max-width: 576px) {
+  .hwrs { display: none; }
+}
+html { font-size: 62.5%; }
+body { margin: 0px; font-size: 1.6rem; line-height: 1.5; background-color: rgb(82, 96, 109); font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue"; height: 100%; }
+input, select { line-height: 1.5; }
+a { color: rgb(10, 85, 140); text-decoration: none; }
+.page[data-theme="dark"] .main a { color: rgb(76, 173, 219); }
+a, a:active { outline: 0px !important; cursor: pointer !important; }
+img { vertical-align: middle; border: 0px; }
+table { margin: 0px; width: 100%; border-collapse: collapse; border-spacing: 0px; }
+ul { margin: 0px; padding: 0px; }
+li { list-style-type: none; }
+div.tab-w { width: 100%; overflow-x: auto; }
+table.maintable .left { text-align: left; }
+.displaynone { display: none !important; }
+@-webkit-keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+@keyframes blinker { 15% { opacity: 1; } 85% { opacity: 1; } }
+.nav-primary > .gamer-page { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-grow: 0; flex-shrink: 0; cursor: pointer; color: rgb(255, 255, 255); }
+.nav-primary > .gamer-page { font-size: 1.5rem; display: none; }
+@media only screen and (min-width: 768px) {
+  .nav-primary > .gamer-page { display: flex; }
+}
+div.btn-ctr { position: relative; display: inline-block; }
+.button { padding: 0.75rem 1rem; font-size: 1.4rem; line-height: 18px; text-align: center; }
+.button.icon { display: inline-flex; align-items: center; padding: 4px 6px; }
+.button.icon i { margin-right: 0px; }
+a.button.menubutton { white-space: nowrap; margin-left: 0px; }
+@media (min-width: 576px) {
+  .button { padding: 0.5rem 0.75rem; font-size: 1.4rem; }
+}
+img.smallicon { padding: 1px; border: 1px solid rgb(217, 217, 217); background-color: rgb(255, 255, 255); }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+img.smallicon { width: 32px; height: 32px; }
+.page[data-theme="dark"] img.smallicon { background-color: rgb(68, 68, 68); border-color: rgb(100, 100, 100); }
+a, .maintable a { color: rgb(41, 84, 104); text-decoration: none; }
+.maintable a:hover { color: rgb(41, 84, 104); text-decoration: none; }
+.fade { opacity: 0; transition: opacity 0.3s; display: block !important; }
+.fade-in { opacity: 1; }
+h1, h2 { font-weight: bold; margin: 0px; padding: 0px; }
+h1, h2 { font-size: 2.1rem; line-height: 2.5rem; }
+.pagetitle { font-weight: bold; font-size: 1.8rem; margin: 0px 0px 1rem; padding: 0px 0px 2px; border-bottom: 5px solid rgb(225, 225, 225); line-height: 1.2; }
+.pagetitle { color: rgb(100, 100, 100); }
+.page[data-theme="dark"] .pagetitle { border-bottom-color: rgb(34, 34, 34); color: rgb(211, 211, 211); }
+.pagetitle { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+.pagetitle > a.button { order: 100; }
+@media (min-width: 768px) {
+  .pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+@media (min-width: 576px) {
+  .pagetitle > a { max-width: 40%; }
+}
+@media (min-width: 768px) {
+  h1.pagetitle { font-size: 2.2rem; margin: 0px 0px 1.5rem; }
+}
+input[type="radio"], input[type="checkbox"] { height: 16px; width: 16px; }
+label { color: rgb(62, 76, 89); }
+.page[data-theme="dark"] label { color: rgb(221, 221, 221); }
+:not(.frm-col) .frm-grp + .frm-grp { margin-top: 0.5rem; }
+.frm-grp { display: flex; flex-basis: auto; flex-direction: column; align-items: flex-start; }
+.frm-grp label { min-width: 110px; }
+.frm-grp.frm-rad, .frm-grp.frm-chk { flex-direction: row; align-items: center; }
+.frm-grp.frm-rad input[type="radio"], .frm-grp.frm-chk input[type="checkbox"] { flex-shrink: 0; }
+.frm-chk, .frm-rad { margin-right: 3rem; }
+.frm-chk:last-child, .frm-rad:last-child { margin-right: 0px; }
+.frm-chk input[type="checkbox"], .frm-rad input[type="radio"] { display: none; }
+.frm-chk label, .frm-rad label { position: relative; min-height: 22px; cursor: pointer; margin: 0.25rem 0px; padding-left: 30px !important; padding-right: 0px !important; min-width: 0px !important; }
+.frm-chk.alg-r label { padding-left: 0px !important; padding-right: 30px !important; }
+.frm-chk.no-lbl { display: flex; justify-content: center; }
+.frm-chk.no-lbl label { width: 22px !important; padding: 0px !important; }
+.frm-chk label::before, .frm-rad label::before { content: ""; position: absolute; display: block; height: 18px; width: 18px; top: 3px; left: 0px; border-radius: 50%; background: rgb(160, 174, 192); }
+.page[data-theme="dark"] .frm-chk label::before, .page[data-theme="dark"] .frm-rad label::before { background: rgb(98, 113, 127); }
+.frm-chk.alg-r label::before { left: auto !important; right: 0px; }
+.frm-chk input:checked + label::before, .frm-rad input:checked + label::before { background: rgb(66, 153, 225); }
+.page[data-theme="dark"] .frm-chk input:checked + label::before, .page[data-theme="dark"] .frm-rad input:checked + label::before { background: rgb(66, 153, 225); }
+.frm-chk input + label::after, .frm-rad input + label::after { content: ""; position: absolute; height: 12px; width: 12px; left: 5px; top: 5px; border-radius: 50%; }
+.frm-chk.alg-r input + label::after { left: auto; right: 5px; }
+.frm-chk input:checked + label::after, .frm-rad input:checked + label::after { background: rgb(255, 255, 255); }
+.frm-rad input:checked + label::after { width: 10px; height: 10px; left: 4px; top: 7px; }
+.frm-chk label::before { border-radius: 5px; }
+.frm-chk input:checked + label::after { content: ""; font-family: FontAwesome; font-size: 1.4rem; color: rgb(255, 255, 255); background: none; left: 2px; top: 2px; }
+.frm-chk.alg-r input:checked + label::after { left: auto; right: 4px; }
+.frm-sel { position: relative; width: 100%; min-width: 100px; }
+.frm-sel select { background: rgb(255, 255, 255); appearance: none; padding-right: 2.5rem; box-sizing: border-box; }
+.frm-sel::after { content: ""; position: absolute; display: flex; top: 0px; bottom: 0px; right: 1rem; align-items: center; font-family: FontAwesome; color: rgb(160, 174, 192); z-index: 2; pointer-events: none; }
+@media (min-width: 576px) {
+  .frm-sel, select { max-width: 350px; }
+  .frm-grp { flex-direction: row; align-items: center; }
+  .frm-grp label { padding-right: 1rem; }
+}
+@media (min-width: 768px) {
+  input[type="radio"], input[type="checkbox"] { height: auto; width: auto; }
+}
+@keyframes fade-modal { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fade-content { 0% { opacity: 0; } 100% { opacity: 1; } }
+.t-settings > div:not(.label-group) { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(230, 230, 230); padding: 1rem 0px; }
+.t-settings > div:not(.label-group).title { text-align: center; display: block; font-size: 1.3rem; margin: 0px 2rem 0.75rem; font-weight: 500; }
+.page[data-theme="dark"] .t-settings > div:not(.label-group) { border-color: rgb(97, 97, 97); }
+.t-settings > div:not(.label-group) > a { background: rgb(66, 153, 225); text-align: center; padding: 0.5rem 1rem; font-size: 1.2rem; border-radius: 3px; color: rgb(255, 255, 255) !important; }
+.jq-toast-wrap { display: block; position: fixed; width: 250px; margin: 0px; padding: 0px; letter-spacing: normal; pointer-events: none !important; z-index: 9000 !important; }
+.jq-toast-wrap * { margin: 0px; padding: 0px; }
+.jq-toast-wrap.bottom-right { bottom: 20px; right: 40px; }
+.jq-toast-single { display: block; width: 100%; padding: 10px; margin: 0px 0px 5px; font-size: 13px; font-family: arial, sans-serif; background-color: rgb(255, 255, 255); box-sizing: border-box; position: relative; box-shadow: rgba(0, 0, 0, 0.75) 0px 0px 5px 0px; pointer-events: all !important; }
+.jq-toast-single h2 { font-family: arial, sans-serif; font-size: 15px; background: none; color: rgb(100, 100, 100); line-height: 20px; letter-spacing: normal; border-left: 3px solid rgb(63, 103, 164); padding-left: 8px; }
+.jq-toast-single.style-info h2 { border-color: rgb(63, 103, 164); }
+.jq-toast-single.style-warning h2 { border-color: rgb(245, 121, 33); }
+.jq-toast-single .jq-toast-loader { display: block; position: absolute; bottom: 0px; height: 3px; width: 0px; left: 0px; background: rgb(136, 136, 136) !important; }
+@keyframes dotBounce--sEnib { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-5px); opacity: 0.3; } }
+@keyframes reveal--Kx8wN { 0% { opacity: 0; transform: translateX(32px); } }
+@keyframes countdown--w5Wdf { 100% { transform: scaleX(0); } }
+@keyframes reduced-motion-countdown--oGsxJ { 0%, 100% { transform: scaleX(1); } }
+@keyframes slide-in--HFi6N { 0% { transform: translateX(var(--card-entry-offset)); } }
+@keyframes slide-out--AgZXS { 100% { visibility: hidden; transform: translateX(calc(-1 * var(--card-entry-offset))); } }
+@keyframes spin--qP5Bs { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn--PvEBi { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rippleRed--jYJq3 { 0% { box-shadow: rgba(244, 67, 59, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(244, 67, 59, 0) 0px 0px 0px 10px; } }
+@keyframes rippleGreen--vvMzX { 0% { box-shadow: rgba(22, 133, 91, 0.3) 0px 0px 0px 0px; } 100% { box-shadow: rgba(22, 133, 91, 0) 0px 0px 0px 10px; } }
+@keyframes tooltipIn--iwkDo { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes tooltipInAbove--fg_2S { 0% { opacity: 0; transform: translateY(calc(-100% + 5px)); } 100% { opacity: 1; transform: translateY(-100%); } }
+@keyframes slide-in--aOA3b { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0px); } }
+@keyframes fadeIn--tDbh_ { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+@keyframes slideUp--AhEAK { 0% { transform: translateY(100%); } 100% { transform: translateY(0px); } }
+@keyframes fadeOut--p2f8j { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes slideDown--Ux3GX { 0% { transform: translateY(0px); } 100% { transform: translateY(100%); } }
+@keyframes fadeIn__ImageSearch--kZAEi { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/gamer/Gamertag/gamecollection" id="frm"><div class="page ta" data-pt="mygamecollection" data-theme="dark" data-ach="accentuate"><div class="main middle no-aside"><main class="no-aside"><div id="oGameCollection"><h1 class="pagetitle">My Game Collection <a class="button icon" href="/download.aspx" title="Download my game collection" target="_blank" id="aDownloadItems"><i class="fa fa-download" style="margin-right:5px !important;"></i> Export</a></h1><div class="topbar"><div class="search-and-filter ajaxlistfilter"><input type="text" name="txtSearchString" id="txtSearchString" value="" class="textbox cs-n" placeholder="Search titles..."><a class="button btn-ctr menubutton" href="#" id="btnGameCollectionFilter" title="View and Filter"><span class="icon-button-arrow-down droparrow" id="btnGameCollectionFilter_DropArrow"></span>View and Filter</a><ul id="btnGameCollectionFilter_Options" style="display:none" class="menuitems rightaligned filterbutton ajaxlistfilter">
+<li class="baseoptions"><ul>
+<li class="fp viewsettings">
+<div class="title">Page view<a href="#" title="Save as default options"><img src="/images/icons/save.png" alt="Save as default options" width="16" height="16"></a><a href="#" title="Clear filters"><img src="/images/icons/refresh.png" alt="Clear filter" width="16" height="16"></a></div><div>
+<span>View</span>
+<div>
+<div class="frm-grp frm-rad"><input type="radio" name="GameView" id="optImageView" value="optImageView" class="radiobutton" data-default="False"><label for="optImageView">Image view</label></div><div class="frm-grp frm-rad"><input type="radio" name="GameView" id="optListView" value="optListView" class="secondoption" checked="checked" data-default="True"><label for="optListView">List view</label></div></div>
+</div>
+<div><span>Sort by</span><div class="frm-sel"><select id="ddlSortBy" name="ddlSortBy" class=" dropdown cs-n" data-default="Lastunlock">
+<option value="Titlename">Title name</option>
+<option value="Platform">Platform</option>
+<option value="SiteScore">TrueAchievement</option>
+<option value="OfficialScore">Gamerscore</option>
+<option value="Items">Achievements</option>
+<option value="Completionpercentage">Completion %age</option>
+<option value="Myratio">My ratio</option>
+<option value="Myrating">My rating</option>
+<option value="Timeplayed">Time played</option>
+<option value="Datestarted">Date started</option>
+<option value="Datecompleted">Date completed</option>
+<option value="Lastunlock" selected="selected">Last unlock</option>
+<option value="Publisher">Publisher</option>
+<option value="Developer">Developer</option>
+<option value="Releasedate">Release date</option>
+<option value="Gamerswithgame">Gamers with game</option>
+<option value="Gamerscompleted">Gamers completed</option>
+<option value="Gamerscompletedpercentage">%age completed</option>
+<option value="Completionestimate">Completion estimate</option>
+<option value="Walkthrough">Walkthrough</option>
+<option value="Siteratio">Site ratio</option>
+<option value="Siterating">Site rating</option>
+<option value="Unobtainables">U / D / PDU</option>
+<option value="Serverclosure">Server closure</option>
+<option value="Installsize">Install size</option>
+<option value="CompletionestincDLC">Completion est inc DLC</option>
+<option value="Lastscanned">Last scanned</option>
+<option value="Communitydifficulty">Community difficulty</option>
+<option value="Mydifficulty">My difficulty</option>
+<option value="Storyestimate">Main storyline estimate</option>
+<option value="Storysideestimate">Main storyline + side missions estimate</option>
+<option value="Fullcompletionestimate">100% game completion estimate</option>
+</select>
+</div><a href="#" class="flipreverseit"><i class="fa fa-sort-amount-desc"></i></a></div><div><span>DLC inclusion</span><div class="frm-sel"><select id="ddlDLCInclusionSetting" name="ddlDLCInclusionSetting" class=" dropdown cs-n" data-default="NoDLC">
+<option value="AllDLC" selected="selected">All DLC</option>
+<option value="DLCIOwn">DLC I Own</option>
+<option value="NoDLC">No DLC</option>
+</select>
+</div></div>
+</li><li class="fp">
+<div class="title">Filters</div><div>
+<span>Platform</span><select id="ddlPlatformIDs" name="ddlPlatformIDs" class="funkydropdown dropdown cs-n selectized" style="display: none;" multiple="multiple" data-placeholder="All platforms" data-default=" " tabindex="-1"></select><div class="selectize-control funkydropdown dropdown cs-n multi" style=""><div class="selectize-input items not-full has-options"><input type="text" autocomplete="off" tabindex="" id="ddlPlatformIDs-selectized" placeholder="All platforms" style="width: 94px;"></div><div class="selectize-dropdown multi funkydropdown dropdown cs-n" style="display: none;"><div class="selectize-dropdown-content"></div></div></div>
+
+</div>
+<div>
+<div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkJustThesePlatforms" id="chkJustThesePlatforms" value="True" data-default="False"><label class="checkboxcaption" for="chkJustThesePlatforms">Just these platforms</label></div></div>
+<div><span>Ownership</span><select id="sddOwnerShipStatusIDs" name="sddOwnerShipStatusIDs" class="funkydropdown dropdown cs-n selectized" style="display: none;" multiple="multiple" data-placeholder="Any ownership" data-default=" " tabindex="-1"></select><div class="selectize-control funkydropdown dropdown cs-n multi" style=""><div class="selectize-input items not-full has-options"><input type="text" autocomplete="off" tabindex="" id="sddOwnerShipStatusIDs-selectized" placeholder="Any ownership" style="width: 109px;"></div><div class="selectize-dropdown multi funkydropdown dropdown cs-n" style="display: none;"><div class="selectize-dropdown-content"></div></div></div>
+</div>
+<div><span>Play status</span><select id="sddPlayStatusIDs" name="sddPlayStatusIDs" class="funkydropdown dropdown cs-n selectized" style="display: none;" multiple="multiple" data-placeholder="Any status" data-default=" " tabindex="-1"></select><div class="selectize-control funkydropdown dropdown cs-n multi" style=""><div class="selectize-input items not-full has-options"><input type="text" autocomplete="off" tabindex="" id="sddPlayStatusIDs-selectized" placeholder="Any status" style="width: 77px;"></div><div class="selectize-dropdown multi funkydropdown dropdown cs-n" style="display: none;"><div class="selectize-dropdown-content"></div></div></div>
+</div>
+<div><span>Contest status</span><select id="ddlContestStatus" name="ddlContestStatus" class=" dropdown cs-n" data-default="Any status">
+<option>Any status</option>
+<option value="Not for contests">Not for contests</option>
+<option value="For contests">For contests</option>
+</select>
+</div>
+<div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkExcludeNotOwned" id="chkExcludeNotOwned" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkExcludeNotOwned">Exclude not owned</label></div><div><span>Genre or Theme</span><select id="ddlGenreIDs" name="ddlGenreIDs" class="funkydropdown dropdown cs-n selectized" style="display: none;" multiple="multiple" data-placeholder="Any genre or theme" tabindex="-1"></select><div class="selectize-control funkydropdown dropdown cs-n multi" style=""><div class="selectize-input items not-full has-options"><input type="text" autocomplete="off" tabindex="" id="ddlGenreIDs-selectized" placeholder="Any genre or theme" style="width: 145px;"></div><div class="selectize-dropdown multi funkydropdown dropdown cs-n" style="display: none;"><div class="selectize-dropdown-content"></div></div></div>
+</div>
+<div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkJustTheseGenres" id="chkJustTheseGenres" value="True" data-default="False"><label class="checkboxcaption" for="chkJustTheseGenres">Just these genres</label></div><div class="frm-grp frm-chk alg-r"><input type="checkbox" class="checkbox" name="chkAnyOfTheseGenres" id="chkAnyOfTheseGenres" value="True" data-default="False"><label class="checkboxcaption" for="chkAnyOfTheseGenres">Any of these genres</label></div><div class="grid">
+<div><span>Media</span><select id="sddGameMediaID" name="sddGameMediaID" class=" dropdown cs-n" data-default=" ">
+<option value=" ">(All)</option>
+<option value="1">Disc</option>
+<option value="2">Digital</option>
+<option value="3">Disc &amp; Digital</option>
+<option value="4">Disc-to-Digital</option>
+</select>
+</div>
+<div><span>Notes</span><div class="frm-sel"><select id="ddlGameNotes" name="ddlGameNotes" class=" dropdown cs-n" data-default=" ">
+<option value=" ">(All)</option>
+<option value="Has notes">Has notes</option>
+<option value="No notes">No notes</option>
+</select>
+</div></div>
+<div><span>Started</span><div class="frm-sel"><select id="ddlStartedStatus" name="ddlStartedStatus" class=" dropdown cs-n" data-default="0">
+<option value="0" selected="">(All)</option>
+<option value="1">Started</option>
+<option value="2">Not started</option>
+</select>
+</div></div>
+<div><span>Completion</span><div class="frm-sel"><select id="ddlCompletionStatus" name="ddlCompletionStatus" class=" dropdown cs-n" data-default=" ">
+<option value=" ">(All)</option>
+<option value="Complete only">Complete only</option>
+<option value="Incomplete only">Incomplete only</option>
+</select>
+</div></div>
+<div><span>Mythic Status</span><div class="frm-sel"><select id="ddlMythicStatus" name="ddlMythicStatus" class=" dropdown cs-n" data-default=" ">
+<option value=" ">Any status</option>
+<option value="Mythic earned">Mythic earned</option>
+<option value="Mythic not earned">Mythic not earned</option>
+</select>
+</div></div>
+<div><span>Categories</span><div class="frm-sel"><select id="asdGamePropertyID" name="asdGamePropertyID" class="dropdown cs-n" data-default=" ">
+<option value=" ">(All)</option>
+<option value="83">120 FPS</option>
+<option value="35">4K</option>
+<option value="3">Backwards Compatible</option>
+<option value="56">Cross-Play</option>
+<option value="133">Disc to Digital</option>
+<option value="38">EA Play</option>
+<option value="65">FPS Boost</option>
+<option value="49">Free to Play</option>
+<option value="81">Game Pass Ultimate</option>
+<option value="2">Game Preview Program</option>
+<option value="138">Gamerscore Spam</option>
+<option value="15">Games with Gold</option>
+<option value="118">Handheld Optimized</option>
+<option value="131">Hard Delisted</option>
+<option value="36">HDR</option>
+<option value="1">ID@Xbox</option>
+<option value="43">Keyboard &amp; Mouse Support</option>
+<option value="12">Kinect Enabled</option>
+<option value="13">Kinect Required</option>
+<option value="52">Not Backwards Compatible</option>
+<option value="145">OnSale2026</option>
+<option value="54">Optimized for Series X|S</option>
+<option value="45">PC Game Pass</option>
+<option value="9">Transferable Progress</option>
+<option value="79">Ubisoft+</option>
+<option value="110">Ubisoft+ Classics</option>
+<option value="44">WMR Enabled</option>
+<option value="37">WMR Required</option>
+<option value="50">Xbox Cloud Gaming</option>
+<option value="16">Xbox Game Pass</option>
+<option value="82">Xbox Game Pass Essential</option>
+<option value="94">Xbox Game Pass Premium</option>
+<option value="17">Xbox Live Arcade</option>
+<option value="46">Xbox on Steam</option>
+<option value="32">Xbox One X Enhanced</option>
+<option value="61">Xbox Original</option>
+<option value="14">Xbox Play Anywhere</option>
+<option value="62">xCloud Touch Controls</option>
+</select>
+</div></div>
+<div><span>Game Type</span><div class="frm-sel"><select id="ddlTitleType" name="ddlTitleType" class=" dropdown cs-n" data-default=" ">
+<option value=" ">(All)</option>
+<option value="Game">Games only</option>
+<option value="Title">Apps only</option>
+</select>
+</div></div>
+<div><span>Difficulty</span><div class="frm-sel"><select id="ddlDifficulty" name="ddlDifficulty" class=" dropdown cs-n" data-default="0">
+<option value="0" selected="">(All)</option>
+<option value="1">Very Easy</option>
+<option value="2">Easy</option>
+<option value="3">Medium</option>
+<option value="4">Hard</option>
+<option value="5">Brutal</option>
+</select>
+</div></div>
+<div class="wide"><span>Lists</span></div>
+</div>
+</li>
+</ul></li>
+<li class="baseoptions"><ul>
+<li class="fp">
+<div class="title">Edit mode</div>
+<div>
+<div class="frm-grp frm-rad"><input type="radio" name="MultiEditMode" id="optSingleEdit" value="optSingleEdit" class="radiobutton" checked="checked"><label for="optSingleEdit">Single game</label></div><div class="frm-grp frm-rad"><input type="radio" name="MultiEditMode" id="optMultiEdit" value="optMultiEdit" class="secondoption"><label for="optMultiEdit">Multi game</label></div></div>
+</li>
+<li class="fp columnfilter viewoptions" id="divListViewOptions">
+<div class="title">Columns (list view only)</div><div class="columns"><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColTitleimage" id="chkColTitleimage" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColTitleimage">Title image</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColTitlename" id="chkColTitlename" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColTitlename">Title name</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColPlatform" id="chkColPlatform" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColPlatform">Platform</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColSiteScore" id="chkColSiteScore" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColSiteScore">TrueAchievement</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColOfficialScore" id="chkColOfficialScore" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColOfficialScore">Gamerscore</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColItems" id="chkColItems" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColItems">Achievements</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColCompletionpercentage" id="chkColCompletionpercentage" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColCompletionpercentage">Completion %age</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColMyratio" id="chkColMyratio" value="True" data-default="False"><label class="checkboxcaption" for="chkColMyratio">My ratio</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColMyrating" id="chkColMyrating" value="True" data-default="True"><label class="checkboxcaption" for="chkColMyrating">My rating</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColTimeplayed" id="chkColTimeplayed" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColTimeplayed">Time played</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColDatestarted" id="chkColDatestarted" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColDatestarted">Date started</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColDatecompleted" id="chkColDatecompleted" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColDatecompleted">Date completed</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColLastunlock" id="chkColLastunlock" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColLastunlock">Last unlock</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColOwnershipstatus" id="chkColOwnershipstatus" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColOwnershipstatus">Ownership status</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColMedia" id="chkColMedia" value="True" data-default="False"><label class="checkboxcaption" for="chkColMedia">Media</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColPlaystatus" id="chkColPlaystatus" value="True" checked="" data-default="True"><label class="checkboxcaption" for="chkColPlaystatus">Play status</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColNotforcontests" id="chkColNotforcontests" value="True" data-default="True"><label class="checkboxcaption" for="chkColNotforcontests">Not for contests</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColPublisher" id="chkColPublisher" value="True" data-default="False"><label class="checkboxcaption" for="chkColPublisher">Publisher</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColDeveloper" id="chkColDeveloper" value="True" data-default="False"><label class="checkboxcaption" for="chkColDeveloper">Developer</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColReleasedate" id="chkColReleasedate" value="True" data-default="False"><label class="checkboxcaption" for="chkColReleasedate">Release date</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColGamerswithgame" id="chkColGamerswithgame" value="True" data-default="False"><label class="checkboxcaption" for="chkColGamerswithgame">Gamers with game</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColGamerscompleted" id="chkColGamerscompleted" value="True" data-default="False"><label class="checkboxcaption" for="chkColGamerscompleted">Gamers completed</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColGamerscompletedpercentage" id="chkColGamerscompletedpercentage" value="True" data-default="False"><label class="checkboxcaption" for="chkColGamerscompletedpercentage">%age completed</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColWalkthrough" id="chkColWalkthrough" value="True" data-default="False"><label class="checkboxcaption" for="chkColWalkthrough">Walkthrough</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColSiteratio" id="chkColSiteratio" value="True" data-default="False"><label class="checkboxcaption" for="chkColSiteratio">Site ratio</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColSiterating" id="chkColSiterating" value="True" data-default="False"><label class="checkboxcaption" for="chkColSiterating">Site rating</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColUnobtainables" id="chkColUnobtainables" value="True" data-default="False"><label class="checkboxcaption" for="chkColUnobtainables">U / D / PDU</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColServerclosure" id="chkColServerclosure" value="True" data-default="False"><label class="checkboxcaption" for="chkColServerclosure">Server closure</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColGamenotes" id="chkColGamenotes" value="True" data-default="True"><label class="checkboxcaption" for="chkColGamenotes">Game notes</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColInstallsize" id="chkColInstallsize" value="True" data-default="False"><label class="checkboxcaption" for="chkColInstallsize">Install size</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColLastscanned" id="chkColLastscanned" value="True" data-default="False"><label class="checkboxcaption" for="chkColLastscanned">Last scanned</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColCommunitydifficulty" id="chkColCommunitydifficulty" value="True" data-default="False"><label class="checkboxcaption" for="chkColCommunitydifficulty">Community difficulty</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColMydifficulty" id="chkColMydifficulty" value="True" data-default="False"><label class="checkboxcaption" for="chkColMydifficulty">My difficulty</label></div></div>
+<div class="col-group-title">Completion time estimates</div><div class="columns"><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColCompletionestimate" id="chkColCompletionestimate" value="True" data-default="False"><label class="checkboxcaption" for="chkColCompletionestimate">All achievements</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColCompletionestincDLC" id="chkColCompletionestincDLC" value="True" data-default="False"><label class="checkboxcaption" for="chkColCompletionestincDLC">All ach. inc DLC</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColStoryestimate" id="chkColStoryestimate" value="True" data-default="False"><label class="checkboxcaption" for="chkColStoryestimate">Main storyline</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColStorysideestimate" id="chkColStorysideestimate" value="True" data-default="False"><label class="checkboxcaption" for="chkColStorysideestimate">Main storyline + sides</label></div><div class="frm-grp frm-chk"><input type="checkbox" class="checkbox" name="chkColFullcompletionestimate" id="chkColFullcompletionestimate" value="True" data-default="False"><label class="checkboxcaption" for="chkColFullcompletionestimate">100% game</label></div></div>
+</li>
+<li class="viewoptions" id="divImageViewOptions" style="display:none"><ul>
+<li class="fp">
+<div class="title">Compare gamers (image view only)</div><div class="gamercomparison" id="oGamerComparison"><div class="add"><div id="ddlAddGamerID_oGamerComparison" class="dd-container" style="width: 300px;"><div class="dd-select" style="width: 300px;"><a class="dd-selected dd-default">Please enter a GamerTag</a><span class="dd-pointer dd-pointer-down"></span><div class="dd-autocomplete" "="" style="display:none;"><input class="dd-enter-text" autocomplete="off"></div></div><ul class="dd-options dd-click-off-close" style="width: 300px; display: none;"></ul></div>
+</div><div class="gamerlist">
+<div class="gamer"><b>1.</b><img src="/images/blank-circle.png" height="32" width="32" alt="No Gamer" class="gamer">Add a gamer to compare</div><div class="gamer"><b>2.</b><img src="/images/blank-circle.png" height="32" width="32" alt="No Gamer" class="gamer">Add a gamer to compare</div><div class="gamer"><b>3.</b><img src="/images/blank-circle.png" height="32" width="32" alt="No Gamer" class="gamer">Add a gamer to compare</div><div class="gamer"><b>4.</b><img src="/images/blank-circle.png" height="32" width="32" alt="No Gamer" class="gamer">Add a gamer to compare</div><div class="gamer"><b>5.</b><img src="/images/blank-circle.png" height="32" width="32" alt="No Gamer" class="gamer">Add a gamer to compare</div></div>
+</div>
+</li><li class="fp">
+<div class="title">Compare options</div><div><span class="wide">Common games</span><div class="frm-sel"><select id="ddlCommonGames" name="ddlCommonGames" class=" dropdown cs-n">
+<option value="" selected="">(All)</option>
+<option value="Owned by all">Owned by all</option>
+<option value="Played by all">Played by all</option>
+</select>
+</div></div>
+</li></ul></li></ul></li></ul>
+</div><div class="multi multi-div"><div class="selected-count"><span>0 games selected - </span><a>clear</a></div><a class="button menubutton dropped" href="#" id="btnMultiEditEdit" title="Edit values" data-tgl-h=""><span class="droparrow icon-button-arrow-up" id="btnMultiEditEdit_DropArrow"></span>Edit values</a><ul id="btnMultiEditEdit_Options" style="top: 183.391px; right: 0px; position: absolute;" class="menuitems rightaligned"><li class="dd-close">Edit values</li>
+<li id="divMultiEditOptions">
+<label>Ownership</label><div class="frm-sel"><select id="mdlOwnershipStatusID" name="mdlOwnershipStatusID" class="dropdown cs-n">
+<option></option>
+<option value="1">Owned</option>
+<option value="3">Looking to trade/sell</option>
+<option value="5">Renting</option>
+<option value="4">Borrowing</option>
+<option value="2">Loaned out</option>
+<option value="6">No longer have</option>
+<option value="7">Ordered</option>
+<option value="11">Unable to play</option>
+<option value="9">Trial</option>
+<option value="16">Xbox Game Pass Essential</option>
+<option value="17">Xbox Game Pass Premium</option>
+<option value="18">Xbox Game Pass Ultimate</option>
+<option value="12">Xbox Game Pass (deprecated)</option>
+<option value="14">PC Game Pass</option>
+<option value="10">EA Play</option>
+<option value="15">Ubisoft+</option>
+<option value="8">Games with Gold</option>
+</select>
+</div>
+<label>Media</label><div class="frm-sel"><select id="mdlGameMediaID" name="mdlGameMediaID" class="dropdown cs-n">
+<option></option>
+<option value="1">Disc</option>
+<option value="2">Digital</option>
+<option value="3">Disc &amp; Digital</option>
+<option value="4">Disc-to-Digital</option>
+</select>
+</div>
+<label>Play</label><div class="frm-sel"><select id="mdlPlayStatusID" name="mdlPlayStatusID" class="dropdown cs-n">
+<option></option>
+<option value="1">Playing now</option>
+<option value="2">Starting soon</option>
+<option value="5">On hold</option>
+<option value="4">Backlog</option>
+<option value="3">Done with</option>
+<option value="6">Hidden</option>
+</select>
+</div>
+<label>Contest status</label><div class="frm-sel"><select id="mdlNotForContests" name="mdlNotForContests" class=" dropdown cs-n">
+<option></option>
+<option value="1">Not for contests</option>
+<option value="0">OK for contests</option>
+</select>
+</div>
+</li><li class="information">Changes are saved automatically</li>
+</ul>
+</div><input type="text" name="txtSelectedGameIDs" id="txtSelectedGameIDs" value="" class="textbox cs-n displaynone"></div><div id="oGameCollectionHolder" class="listholder ajax">
+<div class="divLoading" id="oGameCollection_Loading" style="height: 1879px; display: none;"><i class="fa fa-repeat fa-spin"></i></div><span class="ajaxlistfilter">
+<input type="hidden" name="txtGamerID" id="txtGamerID" value="0" class="textbox cs-n"></span>
+<div id="oGameCollectionContent" class="listcontent"><div class="pagination toplinks"></div>
+<div class="listview">
+<div class="tab-w"><table class="maintable">
+<tbody><tr><th class="hwrs"></th><th class="left"><a href="#">Title</a></th>
+<th><a href="#">Platform</a></th>
+<th><a href="#">TA</a></th>
+<th><a href="#">GS</a></th>
+<th><a href="#">Achievements</a></th>
+<th><a href="#">%age</a></th>
+<th><a href="#">Time played</a></th>
+<th><a href="#">Started</a></th>
+<th><a href="#">Completed</a></th>
+<th><a href="#">Last win</a></th>
+<th>Ownership</th>
+<th>Play status</th>
+<th><div class="frm-grp frm-chk no-lbl"><input type="checkbox" class="checkbox multiedit" name="chkMultiEditSelectAll" id="chkMultiEditSelectAll" value="True"><label class="checkboxcaption" for="chkMultiEditSelectAll"> </label></div></th>
+</tr><tr class="green">
+<td class="gamethumb hwrs"><a href="/game/Pocket-League-Story/achievements" title="Pocket League Story"><img src="/images/placeholder/thumb-ta.svg" alt="Pocket League Story" class="smallicon" width="32" height="32" loading="lazy"></a></td><td class="smallgame"><a href="/game/Pocket-League-Story/achievements" title="Pocket League Story">Pocket League Story</a></td><td id="tdPlatform_12767"><img src="/images/platforms/xbox-one.png" alt="Xbox One" title="Xbox One" width="32" height="32" loading="lazy"></td><td class="score">1,200 / 1,200</td><td class="score">1,000 / 1,000</td><td class="score">10 / 10</td><td>100.00</td><td class="date">33 hrs 2 mins</td><td class="date">09 Jun 26</td><td class="date">13 Jun 26</td><td class="date">13 Jun 26</td><td class="small" id="tdOwnershipStatus_12767">Owned</td><td class="small" id="tdPlayStatus_12767">Done with</td><td><div class="btn-ctr"><a class="button singleedit menubutton displaynone" href="#" id="btnEditGameDetails_12767">Edit</a><div class="frm-grp frm-chk no-lbl"><input type="checkbox" class="checkbox multiedit" name="chkMultiEdit_12767" id="chkMultiEdit_12767" value="True"><label class="checkboxcaption" for="chkMultiEdit_12767"> </label></div></div></td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+<tr class="even">
+<td class="gamethumb hwrs"><a href="/game/Cafe-Master-Story/achievements" title="Cafe Master Story"><img src="/images/placeholder/thumb-ta.svg" alt="Cafe Master Story" class="smallicon" width="32" height="32" loading="lazy"></a></td><td class="smallgame"><a href="/game/Cafe-Master-Story/achievements" title="Cafe Master Story">Cafe Master Story</a></td><td id="tdPlatform_14327"><img src="/images/platforms/xbox-one.png" alt="Xbox One" title="Xbox One" width="32" height="32" loading="lazy"></td><td class="score">0 / 1,373</td><td class="score">0 / 1,000</td><td class="score">0 / 18</td><td>0</td><td class="date"></td><td class="date"></td><td class="date"></td><td class="date"></td><td class="small" id="tdOwnershipStatus_14327">Owned</td><td class="small" id="tdPlayStatus_14327"></td><td><div class="btn-ctr"><a class="button singleedit menubutton displaynone" href="#" id="btnEditGameDetails_14327">Edit</a><div class="frm-grp frm-chk no-lbl"><input type="checkbox" class="checkbox multiedit" name="chkMultiEdit_14327" id="chkMultiEdit_14327" value="True"><label class="checkboxcaption" for="chkMultiEdit_14327"> </label></div></div></td></tr>
+
+<tr class="even">
+<td class="gamethumb hwrs"><a href="/game/Dream-Park-Story/achievements" title="Dream Park Story"><img src="/images/placeholder/thumb-ta.svg" alt="Dream Park Story" class="smallicon" width="32" height="32" loading="lazy"></a></td><td class="smallgame"><a href="/game/Dream-Park-Story/achievements" title="Dream Park Story">Dream Park Story</a></td><td id="tdPlatform_15041"><img src="/images/platforms/xbox-one.png" alt="Xbox One" title="Xbox One" width="32" height="32" loading="lazy"></td><td class="score">0 / 1,583</td><td class="score">0 / 1,000</td><td class="score">0 / 18</td><td>0</td><td class="date"></td><td class="date"></td><td class="date"></td><td class="date"></td><td class="small" id="tdOwnershipStatus_15041">Owned</td><td class="small" id="tdPlayStatus_15041"></td><td><div class="btn-ctr"><a class="button singleedit menubutton displaynone" href="#" id="btnEditGameDetails_15041">Edit</a><div class="frm-grp frm-chk no-lbl"><input type="checkbox" class="checkbox multiedit" name="chkMultiEdit_15041" id="chkMultiEdit_15041" value="True"><label class="checkboxcaption" for="chkMultiEdit_15041"> </label></div></div></td></tr>
+
+
+
+
+
+
+</tbody></table>
+</div></div>
+</div>
+</div>
+</div></main></div></div></form>
+  </body>
+</html>

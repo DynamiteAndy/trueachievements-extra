@@ -1,0 +1,57 @@
+import { settings } from '@ta-x-storage';
+import { expectAppliesLive, find, setHtml, setSettings, tick } from '@ta-x-test';
+
+import styles from '../shared/styles';
+
+import { collapsibleGroups } from './collapsible-groups';
+
+const { achievements, dlc } = settings.game;
+
+// The gate in front of the shared collapsible groups (their own spec covers the buttons): the setting, inherited from
+// the achievements' unless its override is on, applied live. Only the DLC list runs it (dlc/index.ts leaves one DLC's
+// page, a single group, out). The fixture's groups are the shared spec's, with the DLC list's address.
+describe('game/dlc/collapsible-groups', () => {
+  const list = 'https://www.trueachievements.com/game/Human-Fall-Flat/dlc';
+  const applied = (): boolean => find('main').classList.contains(styles.collapsibleGroups);
+  const main = (): string => find('main').outerHTML;
+  const open = (url: string) => setHtml('@ta-x-test-views/game-achievements/gears-of-war-won.html', { url });
+  // Starts it, stopping it when the test ends
+  const start = async (): Promise<void> => {
+    onTestFinished(collapsibleGroups());
+    await tick();
+  };
+
+  test("should do nothing with its override on and its own setting off, though the achievements' is on", async () => {
+    open(list);
+    setSettings({
+      'game.achievements.collapsibleGroups': true,
+      'game.dlc.overrideAchievementsPageSettings': true,
+      'game.dlc.collapsibleGroups': false
+    });
+
+    await start();
+
+    expect(applied()).toBe(false);
+  });
+
+  describe('applied live', () => {
+    beforeEach(() => open(list));
+
+    test("should apply the achievements' setting live while the override is off", async () => {
+      setSettings({ 'game.achievements.collapsibleGroups': false });
+      await start();
+
+      await expectAppliesLive(achievements.collapsibleGroups, main);
+    });
+
+    test('should apply its own setting live while the override is on', async () => {
+      setSettings({
+        'game.dlc.overrideAchievementsPageSettings': true,
+        'game.dlc.collapsibleGroups': false
+      });
+      await start();
+
+      await expectAppliesLive(dlc.collapsibleGroups, main);
+    });
+  });
+});
